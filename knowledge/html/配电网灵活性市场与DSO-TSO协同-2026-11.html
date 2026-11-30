@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性 | energy-skills 知识库</title>
+<meta name="description" content="配电网的瓶颈不是系统平衡，而是馈线热稳、电压、短路容量、保护配合与反送。本页把本地约束翻译成可采购的灵活性产品：可用/调用付费、方向/时段/地点/持续时间、基线/M&amp;V、拍卖与双边、DSO-TSO 优先级与防重复计算；并给出网络延寿与灵活性采购的 D 级经济性算例。中国部分按配电网高质量发展、需求响应、虚拟电厂三条政策线落地，不虚构全国统一的 DSO 市场。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../配电网灵活性市场与DSO-TSO协同-2026-11.md">.md 源文件<small>knowledge/配电网灵活性市场与DSO-TSO协同-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</a></li>
+              <li class="on" aria-current="page"><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · CROSS<i>知识模块</i></div>
+      <h1 class="doc-title">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性（2026-11）</h1>
+      <p class="lede">配电网的瓶颈不是系统平衡，而是馈线热稳、电压、短路容量、保护配合与反送。本页把本地约束翻译成可采购的灵活性产品：可用/调用付费、方向/时段/地点/持续时间、基线/M&amp;V、拍卖与双边、DSO-TSO 优先级与防重复计算；并给出网络延寿与灵活性采购的 D 级经济性算例。中国部分按配电网高质量发展、需求响应、虚拟电厂三条政策线落地，不虚构全国统一的 DSO 市场。</p>
+      <p class="hook">2026-11 · 配电网买的是局部缓解，不是系统能量</p>
+      <div class="tags"><span class="tag">配电网</span><span class="tag">DSO</span><span class="tag">TSO</span><span class="tag">灵活性市场</span><span class="tag">本地阻塞</span><span class="tag">电压</span><span class="tag">反送</span><span class="tag">可用付费</span><span class="tag">调用付费</span><span class="tag">基线</span><span class="tag">M&amp;V</span><span class="tag">DSO-TSO协同</span><span class="tag">重复计算</span><span class="tag">网络延寿</span><span class="tag">虚拟电厂</span><span class="tag">需求响应</span><span class="tag">Open Networks</span><span class="tag">EDSO</span></div>
+      <div class="doc-meta"><span>约 9.8k 字</span><span>阅读约 18 分钟</span><span>12 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（12）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 为什么配电网需要灵活性</a></li>
+            <li class="lv2"><a href="#s9">2. 产品设计：把约束翻译成合约</a></li>
+            <li class="lv2"><a href="#s15">3. 采购机制：拍卖、双边与动态采购</a></li>
+            <li class="lv2"><a href="#s21">4. DSO-TSO 协同</a></li>
+            <li class="lv2"><a href="#s27">5. D 级算例：10 kV 馈线扩容 vs 灵活性采购</a></li>
+            <li class="lv2"><a href="#s33">6. 聚合商怎么参与</a></li>
+            <li class="lv2"><a href="#s39">7. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s40">8. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s41">9. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s42">10. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s43">11. 更新记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-11-27｜定位：知识库模块（横向专题·配电网与灵活性）</p><p>相关技能：<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂聚合运营</a>（聚合与调用）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（批发与辅助服务）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营</a>（用户侧与电网侧储能）</p><p>用途：回答“配电网为什么需要灵活性”“本地灵活性产品怎么定义”“可用付费和调用付费差在哪”“DSO 和 TSO 会不会抢同一个资源”“网络扩容和买灵活性哪个划算”五类问题。</p><p>算例：一份 <strong>D 级合成算例</strong>——10 kV 馈线反送场景下的扩容 vs 灵活性采购；所有容量、价格、成本、折现率均为教学假设，不对应任何真实馈线、项目或合同。</p><p>边界：本文讲配电网本地约束、灵活性产品设计与 DSO-TSO 协同机制，不替代配电网规划、继电保护整定、接入评审和省级交易规则；具体项目以电网企业接入方案、调度协议和现行政策为准。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 三句话</h3>
+<ul><li><strong>配电网的瓶颈是局部的</strong>：系统缺电是 MW 平衡问题，配电网瓶颈是某条馈线、某台配变、某个电压等级的热稳/电压/短路容量/保护问题；不能拿系统能量价直接给本地缓解定价。</li><li><strong>灵活性不是电，是“在指定地点、指定时段、按指定方向改变注入/抽取”的能力</strong>：地点、方向、时段、持续时间、爬坡、可监测性，缺一项就无法结算。</li><li><strong>DSO 和 TSO 可以买同一个资源，但不能重复卖同一份能力</strong>：必须有优先级、互斥规则、统一台账和结算扣减，否则同一 MW 被卖三次，关键时刻谁都不够用。</li></ul>
+<h3 id="s3">0.2 关键概念对照</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>概念</th><th>回答的问题</th><th>典型付费</th><th>风险</th></tr></thead><tbody><tr><td>可用性（availability）</td><td>你是否随时可用？</td><td>元/kW·年 或 元/kW·月</td><td>占了容量但没被调用，钱白花</td></tr><tr><td>调用（utilisation）</td><td>实际用了多少？</td><td>元/MWh 或 元/MW·h</td><td>调用不足，收入不够</td></tr><tr><td>容量（capacity）</td><td>峰值时能顶多少？</td><td>元/kW·年</td><td>与电量付费混淆</td></tr><tr><td>基线（baseline）</td><td>没有你时会怎样？</td><td>决定结算量</td><td>基线操纵、回归误差</td></tr><tr><td>网络延寿（deferral）</td><td>能否推迟扩容？</td><td>避免的 CAPEX 分摊</td><td>负荷增长不确定，可能只是推迟</td></tr></tbody></table></div>
+<h3 id="s4">0.3 本文不做什么</h3>
+<ul><li>不宣称中国已建立全国统一的“配电网灵活性市场”；中国目前主要是需求响应、虚拟电厂、辅助服务、分布式交易等形态，配电网本地灵活性采购仍在试点/探索。</li><li>不给出具体的配电价格、可用费率、调用费率或项目收益；这些分省、分电压等级、分项目类型差异很大。</li><li>不替代配电网规划、保护整定、接入评审、调度运行和结算规则。</li></ul>
+<hr>
+<h2 id="s5">1. 为什么配电网需要灵活性</h2>
+<h3 id="s6">1.1 五个本地约束</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>约束</th><th>物理原因</th><th>典型触发场景</th><th>灵活性可做什么</th></tr></thead><tbody><tr><td>馈线热稳</td><td>导线/电缆载流量有限</td><td>分布式光伏午间反送、充电晚高峰</td><td>削减注入/增加本地负荷</td></tr><tr><td>配变容量</td><td>配变额定容量与负载率</td><td>台区晚高峰、充电集中</td><td>错峰充电、储能放电</td></tr><tr><td>电压</td><td>线路阻抗导致电压抬升/跌落</td><td>长馈线末端光伏反送、重载末端</td><td>无功支撑、有功削减/转移</td></tr><tr><td>短路容量/故障水平</td><td>分布式电源注入故障电流</td><td>高渗透率分布式接入</td><td>限流、运行方式调整</td></tr><tr><td>保护配合</td><td>双向潮流改变保护方向/定值</td><td>反送导致保护误动/拒动</td><td>运行方式约束、限出力</td></tr></tbody></table></div>
+<p>这些约束的共同点：<strong>只影响局部，不影响全系统能量平衡</strong>。用系统边际电价去买本地电压支撑，价格信号会失真；用本地灵活性采购去解决系统缺电，也覆盖不了全网容量不足。</p>
+<h3 id="s7">1.2 反送是典型矛盾</h3>
+<p>分布式光伏在午间大发、负荷不足时，功率从用户侧反送到馈线/变电站，造成：</p>
+<ul><li>馈线/配变过载；</li><li>末端电压抬升，甚至超过上限；</li><li>保护方向改变，故障电流水平变化；</li><li>主变反送，向上级电网送电，可能超出变压器有载调压/无功控制能力。</li></ul>
+<p>灵活性资源可以在午间<strong>增加本地负荷</strong>（充电、储能、可调负荷）或<strong>削减注入</strong>（限光伏），把反送压到约束以内。这比直接扩容更灵活，但不一定更便宜。</p>
+<h3 id="s8">1.3 网络延寿 vs 扩容</h3>
+<p>配电网扩容（换导线、增容配变、新建馈线）是资本密集、长周期、不可逆的；灵活性采购是运营支出、短周期、可退出。两者比较要看：</p>
+<ul><li>扩容的 CAPEX、O&amp;M、折旧年限、许可/征地；</li><li>灵活性采购的可用费、调用费、基线/M&amp;V 成本、监测通信成本；</li><li>负荷增长曲线：如果增长很快，灵活性只能推迟几年，最终仍要扩容；</li><li>风险：灵活性资源爽约、聚合商退出、技术过时；</li><li>期权价值：推迟扩容保留“以后再做决定”的灵活性，避免一次性投错。</li></ul>
+<p><strong>灵活性不是天然更便宜</strong>：它买的是“推迟/避免资本开支 + 保留选择权”，不是“永远不用扩容”。</p>
+<hr>
+<h2 id="s9">2. 产品设计：把约束翻译成合约</h2>
+<h3 id="s10">2.1 六个产品维度</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>问什么</th><th>例子</th></tr></thead><tbody><tr><td>地点</td><td>哪个馈线/台区/母线？</td><td>馈线 F1 末端、配变 T3 低压侧</td></tr><tr><td>方向</td><td>增加负荷还是增加注入？</td><td>午间增加负荷（消纳反送）、晚峰增加注入（支撑电压）</td></tr><tr><td>时段</td><td>哪几个小时？</td><td>11:00–15:00、18:00–21:00</td></tr><tr><td>持续时间</td><td>一次能持续多久？</td><td>2 h、4 h、8 h</td></tr><tr><td>爬坡/响应时间</td><td>多快到位？</td><td>分钟级、15 分钟、小时级</td></tr><tr><td>可监测性</td><td>怎么证明你做到了？</td><td>专用计量、聚合基线、遥测</td></tr></tbody></table></div>
+<p><strong>缺一个维度就无法结算</strong>：只说“我能调 2 MW”，不说地点和时段，DSO 无法判断它是否缓解了那条馈线；只说“我参与了”，没有基线，就无法证明实际贡献。</p>
+<h3 id="s11">2.2 可用 vs 调用</h3>
+<p><strong>可用性付费</strong>：DSO 为“你在指定时段保持可调用状态”付钱，不管是否实际调用。</p>
+<ul><li>优点：给聚合商稳定收入，鼓励预留容量；</li><li>缺点：如果调用率低，DSO 为“ standby”付费，可能不经济；</li><li>适合：稀缺时段明确、资源需要提前预留的场景。</li></ul>
+<p><strong>调用付费</strong>：按实际调用电量/容量付钱。</p>
+<ul><li>优点：只为实际使用付费，效率高；</li><li>缺点：聚合商收入不确定，可能不愿预留；</li><li>适合：调用频率低、资源机会成本高的场景。</li></ul>
+<p><strong>混合</strong>：可用费覆盖固定成本，调用费覆盖变动成本/机会成本。多数新兴灵活性市场采用混合结构。</p>
+<h3 id="s12">2.3 容量口径 vs 电量口径</h3>
+<ul><li><strong>容量（MW）</strong>：在指定时段可提供的有功增减能力；常用于可用性付费、容量拍卖；</li><li><strong>电量（MWh）</strong>：实际调用持续的能量；常用于调用付费；</li><li><strong>价格单位看计价基础，不看斜杠后面</strong>：按预留容量付费常写元/kW·年、元/MW·日，或折算成元/MW·h（每小时元/兆瓦）；按实际调用电量付费写元/MWh。元/MW·h 与元/MWh 量纲相同（元 ÷ 能量），差别在结算基础是“预留 MW × 时长”还是“实际调用 MWh”。合同必须同时写明计价基础、计量点和结算周期，否则同一个数字会对应完全不同的现金流。</li></ul>
+<h3 id="s13">2.4 产品标准化</h3>
+<p>标准化产品（如“工作日 11:00–15:00、2 MW、持续 2 h、15 分钟响应”）便于拍卖和比较；定制产品适合解决特定约束。标准化程度越高，流动性越好，但可能无法精确匹配局部约束。</p>
+<h3 id="s14">2.5 基线：灵活性的“度量衡”</h3>
+<p>本地灵活性结算通常需要基线：</p>
+<ul><li><strong>高 4 of 5</strong>：取最近 5 个同类日中最高的 4 天平均；</li><li><strong>回归基线</strong>：用温度、日历、历史负荷回归预测“没有调用时的负荷”；</li><li><strong>对照组</strong>：相似用户/台区作为对照；</li><li><strong>M&amp;V</strong>：按节能量/削减量测量与验证。</li></ul>
+<p>基线误差会直接变成结算争议。基线方法的细节见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a> §4；本文不重复。</p>
+<hr>
+<h2 id="s15">3. 采购机制：拍卖、双边与动态采购</h2>
+<h3 id="s16">3.1 三种机制</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机制</th><th>怎么定价</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>拍卖</td><td>统一边际价或报价支付</td><td>透明、可比较、发现价格</td><td>可能策略报价、流动性不足</td></tr><tr><td>双边</td><td>一对一协商</td><td>灵活、可定制、关系稳定</td><td>不透明、难以比较</td></tr><tr><td>动态采购</td><td>按实时/日前需求连续采购</td><td>贴近实际约束、减少预留</td><td>需要实时数据、结算复杂</td></tr></tbody></table></div>
+<h3 id="s17">3.2 拍卖设计的关键参数</h3>
+<ul><li><strong>标的</strong>：地点、方向、时段、持续时间、响应时间；</li><li><strong>出清</strong>：统一价（pay-as-cleared）还是报价支付（pay-as-bid）；</li><li><strong>上限</strong>：价格上限防止市场力；</li><li><strong>资格</strong>：预审、计量、通信、履约保证金；</li><li><strong>惩罚</strong>：未交付/部分交付的扣款；</li><li><strong>优先级</strong>：与批发、辅助服务、容量市场的互斥规则。</li></ul>
+<h3 id="s18">3.3 配电网拍卖的特殊性</h3>
+<ul><li><strong>地点不能替换</strong>：A 馈线的 1 MW 不能替代 B 馈线的 1 MW；</li><li><strong>时段不能随便挪</strong>：午间反送和晚峰重载是两种产品；</li><li><strong>同时性</strong>：多个资源在同一馈线叠加，可能互相抵消或加剧；</li><li><strong>网络拓扑</strong>：检修/转供会改变约束位置，产品需要随拓扑调整；</li><li><strong>小市场力</strong>：一条馈线上可能只有少数几个大用户/聚合商，容易形成局部市场力。</li></ul>
+<h3 id="s19">3.4 采购流程（七步）</h3>
+<ol><li><strong>约束识别</strong>：规划/运行数据识别馈线、配变、电压、短路容量瓶颈；</li><li><strong>需求量化</strong>：需要多少 MW、什么时段、持续多久、响应多快；</li><li><strong>产品设计</strong>：标准化/定制，确定可用/调用付费结构；</li><li><strong>市场组织</strong>：拍卖/双边/动态，发布需求曲线；</li><li><strong>资格预审</strong>：计量、通信、基线、履约能力；</li><li><strong>调用与监测</strong>：按约束实时调用，记录实际交付；</li><li><strong>结算与评估</strong>：按基线结算，评估成本有效性、可靠性、市场力。</li></ol>
+<h3 id="s20">3.5 成本有效性检验</h3>
+<p>DSO 在采购前应做“采购 vs 扩容”的净现值比较，并披露：</p>
+<ul><li>假设的负荷增长曲线；</li><li>扩容 CAPEX/O&amp;M/寿命；</li><li>灵活性可用费/调用费/监测成本；</li><li>资源爽约/基线误差/市场力风险；</li><li>折现率与敏感性。</li></ul>
+<p>没有成本有效性检验的灵活性采购，容易变成“为买而买”。</p>
+<hr>
+<h2 id="s21">4. DSO-TSO 协同</h2>
+<h3 id="s22">4.1 为什么要协同</h3>
+<ul><li><strong>TSO</strong> 关心系统平衡、频率、备用、阻塞、电压（输电网）；</li><li><strong>DSO</strong> 关心配电网局部热稳、电压、短路容量、保护；</li><li>同一个分布式资源（储能、VPP、可调负荷、EV）可能同时具备两种价值；</li><li>如果各自采购、各自调用，会出现<strong>重复计算、冲突调用、结算打架</strong>。</li></ul>
+<h3 id="s23">4.2 协同的五个接口</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>接口</th><th>内容</th><th>机制</th></tr></thead><tbody><tr><td>台账</td><td>DER 注册、容量、位置、技术参数</td><td>统一 registry，双方可见</td></tr><tr><td>预测</td><td>负荷、新能源、可用灵活性</td><td>数据交换/共同预测</td></tr><tr><td>采购</td><td>分别采购还是联合采购</td><td>协调时序、产品定义</td></tr><tr><td>调用</td><td>谁先调、冲突怎么办</td><td>优先级、互斥、实时通信</td></tr><tr><td>结算</td><td>同一资源多市场收入</td><td>扣减、分摊、审计</td></tr></tbody></table></div>
+<h3 id="s24">4.3 优先级与互斥</h3>
+<p>常见原则（具体以规则为准）：</p>
+<ol><li><strong>安全优先</strong>：系统/配电网安全约束 &gt; 经济优化；</li><li><strong>本地约束优先</strong>：如果资源所在馈线已经阻塞/电压越限，DSO 调用优先；</li><li><strong>合同优先</strong>：已签订的可用性合同优先于临时采购；</li><li><strong>不重复支付</strong>：同一时段、同一能力，只能在一个市场结算，或在其他市场扣减；</li><li><strong>透明披露</strong>：优先级规则、调用记录、扣减公式公开可审计。</li></ol>
+<h3 id="s25">4.4 欧盟与英国的经验</h3>
+<ul><li><strong>欧盟</strong>：Directive (EU) 2019/944 第 32 条要求 DSO 以透明、非歧视、市场化的方式采购灵活性，除非监管机构批准的成本效益分析支持例外；DSO 需定期评估灵活性需求，并与 TSO 协调。</li><li><strong>英国</strong>：Open Networks 项目推动 DNO/DSO 转型、灵活性市场、共同登记与调度；Ofgem 通过 RIIO 框架激励 DSO 使用灵活性替代传统投资。</li><li><strong>欧洲 DSO Entity</strong>：代表配电网运营商参与欧盟层面协调，推动 DSO-TSO 数据交换与市场规则。</li></ul>
+<p>这些经验的核心不是“照搬产品”，而是：<strong>先有约束数据和成本有效性检验，再有市场；先有协同规则，再有联合采购。</strong></p>
+<h3 id="s26">4.5 中国：三条政策线</h3>
+<p>中国目前没有全国统一的 DSO 灵活性市场，但有三条政策线在向这个方向走：</p>
+<ol><li><strong>配电网高质量发展</strong>：《关于新形势下配电网高质量发展的指导意见》（发改能源〔2024〕187 号）提出配电网从“无源”向“有源”双向交互转型，提升分布式新能源、充电桩、储能的接入与调控能力；《配电网高质量发展行动实施方案（2024—2027 年）》（国能发电力〔2024〕59 号）推进供电能力、抗灾能力、承载能力建设。</li><li><strong>需求响应</strong>：《电力需求侧管理办法（2023 年版）》（发改运行规〔2023〕1283 号）提出需求响应能力目标，需求响应与 VPP 并列；各省组织日前/实时/分钟级响应，部分省份按可用/调用付费。</li><li><strong>虚拟电厂</strong>：《关于加快推进虚拟电厂发展的指导意见》（发改能源〔2025〕357 号）提出 2027 年 2,000 万 kW、2030 年 5,000 万 kW 目标；VPP 可聚合分布式资源参与需求响应、辅助服务、现货/中长期交易。</li></ol>
+<p><strong>边界</strong>：这些政策主要解决“资源聚合与系统/市场参与”，不等于“配电网本地灵活性市场”。配电网层面的本地约束采购、DSO-TSO 协同规则，仍在地方试点和电网企业内部探索阶段；具体项目要以当地电网企业、能源主管部门和交易中心规则为准。</p>
+<hr>
+<h2 id="s27">5. D 级算例：10 kV 馈线扩容 vs 灵活性采购</h2>
+<aside class="note"><p>以下全部为合成数字，仅用于演示比较方法，不对应任何真实馈线、项目、价格或合同。</p></aside>
+<h3 id="s28">5.1 场景</h3>
+<ul><li>10 kV 馈线 F1，末端有 8 MW 分布式光伏、5 MW 负荷；</li><li>午间光伏满发、负荷 5 MW，反送 3 MW；</li><li>馈线热稳/配变容量限制允许反送 1 MW，需要削减 2 MW；</li><li>方案 A：更换导线/增容配变，CAPEX 1,200 万元，年 O&amp;M 10 万元，寿命 10 年；</li><li><strong>方案 B</strong>：采购 2 MW 本地灵活性，可用费 250 元/kW·年，调用费 100 元/MWh，预计年调用 2,000 MWh；</li><li>折现率 8%，不考虑通胀/税收/补贴。</li></ul>
+<h3 id="s29">5.2 方案 A：扩容</h3>
+<ul><li><strong>年化 CAPEX</strong>：1,200 万元 × (A/P, 8%, 10) = 1,200 × 0.14903 = 178.8 万元/年；</li><li>年 O&amp;M：10 万元/年；</li><li>年总成本：188.8 万元/年；</li><li>10 年现值：1,200 + 10 × 6.710 = 1,267.1 万元。</li></ul>
+<h3 id="s30">5.3 方案 B：灵活性采购</h3>
+<ul><li>可用费：250 元/kW·年 × 2,000 kW = 50 万元/年；</li><li>调用费：100 元/MWh × 2,000 MWh = 20 万元/年；</li><li>年总成本：70 万元/年；</li><li>5 年现值：70 × 3.993 = 279.5 万元；</li><li><strong>若第 5 年仍要扩容</strong>：279.5 + 1,200 / 1.469 = 279.5 + 816.9 = 1,096.4 万元；</li><li>相比立即扩容 1,267.1 万元，节省 170.7 万元；</li><li>若 5 年后负荷增长放缓、无需扩容：总成本 279.5 万元，节省 987.6 万元。</li></ul>
+<h3 id="s31">5.4 敏感性</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>变化</th><th>对方案 B 的影响</th></tr></thead><tbody><tr><td>可用费</td><td>+50%</td><td>年成本 +25 万元，5 年现值 +99.8 万元，仍可能优于扩容</td></tr><tr><td>调用费</td><td>+100%</td><td>年成本 +20 万元，5 年现值 +79.9 万元</td></tr><tr><td>实际调用</td><td>减半</td><td>调用费减半，但可用费不变；节省减少</td></tr><tr><td>资源可用率</td><td>90%</td><td>需要多采购 0.22 MW 或接受约束风险</td></tr><tr><td>扩容 CAPEX</td><td>−20%（两方案同降）</td><td>方案 A 1,027.1 万元；方案 B 279.5 + 960/1.469 = 933.0 万元，仍优于 A；临界降幅约 45%</td></tr><tr><td>推迟年限</td><td>3 年</td><td>方案 B 现值 180.4 + 952.4 = 1,132.8 万元，仍略优于立即扩容</td></tr></tbody></table></div>
+<p><strong>结论</strong>：在本算例假设下，灵活性采购即使只推迟 3–5 年扩容，也可能优于立即扩容；但优势来自“推迟资本开支 + 避免一次性投错”，不是“灵活性永远便宜”。如果扩容 CAPEX 降幅超过约 45%，结论会反转；可用费上升会压缩优势；资源可用率不足会把部分节省变成约束风险。</p>
+<h3 id="s32">5.5 算例的边界</h3>
+<ul><li>未计入可靠性风险：灵活性爽约可能导致反送越限、电压越限，甚至限光伏；</li><li>未计入基线误差/结算争议成本；</li><li>未计入监测、通信、聚合商管理成本；</li><li>未计入扩容的许可、征地、施工停电等隐性成本；</li><li>未考虑负荷增长的空间分布变化；</li><li>未考虑税收、折旧、补贴、残值。</li></ul>
+<p>实务中应把这些因素纳入敏感性分析，而不是用一个点估计做决策。</p>
+<hr>
+<h2 id="s33">6. 聚合商怎么参与</h2>
+<h3 id="s34">6.1 资格与准入</h3>
+<ul><li>注册主体、聚合范围、资源清单；</li><li>计量点、通信通道、遥测/遥信要求；</li><li>基线方法、历史数据、对照组的认可；</li><li>履约保证金/保险；</li><li>与批发/辅助服务市场的互斥声明。</li></ul>
+<h3 id="s35">6.2 资源组合</h3>
+<ul><li><strong>储能</strong>：响应快、可双向、可精确控制，但容量有限、退化成本高；</li><li><strong>可调负荷</strong>：成本低、持续时间长，但受工艺约束、恢复反弹；</li><li><strong>EV/充电桩</strong>：灵活但有用户行为不确定性；</li><li><strong>分布式光伏</strong>：可削减但影响发电收益/绿证；</li><li><strong>VPP</strong>：聚合以上资源，提供单一接口。</li></ul>
+<p>资源组合要按“地点—时段—方向—持续时间”匹配 DSO 需求，不是简单堆容量。</p>
+<h3 id="s36">6.3 调用与履约</h3>
+<ul><li>接收 DSO 调用指令，确认资源可用；</li><li>按约定时间/幅度调整，记录实际曲线；</li><li>处理部分交付、资源故障、通信中断；</li><li>按基线结算，保留证据链；</li><li>参与事后评估，修正基线/可用率假设。</li></ul>
+<h3 id="s37">6.4 收入叠加与互斥</h3>
+<p>同一资源可能同时参与：</p>
+<ul><li>批发能量市场（现货/中长期）；</li><li>辅助服务（调频、备用、无功）；</li><li>需求响应（系统/本地）；</li><li>配电网灵活性（本地约束）；</li><li>容量市场（如有）。</li></ul>
+<p><strong>必须做互斥/扣减</strong>：同一时段、同一 MW 不能重复卖。常见做法是“主市场优先 + 其他市场只对剩余能力付费”，或“按调用优先级排序，结算时扣减已支付部分”。</p>
+<h3 id="s38">6.5 风险</h3>
+<ul><li>基线争议导致结算扣减；</li><li>调用不足导致收入低于预期；</li><li>资源爽约导致罚款/失去资格；</li><li>局部市场力被监管关注；</li><li>政策/规则变化导致产品消失；</li><li>通信/计量故障导致无法证明履约。</li></ul>
+<hr>
+<h2 id="s39">7. 常见错误（10 条）</h2>
+<ol><li><strong>把配电网灵活性当系统能量</strong>：本地约束需要本地资源，系统能量价不能直接定价。</li><li><strong>产品缺地点/时段/方向</strong>：无法判断是否缓解了约束，也无法结算。</li><li><strong>可用费和调用费混为一谈</strong>：一个买“ standby”，一个买“实际交付”，成本结构完全不同。</li><li><strong>基线不做对照</strong>：没有基线就没有结算依据，容易产生争议和操纵。</li><li><strong>忽略同时性</strong>：多个资源在同一馈线叠加，可能互相抵消。</li><li><strong>DSO/TSO 重复采购</strong>：同一 MW 卖两次，关键时刻不够用。</li><li><strong>只看单价，不看成本有效性</strong>：没有和扩容做净现值比较，容易“为买而买”。</li><li><strong>忽略资源爽约</strong>：可用率 90% 意味着需要更多备用或接受约束风险。</li><li><strong>忽略局部市场力</strong>：一条馈线上少数主体可能操纵价格，需要价格上限/透明度。</li><li><strong>忽略恢复反弹</strong>：可调负荷恢复时可能造成二次高峰，需在合同中约束。</li></ol>
+<hr>
+<h2 id="s40">8. 待核实与未定事项</h2>
+<ul><li>中国配电网本地灵活性采购的试点范围、交易品种、结算规则，尚无全国统一文件；需按省/地市电网企业和能源主管部门文件核实；</li><li>各省需求响应/虚拟电厂的可用费、调用费、基线方法、考核系数差异很大，本文只做机制归纳；</li><li>DSO-TSO 联合采购/优先级规则在中国尚无统一制度，本文的优先级原则是机制建议，不是现行规则；</li><li>欧盟 Directive (EU) 2019/944 第 32 条的具体适用、各国监管机构批准例外，需按成员国法规核实；</li><li>英国 Open Networks/RIIO 的具体激励参数和灵活性市场规则，以 Ofgem/ENA 现行文件为准；</li><li>配电网灵活性的可靠性价值、网络延寿价值、市场力评估方法，仍需项目级研究。</li></ul>
+<hr>
+<h2 id="s41">9. 与技能和其他笔记的分工</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>配电网物理约束、承载力、可开放容量、绿电直连</td><td><a href="配电网承载力与分布式接入-2026-11.html">配电网承载力与分布式接入</a></td></tr><tr><td>需求响应产品、基线、结算、V2G</td><td><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a></td></tr><tr><td>VPP 聚合、调度、商业模式、收益叠加</td><td><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a></td></tr><tr><td>频率、惯量、系统级灵活性</td><td><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a></td></tr><tr><td>输电权、阻塞对冲</td><td><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲</a></td></tr><tr><td>微网运行、并离网切换</td><td><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换</a></td></tr><tr><td>储能 EMS 调度</td><td><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a></td></tr><tr><td>可调负荷的工艺约束</td><td><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值</a></td></tr><tr><td>信用、结算、违约</td><td><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="s42">10. 资料来源与口径</h2>
+<ul><li>国家发展改革委、国家能源局《关于新形势下配电网高质量发展的指导意见》（发改能源〔2024〕187 号）；<a href="https://www.ndrc.gov.cn/xxgk/zcfb/tz/202403/t20240301_1364313.html" target="_blank" rel="noopener">官网原文</a>（2026-11-30 实测 200）。A 级政策。</li><li>国家能源局《配电网高质量发展行动实施方案（2024—2027 年）》（国能发电力〔2024〕59 号）。A 级政策；本文按文件名称引用，未挂不可达链接。</li><li>国家发展改革委《电力需求侧管理办法（2023 年版）》（发改运行规〔2023〕1283 号）；<a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202309/t20230927_1360902.html" target="_blank" rel="noopener">官网原文</a>（2026-11-30 实测 200）。A 级政策。</li><li>国家发展改革委《电力负荷管理办法（2023 年版）》（发改运行规〔2023〕1261 号）；<a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202309/t20230927_1360904.html" target="_blank" rel="noopener">官网原文</a>（2026-11-30 实测 200）。A 级政策。</li><li>国家发展改革委、国家能源局《关于加快推进虚拟电厂发展的指导意见》（发改能源〔2025〕357 号）；<a href="https://www.gov.cn/zhengce/zhengceku/202504/content_7018244.htm" target="_blank" rel="noopener">官网原文</a>（2026-11-30 实测 200）。A 级政策。</li><li>欧盟 Directive (EU) 2019/944 第 32 条（DSO 灵活性采购）；欧洲 DSO Entity；<a href="https://www.edsoforsmartgrids.eu/" target="_blank" rel="noopener">EDSO for Smart Grids</a>（2026-11-30 实测 200）。A/B 级规则与行业参考；具体适用以成员国法规为准。</li><li>英国 Ofgem RIIO 框架、ENA Open Networks 项目。A/B 级监管与行业文件；相关官网对自动访问返回 403/404，本文按项目名称引用，未挂不可达链接。</li><li>本文所有馈线容量、光伏/负荷、CAPEX、O&amp;M、可用费、调用费、折现率、调用电量均为 <strong>D 级合成算例</strong>，不对应任何真实馈线、项目、价格或合同。</li></ul>
+<hr>
+<h2 id="s43">11. 更新记录</h2>
+<ul><li><strong>2026-11-27</strong>：初版。建立“本地约束—产品设计—采购机制—DSO-TSO 协同—聚合商参与”五层结构；加入网络延寿 vs 灵活性采购的 D 级算例；明确中国三条政策线与“全国统一 DSO 市场尚未建立”的边界。</li><li><strong>待核实</strong>：中国配电网本地灵活性试点的具体省份/项目/规则；各省需求响应可用费/调用费/基线方法；欧盟第 32 条在成员国的适用差异；英国 Open Networks 的最新市场产品。</li><li><strong>下一版优先补</strong>：一份“同一 VPP 同时参与批发/辅助服务/本地灵活性”的互斥结算算例；一张 DSO-TSO 数据交换接口表；一份馈线检修/转供导致约束位置变化的复盘。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>10</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="配电网承载力与分布式接入-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>配电网承载力与分布式接入：从可开放容量到绿电直连</b>
+          <span>馈线/配变约束、承载力与可开放容量、反送电压抬升、保护适配、分布式光伏/储能/充电/V2G 差异、绿电直连。</span>
+        </a>
+        <a class="related-card" href="需求响应、车网互动与灵活性资源-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>需求响应、车网互动与灵活性资源</b>
+          <span>从资源盘点、基线认定到考核结算，补齐 DR 产品体系与 V2G 参与市场的空白。</span>
+        </a>
+        <a class="related-card" href="虚拟电厂聚合调度与商业模式-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>虚拟电厂：聚合、调度与商业模式（2026 版）</b>
+          <span>从资源盘点、准入接入、云边控制到市场参与、结算分成与项目测算，补齐 2026 年 VPP 主线。</span>
+        </a>
+        <a class="related-card" href="频率惯量与灵活性供需-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</b>
+          <span>有功平衡与频率、转动惯量与 RoCoF、惯量/一次/二次/三次响应分层、新能源占比下的爬坡需求、灵活性供需货架与国内运行视角。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换：从状态机到黑启动</a><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：工艺硬约束、持续时长与恢复反弹</a><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>2</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规与直流输电</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-virtual-power-plant.html">
+          <span class="related-type">聚合、响应与运营（含上海、上海数据中心、浙江、江苏快响、辽宁与深圳 V2G 实例包）</span>
+          <b>虚拟电厂专家</b>
+          <span>技能 · VPP · 聚合 · 商业模式</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="频率惯量与灵活性供需-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</span></a>
+          <a class="next" href="直流输电与柔性直流-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">直流输电与柔性直流：LCC、VSC 与故障边界</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../配电网灵活性市场与DSO-TSO协同-2026-11.md">knowledge/配电网灵活性市场与DSO-TSO协同-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 三句话</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键概念对照</a></li>
+            <li class="lv3"><a href="#s4">0.3 本文不做什么</a></li>
+            <li class="lv2"><a href="#s5">1. 为什么配电网需要灵活性</a></li>
+            <li class="lv3"><a href="#s6">1.1 五个本地约束</a></li>
+            <li class="lv3"><a href="#s7">1.2 反送是典型矛盾</a></li>
+            <li class="lv3"><a href="#s8">1.3 网络延寿 vs 扩容</a></li>
+            <li class="lv2"><a href="#s9">2. 产品设计：把约束翻译成合约</a></li>
+            <li class="lv3"><a href="#s10">2.1 六个产品维度</a></li>
+            <li class="lv3"><a href="#s11">2.2 可用 vs 调用</a></li>
+            <li class="lv3"><a href="#s12">2.3 容量口径 vs 电量口径</a></li>
+            <li class="lv3"><a href="#s13">2.4 产品标准化</a></li>
+            <li class="lv3"><a href="#s14">2.5 基线：灵活性的“度量衡”</a></li>
+            <li class="lv2"><a href="#s15">3. 采购机制：拍卖、双边与动态采购</a></li>
+            <li class="lv3"><a href="#s16">3.1 三种机制</a></li>
+            <li class="lv3"><a href="#s17">3.2 拍卖设计的关键参数</a></li>
+            <li class="lv3"><a href="#s18">3.3 配电网拍卖的特殊性</a></li>
+            <li class="lv3"><a href="#s19">3.4 采购流程（七步）</a></li>
+            <li class="lv3"><a href="#s20">3.5 成本有效性检验</a></li>
+            <li class="lv2"><a href="#s21">4. DSO-TSO 协同</a></li>
+            <li class="lv3"><a href="#s22">4.1 为什么要协同</a></li>
+            <li class="lv3"><a href="#s23">4.2 协同的五个接口</a></li>
+            <li class="lv3"><a href="#s24">4.3 优先级与互斥</a></li>
+            <li class="lv3"><a href="#s25">4.4 欧盟与英国的经验</a></li>
+            <li class="lv3"><a href="#s26">4.5 中国：三条政策线</a></li>
+            <li class="lv2"><a href="#s27">5. D 级算例：10 kV 馈线扩容 vs 灵活性采购</a></li>
+            <li class="lv3"><a href="#s28">5.1 场景</a></li>
+            <li class="lv3"><a href="#s29">5.2 方案 A：扩容</a></li>
+            <li class="lv3"><a href="#s30">5.3 方案 B：灵活性采购</a></li>
+            <li class="lv3"><a href="#s31">5.4 敏感性</a></li>
+            <li class="lv3"><a href="#s32">5.5 算例的边界</a></li>
+            <li class="lv2"><a href="#s33">6. 聚合商怎么参与</a></li>
+            <li class="lv3"><a href="#s34">6.1 资格与准入</a></li>
+            <li class="lv3"><a href="#s35">6.2 资源组合</a></li>
+            <li class="lv3"><a href="#s36">6.3 调用与履约</a></li>
+            <li class="lv3"><a href="#s37">6.4 收入叠加与互斥</a></li>
+            <li class="lv3"><a href="#s38">6.5 风险</a></li>
+            <li class="lv2"><a href="#s39">7. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s40">8. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s41">9. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s42">10. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s43">11. 更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="31" data-more-label="展开 31 个小节" data-less-label="收起小节">展开 31 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="106">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.7</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 106 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.7 · 2026-11-27 · 106 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

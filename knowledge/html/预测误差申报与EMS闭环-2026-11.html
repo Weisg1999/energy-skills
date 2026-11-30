@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪 | energy-skills 知识库</title>
-<meta name="description" content="把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购：SLA、分天气/分时段考核、影子运行、切换与数据归属，附 loop.py 可复现算例。">
+<meta name="description" content="把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -60,6 +60,7 @@
               <li class="on" aria-current="page"><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
               <li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></li>
               <li><a href="省间与跨区交易-2026-11.html">省间与跨区交易（2026 版）</a></li>
+              <li><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a></li>
               <li><a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核：从年度到月内</a></li>
               <li><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></li>
               <li><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a></li>
@@ -91,14 +92,14 @@
     <header class="doc-head">
       <div class="kicker">02 · SPOT<i>知识模块</i></div>
       <h1 class="doc-title">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪（2026-11）</h1>
-      <p class="lede">把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购：SLA、分天气/分时段考核、影子运行、切换与数据归属，附 loop.py 可复现算例。</p>
+      <p class="lede">把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。</p>
       <p class="hook">预测误差→申报→EMS 闭环</p>
-      <div class="tags"><span class="tag">预测误差</span><span class="tag">申报</span><span class="tag">偏差结算</span><span class="tag">闭环</span><span class="tag">预测服务采购</span><span class="tag">SLA</span><span class="tag">供应商考核</span><span class="tag">nRMSE</span><span class="tag">CRPS</span><span class="tag">影子运行</span></div>
-      <div class="doc-meta"><span>约 9.5k 字</span><span>阅读约 16 分钟</span><span>13 节</span><span>数据截止 2026-11-27</span></div>
+      <div class="tags"><span class="tag">预测误差</span><span class="tag">申报</span><span class="tag">偏差结算</span><span class="tag">闭环</span><span class="tag">预测服务采购</span><span class="tag">SLA</span><span class="tag">供应商考核</span><span class="tag">nRMSE</span><span class="tag">CRPS</span><span class="tag">影子运行</span><span class="tag">负荷预测</span><span class="tag">用户基线</span><span class="tag">CBL</span><span class="tag">M&amp;V</span></div>
+      <div class="doc-meta"><span>约 13.3k 字</span><span>阅读约 23 分钟</span><span>14 节</span><span>数据截止 2026-11-27</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（13）</summary>
+      <summary>本页目录（14）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 链路全景：五步成环</a></li>
@@ -108,11 +109,12 @@
             <li class="lv2"><a href="#s17">5. 储能闭环：把罚单变成退化成本</a></li>
             <li class="lv2"><a href="#s21">6. 闭环反馈与交易台日课</a></li>
             <li class="lv2"><a href="#s25">7. 功率预测服务采购与供应商考核</a></li>
-            <li class="lv2"><a href="#s36">8. 工具与复现</a></li>
-            <li class="lv2"><a href="#s37">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s38">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s39">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s40">速查</a></li>
+            <li class="lv2"><a href="#s36">8. 负荷预测与用户基线：从系统负荷到用户画像</a></li>
+            <li class="lv2"><a href="#s48">9. 工具与复现</a></li>
+            <li class="lv2"><a href="#s49">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s50">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s51">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s52">速查</a></li>
       </ol>
     </details>
 
@@ -145,7 +147,7 @@
 <h3 id="s7">2.2 误差来源</h3>
 <ul><li><strong>气象误差</strong>：辐照/风速预报偏差，新能源出力误差的主因；</li><li><strong>模型误差</strong>：功率曲线/光电转换模型失配；</li><li><strong>状态误差</strong>：检修、限电、设备可用率变化；</li><li><strong>时段相关性</strong>：误差不是独立同分布，午间光伏误差与傍晚风电误差结构不同。</li></ul>
 <h3 id="s8">2.3 分布假设</h3>
-<p>本文算例用正态 <code>N(P50, σ)</code> 近似。真实误差常有偏、厚尾、时段异方差，工程上应用经验分位数或分时段分布替代正态（§10 待核实）。正态只是演示 newsvendor 机制的最简假设。</p>
+<p>本文算例用正态 <code>N(P50, σ)</code> 近似。真实误差常有偏、厚尾、时段异方差，工程上应用经验分位数或分时段分布替代正态（§11 待核实）。正态只是演示 newsvendor 机制的最简假设。</p>
 <hr>
 <h2 id="s9">3. 申报：newsvendor 最优分位数</h2>
 <h3 id="s10">3.1 代价结构</h3>
@@ -163,7 +165,7 @@ bid = F_R^{-1}(q*) = P50 + z(q*) * sigma   （正态假设）</code></pre>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情形</th><th>实时买价</th><th>实时卖价</th><th>Cu</th><th>Co</th><th>q*</th><th>z(q*)</th><th>申报（MW）</th></tr></thead><tbody><tr><td>对称</td><td>480</td><td>320</td><td>80</td><td>80</td><td>0.500</td><td>0.000</td><td><strong>100.00</strong></td></tr><tr><td>买回重罚</td><td>600</td><td>320</td><td>80</td><td>200</td><td>0.286</td><td>−0.566</td><td><strong>95.47</strong></td></tr></tbody></table></div>
 <p><strong>读图</strong>：买回溢价从 1.2× 提到 1.5× 日前价，最优申报从 100 降到 95.47 MW——少报 4.5 MW 规避高价买回风险。<strong>报 P50 在不对称罚价下不是最优</strong>。</p>
 <h3 id="s13">3.4 免考 band 的修正</h3>
-<p>多数省份设偏差免考 band（如 ±3%）：band 内偏差按日前价结算（不罚），band 外才进实时。这会把 newsvendor 的代价结构改成&quot;band 截断&quot;，最优申报需数值求解而非解析分位。本文 <a href="../../skills/ems-dispatch/tools/loop.py">loop.py</a> 的 <code>deviation_settlement</code> 支持 band 参数演示其效果；日级 DP 闭环用线性实时价（无 band）近似。具体 band 与考核口径分省（§10 待核实）。</p>
+<p>多数省份设偏差免考 band（如 ±3%）：band 内偏差按日前价结算（不罚），band 外才进实时。这会把 newsvendor 的代价结构改成&quot;band 截断&quot;，最优申报需数值求解而非解析分位。本文 <a href="../../skills/ems-dispatch/tools/loop.py">loop.py</a> 的 <code>deviation_settlement</code> 支持 band 参数演示其效果；日级 DP 闭环用线性实时价（无 band）近似。具体 band 与考核口径分省（§11 待核实）。</p>
 <hr>
 <h2 id="s14">4. 偏差结算：日前 + 实时</h2>
 <h3 id="s15">4.1 结算结构</h3>
@@ -207,7 +209,7 @@ band 外 surplus：按 P_rt_sell 卖出</code></pre>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类型</th><th>时间尺度/形式</th><th>主要用途</th><th>验收重点</th></tr></thead><tbody><tr><td>超短期预测</td><td>0–4 h，15 min 粒度</td><td>日内调度、偏差跟踪、EMS 闭环</td><td>及时率、爬坡事件、最新实测输入</td></tr><tr><td>短期预测</td><td>24–72 h，小时粒度</td><td>日前申报、机组组合</td><td>nRMSE、分时段偏差、极端天气</td></tr><tr><td>中长期预测</td><td>7–30 天，日/周粒度</td><td>检修、合约、燃料/来水</td><td>趋势、情景、不确定性</td></tr><tr><td>概率预测</td><td>P10/P50/P90 或分位数</td><td>newsvendor 申报、风险决策</td><td>Pinball/CRPS、覆盖率、锐度</td></tr><tr><td>集合/情景</td><td>多成员情景</td><td>极端天气、尾部分析</td><td>情景代表性、尾部捕获</td></tr><tr><td>区域/场站群</td><td>区域聚合/单场</td><td>组合优化、阻塞分析</td><td>相关性、聚合误差</td></tr></tbody></table></div>
 <p><strong>只买点预测通常不够</strong>：本文 §3 的 newsvendor 申报需要 σ 或分位数；没有概率信息，只能拍一个误差假设，SLA 也无法与申报绩效对齐。</p>
 <h3 id="s28">7.3 SLA 指标：别只看“准确率”</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>适用</th><th>常见坑</th></tr></thead><tbody><tr><td>nRMSE</td><td>RMSE / 装机容量（或额定出力）</td><td>连续误差、横向比较</td><td>口径不统一；低谷时段误差被稀释</td></tr><tr><td>MAE</td><td>平均绝对误差</td><td>直观、鲁棒</td><td>不惩罚大误差</td></tr><tr><td>MBE</td><td>平均偏差（预测−实际）</td><td>检查系统性高估/低估</td><td>正负抵消，看起来很好</td></tr><tr><td>合格率</td><td>误差在 band 内的时段占比</td><td>考核、结算</td><td>band 宽窄不同，不可直接比</td></tr><tr><td>Pinball loss</td><td>分位数预测的损失</td><td>概率预测</td><td>需要多分位一起看</td></tr><tr><td>CRPS</td><td>连续排序概率得分</td><td>概率预测总体评分</td><td>计算复杂，需统一实现</td></tr><tr><td>PICP</td><td>预测区间覆盖率</td><td>P10–P90 是否真的覆盖 80%</td><td>区间越宽越容易覆盖，需看锐度</td></tr><tr><td>事件捕获率</td><td>爬坡/极端天气事件被提前预警的比例</td><td>风险管理</td><td>样本少，统计不稳</td></tr><tr><td>及时率</td><td>按规定时间交付的比例</td><td>运行可用性</td><td>迟到 5 分钟可能等于没交</td></tr><tr><td>完整率</td><td>缺测/缺时段比例</td><td>数据质量</td><td>插值掩盖问题</td></tr><tr><td>可用率</td><td>API/平台可用时间</td><td>服务连续性</td><td>可用但数据错，也算不可用</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>适用</th><th>常见坑</th></tr></thead><tbody><tr><td>nRMSE</td><td>RMSE / 装机容量（或额定出力）</td><td>连续误差、横向比较</td><td>口径不统一；低谷时段误差被稀释；负荷预测的分母见 §8.5</td></tr><tr><td>MAE</td><td>平均绝对误差</td><td>直观、鲁棒</td><td>不惩罚大误差</td></tr><tr><td>MBE</td><td>平均偏差（预测−实际）</td><td>检查系统性高估/低估</td><td>正负抵消，看起来很好</td></tr><tr><td>合格率</td><td>误差在 band 内的时段占比</td><td>考核、结算</td><td>band 宽窄不同，不可直接比</td></tr><tr><td>Pinball loss</td><td>分位数预测的损失</td><td>概率预测</td><td>需要多分位一起看</td></tr><tr><td>CRPS</td><td>连续排序概率得分</td><td>概率预测总体评分</td><td>计算复杂，需统一实现</td></tr><tr><td>PICP</td><td>预测区间覆盖率</td><td>P10–P90 是否真的覆盖 80%</td><td>区间越宽越容易覆盖，需看锐度</td></tr><tr><td>事件捕获率</td><td>爬坡/极端天气事件被提前预警的比例</td><td>风险管理</td><td>样本少，统计不稳</td></tr><tr><td>及时率</td><td>按规定时间交付的比例</td><td>运行可用性</td><td>迟到 5 分钟可能等于没交</td></tr><tr><td>完整率</td><td>缺测/缺时段比例</td><td>数据质量</td><td>插值掩盖问题</td></tr><tr><td>可用率</td><td>API/平台可用时间</td><td>服务连续性</td><td>可用但数据错，也算不可用</td></tr></tbody></table></div>
 <p><strong>建议</strong>：至少同时考核 nRMSE、MBE、合格率、及时率、完整率；概率预测加 Pinball/CRPS/PICP；极端天气单独考核。</p>
 <h3 id="s29">7.4 分天气、分时段考核</h3>
 <p>平均 nRMSE 会被“好天气”拉低。必须分层：</p>
@@ -241,22 +243,68 @@ band 外 surplus：按 P_rt_sell 卖出</code></pre>
    → 下一轮采购/奖惩</code></pre>
 <p>SLA 最好与<strong>偏差成本</strong>挂钩，而不是只与 nRMSE 挂钩：同样 1 个百分点的误差，在高价峰段和低价谷段的代价不同。若做不到逐时段计价，至少分峰谷/天气层加权。</p>
 <hr>
-<h2 id="s36">8. 工具与复现</h2>
+<h2 id="s36">8. 负荷预测与用户基线：从系统负荷到用户画像</h2>
+<aside class="note"><p>本节回答：负荷预测和新能源出力预测差在哪？系统/省级/馈线/用户各要什么精度？温度、节假日、EV、分布式光伏怎么进模型？用户基线为什么不是预测？基线争议怎么防？</p></aside>
+<h3 id="s37">8.1 为什么单列</h3>
+<p>发电侧预测误差讲的是“出力”，负荷侧预测讲的是“用电”；用户基线又是第三个概念——它不是“预测用户会用多少”，而是“估算用户如果没有参与响应会用多少”。三者常被混为一谈：</p>
+<ul><li><strong>负荷预测</strong>：面向调度/交易/采购，预测未来用电需求；</li><li><strong>用户画像</strong>：面向零售/套餐/信用，刻画用户用电行为；</li><li><strong>基线</strong>：面向需求响应/ VPP 结算，构造“反事实”用电量。</li></ul>
+<p>本文前几节讲出力预测→申报→储能闭环；本节补齐负荷侧，并把基线作为结算概念单独拆开。</p>
+<h3 id="s38">8.2 层级与时间尺度</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>典型时间尺度</th><th>主要用途</th><th>关键误差来源</th></tr></thead><tbody><tr><td>系统/省级</td><td>中长期（年/月）、日前、日内、超短期</td><td>平衡、检修、现货、调度</td><td>经济/气温/节假日</td></tr><tr><td>分区/母线</td><td>日前、日内</td><td>阻塞、检修、安全分析</td><td>分区负荷分配、天气差异</td></tr><tr><td>馈线/台区</td><td>日前、小时级</td><td>承载力、本地灵活性、反送</td><td>分布式光伏、EV、小用户</td></tr><tr><td>用户</td><td>月/日/小时</td><td>零售套餐、偏差、基线</td><td>生产波动、行为、计量</td></tr></tbody></table></div>
+<p>时间尺度越短，越依赖实时数据/自动控制；时间尺度越长，越依赖经济、人口、气温趋势。<strong>不要用同一个模型打所有层级</strong>：系统级和用户级的数据结构、特征、误差分布完全不同。</p>
+<h3 id="s39">8.3 驱动因素</h3>
+<p><strong>气温</strong>：最核心的短期驱动。常用度日数（HDD/CDD）或分段线性/多项式温度响应：</p>
+<ul><li>制冷拐点通常在 24–26°C，制热拐点通常在 14–18°C（分地区/建筑）；</li><li>湿度、风速、体感温度会影响制冷负荷；</li><li>高温/低温有累积效应（连续热浪，建筑蓄热）；</li><li>极端天气下线性外推会失效。</li></ul>
+<p><strong>日历</strong>：工作日/周末/节假日/调休、学校假期、春节返乡、大型活动。中国调休制度让“星期几”特征失效，必须用实际节假日日历。</p>
+<p><strong>价格</strong>：分时电价、现货价格、需求响应信号会改变用户用电行为；价格弹性分行业、分用户差异很大，不能用一个系数。</p>
+<p><strong>EV 与分布式资源</strong>：充电桩晚高峰、快充站、V2G；屋顶光伏降低净负荷、午间反送；用户侧储能改变晚峰曲线。净负荷预测必须把 DER 出力从负荷中扣除，或联合建模。</p>
+<p><strong>经济/生产</strong>：工业开工率、订单、停产检修、扩产；宏观数据滞后，短期预测更多依赖用户级历史。</p>
+<p><strong>天气事件</strong>：寒潮、热浪、台风、暴雨；对负荷和新能源同时影响，需场景化处理。</p>
+<h3 id="s40">8.4 方法谱系</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>适用</th><th>优点</th><th>局限</th></tr></thead><tbody><tr><td>相似日</td><td>短期、节假日</td><td>直观、可解释</td><td>依赖历史相似性，极端天气无相似日</td></tr><tr><td>回归/ARIMAX</td><td>系统/省级、月度</td><td>可解释、易部署</td><td>非线性/交互项需手工设计</td></tr><tr><td>梯度提升树（GBDT）</td><td>系统/分区/用户</td><td>处理非线性、特征交互</td><td>需要特征工程、外推能力弱</td></tr><tr><td>神经网络（LSTM/TCN/Transformer）</td><td>大量数据、短期</td><td>捕捉时序/多变量</td><td>数据要求高、可解释性差</td></tr><tr><td>概率预测/分位数回归</td><td>申报/风险</td><td>给分布，不只点值</td><td>需要足够样本、校准</td></tr><tr><td>集成/堆叠</td><td>各类</td><td>稳健、降低单模型误差</td><td>维护复杂、算力成本</td></tr><tr><td>层次协调（reconciliation）</td><td>系统—分区—用户</td><td>保证加总一致</td><td>协调方法选择影响精度</td></tr></tbody></table></div>
+<p><strong>模型不是越复杂越好</strong>：数据质量、特征、回测设计、漂移监控，通常比换模型带来更大收益。</p>
+<h3 id="s41">8.5 评价指标</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>含义</th><th>注意</th></tr></thead><tbody><tr><td>MAPE</td><td>平均绝对百分比误差</td><td>实际值接近 0 时会爆炸；不适合低负荷/净负荷</td></tr><tr><td>nRMSE</td><td>均方根误差 / 平均负荷</td><td>对高峰误差敏感；负荷预测用平均负荷归一，出力预测用装机容量归一</td></tr><tr><td>MAE</td><td>平均绝对误差</td><td>可解释、稳健</td></tr><tr><td>Bias</td><td>平均误差（预测−实际）</td><td>看系统性高估/低估</td></tr><tr><td>峰荷误差</td><td>最大负荷时点误差</td><td>容量/采购最关心</td></tr><tr><td>Pinball loss</td><td>分位数预测损失</td><td>概率预测必备</td></tr><tr><td>覆盖率</td><td>预测区间包含实际值的比例</td><td>校准检查</td></tr><tr><td>事件捕获</td><td>极端天气/节假日/爬坡是否预测到</td><td>分场景评估</td></tr></tbody></table></div>
+<p>评价要<strong>分季节、星期类型、天气区间、时段</strong>，不能只看全年平均；要滚动回测，防止前视偏差；要把“模型误差”和“输入数据误差（天气预报误差）”分开。</p>
+<h3 id="s42">8.6 用户基线：反事实，不是预测</h3>
+<p>用户基线（customer baseline load，CBL）是“如果没有参与需求响应/VPP，用户会用电多少”。常见方法：</p>
+<ul><li><strong>高 4 of 5（high-4-of-5）</strong>：取最近 5 个同类日中最高的 4 天平均；</li><li><strong>回归基线</strong>：用温度、日历、历史负荷回归，预测反事实负荷；</li><li><strong>对照组</strong>：相似用户/台区作为对照，差分得到削减量；</li><li><strong>M&amp;V</strong>：按测量与验证协议，计算节能量/削减量。</li></ul>
+<p>基线 ≠ 负荷预测：</p>
+<ul><li>预测是“期望值”，基线是“反事实”；</li><li>预测追求整体精度，基线追求“可结算、可审计、抗操纵”；</li><li>基线通常要加“调整项”（天气、生产、节假日），调整规则由市场规则规定；</li><li>基线操纵（baseline manipulation）是监管重点：故意抬高基线、选择性申报、调表等。</li></ul>
+<p>需求响应基线方法、争议检查清单见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a> §4；配电网本地灵活性的基线/M&amp;V 见 <a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同</a> §2.5。</p>
+<h3 id="s43">8.7 数据治理</h3>
+<ul><li><strong>计量数据</strong>：缺失、重复、异常、时标错误、倍率错误、旁路/换表；</li><li><strong>天气数据</strong>：站点代表性、预报时效、插值、极端值；</li><li><strong>用户数据</strong>：隐私、授权、脱敏、聚合、跨境；</li><li><strong>模型治理</strong>：版本、训练窗口、特征清单、回测记录、漂移监控、上线审批；</li><li><strong>数据共享</strong>：与电网/交易中心/聚合商/供应商的接口、频率、责任。</li></ul>
+<p><strong>没有数据治理，模型只是把脏数据拟合得更快。</strong></p>
+<h3 id="s44">8.8 D 级算例：馈线峰值负荷与基线</h3>
+<aside class="note"><p>合成数字，仅用于演示口径，不对应任何真实馈线、用户或合同。</p></aside>
+<p><strong>负荷预测</strong></p>
+<ul><li>基准日（26°C、工作日）峰值负荷 80 MW；</li><li>预测日最高温度 34°C，温度敏感度 1.2 MW/°C（26°C 以上）；</li><li>预测日为节假日，节假日系数 −12%（相对基准）；</li><li>新增 EV 充电峰值 +4 MW；</li><li>预测峰值 = 80 + 1.2 × (34−26) − 80 × 12% + 4 = 80 + 9.6 − 9.6 + 4 = 84 MW；</li><li>实际峰值 87 MW，误差 +3 MW（+3.6%）；</li><li><strong>归因（合成）</strong>：温度敏感度实际 1.5 MW/°C（+2.4 MW）、节假日系数实际 −10%（+1.6 MW）、EV 实际增量 +3 MW，比假设的 +4 MW 少 1 MW（−1.0 MW），合计 +3.0 MW。</li></ul>
+<p><strong>基线</strong></p>
+<ul><li>某用户参与需求响应，事件时段 2 小时；</li><li>高 4 of 5 基线 = 82 MW；</li><li>实际用电 = 76 MW；</li><li>未调整削减 = 6 MW；</li><li>天气调整 +2 MW（事件日更热），调整后基线 = 84 MW；</li><li>调整后削减 = 8 MW；</li><li>若补偿价 1,000 元/MWh，补偿 = 8 MW × 2 h × 1,000 = 16,000 元；</li><li>若市场规则不认可天气调整，只按 6 MW 结算 = 12,000 元；差额 4,000 元就是基线争议金额。</li></ul>
+<p><strong>读图</strong>：负荷预测误差 3 MW 看似不大，但在馈线重载/反送场景可能触发不同约束；基线调整 2 MW 会直接改变结算。<strong>预测精度和基线规则要分开评估，不能用一个 MAPE 概括。</strong></p>
+<h3 id="s45">8.9 与本文闭环的接口</h3>
+<ul><li><strong>售电/批发用户</strong>：负荷预测 → 中长期/现货采购 → 偏差管理（本文 §3–§4 的 newsvendor 逻辑可用于购电侧，但代价结构相反）；</li><li>VPP/需求响应：负荷预测 → 基线 → 响应量结算（§8.6）；</li><li>配电网：馈线/台区预测 → 本地灵活性采购/调用（DSO 模块）；</li><li>储能：负荷预测 → 峰谷价差/需量管理 → EMS 调度（§5）；</li><li>预测服务采购：负荷预测也可以外购，SLA 要分层级/时段/天气（§7）。</li></ul>
+<h3 id="s46">8.10 常见错误（8 条）</h3>
+<ol><li><strong>用出力预测的方法直接套负荷</strong>：负荷受气温、节假日、行为影响，特征不同。</li><li><strong>用星期几代替节假日日历</strong>：中国调休会让“星期几”特征失效。</li><li><strong>忽略净负荷</strong>：分布式光伏/储能/EV 改变曲线，只看毛负荷会错。</li><li><strong>MAPE 一刀切</strong>：低负荷/净负荷接近 0 时 MAPE 失真。</li><li><strong>只评平均，不评峰值/极端天气</strong>：容量/采购最关心峰荷误差。</li><li><strong>把基线当预测</strong>：基线是反事实，规则、调整项、审计要求不同。</li><li><strong>基线不做对照/不防操纵</strong>：容易被监管质疑或用户争议。</li><li><strong>模型不监控漂移</strong>：用户结构、电价、EV 渗透变化后，旧模型悄悄失效。</li></ol>
+<h3 id="s47">8.11 待核实与未定事项</h3>
+<ul><li>各省需求响应/VPP 基线方法、调整项、考核系数差异很大，需按现行细则核实；</li><li>配电网馈线/台区负荷预测的精度要求、数据开放范围，尚无全国统一标准；</li><li>居民/商业用户级负荷数据的隐私、授权、聚合要求，需按《个人信息保护法》和地方规则；</li><li>极端天气/节假日/EV 渗透率快速变化下的模型漂移，需项目级回测；</li><li>本文算例的温度敏感度、节假日系数、EV 增量、基线调整均为合成假设。</li></ul>
+<hr>
+<h2 id="s48">9. 工具与复现</h2>
 <p><a href="../../skills/ems-dispatch/tools/loop.py">loop.py</a> 四个函数（纯标准库、确定性、无求解器）：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>函数</th><th>作用</th></tr></thead><tbody><tr><td><code>norm_ppf(p)</code></td><td>标准正态逆累积分布（Acklam 近似，误差 &lt; 1.15e-9）</td></tr><tr><td><code>newsvendor_bid(p50, sigma, da, rt_buy, rt_sell)</code></td><td>临界分位申报，返回 Cu/Co/q*/z/bid</td></tr><tr><td><code>deviation_settlement(bid, realized, da, rt_buy, rt_sell, tolerance_ratio)</code></td><td>单时段日前+实时结算，支持免考 band</td></tr><tr><td><code>closed_loop_day(...)</code></td><td>日级闭环：申报→储能 dispatch 跟踪→结算，返回净收益/残差/吞吐</td></tr></tbody></table></div>
 <p>复现命令（仓库根目录）：</p>
 <pre tabindex="0"><code>PYTHONIOENCODING=utf-8 python skills/ems-dispatch/tools/selftest.py</code></pre>
 <p>J 段断言锁定本文 §3–§5 的全部数字。工具是筛查模型，不是结算引擎或报价顾问；真实场站须用实测出力、误差与省级结算规则替换。</p>
 <hr>
-<h2 id="s37">9. 常见错误（10 条）</h2>
+<h2 id="s49">10. 常见错误（10 条）</h2>
 <ol><li>报 P50 当最优，忽略罚价不对称下最优分位偏离 P50。</li><li>用点预测不用分布，无法算 newsvendor 分位。</li><li>Cu/Co 定义反了（Cu 是报低代价，Co 是报高代价）。</li><li>忽略免考 band，高估偏差罚金。</li><li>把储能闭环价值与纯套利收益简单叠加（容量互斥）。</li><li>只算避免的罚金，不减放弃的 surplus 收入与退化成本。</li><li>用当日实时信息倒灌当日申报（前视偏差）。</li><li>用正态假设套厚尾/有偏的真实误差，分位失真。</li><li>闭环不反馈，误差分布与罚价假设永远停在初始值。</li><li>把筛查工具当结算引擎，不替换省级实时价与考核口径。</li></ol>
 <hr>
-<h2 id="s38">10. 待核实与未定事项</h2>
+<h2 id="s50">11. 待核实与未定事项</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省偏差免考 band 与考核公式</td><td>分省、会调整</td><td>各省现货结算细则</td></tr><tr><td>实时买回/卖价形成机制（是否 1.2×/1.5× 日前）</td><td>分省</td><td>各省实时市场规则</td></tr><tr><td>新能源/储能偏差考核特殊口径</td><td>分省</td><td>各省 136 衔接细则</td></tr><tr><td>真实误差分布（偏度/厚尾/时段异方差）</td><td>逐场站</td><td>实测出力 + 气象预报回算</td></tr><tr><td>储能参与偏差跟踪的资格与分成</td><td>分省</td><td>各省辅助服务/结算规则</td></tr></tbody></table></div>
 <hr>
-<h2 id="s39">11. 与技能和其他笔记的分工</h2>
+<h2 id="s51">12. 与技能和其他笔记的分工</h2>
 <ul><li><strong>本文</strong>：预测分布→newsvendor 申报→储能跟踪→偏差结算→反馈的闭环链路与算例。</li><li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>：预测分布化、报价组合、回测、风控、结算归因的工程细节。</li><li><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>：储能调度算法与多市场堆叠。</li><li><a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>：申报用的节点价/结算口径从哪来。</li><li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>：申报曲线进入 SCUC/SCED 后如何定价，以及最小出力/启停造成的 uplift。</li><li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>：预测偏差实现为价格变化后，如何做因子分摊与盘前情景；本文负责误差→申报闭环。</li><li><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>：闭环的日课流程载体。</li><li>技能正文引用本文与 loop.py，不复述 newsvendor 推导。</li></ul>
-<h2 id="s40">速查</h2>
+<h2 id="s52">速查</h2>
 <pre tabindex="0"><code>闭环五步：预测分布 -&gt; newsvendor 申报 -&gt; 储能跟踪 -&gt; 偏差结算 -&gt; 反馈
 Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
 最优申报 = P50 + z(q*)*sigma，不对称罚价下偏离 P50
@@ -266,7 +314,7 @@ Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>10</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>13</span></div>
       <div class="related-grid">
         <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -289,16 +337,21 @@ Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
           <span>DC 潮流直觉、节点价三分量、断面约束与阻塞租金、网损因子、国内出清与结算口径、三节点手算与选址报价含义。</span>
         </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></p>
     </section>
 
 <section class="related" aria-labelledby="paired-skills-title">
-      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>3</span></div>
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>4</span></div>
       <div class="related-grid">
         <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
-          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入运行调度、规划充裕性、市场力合规与直流输电</span>
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规与直流输电</span>
           <b>电力交易专家</b>
           <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-virtual-power-plant.html">
+          <span class="related-type">聚合、响应与运营（含上海、上海数据中心、浙江、江苏快响、辽宁与深圳 V2G 实例包）</span>
+          <b>虚拟电厂专家</b>
+          <span>技能 · VPP · 聚合 · 商业模式</span>
         </a>
         <a class="related-card skill-pair" href="skill-spot-bidding-quant.html">
           <span class="related-type">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入市场力合规与预测服务采购</span>
@@ -366,22 +419,34 @@ Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
             <li class="lv3"><a href="#s33">7.8 D 级采购算例：100 MW 风电场</a></li>
             <li class="lv3"><a href="#s34">7.9 采购六个坑</a></li>
             <li class="lv3"><a href="#s35">7.10 与闭环的接口</a></li>
-            <li class="lv2"><a href="#s36">8. 工具与复现</a></li>
-            <li class="lv2"><a href="#s37">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s38">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s39">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s40">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="27" data-more-label="展开 27 个小节" data-less-label="收起小节">展开 27 个小节</button>
+            <li class="lv2"><a href="#s36">8. 负荷预测与用户基线：从系统负荷到用户画像</a></li>
+            <li class="lv3"><a href="#s37">8.1 为什么单列</a></li>
+            <li class="lv3"><a href="#s38">8.2 层级与时间尺度</a></li>
+            <li class="lv3"><a href="#s39">8.3 驱动因素</a></li>
+            <li class="lv3"><a href="#s40">8.4 方法谱系</a></li>
+            <li class="lv3"><a href="#s41">8.5 评价指标</a></li>
+            <li class="lv3"><a href="#s42">8.6 用户基线：反事实，不是预测</a></li>
+            <li class="lv3"><a href="#s43">8.7 数据治理</a></li>
+            <li class="lv3"><a href="#s44">8.8 D 级算例：馈线峰值负荷与基线</a></li>
+            <li class="lv3"><a href="#s45">8.9 与本文闭环的接口</a></li>
+            <li class="lv3"><a href="#s46">8.10 常见错误（8 条）</a></li>
+            <li class="lv3"><a href="#s47">8.11 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s48">9. 工具与复现</a></li>
+            <li class="lv2"><a href="#s49">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s50">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s51">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s52">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="38" data-more-label="展开 38 个小节" data-less-label="收起小节">展开 38 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.6" data-cutoff="2026-11-27" data-latest="2026-11-28" data-count="105">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.6）" title="查看更新记录（当前 v2.6）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="106">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.6</span>
+    <span class="cl-badge-ver">v2.7</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -390,8 +455,8 @@ Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.6</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.6 · 数据截止 2026-11-27 · 105 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 106 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -408,7 +473,7 @@ Cu = 日前 - 实时卖；Co = 实时买 - 日前；q* = Cu/(Cu+Co)
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.6 · 2026-11-27 · 105 条记录</span>
+        <span data-changelog-meta>v2.7 · 2026-11-27 · 106 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

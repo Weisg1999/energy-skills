@@ -6,7 +6,7 @@
 export const site = {
   skills: 9,
   repository: 'https://github.com/Weisg1999/energy-skills',
-  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、同口径快照与投决日历、气象与电力交易、燃料与电力交易、直流与柔性直流）、电价、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、市场风险信用结算、场站交易托管代理与市场力监测合规、术语与口径字典',
+  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流）、输电权与阻塞对冲、电价、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、术语与口径字典',
 };
 
 export const sections = [
@@ -26,7 +26,7 @@ export const sections = [
     title: '电力现货与省间交易',
     navLabel: '现货与省间交易',
     comment: '04 Spot',
-    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、出清引擎与价格形成、电价归因与盘前推演、量化报价风控、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规。{n}份笔记覆盖机制、算例、归因方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理与合规筛查。',
+    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、输电权与阻塞对冲、出清引擎与价格形成、电价归因与盘前推演、量化报价风控、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规。{n}份笔记覆盖机制、算例、归因方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理与合规筛查。',
   },
   {
     id: 'province',
@@ -53,7 +53,7 @@ export const sections = [
     title: '横向专题',
     navLabel: '横向专题',
     comment: '07 Cross',
-    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、同口径快照与投决日历、气象与电力交易的数据源/四条转换链/天气风险、燃料与电力交易的长协双轨/边际成本/点火价差、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口。',
+    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易的数据源/四条转换链/天气风险、燃料与电力交易的长协双轨/边际成本/点火价差、配电网灵活性与 DSO-TSO 协同、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口。',
   },
   {
     id: 'price',
@@ -80,7 +80,7 @@ export const sections = [
     title: '储能与 EMS',
     navLabel: '储能与 EMS',
     comment: '10 Storage',
-    desc: '技术侧看路线、安全与构网；投资侧看政策、成本、时长折算与考核；调度侧看 MILP、多市场堆叠、SOC/退化与 MPC；控制侧看 AGC/AVC 闭环、ACE/指令分配与场站考核；网络侧看状态估计、坏数据、N-1 与 ATC；数据侧看 SCADA 点表、通信、时延、时钟同步与安全防护。两份 EMS 笔记分别覆盖独立储能与微网，另加微网运行方式、并离网切换与黑启动、保护整定、BMS/EMS 状态边界与电网侧选址定容。',
+    desc: '技术侧看路线、安全与构网；投资侧看政策、成本、时长折算与考核；调度侧看 MILP、多市场堆叠、SOC/退化与 MPC；控制侧看 AGC/AVC 闭环、ACE/指令分配与场站考核；网络侧看状态估计、坏数据、N-1 与 ATC；数据侧看 SCADA 点表、通信、时延、时钟同步与安全防护；运维侧看远程接入、账号授权、多租户云 EMS、供应链固件、断云降级与事件响应。两份 EMS 笔记分别覆盖独立储能与微网，另加微网运行方式、并离网切换与黑启动、保护整定、BMS/EMS 状态边界与电网侧选址定容。',
   },
   {
     id: 'park',
@@ -138,11 +138,11 @@ export const skillDocs = [
     slug: 'electricity-trading-expert',
     title: '电力交易专家',
     titleEn: 'Electricity Trading Expert',
-    summary: '现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入运行调度、规划充裕性、市场力合规与直流输电',
-    summaryEn: 'Spot, medium/long-term, settlement and risk (incl. Shandong position and negative-price replay, Sichuan/Yunnan hydro, Liaoning nuclear, Gansu coal capacity plus ancillary, and Gansu-to-Shandong interprovincial instance packs), plus operations, resource adequacy, market-power compliance and HVDC',
+    summary: '现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规与直流输电',
+    summaryEn: 'Spot, medium/long-term, settlement and risk (incl. Shandong position and negative-price replay, Sichuan/Yunnan hydro, Liaoning nuclear, Gansu coal capacity plus ancillary, and Gansu-to-Shandong interprovincial instance packs), plus transmission rights and congestion hedging, power derivatives, operations, resource adequacy, market-power compliance and HVDC',
     tags: ['技能', '现货', '结算', '风控'],
     tagsEn: ['skill', 'spot', 'settlement', 'risk'],
-    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-cross-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-ts-f', 'm-ts-g'],
+    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-transmission-rights', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-power-derivatives', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-cross-flex', 'm-dso-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-ts-f', 'm-ts-g'],
   },
   {
     slug: 'virtual-power-plant',
@@ -152,7 +152,7 @@ export const skillDocs = [
     summaryEn: 'Aggregation, response and operations (incl. Shanghai, Shanghai datacenter, Zhejiang, Jiangsu fast-response, Liaoning and Shenzhen V2G instance packs)',
     tags: ['技能', 'VPP', '聚合', '商业模式'],
     tagsEn: ['skill', 'VPP', 'aggregation', 'business model'],
-    modules: ['m-vpp-core', 'm-vpp-book', 'm-dr-v2g', 'm-contracts-clauses', 'm-load-physics', 'm-distribution'],
+    modules: ['m-vpp-core', 'm-vpp-book', 'm-dr-v2g', 'm-contracts-clauses', 'm-load-physics', 'm-distribution', 'm-dso-flex', 'm-forecast-loop'],
   },
   {
     slug: 'carbon-asset-expert',
@@ -168,11 +168,11 @@ export const skillDocs = [
     slug: 'storage-investment-operations',
     title: '储能投资与运营',
     titleEn: 'Storage Investment & Operations',
-    summary: '收益堆叠、投决、退化与考核（含安徽容量电价、广东现货+调频实例包），并接入选址定容、保护整定、BMS 状态边界、资源充裕性与抽水蓄能',
-    summaryEn: 'Revenue stacking, investment decisions, degradation and assessment (incl. Anhui capacity-price and Guangdong spot-plus-frequency instance packs), plus siting, protection setting, BMS state boundaries, resource adequacy and pumped storage',
+    summary: '收益堆叠、投决、退化与考核（含安徽容量电价、广东现货+调频实例包），并接入选址定容、保护整定、BMS 状态边界、EMS 网络安全、资源充裕性与抽水蓄能',
+    summaryEn: 'Revenue stacking, investment decisions, degradation and assessment (incl. Anhui capacity-price and Guangdong spot-plus-frequency instance packs), plus siting, protection setting, BMS state boundaries, EMS cybersecurity, resource adequacy and pumped storage',
     tags: ['技能', '储能', '投决', 'LCOS', '选址'],
     tagsEn: ['skill', 'storage', 'investment', 'LCOS', 'siting'],
-    modules: ['m-storage-invest', 'm-storage-tech', 'm-storage-ems', 'm-contracts-clauses', 'm-cluster-ems', 'm-ems-interface', 'm-cross-flex', 'm-agc-avc', 'm-dynamic-security', 'm-protection-setting', 'm-bms-ems', 'm-storage-siting', 'm-hydro-storage', 'm-ts-g', 'm-asset-agency'],
+    modules: ['m-storage-invest', 'm-storage-tech', 'm-storage-ems', 'm-ems-cyber', 'm-contracts-clauses', 'm-cluster-ems', 'm-ems-interface', 'm-cross-flex', 'm-agc-avc', 'm-dynamic-security', 'm-protection-setting', 'm-bms-ems', 'm-storage-siting', 'm-hydro-storage', 'm-ts-g', 'm-asset-agency'],
   },
   {
     slug: 'renewable-project-development',
@@ -192,7 +192,7 @@ export const skillDocs = [
     summaryEn: 'Forecasting, bidding and backtesting (incl. Shandong thermal/storage/PV-plus-storage, Zhejiang spot storage, Mengxi wind-solar-storage, Shanxi storage, Gansu and Inner Mongolia West renewables instance packs), plus market-power compliance and forecast-service procurement',
     tags: ['技能', '预测', '报价', '回测'],
     tagsEn: ['skill', 'forecast', 'bidding', 'backtest'],
-    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation'],
+    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-transmission-rights', 'm-power-derivatives', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation'],
   },
   {
     slug: 'ems-dispatch',
@@ -202,7 +202,7 @@ export const skillDocs = [
     summaryEn: '96-interval dispatch, SOC and demand charges, AGC/AVC loops, state estimation, transient stability, wideband oscillation, protection setting, BMS boundaries and operations-dispatch (incl. Jiangsu zero-carbon park microgrid and Shandong storage-station daily operation plus assessment replay instance packs)',
     tags: ['技能', 'EMS', 'SOC', '需量', 'AGC/AVC', '状态估计', '暂态稳定', '宽频振荡', '保护整定', 'BMS'],
     tagsEn: ['skill', 'EMS', 'SOC', 'demand charge', 'AGC/AVC', 'state estimation', 'transient stability', 'wideband oscillation', 'protection setting', 'BMS'],
-    modules: ['m-storage-ems', 'm-micro-ems', 'm-microgrid-ops', 'm-scada', 'm-cluster-ems', 'm-ems-interface', 'm-forecast-loop', 'm-agc-avc', 'm-state-estimation', 'm-dynamic-security', 'm-oscillation-impedance', 'm-protection-setting', 'm-bms-ems', 'm-ts-f'],
+    modules: ['m-storage-ems', 'm-micro-ems', 'm-microgrid-ops', 'm-scada', 'm-ems-cyber', 'm-cluster-ems', 'm-ems-interface', 'm-forecast-loop', 'm-agc-avc', 'm-state-estimation', 'm-dynamic-security', 'm-oscillation-impedance', 'm-protection-setting', 'm-bms-ems', 'm-ts-f'],
   },
   {
     slug: 'tariff-bill-optimization',
@@ -222,7 +222,7 @@ export const skillDocs = [
     summaryEn: 'Packages, customer portfolio, deviation and guarantees (incl. Guangdong, Guangdong retail-wholesale inversion replay, Jiangsu and multi-user direct-connection instance packs)',
     tags: ['技能', '零售', '偏差', '保函'],
     tagsEn: ['skill', 'retail', 'deviation', 'guarantee'],
-    modules: ['m-risk-credit', 'm-province', 'm-vpp-core', 'm-contracts-clauses', 'm-cases-replay', 'm-mlt-structure', 'm-retail-procurement'],
+    modules: ['m-risk-credit', 'm-province', 'm-vpp-core', 'm-contracts-clauses', 'm-cases-replay', 'm-mlt-structure', 'm-retail-procurement', 'm-power-derivatives'],
   },
 ].map((item, i) => ({ ...item, order: i + 1 }));
 

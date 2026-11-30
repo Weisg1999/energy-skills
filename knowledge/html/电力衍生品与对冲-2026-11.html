@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电力衍生品与对冲：远期、期货、期权与掉期 | energy-skills 知识库</title>
+<meta name="description" content="衍生品不是电，是一份把价格风险转成现金流的合约。本页按六层展开：工具谱系与场内/场外边界、电力的非贮存/时段/地点特殊性、远期与期权的定价直觉、保证金与清算、发电/售电/储能/用户四类组合对冲、以及中国“无上市电力期货”的现实边界。含一份 D 级售电组合对冲与保证金压力算例、一张工具对照表和一份常见错误清单（12 条）。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">电力衍生品与对冲：远期、期货、期权与掉期</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../电力衍生品与对冲-2026-11.md">.md 源文件<small>knowledge/电力衍生品与对冲-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li class="on" aria-current="page"><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</a></li>
+              <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · CROSS<i>知识模块</i></div>
+      <h1 class="doc-title">电力衍生品与对冲：远期、期货、期权与掉期（2026-11）</h1>
+      <p class="lede">衍生品不是电，是一份把价格风险转成现金流的合约。本页按六层展开：工具谱系与场内/场外边界、电力的非贮存/时段/地点特殊性、远期与期权的定价直觉、保证金与清算、发电/售电/储能/用户四类组合对冲、以及中国“无上市电力期货”的现实边界。含一份 D 级售电组合对冲与保证金压力算例、一张工具对照表和一份常见错误清单（12 条）。</p>
+      <p class="hook">2026-11 · 衍生品转移风险，不消灭风险</p>
+      <div class="tags"><span class="tag">电力衍生品</span><span class="tag">远期</span><span class="tag">期货</span><span class="tag">期权</span><span class="tag">掉期</span><span class="tag">互换</span><span class="tag">CfD</span><span class="tag">cap</span><span class="tag">floor</span><span class="tag">collar</span><span class="tag">tolling</span><span class="tag">保证金</span><span class="tag">清算</span><span class="tag">CCP</span><span class="tag">基差风险</span><span class="tag">对冲比例</span><span class="tag">套期会计</span><span class="tag">EEX</span><span class="tag">ICE</span><span class="tag">NordPool</span><span class="tag">广期所</span></div>
+      <div class="doc-meta"><span>约 11.0k 字</span><span>阅读约 19 分钟</span><span>13 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（13）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 工具谱系：从远期到场外组合</a></li>
+            <li class="lv2"><a href="#s12">2. 电力的特殊性：为什么不能照搬商品定价</a></li>
+            <li class="lv2"><a href="#s19">3. 定价直觉：远期、期权与掉期</a></li>
+            <li class="lv2"><a href="#s25">4. 保证金、清算与流动性</a></li>
+            <li class="lv2"><a href="#s32">5. 四类主体的组合对冲</a></li>
+            <li class="lv2"><a href="#s39">6. 中国边界：没有上市电力期货的现实</a></li>
+            <li class="lv2"><a href="#s44">7. D 级算例：售电组合对冲与保证金压力</a></li>
+            <li class="lv2"><a href="#s50">8. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s51">9. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s52">10. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s53">11. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s54">12. 更新记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-11-27｜定位：知识库模块（横向专题·价格风险）</p><p>相关技能：<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（中长期与组合）、<a href="../../skills/spot-bidding-quant/SKILL.md">现货报价量化专家</a>（价差与回测）、<a href="../../skills/retail-electricity-risk/SKILL.md">售电与零售风险</a>（零售套餐与批发采购）</p><p>用途：回答“远期、期货、期权、掉期、CfD 到底差在哪”“电力为什么不能套用原油的持有成本定价”“保证金怎么会把公司压垮”“发电/售电/储能/用户分别怎么对冲”“国内能不能做电力期货”五类问题。</p><p>算例：一份 <strong>D 级合成算例</strong>——100 MW 售电负荷的远期+期权+保证金压力；所有价格、波动率、保证金率、成本均为教学假设，不对应任何真实合约、交易所、公司或交易。</p><p>边界：本文讲衍生品的机制、定价直觉、清算与组合对冲，不构成投资建议；具体合约规格、保证金、清算、监管规则以交易所/清算所/监管机构现行文件为准。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 三句话</h3>
+<ul><li><strong>衍生品是现金流的合约，不是电</strong>：它不解决“电从哪来”，只解决“价格变了谁补谁”。交割可以是现金，也可以是物理电量，但风险管理逻辑不同。</li><li><strong>电力的特殊性让定价不能照搬商品</strong>：不能经济贮存、时段/地点/峰谷必须写进合约、负电价会出现、天气和燃料共同驱动、流动性和对手方风险更集中。</li><li><strong>保证金是套保的第二条风险线</strong>：方向对冲对了，保证金调用也可能把现金流压垮；套保方案必须同时算“价格损益”和“抵押/流动性”。</li></ul>
+<h3 id="s3">0.2 工具对照表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>工具</th><th>本质</th><th>是否场内</th><th>典型用途</th><th>主要风险</th></tr></thead><tbody><tr><td>远期（forward）</td><td>双方约定未来按固定价交割/结算</td><td>场外为主</td><td>锁定中长期价格</td><td>对手方信用、流动性</td></tr><tr><td>期货（future）</td><td>标准化合约，交易所/清算所担保</td><td>场内</td><td>盯市、流动性、短期对冲</td><td>保证金、基差、逐日盯市</td></tr><tr><td>期权（option）</td><td>买方付权利金，获得按约定价买卖的权利</td><td>场内/场外</td><td>锁上限/下限、保留下行</td><td>权利金、波动率、流动性</td></tr><tr><td>掉期（swap）</td><td>交换固定价与浮动价现金流</td><td>场外为主</td><td>锁定基荷/峰荷均价</td><td>对手方、基差、条款</td></tr><tr><td>CfD</td><td>约定价与参考价差额结算</td><td>场外/政府机制</td><td>新能源/零售价格稳定</td><td>参考价、政策、对手方</td></tr><tr><td>Cap/Floor/Collar</td><td>期权组合，锁上下限</td><td>场外为主</td><td>零售套餐、项目融资</td><td>权利金、基差、组合复杂度</td></tr><tr><td>Tolling</td><td>付费获得将燃料转换为电力的权利</td><td>场外</td><td>气电/储能优化</td><td>条款、燃料、运行风险</td></tr></tbody></table></div>
+<h3 id="s4">0.3 本文不做什么</h3>
+<ul><li>不推荐具体合约、交易所、交易策略或头寸规模；</li><li>不把海外电力期货的规则直接套到中国；截至 2026-11，境内没有上市电力期货/期权合约；</li><li>不替代交易所规则、清算规则、保证金模型、套期会计和监管合规审查。</li></ul>
+<hr>
+<h2 id="s5">1. 工具谱系：从远期到场外组合</h2>
+<h3 id="s6">1.1 远期</h3>
+<p>双方约定在未来某时段，按固定价格交割一定电量（或按差价结算）。</p>
+<ul><li><strong>物理远期</strong>：实际交付电量，涉及调度、计量、结算、偏差；</li><li><strong>金融远期</strong>：不交付电量，按参考价与合约价差额结算；</li><li><strong>优点</strong>：定制化、可锁定长期价格、无需标准合约；</li><li><strong>缺点</strong>：对手方信用、流动性差、提前终止成本高。</li></ul>
+<h3 id="s7">1.2 期货</h3>
+<p>标准化合约，由交易所组织交易、清算所担保，逐日盯市。</p>
+<ul><li><strong>标准化</strong>：合约单位、交割时段、交割点、最小变动价位、最后交易日固定；</li><li><strong>保证金</strong>：初始保证金 + 变动保证金，逐日结算；</li><li><strong>清算</strong>：中央对手方（CCP）介入，降低双边信用风险；</li><li><strong>现金结算</strong>：电力期货多为现金结算，参考现货指数/节点价；</li><li><strong>优点</strong>：流动性好、信用风险低、可频繁调整；</li><li><strong>缺点</strong>：基差、保证金、标准化程度限制。</li></ul>
+<h3 id="s8">1.3 期权</h3>
+<p>买方支付权利金，获得在约定时间按约定价格买入（call）或卖出（put）的权利，没有义务。</p>
+<ul><li><strong>看涨期权（call）</strong>：锁上限，适合买方/售电公司；</li><li><strong>看跌期权（put）</strong>：锁下限，适合发电/项目融资；</li><li><strong>行权价</strong>：越高，call 越便宜、put 越贵；</li><li><strong>权利金</strong>：由内在价值 + 时间价值 + 波动率决定；</li><li><strong>欧式/美式</strong>：到期日行权 vs 到期前任意时点行权；电力期权多为欧式/现金结算。</li></ul>
+<h3 id="s9">1.4 掉期</h3>
+<p>交换固定价与浮动价现金流，通常按一段时间的平均价结算。</p>
+<ul><li><strong>基荷掉期</strong>：7×24 小时固定价 vs 日前/实时均价；</li><li><strong>峰荷掉期</strong>：峰段固定价 vs 峰段均价；</li><li><strong>优点</strong>：锁定长期均价、无需逐日交割；</li><li><strong>缺点</strong>：场外信用、基差、结算条款复杂。</li></ul>
+<h3 id="s10">1.5 CfD、Cap/Floor/Collar、Tolling</h3>
+<ul><li><strong>CfD</strong>：约定价与参考价差额结算，常用于新能源/零售；参考价可以是日前均价、节点价、月度指数；</li><li><strong>Cap</strong>：买方支付权利金，锁定最高购入价；<strong>Floor</strong>：锁定最低售出价；</li><li><strong>Collar</strong>：买 cap + 卖 floor，用卖 floor 的收入补贴买 cap，降低成本但放弃部分下行收益；</li><li><strong>Tolling</strong>：付费获得“把燃料变成电”的权利，按 Spark Spread 优化；更像实物期权，不是纯金融合约。</li></ul>
+<p>这些结构的条款细节见 <a href="跨国PPA与绿证-2026-11.html">跨国 PPA 与绿证</a>；本文只讲它们在组合中的角色。</p>
+<h3 id="s11">1.6 场内 vs 场外</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>场内</th><th>场外</th></tr></thead><tbody><tr><td>合约</td><td>标准化</td><td>定制</td></tr><tr><td>信用</td><td>CCP 担保</td><td>双边信用/抵押</td></tr><tr><td>流动性</td><td>较好</td><td>差，提前终止贵</td></tr><tr><td>保证金</td><td>逐日盯市</td><td>双边抵押/CSA</td></tr><tr><td>透明度</td><td>成交/持仓公开</td><td>低</td></tr><tr><td>监管</td><td>交易所+监管</td><td>监管登记/报告（如 EMIR）</td></tr></tbody></table></div>
+<p><strong>场内不等于没风险</strong>：基差、保证金、流动性、清算所会员信用、规则变化仍在；场外也不等于不可控，关键在抵押、净额结算、ISDA/CSA 条款。</p>
+<hr>
+<h2 id="s12">2. 电力的特殊性：为什么不能照搬商品定价</h2>
+<h3 id="s13">2.1 不能经济贮存</h3>
+<p>原油可以存起来，电力不能大规模经济贮存（储能只能移峰数小时）。这导致：</p>
+<ul><li>现货价格由瞬时供需决定，波动率极高；</li><li>远期价格不是“现货 + 持有成本”，而是“未来供需预期 + 风险溢价”；</li><li>期货与现货的基差可以很大，且随季节/天气/机组状态变化。</li></ul>
+<h3 id="s14">2.2 时段与峰谷</h3>
+<p>电力合约必须写清：</p>
+<ul><li>基荷（7×24）还是峰荷（如 08:00–20:00 工作日）；</li><li>是否含周末/节假日；</li><li>时段边界（小时/半小时/15 分钟）；</li><li>交割时区（本地时间 vs UTC）。</li></ul>
+<p><strong>峰荷和基荷是两个产品</strong>：用基荷合约对冲峰荷敞口，会在最关键的时候对不上。</p>
+<h3 id="s15">2.3 地点与节点</h3>
+<ul><li>统一价市场：一个价格，基差小；</li><li>节点价市场：不同节点价格不同，合约参考点决定基差；</li><li>跨区市场：送受端价差、输电费、网损、阻塞；</li><li>零售侧：用户分布在不同节点/电压等级，批发合约参考点与用户实际价格可能不一致。</li></ul>
+<h3 id="s16">2.4 负电价</h3>
+<p>当新能源大发、负荷低、机组最小出力/供热约束导致供大于求，现货价格可能为负。负电价对衍生品的影响：</p>
+<ul><li>看跌期权/floor 的“下限”可能被击穿（如果合约允许负价）；</li><li>掉期的浮动价可能为负，结算方向反转；</li><li>零售套餐的“保底价”可能变成负债；</li><li>风险模型不能假设价格恒正。</li></ul>
+<h3 id="s17">2.5 天气与燃料的共同驱动</h3>
+<p>电价与气温、来水、风速、光照、气价、煤价、碳价相关。对冲电价时，若不同时考虑燃料/天气，可能出现：</p>
+<ul><li>电价上涨但燃料涨得更多，发电利润被压缩；</li><li>电价下跌但燃料跌得更多，售电采购成本下降；</li><li>天气导致电量与价格同时变化（量价相关性），单纯价格对冲不够。</li></ul>
+<h3 id="s18">2.6 流动性与对手方</h3>
+<ul><li>电力衍生品流动性集中在少数标准合约/时段，非标时段买卖价差大；</li><li>场外对手方可能是发电企业、售电公司、贸易商、银行，信用差异大；</li><li>极端行情下，对手方违约与保证金压力同时出现。</li></ul>
+<hr>
+<h2 id="s19">3. 定价直觉：远期、期权与掉期</h2>
+<h3 id="s20">3.1 远期价格</h3>
+<p>对可贮存商品，远期价格 ≈ 现货 + 持有成本 − 便利收益。电力不能经济贮存，因此：</p>
+<p><code>远期价格 ≈ 未来现货价格的期望 + 风险溢价</code></p>
+<ul><li>风险溢价可正可负：发电商愿意折价锁定未来售价（负溢价），用户愿意溢价锁定成本（正溢价）；</li><li>季节性：夏峰/冬峰/春秋低谷；</li><li>供需预期：新增装机、退役、燃料价格、碳价、需求增长；</li><li>阻塞/网损：不同交割点的远期价格不同。</li></ul>
+<p><strong>远期价格不是预测</strong>：它是市场供需和风险偏好的结果，可能高于或低于最终现货均值。</p>
+<h3 id="s21">3.2 期权定价直觉</h3>
+<p>期权价值 = 内在价值 + 时间价值：</p>
+<ul><li><strong>内在价值</strong>：立即行权能赚多少（call: max(0, S−K)，put: max(0, K−S)）；</li><li><strong>时间价值</strong>：到期前价格可能变得更有利的概率；</li><li><strong>波动率</strong>：波动越大，期权越贵；</li><li><strong>到期时间</strong>：越长，时间价值越大（但电力期权常按月度/季度，时间有限）；</li><li><strong>利率/折现</strong>：对短期电力期权影响较小，但保证金/抵押成本要考虑。</li></ul>
+<p>电力期权的特殊性：</p>
+<ul><li>波动率随季节/时段变化（峰荷更贵）；</li><li>价格跳跃/负价导致正态假设失效；</li><li>流动性差，买卖价差大；</li><li>行权/结算规则（欧式/现金结算/参考指数）影响价值。</li></ul>
+<h3 id="s22">3.3 期权希腊字母（直觉版）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>希腊字母</th><th>含义</th><th>对电力对冲的含义</th></tr></thead><tbody><tr><td>Delta</td><td>标的价格变动 1 单位，期权价值变动多少</td><td>对冲比例的基础</td></tr><tr><td>Gamma</td><td>Delta 的变化率</td><td>临近到期/大幅波动时，Delta 不稳定</td></tr><tr><td>Vega</td><td>波动率变动 1%，期权价值变动多少</td><td>波动率上升，期权更贵</td></tr><tr><td>Theta</td><td>时间流逝一天，期权价值减少多少</td><td>买方每天付时间价值，卖方每天收</td></tr><tr><td>Rho</td><td>利率变动的影响</td><td>短期电力期权影响较小</td></tr></tbody></table></div>
+<p><strong>不要只看 Delta</strong>：Gamma 会在极端行情下让对冲失效；Vega 会在波动率飙升时改变套保成本；Theta 会提醒你“买期权不是免费的”。</p>
+<h3 id="s23">3.4 掉期定价</h3>
+<p>掉期价格通常参考远期曲线/远期均价：</p>
+<p><code>固定价 = 远期曲线在交割时段的加权平均 + 风险溢价/信用调整</code></p>
+<ul><li>基荷掉期用基荷远期曲线；</li><li>峰荷掉期用峰荷远期曲线；</li><li>结算按实际浮动价与固定价差额；</li><li>场外掉期需要 CSA/抵押，信用差的一方要付 CVA。</li></ul>
+<h3 id="s24">3.5 基差</h3>
+<p><code>基差 = 现货/本地价 − 合约参考价</code></p>
+<p>基差风险来自：</p>
+<ul><li>地点（节点 vs 枢纽）；</li><li>时段（峰荷 vs 基荷）；</li><li>时间粒度（小时 vs 月均）；</li><li>计量/结算规则；</li><li>阻塞/网损/输电费。</li></ul>
+<p><strong>基差不能靠“多买一点期货”解决</strong>：数量对冲解决不了地点/时段错配，需要 FTR、节点合约、双边协议或本地灵活性。</p>
+<hr>
+<h2 id="s25">4. 保证金、清算与流动性</h2>
+<h3 id="s26">4.1 初始保证金与变动保证金</h3>
+<ul><li><strong>初始保证金（IM）</strong>：开仓时缴纳，覆盖未来短期潜在损失；</li><li><strong>变动保证金（VM）</strong>：逐日/逐时盯市，盈亏当日现金结算；</li><li><strong>维持保证金</strong>：低于阈值触发追加保证金（margin call）；</li><li><strong>强平</strong>：未及时补足，交易所/清算所强制平仓。</li></ul>
+<h3 id="s27">4.2 保证金压力示例</h3>
+<p>假设：</p>
+<ul><li>期货头寸：80 MW，价格 400 元/MWh，1 小时合约；</li><li>名义价值：80 × 400 = 32,000 元；</li><li>初始保证金率 10%：3,200 元；</li><li>价格涨到 450：变动保证金 = 80 × 50 = 4,000 元（空头亏损）；</li><li>账户需要补足 4,000 元，总占用 7,200 元；</li><li>若价格继续涨到 500：再补 4,000 元，总占用 11,200 元。</li></ul>
+<p><strong>方向对冲对了，保证金仍可能翻倍</strong>。如果公司现金流紧张，可能在最需要套保的时候被迫平仓。</p>
+<h3 id="s28">4.3 清算所与违约瀑布</h3>
+<ul><li><strong>CCP</strong>：中央对手方介入，买方对 CCP、卖方对 CCP，降低双边信用风险；</li><li><strong>保证金 + 违约基金 + 清算所资本</strong>：构成违约瀑布；</li><li><strong>会员分层</strong>：清算会员、非清算会员、客户；</li><li><strong>默认管理</strong>：对手方违约时，按规则平仓、动用违约基金。</li></ul>
+<p>CCP 降低信用风险，但不消除流动性风险：极端行情下，保证金/违约基金可能同时承压。</p>
+<h3 id="s29">4.4 场外抵押与 CSA</h3>
+<p>场外衍生品通常用 ISDA 主协议 + CSA（信用支持附件）：</p>
+<ul><li>抵押品类型、折扣、门槛、最小转让额；</li><li>净额结算（close-out netting）；</li><li>信用评级触发/交叉违约；</li><li>争议解决/管辖。</li></ul>
+<p><strong>没有 CSA 的场外合约，等于把信用风险裸奔</strong>；有 CSA 但抵押品流动性差，也会在压力下出问题。</p>
+<h3 id="s30">4.5 监管框架</h3>
+<ul><li><strong>EMIR（欧盟）</strong>：场外衍生品清算、报告、风险管理；<a href="https://www.esma.europa.eu/" target="_blank" rel="noopener">ESMA</a>（2026-11-30 实测 200）；</li><li><strong>REMIT（欧盟）</strong>：能源市场完整性与透明度，禁止市场操纵/内幕交易；</li><li><strong>交易所规则</strong>：持仓限额、大户报告、强制减仓；</li><li><strong>中国</strong>：期货交易管理条例、证监会期货监管、国有企业套保合规要求；具体以现行法规为准。</li></ul>
+<h3 id="s31">4.6 流动性风险</h3>
+<ul><li>买卖价差：非标时段/小合约可能很宽；</li><li>市场深度：极端行情下报价消失；</li><li>提前终止：场外合约提前退出可能付出高额成本；</li><li>抵押品折扣：压力下抵押品价值下跌，触发更多追加保证金。</li></ul>
+<hr>
+<h2 id="s32">5. 四类主体的组合对冲</h2>
+<h3 id="s33">5.1 发电企业</h3>
+<p><strong>风险</strong>：电价下跌、出力波动、燃料成本上涨、阻塞基差。</p>
+<p><strong>工具组合</strong>：</p>
+<ul><li>中长期/远期锁定基荷/峰荷价格；</li><li>看跌期权/floor 锁最低售价；</li><li>燃料期货/掉期锁成本；</li><li>FTR/CRR 对冲节点—枢纽基差；</li><li>储能/灵活性提供短时调节。</li></ul>
+<p><strong>注意</strong>：发电企业同时面临“量”和“价”风险；来水/风速/光照影响电量，价格与电量可能负相关（新能源大发时价格低），单纯价格对冲不够。</p>
+<h3 id="s34">5.2 售电公司</h3>
+<p><strong>风险</strong>：批零倒挂、用户流失、偏差考核、峰荷采购成本。</p>
+<p><strong>工具组合</strong>：</p>
+<ul><li>中长期/远期覆盖基础负荷；</li><li>Call/Cap 锁峰荷上限；</li><li>Collar 降低成本但放弃部分下行；</li><li>储能/需求响应削减峰荷；</li><li>零售套餐设计（联动/固定/分时）转移部分风险。</li></ul>
+<p><strong>注意</strong>：售电公司的核心风险是“用户用电曲线 × 批发价格”的匹配，不是单纯价格方向；用户结构变化、主动流失、天气都会让对冲比例失效。</p>
+<h3 id="s35">5.3 储能</h3>
+<p><strong>风险</strong>：价差收窄、辅助服务价格下降、退化成本、SOC 限制。</p>
+<p><strong>工具组合</strong>：</p>
+<ul><li>价差掉期/远期锁定套利空间；</li><li>Cap/Floor 保护极端价格；</li><li>容量/辅助服务合约锁定固定收入；</li><li>现货优化+偏差管理。</li></ul>
+<p><strong>注意</strong>：储能的对冲不是“锁电价”，而是“锁价差/锁收益”；过度对冲会限制优化空间，导致实际收益低于合约。</p>
+<h3 id="s36">5.4 用户/负荷</h3>
+<p><strong>风险</strong>：电价上涨、峰荷成本、偏差考核、绿电溢价。</p>
+<p><strong>工具组合</strong>：</p>
+<ul><li>固定价/上限价零售套餐；</li><li>远期/掉期锁基荷；</li><li>Call/Cap 锁峰荷；</li><li>需求响应/储能削峰；</li><li>绿电 PPA/绿证满足合规。</li></ul>
+<p><strong>注意</strong>：用户侧对冲要考虑“量”的不确定性（生产波动、扩产/减产），过度对冲会导致多余电量在现货低价卖出。</p>
+<h3 id="s37">5.5 对冲比例与动态调整</h3>
+<ul><li>基础比例：按预算/风险容忍度确定（如 70%–90%）；</li><li>动态调整：随负荷预测、燃料价格、波动率、保证金占用调整；</li><li>分层对冲：核心负荷用远期，峰荷用期权，极端尾部用保险/应急；</li><li>压力测试：价格 ±50%、波动率翻倍、保证金率上调、对手方违约。</li></ul>
+<h3 id="s38">5.6 套期会计</h3>
+<ul><li>套期关系指定：被套期项目、套期工具、风险成分；</li><li>有效性测试：现金流/公允价值对冲有效性；</li><li>会计处理：公允价值变动进损益或其他综合收益；</li><li>披露：套期策略、风险、金额、期限。</li></ul>
+<p><strong>没有套期会计，衍生品公允价值波动会直接冲击利润表</strong>；有套期会计但不满足有效性，也可能被重分类。</p>
+<hr>
+<h2 id="s39">6. 中国边界：没有上市电力期货的现实</h2>
+<h3 id="s40">6.1 现状（截至 2026-11）</h3>
+<ul><li>境内<strong>没有上市交易的电力期货/期权合约</strong>；</li><li>2026-11，广州市地方金融管理局对《广州市金融发展“十五五”规划（征求意见稿）》的答复明确：<strong>“电力期货目前已非广州期货交易所研发品种”</strong>（<a href="https://jrjgj.gz.gov.cn/hdjlpt/yjzj/answer/51501" target="_blank" rel="noopener">答复原文</a>，2026-11-30 实测 200）；</li><li>2024–2026 的政策信号经历“探索—研发准备—明确回落”，不能把“研发准备”写成“已上市”；</li><li>广州期货交易所已发布气温指数（系列，2026-05-27），并于 2026-11-04 发布应用场景公告；但指数产品不等于可交易的温度期货，也不等于电力期货。</li></ul>
+<p>详细时间线与来源台账见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §14；本文不重复政策史。</p>
+<h3 id="s41">6.2 国内主体能用什么</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>工具</th><th>国内状态</th><th>适用</th></tr></thead><tbody><tr><td>中长期合同</td><td>成熟</td><td>锁电量/价格/曲线，覆盖大部分风险</td></tr><tr><td>授权差价合约（如浙江）</td><td>省级试点/规则</td><td>锁差价，类似 CfD</td></tr><tr><td>绿电交易/绿证</td><td>成熟</td><td>绿电溢价、合规</td></tr><tr><td>需求响应/辅助服务</td><td>成熟/试点</td><td>短时调节、峰荷削减</td></tr><tr><td>储能/微网</td><td>成熟</td><td>物理对冲、削峰填谷</td></tr><tr><td>场外掉期/期权</td><td>需核实合规与对手方</td><td>一般企业慎用；合规风险高</td></tr><tr><td>电力期货/期权</td><td>无上市合约</td><td>不能用场内工具</td></tr></tbody></table></div>
+<p><strong>现实路径</strong>：中长期合同覆盖 + 偏差管理 + 履约保障 + 容量/机制电价 + 物理灵活性，而不是场内衍生品。</p>
+<h3 id="s42">6.3 合规红线</h3>
+<ul><li>不得以“衍生品”名义开展变相期货/集中交易；</li><li>不得无证经营期货业务；</li><li>国有企业套保要有制度、授权、限额、止损、报告；</li><li>场外合约要评估对手方信用、抵押、净额结算、法律管辖；</li><li>跨境衍生品要遵守外汇/资本项目/制裁/数据合规要求。</li></ul>
+<h3 id="s43">6.4 如果未来上市，先看什么</h3>
+<ol><li>合约标的：日前/实时/节点/枢纽？峰荷/基荷？</li><li>交割方式：现金结算/物理交割？</li><li>合约单位/时段/最小变动价位；</li><li>保证金率/涨跌停/持仓限额；</li><li>清算所/会员结构/客户资金隔离；</li><li>与现有中长期/现货/辅助服务的衔接；</li><li>监管规则/套保资格/会计处理。</li></ol>
+<hr>
+<h2 id="s44">7. D 级算例：售电组合对冲与保证金压力</h2>
+<aside class="note"><p>以下全部为合成数字，仅用于演示机制，不对应任何真实公司、合约、交易所或价格。</p></aside>
+<h3 id="s45">7.1 场景</h3>
+<ul><li>售电公司服务 100 MW 稳定负荷，1 小时；</li><li>当前远期价 400 元/MWh；</li><li>预测现货价可能 300 或 500 元/MWh；</li><li>方案：<ul><li>A：不套保；</li><li>B：80 MW 远期锁 400；</li><li>C：80 MW 远期 + 20 MW call（行权价 450，权利金 15 元/MWh）；</li><li>D：80 MW 远期 + 20 MW collar（买 call 450，卖 put 350，净权利金 0）。</li></ul></li></ul>
+<h3 id="s46">7.2 到期损益</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th style="text-align:right">现货 300</th><th style="text-align:right">现货 500</th><th>备注</th></tr></thead><tbody><tr><td>A 不套保</td><td style="text-align:right">30,000</td><td style="text-align:right">50,000</td><td>完全暴露</td></tr><tr><td>B 80 MW 远期</td><td style="text-align:right">38,000</td><td style="text-align:right">42,000</td><td>锁定 80%，剩余 20% 暴露</td></tr><tr><td>C 远期 + call</td><td style="text-align:right">38,300</td><td style="text-align:right">41,300</td><td>付权利金 300，500 时收回 1,000</td></tr><tr><td>D 远期 + collar</td><td style="text-align:right">39,000</td><td style="text-align:right">41,000</td><td>300 时卖 put 赔付 1,000，500 时 call 收 1,000；净权利金 0，区间锁定</td></tr></tbody></table></div>
+<p>计算示例（C，现货 500）：</p>
+<ul><li>远期成本：80 × 400 = 32,000；</li><li>现货采购：20 × 500 = 10,000；</li><li>权利金：20 × 15 = 300；</li><li>call 赔付：max(0, 500−450) × 20 = 1,000；</li><li>总成本 = 32,000 + 10,000 + 300 − 1,000 = 41,300。</li></ul>
+<h3 id="s47">7.3 保证金压力</h3>
+<p>假设用 80 MW 期货替代远期：</p>
+<ul><li>名义价值 32,000 元；</li><li>初始保证金率 10%：3,200 元；</li><li>价格从 400 涨到 500：空头变动保证金 = 80 × 100 = 8,000 元；</li><li>总占用 = 11,200 元；</li><li>若同时价格继续上涨/波动率上升，保证金率可能上调，占用更高。</li></ul>
+<p><strong>结论</strong>：方案 B/C/D 都能降低价格波动，但期货/场内工具会带来保证金现金流压力；售电公司必须预留流动性额度，不能把全部现金拿去买合约。</p>
+<h3 id="s48">7.4 基差场景</h3>
+<ul><li>远期参考枢纽价 400；</li><li>用户实际节点价 = 枢纽价 + 基差；</li><li>若基差 30 元/MWh，方案 B 的有效成本 = 38,000 + 30 × 100 = 41,000（现货 300 时）；</li><li>若基差 −20，有效成本 = 36,000；</li><li>基差波动可能超过远期锁价带来的稳定效果。</li></ul>
+<p><strong>对冲价格不等于对冲成本</strong>：售电公司还要处理节点基差、峰荷形状、用户电量偏差。</p>
+<h3 id="s49">7.5 压力测试</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th style="text-align:right">价格</th><th style="text-align:right">基差</th><th style="text-align:right">保证金率</th><th>结果</th></tr></thead><tbody><tr><td>基准</td><td style="text-align:right">400</td><td style="text-align:right">0</td><td style="text-align:right">10%</td><td>正常</td></tr><tr><td>价格上涨</td><td style="text-align:right">500</td><td style="text-align:right">+30</td><td style="text-align:right">15%</td><td>保证金占用上升，现金流承压</td></tr><tr><td>价格下跌</td><td style="text-align:right">300</td><td style="text-align:right">−20</td><td style="text-align:right">10%</td><td>采购成本下降，但远期锁价机会成本</td></tr><tr><td>极端波动</td><td style="text-align:right">600</td><td style="text-align:right">+50</td><td style="text-align:right">20%</td><td>保证金翻倍，可能触发强平</td></tr><tr><td>对手方违约</td><td style="text-align:right">—</td><td style="text-align:right">—</td><td style="text-align:right">—</td><td>场外合约回收率下降</td></tr></tbody></table></div>
+<p>压力测试要同时看损益、保证金、抵押品价值、流动性缺口，不能只看 P&amp;L。</p>
+<hr>
+<h2 id="s50">8. 常见错误（12 条）</h2>
+<ol><li><strong>把衍生品当保险</strong>：套保转移风险，不消灭风险；基差、保证金、对手方仍在。</li><li><strong>用基荷合约对冲峰荷</strong>：时段错配，关键时刻对不上。</li><li><strong>忽略地点基差</strong>：枢纽价锁住了，节点价仍可能爆。</li><li><strong>假设价格恒正</strong>：负电价会让 floor/put/零售保底失效。</li><li><strong>只看 Delta</strong>：Gamma/Vega/Theta 会让对冲在极端行情下失效。</li><li><strong>满仓套保</strong>：没有预留保证金/流动性，价格波动先压垮现金流。</li><li><strong>场外不看对手方</strong>：没有 CSA/抵押/净额结算，信用风险裸奔。</li><li><strong>套期会计没做</strong>：衍生品公允价值波动直接冲击利润表。</li><li><strong>用衍生品做投机</strong>：以套保之名行方向交易，超过授权/限额。</li><li><strong>忽略量价相关性</strong>：新能源/负荷的量与价同时变，单纯价格对冲不够。</li><li><strong>把海外规则搬进国内</strong>：境内无上市电力期货，交易对手/清算路径不存在。</li><li><strong>不做法务/监管审查</strong>：变相期货、无证经营、跨境合规都是红线。</li></ol>
+<hr>
+<h2 id="s51">9. 待核实与未定事项</h2>
+<ul><li>中国电力期货/期权是否重新进入研发序列、何时上市，以证监会/广期所官方公告为准；本文只记录 2026-11 的状态；</li><li>各交易所电力衍生品的合约规格、保证金模型、清算规则、持仓限额，以交易所/清算所现行文件为准；</li><li>欧盟 EMIR/REMIT 的具体适用、第三国中央对手方认定，需按最新法规核实；</li><li>国内场外电力衍生品的合规边界（是否构成变相期货、是否需要牌照），需按监管解释和具体结构判断；</li><li>套期会计的适用条件与有效性测试方法，需按企业会计准则和审计意见确定；</li><li>本文的价格、波动率、保证金率、权利金、基差均为合成假设，不能用于实际交易。</li></ul>
+<hr>
+<h2 id="s52">10. 与技能和其他笔记的分工</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>输电权、FTR/CRR、阻塞对冲</td><td><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲</a></td></tr><tr><td>PPA、CfD、collar/floor/cap、tolling 条款</td><td><a href="跨国PPA与绿证-2026-11.html">跨国 PPA 与绿证</a></td></tr><tr><td>信用、结算、保证金、违约</td><td><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td></tr><tr><td>量化报价、回测、归因</td><td><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></td></tr><tr><td>售电零售套餐、批发采购</td><td><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户购电组合</a></td></tr><tr><td>燃料成本、点火价差</td><td><a href="燃料与电力交易-2026-11.html">燃料与电力交易</a></td></tr><tr><td>天气指数、度日合约</td><td><a href="气象与电力交易-2026-11.html">气象与电力交易</a></td></tr><tr><td>现货出清与价格形成</td><td><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a></td></tr><tr><td>储能收益与优化</td><td><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a></td></tr><tr><td>合同条款、谈判红线</td><td><a href="合同与条款库-2026-11.html">合同与条款库</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="s53">11. 资料来源与口径</h2>
+<ul><li>欧洲能源交易所（EEX）电力期货/期权产品与规则；<a href="https://www.eex.com/en/market-data/power/futures" target="_blank" rel="noopener">EEX Power Futures</a>（2026-11-30 实测 200）。A/B 级交易所资料。</li><li>ICE 电力/能源衍生品产品与规则；<a href="https://www.ice.com/products" target="_blank" rel="noopener">ICE Products</a>（2026-11-30 实测 200）。A/B 级交易所资料。</li><li>Nord Pool 电力市场与衍生品信息；<a href="https://www.nordpoolgroup.com/" target="_blank" rel="noopener">Nord Pool</a>（2026-11-30 实测 200）。A/B 级交易所资料。</li><li>欧洲证券与市场管理局（ESMA）EMIR/REMIT 相关规则与指引；<a href="https://www.esma.europa.eu/" target="_blank" rel="noopener">ESMA</a>（2026-11-30 实测 200）。A 级监管资料。</li><li>英国政府 CfD 机制文件；<a href="https://www.gov.uk/government/publications/electricity-market-reform-contracts-for-difference" target="_blank" rel="noopener">GOV.UK: Contracts for Difference</a>（2026-11-30 实测 200）。A 级政策文件。</li><li>CME Group 电力期货/期权产品规格。A/B 级交易所资料；官网对自动访问返回 000，本文按产品名称引用，未挂不可达链接。</li><li>中国证监会期货监管规则、广州期货交易所公开信息；<a href="http://www.csrc.gov.cn/" target="_blank" rel="noopener">中国证监会</a>（2026-11-30 实测 200）。A 级监管资料；广期所官网本次自动访问返回 000，电力期货状态以<a href="电力市场风险、信用与结算-2026-11.html">风险与结算模块</a> §14 的来源台账为准。</li><li><a href="https://jrjgj.gz.gov.cn/hdjlpt/yjzj/answer/51501" target="_blank" rel="noopener">广州市地方金融管理局：规划征求意见答复</a>（2026-11-30 实测 200）。A 级政府答复，用于“电力期货目前已非广期所研发品种”的现状判断。</li><li>本文所有价格、波动率、保证金率、权利金、基差、成本、概率均为 <strong>D 级合成算例</strong>，不对应任何真实合约、交易所、公司或交易。</li></ul>
+<hr>
+<h2 id="s54">12. 更新记录</h2>
+<ul><li><strong>2026-11-27</strong>：初版。建立“工具谱系—电力特殊性—定价直觉—保证金/清算—四类主体组合—中国边界”六层结构；加入售电组合对冲与保证金压力 D 级算例；明确截至 2026-11 境内无上市电力期货/期权，引用风险模块 §14 的政策状态。</li><li><strong>待核实</strong>：中国电力期货研发/上市状态；各交易所合约规格与保证金模型；国内场外电力衍生品合规边界；套期会计适用。</li><li><strong>下一版优先补</strong>：一份“负电价下 floor/put 失效”的 D 级复盘；一张发电/售电/储能/用户四类主体的对冲工具矩阵；一份保证金压力测试模板。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>10</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="输电权与阻塞对冲-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>输电权与阻塞对冲：FTR、CRR 与省间价差</b>
+          <span>输电权不是电，也不是线路产权，而是一份把阻塞价差变成现金流的权利。本页按五层展开：阻塞盈余从哪来、物理/金融与义务/期权怎么分、PTDF 与同时可行性如何约束拍卖、义务与期权的损益怎么算、基差与组合对冲怎么做；并单列中国云霄物理输电权试点与欧美 FTR/CRR 的边界。含三份 D 级合成算例（义务/期权、三节点反送、基差对冲）和一张权利谱系对照表。</span>
+        </a>
+        <a class="related-card" href="跨国PPA与绿证-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</b>
+          <span>把 GO/REGO/REC/LGC/GEC、AIB EECS 跨境承认、十一市场支持工具与储能资格、法国 CRE CfD、CfD 与 CIS 叠加、merchant tail、tolling 条款和 24/7 小时级匹配拉成一张合同表；新增合同估值（远期曲线、捕获率分布、floor/cap/collar payoff、P10/P50/P90 与 P90 DSCR）；附 D 级合成算例与尽调清单。</span>
+        </a>
+        <a class="related-card" href="电力市场风险、信用与结算-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>电力市场风险、信用与结算（2026 版）</b>
+          <span>风险分类与分级、A/B/C/D 信用评价、履约保函与逐日盯市、偏差考核、5/8/10 结算时限、违约退出与保底售电。</span>
+        </a>
+        <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>量化报价与交易风控</b>
+          <span>预测→报价→申报→结算→归因的工程闭环，含风控限额、对账与 2026 规则版本管理。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>3</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规与直流输电</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-spot-bidding-quant.html">
+          <span class="related-type">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入市场力合规与预测服务采购</span>
+          <b>现货报价量化</b>
+          <span>技能 · 预测 · 报价 · 回测</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-retail-electricity-risk.html">
+          <span class="related-type">套餐、客户组合、偏差与保函（含广东、广东批零倒挂复盘、江苏与多用户直连实例包）</span>
+          <b>售电零售与风险</b>
+          <span>技能 · 零售 · 偏差 · 保函</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="跨国PPA与绿证-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</span></a>
+          <a class="next" href="海外市场同口径快照与投决日历-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../电力衍生品与对冲-2026-11.md">knowledge/电力衍生品与对冲-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 三句话</a></li>
+            <li class="lv3"><a href="#s3">0.2 工具对照表</a></li>
+            <li class="lv3"><a href="#s4">0.3 本文不做什么</a></li>
+            <li class="lv2"><a href="#s5">1. 工具谱系：从远期到场外组合</a></li>
+            <li class="lv3"><a href="#s6">1.1 远期</a></li>
+            <li class="lv3"><a href="#s7">1.2 期货</a></li>
+            <li class="lv3"><a href="#s8">1.3 期权</a></li>
+            <li class="lv3"><a href="#s9">1.4 掉期</a></li>
+            <li class="lv3"><a href="#s10">1.5 CfD、Cap/Floor/Collar、Tolling</a></li>
+            <li class="lv3"><a href="#s11">1.6 场内 vs 场外</a></li>
+            <li class="lv2"><a href="#s12">2. 电力的特殊性：为什么不能照搬商品定价</a></li>
+            <li class="lv3"><a href="#s13">2.1 不能经济贮存</a></li>
+            <li class="lv3"><a href="#s14">2.2 时段与峰谷</a></li>
+            <li class="lv3"><a href="#s15">2.3 地点与节点</a></li>
+            <li class="lv3"><a href="#s16">2.4 负电价</a></li>
+            <li class="lv3"><a href="#s17">2.5 天气与燃料的共同驱动</a></li>
+            <li class="lv3"><a href="#s18">2.6 流动性与对手方</a></li>
+            <li class="lv2"><a href="#s19">3. 定价直觉：远期、期权与掉期</a></li>
+            <li class="lv3"><a href="#s20">3.1 远期价格</a></li>
+            <li class="lv3"><a href="#s21">3.2 期权定价直觉</a></li>
+            <li class="lv3"><a href="#s22">3.3 期权希腊字母（直觉版）</a></li>
+            <li class="lv3"><a href="#s23">3.4 掉期定价</a></li>
+            <li class="lv3"><a href="#s24">3.5 基差</a></li>
+            <li class="lv2"><a href="#s25">4. 保证金、清算与流动性</a></li>
+            <li class="lv3"><a href="#s26">4.1 初始保证金与变动保证金</a></li>
+            <li class="lv3"><a href="#s27">4.2 保证金压力示例</a></li>
+            <li class="lv3"><a href="#s28">4.3 清算所与违约瀑布</a></li>
+            <li class="lv3"><a href="#s29">4.4 场外抵押与 CSA</a></li>
+            <li class="lv3"><a href="#s30">4.5 监管框架</a></li>
+            <li class="lv3"><a href="#s31">4.6 流动性风险</a></li>
+            <li class="lv2"><a href="#s32">5. 四类主体的组合对冲</a></li>
+            <li class="lv3"><a href="#s33">5.1 发电企业</a></li>
+            <li class="lv3"><a href="#s34">5.2 售电公司</a></li>
+            <li class="lv3"><a href="#s35">5.3 储能</a></li>
+            <li class="lv3"><a href="#s36">5.4 用户/负荷</a></li>
+            <li class="lv3"><a href="#s37">5.5 对冲比例与动态调整</a></li>
+            <li class="lv3"><a href="#s38">5.6 套期会计</a></li>
+            <li class="lv2"><a href="#s39">6. 中国边界：没有上市电力期货的现实</a></li>
+            <li class="lv3"><a href="#s40">6.1 现状（截至 2026-11）</a></li>
+            <li class="lv3"><a href="#s41">6.2 国内主体能用什么</a></li>
+            <li class="lv3"><a href="#s42">6.3 合规红线</a></li>
+            <li class="lv3"><a href="#s43">6.4 如果未来上市，先看什么</a></li>
+            <li class="lv2"><a href="#s44">7. D 级算例：售电组合对冲与保证金压力</a></li>
+            <li class="lv3"><a href="#s45">7.1 场景</a></li>
+            <li class="lv3"><a href="#s46">7.2 到期损益</a></li>
+            <li class="lv3"><a href="#s47">7.3 保证金压力</a></li>
+            <li class="lv3"><a href="#s48">7.4 基差场景</a></li>
+            <li class="lv3"><a href="#s49">7.5 压力测试</a></li>
+            <li class="lv2"><a href="#s50">8. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s51">9. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s52">10. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s53">11. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s54">12. 更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="41" data-more-label="展开 41 个小节" data-less-label="收起小节">展开 41 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="106">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.7</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 106 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.7 · 2026-11-27 · 106 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

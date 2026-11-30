@@ -1,14 +1,29 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.6",
+  "version": "v2.7",
   "cutoff": "2026-11-27",
-  "latest": "2026-11-28",
-  "count": 105,
+  "latest": "2026-11-30",
+  "count": 106,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-11-30",
+          "label": "v2.7：输电权、衍生品、配电网灵活性与 EMS 网络安全四模块及负荷预测一节，137 模块",
+          "items": [
+            "<strong>范围与状态</strong>：本批对应“五个内容模块”的需求，落为 <strong>4 个新知识模块 + 1 个预测章节</strong>（负荷预测不另立模块），知识模块 133 → 137；问答保持 86 问、开放事项 55 项；发布为 v2.7，全站版本 v2.6 → v2.7（18 个 SKILL、中英 README/CHANGELOG、一致性断言、版本徽章与更新记录弹窗），数据截止仍为 2026-11-27；全部算例 D 级合成。",
+            "<strong>输电权与阻塞对冲（spot 第 11 篇）</strong>：新增《输电权与阻塞对冲：FTR、CRR 与省间价差》——阻塞盈余来源与分配；权利谱系（物理/金融、义务/期权、点对点/潮流闸门）；PTDF、同时可行性与拍卖收益充足性；FTR/CRR 拍卖、二级市场与结算；基差、对冲比例与组合；中国云霄物理输电权试点（734 号，2026-05-21；月度与月内集中竞价、现货自动分配、25.6–100 元/MW·h（每小时元/兆瓦）价格区间、首批 113 家主体/2,116 万 kWh、收益 50/50 冲抵闽粤容量电费；是物理使用权，不是金融 FTR）；三份 D 级算例（义务/期权、三节点反送、基差对冲）、交易台五步与 10 条常见错误。",
+            "<strong>电力衍生品与对冲（cross 第 6 篇）</strong>：新增《电力衍生品与对冲：远期、期货、期权与掉期》——工具谱系与电力特殊性（交割、负价、流动性与对手方）；定价直觉、Greeks 与基差；保证金、清算、违约瀑布与 EMIR；售电、发电、储能与用户四类组合及套期会计；中国边界（截至 2026-11 无上市电力期货/期权；2026-11 广州金融局答复“电力期货目前已非广州期货交易所研发品种”，政策时间线回指风险模块 §14）；100 MW 售电 D 级算例、保证金压力算例与 12 条常见错误。",
+            "<strong>配电网灵活性市场与 DSO-TSO 协同（cross 第 11 篇）</strong>：新增《配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性》——五类本地约束（馈线热稳、配变容量、电压、短路容量、保护配合）；产品设计（可用与调用、基线、位置与持续时间属性）；拍卖/双边/动态采购与成本有效性七步；DSO-TSO 五个接口（台账、预测、采购、调用、结算）、优先级与防重复计算；欧盟英国经验与中国 187/59/1283/1261/357 号政策线；10 kV 馈线 D 级算例：扩容现值 1,267.1 万元，灵活性 5 年现值 279.5 万元，第 5 年再扩容合计 1,096.4 万元、较纯扩容省 170.7 万元，不扩容方案省 987.6 万元；聚合商参与、10 条常见错误。",
+            "<strong>储能 EMS 网络安全与云边协同（storage 第 15 篇）</strong>：新增《储能 EMS 网络安全与云边协同：远程运维、账号与降级》——控制链资产与影响分级；27 号令、等保、GB/T 36572、IEC 62351 与 NIST 800-82；远程运维五条硬规则；账号/RBAC、双人复核、服务账号与零信任；云边分层、断云降级、多租户隔离、数据出境与 SLA；SBOM、固件签名、漏洞与供应链；日志、监测指标、事件响应与演练；合同条款；三站 100 MW/200 MWh D 级风险链算例（一次性 65 万元、年 23 万元，损失 300 万元、概率 0.10→0.02，年化规避 24 万元、净约 1 万元），10 条常见错误。",
+            "<strong>负荷预测与用户基线（预测模块新增 §8）</strong>：在《预测误差→申报→EMS 闭环》中增补系统负荷/母线负荷/用户负荷的层级与时间尺度、温度/日历/价格/EV/经济等驱动、方法对照与误差指标；用户基线 CBL（用户基线负荷）、高 4/5、回归、对照组、M&amp;V 与基线操纵；数据治理、接口与 80 MW D 级算例（基准 80 MW，34℃ × 1.2 MW/℃ 加 9.6 MW，节假日 −12% 减 9.6 MW，EV 加 4 MW，预测 84 MW、实际 87 MW；基线 82 MW、实际 76 MW、天气修正 +2 MW 后 84 MW，削减 8 MW，按 1,000 元/MWh × 2 h 计 16,000 元 vs 12,000 元）；原 §8–§11 顺延为 §9–§12，模块 cutoff 保持 2026-11-27。",
+            "<strong>计数与生成物</strong>：知识模块/阅读页/Markdown 同步为 137（136 个中文模块 + 1 个英文索引）；正文 60,128 → 62,277 行（+2,149）；search-index 4,665,469 → 4,795,846 字节；更新记录 105 → 106 条；<code>更新清单.md</code> P2 48 → 52，并补批次台账与检索体积注记；<code>knowledge.config.mjs</code> 将输电权与衍生品挂入电力交易/现货量化、DSO 挂入电力交易/VPP、EMS 网络安全挂入储能投资/EMS，spot/cross/storage 分区 desc 与 <code>site.coverage</code> 同步；README 中英计数、覆盖描述与模块徽章 133 → 137 同步；INDEX_EN 补 4 行文件地图并扩写预测模块，索引与口径新增第十节五主题路由与归属边界。",
+            "<strong>校验</strong>：构建、<code>--check</code>、省矩阵、一致性、维护检查、<code>git diff --check</code> 与九个 Python 自测全部通过；构建输出 137 个知识页、5,567 个章节、1,820 张表格、465 个代码/图块。",
+            "<strong>版权与口径</strong>：四篇均为原创改写，只使用公开事实、机制类型与自行计算的合成算例；不复制来源图表、表格或长段文字；无真实合同价、结算电量、场站出力、煤价、渠道合同或商业项目溯源。"
+          ]
+        },
         {
           "date": "2026-11-28",
           "label": "增补：水电抽蓄、市场力合规、直流柔直三模块与预测服务采购，133 模块，随 v2.6 发布",
@@ -1289,6 +1304,21 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-11-30",
+          "label": "v2.7: transmission rights, derivatives, distribution flexibility and EMS cybersecurity modules plus a load-forecasting section, 137 modules",
+          "items": [
+            "<strong>Scope and status</strong>: the request for “five content modules” is delivered as <strong>four new knowledge modules plus one forecast section</strong> (load forecasting is not spun into a separate module), moving the knowledge base from 133 to 137 modules; Q&amp;A stays at 86 items and open items at 55. The batch is released as v2.7, moving the site version from v2.6 to v2.7 (18 SKILLs, bilingual READMEs/CHANGELOGs, consistency assertion, version badge and changelog dialog), and the data cutoff remains 2026-11-27; all examples are synthetic grade D.",
+            "<strong>Transmission rights and congestion hedging (spot #11)</strong>: new note on congestion-rent origin and allocation; the rights spectrum (physical vs. financial, obligation vs. option, point-to-point vs. flowgate); PTDF, simultaneous feasibility and auction revenue adequacy; FTR/CRR auctions, secondary market and settlement; basis, hedge ratio and portfolio construction; China's Yunxiao physical transmission-right pilot (Doc. 734, 2026-05-21; monthly and intra-month centralized auctions, automatic spot allocation, a 25.6–100 CNY/MW·h band (per hour per MW), 113 entities and 21.16 GWh in the first trade, revenue offsetting Fujian/Guangdong capacity charges 50/50; a physical use right, not a financial FTR); three grade-D cases (obligation vs. option, three-node reverse flow, basis hedge), a five-step desk routine and ten common errors.",
+            "<strong>Power derivatives and hedging (cross #6)</strong>: new note on the instrument spectrum and power-specific features (delivery, negative prices, liquidity and counterparty risk); pricing intuition, Greeks and basis; margin, clearing, default waterfall and EMIR; portfolios for retailers, generators, storage and consumers plus hedge accounting; China's boundary (no listed power futures or options as of 2026-11; the November 2026 Guangzhou finance bureau reply states that power futures are no longer a GFEX research product; the policy timeline points back to §14 of the risk module); a 100 MW retailer grade-D hedge comparison, a margin-stress example and twelve common errors.",
+            "<strong>Distribution flexibility markets and DSO–TSO coordination (cross #11)</strong>: new note on five local constraints (feeder thermal, transformer capacity, voltage, short-circuit capacity, protection coordination); product design (availability vs. dispatch, baseline, locational and duration attributes); auction, bilateral and dynamic procurement with a seven-step cost-effectiveness process; five DSO–TSO interfaces (registry, forecasting, procurement, dispatch, settlement), priority and double-counting prevention; EU/UK experience and China's policy lines (Docs 187/59/1283/1261/357); a 10 kV feeder grade-D case in which the upgrade has a present value of CNY 12.671m, flexibility a five-year present value of CNY 2.795m, a year-5 upgrade combined with flexibility CNY 10.964m (CNY 1.707m below the pure upgrade), and no upgrade CNY 9.876m; aggregator participation and ten common errors.",
+            "<strong>Storage EMS cybersecurity and cloud-edge coordination (storage #15)</strong>: new note on control-chain assets and impact tiers; the 2024 No. 27 order, MLPS, GB/T 36572, IEC 62351 and NIST 800-82; five hard rules for remote operations; identity/RBAC, two-person review, service accounts and zero trust; cloud-edge layering, degraded operation on cloud loss, multi-tenant isolation, data export and SLA; SBOM, firmware signing, vulnerabilities and supply chain; logging, monitoring, incident response and drills; contract clauses; a three-site 100 MW/200 MWh grade-D risk-chain case (CNY 0.65m one-off and CNY 0.23m/yr; loss CNY 3m with probability 0.10→0.02; CNY 240k annual avoidance and about CNY 10k net), and ten common errors.",
+            "<strong>Load forecasting and customer baselines (new §8 in the forecast module)</strong>: the forecast-error → declaration → EMS note now covers system, bus and customer load hierarchies and time scales; temperature, calendar, price, EV and economic drivers; a method comparison and error metrics; CBL (customer baseline load), high-4-of-5, regression and control groups, M&amp;V and baseline manipulation; data governance, interfaces and an 80 MW grade-D case (base 80 MW; 34°C at 1.2 MW/°C adds 9.6 MW; a holiday at −12% removes 9.6 MW; EVs add 4 MW; forecast 84 MW vs. actual 87 MW; baseline 82 MW vs. actual 76 MW; weather adjustment +2 MW gives 84 MW; an 8 MW reduction at 1,000 CNY/MWh for 2 h is 16,000 vs. 12,000 CNY); the old §8–§11 become §9–§12 and the module cutoff stays 2026-11-27.",
+            "<strong>Counts and generated artifacts</strong>: 137 knowledge modules, 137 reading pages and 137 Markdown files (136 Chinese modules plus 1 English index); body lines 60,128 → 62,277 (+2,149); search index 4,665,469 → 4,795,846 bytes; changelog records 105 → 106; the maintenance ledger moves P2 from 48 to 52 and records the batch and the new index size; <code>knowledge.config.mjs</code> maps transmission rights and derivatives into trading/spot quant, DSO flexibility into trading/VPP and EMS cybersecurity into storage investment/EMS, and updates the spot/cross/storage section descriptions and <code>site.coverage</code>; READMEs, coverage prose and the module badge move 133 → 137; INDEX_EN gains four file-map rows and an expanded forecast row, while the index handbook gains a tenth routing section and ownership bullets.",
+            "<strong>Checks</strong>: build, <code>--check</code>, province matrix, consistency, maintenance, <code>git diff --check</code> and nine Python self-tests pass; the build reports 137 pages, 5,567 sections, 1,820 tables and 465 code/diagram blocks.",
+            "<strong>Copyright and calibres</strong>: all four notes are original rewrites using public facts, mechanism types and self-computed synthetic examples; no source charts, tables or long passages are copied; no real contract prices, settlement volumes, plant output, coal prices, channel contracts or commercial project provenance."
+          ]
+        },
         {
           "date": "2026-11-28",
           "label": "addition: hydro, market-power compliance, HVDC/flexible DC and forecast-service procurement, 133 modules, released with v2.6",
