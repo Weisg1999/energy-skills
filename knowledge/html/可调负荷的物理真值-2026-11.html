@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>可调负荷的物理真值：工艺硬约束、持续时长与恢复反弹 | energy-skills 知识库</title>
-<meta name="description" content="按维度穷举可调负荷能力，温控/工艺连续/算力/充电桩/楼宇五类的物理边界，硬约束与软约束之分，恢复反弹与基线，空调与电解铝合成算例。">
+<title>可调负荷的物理真值：从可行域到聚合 | energy-skills 知识库</title>
+<meta name="description" content="教材级原创长文：按物理缓冲介质穷举负荷类型，用热力 RC、工艺可行域、SOC/任务队列刻画调节能力，讲清硬约束与软约束、基线、恢复反弹、聚合同时率与容量认定；含公式表、10 道习题与 D 级算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -25,7 +25,7 @@
   <div class="crumb">
     <span class="crumb-cat">11 · VPP</span>
     <span class="crumb-sep">/</span>
-    <span class="crumb-doc">可调负荷的物理真值：工艺硬约束、持续时长与恢复反弹</span>
+    <span class="crumb-doc">可调负荷的物理真值：从可行域到聚合</span>
   </div>
   <div class="topbar-act">
     <div class="theme-picker" data-theme-picker>
@@ -53,7 +53,7 @@
               <li><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂：聚合、调度与商业模式（2026 版）</a></li>
               <li><a href="走近虚拟电厂-主题笔记.html">走近虚拟电厂</a></li>
               <li><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a></li>
-              <li class="on" aria-current="page"><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：工艺硬约束、持续时长与恢复反弹</a></li>
+              <li class="on" aria-current="page"><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：从可行域到聚合</a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">其他分类</div>
@@ -76,123 +76,321 @@
 
   <main class="main" id="main">
     <header class="doc-head">
-      <div class="kicker">11 · VPP<i>知识模块</i></div>
-      <h1 class="doc-title">可调负荷的物理真值：工艺硬约束、持续时长与恢复反弹（2026-11）</h1>
-      <p class="lede">按维度穷举可调负荷能力，温控/工艺连续/算力/充电桩/楼宇五类的物理边界，硬约束与软约束之分，恢复反弹与基线，空调与电解铝合成算例。</p>
+      <div class="kicker">11 · VPP<i>教材</i></div>
+      <h1 class="doc-title">可调负荷的物理真值：从可行域到聚合（2026-11）</h1>
+      <p class="lede">教材级原创长文：按物理缓冲介质穷举负荷类型，用热力 RC、工艺可行域、SOC/任务队列刻画调节能力，讲清硬约束与软约束、基线、恢复反弹、聚合同时率与容量认定；含公式表、10 道习题与 D 级算例。</p>
       <p class="hook">可调负荷的物理真值</p>
-      <div class="tags"><span class="tag">可调负荷</span><span class="tag">需求响应</span><span class="tag">恢复反弹</span><span class="tag">工艺约束</span></div>
-      <div class="doc-meta"><span>约 6.0k 字</span><span>阅读约 11 分钟</span><span>11 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="tags"><span class="tag">可调负荷</span><span class="tag">需求响应</span><span class="tag">恢复反弹</span><span class="tag">工艺约束</span><span class="tag">热惯性</span><span class="tag">可行域</span><span class="tag">聚合</span><span class="tag">基线</span></div>
+      <div class="doc-meta"><span>约 12.2k 字</span><span>阅读约 22 分钟</span><span>20 节</span><span>数据截止 2026-11-19</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（11）</summary>
+      <summary>本页目录（20）</summary>
       <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv2"><a href="#s4">1. 能力维度：先穷举，再分类</a></li>
-            <li class="lv2"><a href="#s5">2. 五类负荷的物理边界</a></li>
-            <li class="lv2"><a href="#s12">3. 硬约束 vs 软约束：真值的两层边界</a></li>
-            <li class="lv2"><a href="#s16">4. 恢复反弹与基线：净效果怎么算</a></li>
-            <li class="lv2"><a href="#s20">5. 合成算例（D 级）</a></li>
-            <li class="lv2"><a href="#s23">6. 对聚合与调度的含义</a></li>
-            <li class="lv2"><a href="#s27">7. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s28">8. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s29">9. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s30">速查</a></li>
+            <li class="lv2"><a href="#s1">0. 导读：五个问题与一套符号</a></li>
+            <li class="lv2"><a href="#s6">1. 能力不是功率：九维与可行域</a></li>
+            <li class="lv2"><a href="#s10">2. 按缓冲介质穷举负荷类型</a></li>
+            <li class="lv2"><a href="#s14">3. 热力负荷：RC 模型与持续时间</a></li>
+            <li class="lv2"><a href="#s20">4. 工艺连续负荷：功率大，窗口窄</a></li>
+            <li class="lv2"><a href="#s25">5. 机械、运输与水处理负荷</a></li>
+            <li class="lv2"><a href="#s29">6. 算力负荷：三层边界</a></li>
+            <li class="lv2"><a href="#s34">7. 楼宇与市政负荷：小单体、大聚合</a></li>
+            <li class="lv2"><a href="#s39">8. 硬约束 vs 软约束：两层边界</a></li>
+            <li class="lv2"><a href="#s44">9. 基线、反弹与净效果</a></li>
+            <li class="lv2"><a href="#s50">10. 聚合：闵可夫斯基和、同时率与相关性</a></li>
+            <li class="lv2"><a href="#s56">11. 市场与合同含义</a></li>
+            <li class="lv2"><a href="#s60">12. 综合算例：一个 VPP 的容量认定</a></li>
+            <li class="lv2"><a href="#s64">13. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s65">14. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s66">15. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s67">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s68">附录 B：10 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s69">附录 C：可调负荷尽调清单</a></li>
+            <li class="lv2"><a href="#s70">速查</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（虚拟电厂·需求侧物理底座）</p><p>相关技能：<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（资源聚合与能力测算）、<a href="../../skills/ems-dispatch/SKILL.md">EMS 优化调度专家</a>（可调负荷建模）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（与储能对比）</p><p>用途：回答&quot;这类负荷到底能调多少、能调多久、调完会不会反弹、哪些边界是物理不可逾越的、聚合报价该按什么上限&quot;五类问题。本文做物理与工程整理；具体项目能力以实测、工艺手册与并网/调用协议为准。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（虚拟电厂·需求侧物理底座，教材级）</p><p>相关技能：<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（资源聚合与能力测算）、<a href="../../skills/ems-dispatch/SKILL.md">EMS 优化调度专家</a>（可调负荷建模）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（与储能对比）</p><p>用途：回答“这类负荷到底能调多少、能调多久、调完会不会反弹、哪些边界是物理不可逾越的、聚合报价该按什么上限”五类问题。本文做物理与工程建模；具体项目能力以实测、工艺手册与并网/调用协议为准。</p><p>边界：需求响应产品体系、省级规则、基线认定流程见<a href="需求响应、车网互动与灵活性资源-2026-11.html">《需求响应、车网互动与灵活性资源》</a>；本文只讲“负荷本身的物理可行域”。</p><p>算例口径：本文所有数字均为 <strong>D 级合成数据</strong>，功率、热容、槽参数均为教学假设，不对应任何真实用户或工厂。</p></aside>
 <hr>
-<h2 id="s1">0. 一页看懂</h2>
-<h3 id="s2">0.1 三句话</h3>
-<ul><li><strong>可调负荷不是储能</strong>：它靠&quot;暂时少用/多用&quot;提供灵活性，多数伴随<strong>恢复反弹</strong>——调用结束后要补回欠量，净节能往往为零，价值在<strong>时移</strong>而非省电。</li><li><strong>真值由工艺硬约束圈定</strong>：电解槽不能断电、数据中心 SLA 不能破、冷库温度不能超——这些是物理/安全边界，不可协商。合同里的舒适度、生产计划是<strong>软约束</strong>，可在硬约束内调整。报价上限必须按硬约束算。</li><li><strong>能力要按维度穷举，不能拿三个例子冒充全集</strong>：可调功率、方向、持续时长、响应速度、恢复反弹、调节精度、硬/软约束、基线难度、机会成本——每一类负荷在这九个维度上取值不同，聚合前必须逐维实测。</li></ul>
-<h3 id="s3">0.2 关键数字与口径</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>概念</th><th>含义</th><th>来源与级别</th></tr></thead><tbody><tr><td>可调上限</td><td>瞬时能减/增的功率（MW）</td><td>实测/工艺，A（定义）</td></tr><tr><td>持续时长</td><td>能维持调节多久（min/h）</td><td>热容/工艺/SOC，A（定义）</td></tr><tr><td>恢复反弹</td><td>调用结束后补回欠量的反向功率</td><td>物理特性，A</td></tr><tr><td>工艺硬约束</td><td>物理/安全/质量不可逾越的边界</td><td>工艺手册，A</td></tr><tr><td>合同软约束</td><td>约定但可协商的边界</td><td>调用协议，B</td></tr><tr><td>同时率</td><td>聚合资源同时可调的比例</td><td>统计/实测，B</td></tr><tr><td>基线</td><td>未调用时的反事实负荷曲线</td><td>认定方法，B</td></tr></tbody></table></div>
-<aside class="note"><p>本文所有算例为 <strong>D 级合成数据</strong>，功率、热容、槽参数均为教学假设，不对应任何真实用户或工厂。</p></aside>
+<h2 id="s1">0. 导读：五个问题与一套符号</h2>
+<h3 id="s2">0.1 五个问题</h3>
+<ol><li>为什么“功率大”不等于“灵活性大”？</li><li>一类负荷到底能调多少、能调多久、调完会不会反弹？</li><li>哪些边界是物理硬约束，哪些只是合同软约束？</li><li>聚合 1,000 个用户，能力能不能直接相加？</li><li>容量认定、基线结算和调用考核，分别该看什么？</li></ol>
+<h3 id="s3">0.2 符号与单位</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th><th>备注</th></tr></thead><tbody><tr><td>P_i(t)</td><td>负荷功率</td><td>MW</td><td>正表示用电</td></tr><tr><td>P_i^0(t)</td><td>基线功率</td><td>MW</td><td>未调用时的反事实</td></tr><tr><td>u_i(t)</td><td>相对基线的调节量</td><td>MW</td><td>正表示增负荷，负表示减负荷</td></tr><tr><td>E_i</td><td>可转移电量</td><td>MWh</td><td>调用期间少用/多用的能量</td></tr><tr><td>T_i</td><td>持续时长</td><td>h</td><td>能维持调节的时间</td></tr><tr><td>R_i</td><td>爬坡速率</td><td>MW/min</td><td>响应速度</td></tr><tr><td>C_th</td><td>热容</td><td>MWh/°C</td><td>温控负荷</td></tr><tr><td>COP</td><td>制冷/制热系数</td><td>—</td><td>输入电功率与热功率之比</td></tr><tr><td>SLA</td><td>服务等级协议</td><td>—</td><td>算力/通信负荷的硬约束</td></tr></tbody></table></div>
+<h3 id="s4">0.3 一条学习路线</h3>
+<pre tabindex="0"><code>先问“缓冲介质是什么”
+  -&gt; 热？化学？机械？电化学？信息？
+  -&gt; 写出状态方程与可行域
+  -&gt; 硬约束圈物理上限
+  -&gt; 软约束收经济下限
+  -&gt; 基线 + 反弹算净效果
+  -&gt; 聚合同时率与容量认定</code></pre>
+<h3 id="s5">0.4 一句话结论</h3>
+<p><strong>可调负荷的“真值”不是铭牌功率，而是“在硬约束内、可持续、可恢复、可计量”的功率—能量—时间三元组。</strong> 报价按硬约束算上限，按软约束算经济性，按基线算结算，按反弹算净效果。</p>
 <hr>
-<h2 id="s4">1. 能力维度：先穷举，再分类</h2>
-<p>评估任何可调负荷，先过这九个正交维度，缺一不可：</p>
+<h2 id="s6">1. 能力不是功率：九维与可行域</h2>
+<h3 id="s7">1.1 九个正交维度</h3>
+<p>评估任何可调负荷，先过这九个维度，缺一不可：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>问什么</th><th>为什么重要</th></tr></thead><tbody><tr><td>1 可调功率上限</td><td>瞬时能减/增多少 MW</td><td>决定能顶多大缺口</td></tr><tr><td>2 可调方向</td><td>只能削峰？能填谷？双向？</td><td>决定能参与哪些品种</td></tr><tr><td>3 持续时长</td><td>能维持多久</td><td>决定能否顶住整段爬坡</td></tr><tr><td>4 响应速度/爬坡</td><td>多快到位（s/min）</td><td>决定能否做秒级调频</td></tr><tr><td>5 恢复反弹</td><td>调完是否报复性补回、多大、多久</td><td>决定净削峰效果与二次冲击</td></tr><tr><td>6 调节精度/可中断性</td><td>连续可调还是只能开关</td><td>决定调节品质与考核</td></tr><tr><td>7 工艺硬约束</td><td>物理/安全/质量边界</td><td>圈定可行域上限</td></tr><tr><td>8 合同软约束</td><td>舒适度/计划/补偿约定</td><td>在可行域内收窄经济域</td></tr><tr><td>9 基线难度与机会成本</td><td>反事实好不好认、调用损失多大</td><td>决定结算与报价</td></tr></tbody></table></div>
-<aside class="note"><p><strong>方法论纪律</strong>：不要用&quot;空调、电解铝、充电桩&quot;三个示例代替全集。下面 §2 按物理特性分五大类，每类都落到这九维；遇到新负荷类型，先填九维表，再归类。</p></aside>
+<aside class="note"><p><strong>方法论纪律</strong>：不要用“空调、电解铝、充电桩”三个示例代替全集。下面 §2 按<strong>物理缓冲介质</strong>穷举，每一类都落到这九维；遇到新负荷类型，先问“它的缓冲是什么”，再填九维表。</p></aside>
+<h3 id="s8">1.2 可行域的数学表达</h3>
+<p>对单个负荷 i，用状态变量 <code>x_i(t)</code>、功率 <code>P_i(t)</code> 描述：</p>
+<pre tabindex="0"><code>x_i(t+1) = f_i(x_i(t), P_i(t), 环境)
+P_i^min(x_i) ≤ P_i(t) ≤ P_i^max(x_i)
+abs(P_i(t) - P_i(t-1)) ≤ R_i Δt
+E_i^min ≤ ∫ P_i dt ≤ E_i^max
+x_i(t) ∈ X_i^hard</code></pre>
+<ul><li><code>x_i</code>：温度、SOC、库存、任务队列等；</li><li><code>P_i^min/max</code>：由设备与工艺决定；</li><li><code>R_i</code>：爬坡/响应速度；</li><li><code>E_i</code>：能量/电量约束；</li><li><code>X_i^hard</code>：硬约束集合。</li></ul>
+<p><strong>可调能力</strong>不是某个固定数字，而是在基线附近、满足上述约束的功率轨迹集合。报价时通常把它压缩成“功率—持续时长—能量”三元组。</p>
+<h3 id="s9">1.3 功率、能量、时长的关系</h3>
+<pre tabindex="0"><code>E = P × T</code></pre>
+<p>但三者不能独立选取：</p>
+<ul><li>功率越大，可持续时间越短（能量有限）；</li><li>持续时间越长，可调功率越小（设备/工艺限制）；</li><li>反弹会占用后续时段的可行域。</li></ul>
+<p>容量认定常用：</p>
+<pre tabindex="0"><code>C_i = min(P_i^flex, E_i^flex / T_req)</code></pre>
+<ul><li><code>P_i^flex</code>：可调功率；</li><li><code>E_i^flex</code>：可转移电量；</li><li><code>T_req</code>：产品要求的持续时长。</li></ul>
 <hr>
-<h2 id="s5">2. 五类负荷的物理边界</h2>
-<h3 id="s6">2.1 温控类（空调/制冷/冷库/热泵）</h3>
-<ul><li><strong>物理本质</strong>：建筑/库体热容是&quot;热储能&quot;，温度允许区间是 SOC 窗口。降载时温度缓升，相当于&quot;放热&quot;。</li><li><strong>可调上限</strong>：制冷输入功率 × 可降载比例（变频降载或轮停），受舒适度/工艺温度上限约束。</li><li><strong>持续时长</strong>：<code>热容 × 允许温升 ÷ 热负荷</code>，通常分钟到小时级；库体保温越好越长。</li><li><strong>恢复反弹</strong>：<strong>显著</strong>。调用期间欠冷量需在结束后补回，反弹功率常高于削峰功率（要快速回温），若反弹落在高峰内则削峰失败。</li><li><strong>硬约束</strong>：药品/食品冷库温度上限、工艺恒温精度；<strong>软约束</strong>：办公舒适度区间（可协商放宽 1–2℃）。</li><li><strong>适合</strong>：分钟级削峰/需求响应，不适合秒级调频（热惯性慢）。</li></ul>
-<h3 id="s7">2.2 工艺连续类（电解铝/电解槽/氯碱/水泥磨）</h3>
-<ul><li><strong>物理本质</strong>：连续电化学/热工过程，功率大但<strong>调节窗口极窄</strong>。</li><li><strong>可调上限</strong>：电解铝系列电流短期可调约 ±5%（D 级典型），长期大幅降流或断电会降槽温、损电流效率，甚至电解质凝固。</li><li><strong>持续时长</strong>：短时可维持，断电容忍通常 &lt; 2 h（D 级，按槽型与保温差异大）。</li><li><strong>恢复反弹</strong>：相对小（连续工艺），但恢复需爬坡，不能瞬时回满。</li><li><strong>硬约束</strong>：槽温/电流效率/安全（断电凝固是安全事故）；<strong>软约束</strong>：产量计划。</li><li><strong>适合</strong>：小幅分钟级调节，<strong>不能当储能用</strong>。&quot;功率大 ≠ 灵活性大&quot;的典型反例。</li></ul>
-<h3 id="s8">2.3 算力类（数据中心）</h3>
-<ul><li><strong>物理本质</strong>：IT 负荷 + 制冷负荷 + UPS/储能缓冲，三层各有边界。</li><li><strong>可调上限</strong>：实时业务受 SLA（可用性）硬约束不可中断；<strong>批处理/训练任务可时移</strong>；制冷系统有热惯性可调；UPS/储能提供秒级缓冲。</li><li><strong>持续时长</strong>：算力时移受任务队列与交付时限约束；制冷受机房温度上限约束。</li><li><strong>恢复反弹</strong>：时移任务会在后续时段补算，形成算力反弹；制冷反弹同温控类。</li><li><strong>硬约束</strong>：SLA 可用性、机房温度/湿度上限；<strong>软约束</strong>：批任务交付时间（可协商）。</li><li><strong>适合</strong>：算力时移（小时级）、制冷削峰（分钟级）、UPS 秒级支撑。</li></ul>
-<h3 id="s9">2.4 充电类（充电桩/V2G）</h3>
-<ul><li><strong>物理本质</strong>：电池 SOC + 用户停留时间 + 充电功率连续可调。</li><li><strong>可调上限</strong>：充电功率 0 到额定连续可调；聚合上限 = 桩数 × 单桩功率 × 同时率 × 可调比例。</li><li><strong>持续时长</strong>：受电池 SOC 与用户离开时间约束——用户要走时必须充满，调节窗口被压缩。</li><li><strong>恢复反弹</strong>：<strong>显著</strong>，用户最终要充回目标 SOC，削峰只是把充电时移。</li><li><strong>硬约束</strong>：电池 SOC 上下限、用户离开时间、电池循环质保（V2G 反向放电）；<strong>软约束</strong>：用户充电偏好/补偿。</li><li><strong>适合</strong>：有序充电（分钟到小时级削峰/填谷）；V2G 双向受质保与用户意愿限制，见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a> §7。</li></ul>
-<h3 id="s10">2.5 楼宇商业与市政类（照明/电梯/给排水/水处理/供热）</h3>
-<ul><li><strong>物理本质</strong>：分散、单体小、聚合可观，受安全与服务质量约束。</li><li><strong>可调上限</strong>：照明可降照度、电梯/给排水可错峰、水处理/供热受工艺约束。</li><li><strong>持续时长</strong>：照明/电梯短时可错峰；水处理/供热受池容/热网惯性约束。</li><li><strong>恢复反弹</strong>：电梯/给排水错峰后补运行；照明反弹小。</li><li><strong>硬约束</strong>：电梯安全、供水压力/水质、供热最低温度；<strong>软约束</strong>：照度/服务时段。</li><li><strong>适合</strong>：聚合削峰（分钟级），单体价值小、靠规模。</li></ul>
-<h3 id="s11">2.6 五类九维对照（D 级定性）</h3>
+<h2 id="s10">2. 按缓冲介质穷举负荷类型</h2>
+<h3 id="s11">2.1 为什么按缓冲介质分类</h3>
+<p>负荷之所以能“调”，是因为它背后有一个<strong>缓冲</strong>：</p>
+<ul><li>热缓冲：建筑/库体/热水；</li><li>化学/产品缓冲：铝水、氯气、氢、水泥熟料；</li><li>机械缓冲：水库、压缩空气、传送带、库存；</li><li>电化学缓冲：电池 SOC；</li><li>信息缓冲：任务队列、交付期限；</li><li>无缓冲：照明、电梯、即插即用设备。</li></ul>
+<p>缓冲介质决定了：</p>
+<ul><li>能存多久（持续时间）；</li><li>能存多少（能量）；</li><li>调完怎么恢复（反弹）；</li><li>什么是硬约束（温度、压力、SOC、SLA）。</li></ul>
+<h3 id="s12">2.2 六类缓冲与典型负荷</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>缓冲介质</th><th>典型负荷</th><th>状态变量</th><th>持续时间</th><th>反弹</th></tr></thead><tbody><tr><td>热</td><td>空调、热泵、冷库、电锅炉、区域供热</td><td>温度</td><td>分钟–小时</td><td>显著</td></tr><tr><td>化学/产品</td><td>电解铝、氯碱、电解水、水泥、钢铁</td><td>温度/浓度/库存</td><td>分钟–小时</td><td>小–中</td></tr><tr><td>机械</td><td>抽水、压缩空气、传送带、破碎机、水库泵站</td><td>水位/压力/位置</td><td>分钟–小时</td><td>中</td></tr><tr><td>电化学</td><td>电动车、UPS、用户侧电池</td><td>SOC</td><td>分钟–小时</td><td>显著</td></tr><tr><td>信息/任务</td><td>数据中心批处理、AI 训练、通信基站</td><td>队列/截止时间</td><td>小时</td><td>任务补算</td></tr><tr><td>无缓冲</td><td>照明、电梯、办公设备、即热设备</td><td>服务水平</td><td>秒–分钟</td><td>小/即时</td></tr></tbody></table></div>
+<aside class="note"><p><strong>完整性检查</strong>：遇到新负荷，先问“它的缓冲是什么”。如果答不上来，它大概率只能做“短时削峰/开关型”调节，不能当长时灵活资源。</p></aside>
+<h3 id="s13">2.3 五类常见负荷的九维对照（D 级定性）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>负荷类</th><th>可调上限</th><th>持续时长</th><th>响应速度</th><th>恢复反弹</th><th>硬约束典型</th></tr></thead><tbody><tr><td>温控类</td><td>中（功率×比例）</td><td>分钟–小时</td><td>慢（热惯性）</td><td>显著</td><td>温度上限</td></tr><tr><td>工艺连续类</td><td>窄（±5%）</td><td>短（&lt;2 h 断电）</td><td>中</td><td>小</td><td>槽温/安全</td></tr><tr><td>算力类</td><td>中（时移+制冷）</td><td>小时（任务）</td><td>分层</td><td>算力时移反弹</td><td>SLA/机房温度</td></tr><tr><td>充电类</td><td>大（连续可调）</td><td>受 SOC/停留</td><td>快</td><td>显著</td><td>SOC/离开时间</td></tr><tr><td>楼宇市政类</td><td>小×聚合</td><td>短–中</td><td>中</td><td>中</td><td>安全/服务质量</td></tr></tbody></table></div>
 <hr>
-<h2 id="s12">3. 硬约束 vs 软约束：真值的两层边界</h2>
-<h3 id="s13">3.1 硬约束圈定物理可行域</h3>
-<p>物理/安全/质量边界<strong>不可协商</strong>：电解槽凝固温度、数据中心 SLA、冷库药品温度上限、电梯安全、电池 SOC 极限。违反 → 事故/产品报废/安全风险。<strong>可调能力的物理上限由硬约束决定</strong>。</p>
-<h3 id="s14">3.2 软约束收窄经济可行域</h3>
-<p>舒适度温度区间、生产计划、批任务交付时间、用户充电偏好——这些是<strong>合同约定但可协商</strong>的。违反 → 违约/补偿，不是物理不可能。软约束在硬约束可行域内进一步收窄&quot;经济上愿意调&quot;的范围。</p>
-<h3 id="s15">3.3 报价纪律</h3>
-<ul><li><strong>聚合上限按硬约束算</strong>，不能把软约束当物理极限（否则高估能力、调用时违约）；</li><li><strong>经济报价按软约束算</strong>，补偿要覆盖用户让渡的舒适度/计划损失（机会成本）；</li><li>两层边界都要在调用协议里写清，硬约束不可被补偿&quot;买断&quot;。</li></ul>
+<h2 id="s14">3. 热力负荷：RC 模型与持续时间</h2>
+<h3 id="s15">3.1 一阶热模型</h3>
+<p>把建筑/库体简化为一阶 RC 网络：</p>
+<pre tabindex="0"><code>C_th dT/dt = (T_out - T)/R_th + Q_int - COP × P_cool</code></pre>
+<ul><li><code>C_th</code>：热容（MWh/°C）；</li><li><code>R_th</code>：热阻（°C/MW）；</li><li><code>T_out</code>：室外温度；</li><li><code>Q_int</code>：内部得热（人员、设备、太阳辐射）；</li><li><code>COP</code>：制冷系数；</li><li><code>P_cool</code>：制冷电功率。</li></ul>
+<p>离散化：</p>
+<pre tabindex="0"><code>T_{k+1} = T_k + Δt/C_th × [(T_out,k - T_k)/R_th + Q_int,k - COP × P_cool,k]</code></pre>
+<h3 id="s16">3.2 基线平衡</h3>
+<p>未调用时，温度维持在设定点 <code>T_set</code>：</p>
+<pre tabindex="0"><code>COP × P_cool^0 = (T_out - T_set)/R_th + Q_int</code></pre>
+<h3 id="s17">3.3 降载后的温升</h3>
+<p>若把制冷功率降低 <code>ΔP</code>，持续时间 <code>Δt</code>，温升近似：</p>
+<pre tabindex="0"><code>ΔT ≈ COP × ΔP × Δt / C_th</code></pre>
+<p>（假设室外温度、内部得热不变。）</p>
+<p>达到允许温升 <code>ΔT_max</code> 的持续时间：</p>
+<pre tabindex="0"><code>T_max_duration ≈ C_th × ΔT_max / (COP × ΔP)</code></pre>
+<h3 id="s18">3.4 D 级算例：1,000 台商用空调</h3>
+<p>设定：</p>
+<ul><li>1,000 台，单台制冷输入功率 50 kW；</li><li>可降载比例 30%（变频/轮停）；</li><li>集群热容 <code>C_th=25 MWh/°C</code>；</li><li>COP=3；</li><li>允许温升 1°C。</li></ul>
+<p>可调上限：</p>
+<pre tabindex="0"><code>P_flex = 1,000 × 50 kW × 0.30 = 15 MW</code></pre>
+<p>持续 30 分钟的温升：</p>
+<pre tabindex="0"><code>ΔT = 3 × 15 × 0.5 / 25 = 0.9°C</code></pre>
+<p>达到 1°C 的持续时间：</p>
+<pre tabindex="0"><code>T = 25 × 1 / (3 × 15) = 0.556 h ≈ 33 min</code></pre>
+<p>调用 30 分钟，削峰电量：</p>
+<pre tabindex="0"><code>E = 15 MW × 0.5 h = 7.5 MWh</code></pre>
+<p>反弹：若要在 25 分钟内把温度拉回，需要额外制冷功率：</p>
+<pre tabindex="0"><code>P_reb = C_th × ΔT / (COP × t_reb)
+      = 25 × 0.9 / (3 × 0.4167)
+      ≈ 18 MW</code></pre>
+<p>反弹电量：</p>
+<pre tabindex="0"><code>E_reb = 18 MW × 0.4167 h ≈ 7.5 MWh</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情形</th><th>反弹时段</th><th>净削峰效果</th></tr></thead><tbody><tr><td>反弹落在低谷（深夜回温）</td><td>低谷</td><td>有效转移 7.5 MWh</td></tr><tr><td>反弹落在高峰（调用刚结束）</td><td>仍高峰</td><td>无效，可能制造二次尖峰</td></tr></tbody></table></div>
+<p><strong>读图</strong>：15 MW 可调上限看着可观，但净效果完全取决于反弹时段管理。1,000 台若同时恢复，18 MW 反弹叠加会制造新尖峰——必须分批错峰恢复。</p>
+<h3 id="s19">3.5 热力负荷的三个边界</h3>
+<ul><li><strong>温度上限</strong>：药品、食品、数据机房是硬约束；</li><li><strong>温差/舒适度</strong>：办公/商业建筑是软约束，可协商；</li><li><strong>设备最小启停时间</strong>：压缩机频繁启停会缩短寿命，必须建模。</li></ul>
 <hr>
-<h2 id="s16">4. 恢复反弹与基线：净效果怎么算</h2>
-<h3 id="s17">4.1 反弹是时移的代价</h3>
-<p>温控、充电、算力时移类负荷，调用期间少用的电量大多要在结束后补回。因此：</p>
+<h2 id="s20">4. 工艺连续负荷：功率大，窗口窄</h2>
+<h3 id="s21">4.1 电解铝</h3>
+<p>电解系列功率：</p>
+<pre tabindex="0"><code>P = I × U × N</code></pre>
+<ul><li><code>I</code>：系列电流；</li><li><code>U</code>：单槽电压；</li><li><code>N</code>：槽数。</li></ul>
+<p>D 级算例：500 kA、4.2 V、400 台槽：</p>
+<pre tabindex="0"><code>P = 500,000 A × 4.2 V × 400 = 840,000,000 W = 840 MW</code></pre>
+<p>短期可调 ±5%：</p>
+<pre tabindex="0"><code>ΔP = 840 × 5% = ±42 MW</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>数值</th><th>含义</th></tr></thead><tbody><tr><td>负荷功率</td><td>840 MW</td><td>巨大</td></tr><tr><td>可调上限</td><td>±42 MW（5%）</td><td>极窄</td></tr><tr><td>断电容忍</td><td>&lt; 2 h（D 级）</td><td>槽温下降、电解质凝固风险</td></tr><tr><td>硬约束</td><td>槽温/电流效率/安全</td><td>不可协商</td></tr></tbody></table></div>
+<p><strong>读图</strong>：840 MW 负荷只能调 42 MW，且不能长时间断电。把电解铝当“大储能”聚合是危险的——它的灵活性被工艺硬约束锁死。<strong>功率大 ≠ 灵活性大。</strong></p>
+<h3 id="s22">4.2 电解水/氯碱</h3>
+<ul><li>电解槽负荷范围、爬坡速率、启停时间由设备手册决定；</li><li>低负荷运行可能影响气体纯度、膜寿命、电极腐蚀；</li><li>氯碱有氯气/氢气平衡约束，不能只按电力价格调节；</li><li>频繁启停会增加维护成本。</li></ul>
+<h3 id="s23">4.3 水泥/钢铁/玻璃</h3>
+<ul><li>窑炉/高炉是连续热工过程，温度不能大幅波动；</li><li>破碎、研磨、轧制等工序有一定库存缓冲，可错峰；</li><li>除尘、环保设备必须同步运行；</li><li>停产/重启成本高，调节窗口通常以“小时”计。</li></ul>
+<h3 id="s24">4.4 工艺负荷的可行域特征</h3>
+<ul><li>功率上限大，但<strong>可调比例小</strong>；</li><li>持续时间受热平衡/物料平衡约束；</li><li>反弹小，但恢复爬坡慢；</li><li>硬约束多，合同软约束少；</li><li>适合<strong>分钟级小幅调节/备用</strong>，不适合当长时储能。</li></ul>
+<hr>
+<h2 id="s25">5. 机械、运输与水处理负荷</h2>
+<h3 id="s26">5.1 电动车充电</h3>
+<p>单桩功率 7–11 kW，充电功率连续可调（受车载充电机限制）。聚合能力：</p>
+<pre tabindex="0"><code>P_agg = N × P_single × k_sim × k_flex</code></pre>
+<ul><li><code>N</code>：桩数；</li><li><code>P_single</code>：单桩功率；</li><li><code>k_sim</code>：同时率（当前有车充电的比例）；</li><li><code>k_flex</code>：可调比例（愿意接受调节的比例）。</li></ul>
+<p>D 级算例：5,000 台 7 kW 充电桩，同时率 0.4，可调比例 0.3：</p>
+<pre tabindex="0"><code>P_agg = 5,000 × 7 kW × 0.4 × 0.3 = 4.2 MW</code></pre>
+<p>能量：每车平均 30 kWh，5,000 台总需求 150 MWh；可调比例 0.3 → 45 MWh。</p>
+<p>硬约束：</p>
+<ul><li>电池 SOC 上下限；</li><li>用户离开时间（必须充到目标 SOC）；</li><li>电池循环质保（V2G 反向放电）；</li><li>充电桩/车载充电机功率限制。</li></ul>
+<p><strong>反弹</strong>：用户最终要充到目标 SOC，削峰只是把充电时移。若大量车辆在 18:00 离开，灵活性会在傍晚迅速消失。</p>
+<h3 id="s27">5.2 泵站/水处理</h3>
+<ul><li>水泵/风机是电动机负荷，功率可调；</li><li>水处理受池容、水质、供水压力约束；</li><li>有水库/清水池缓冲时，可错峰抽水；</li><li>无缓冲时只能短时降载，反弹快。</li></ul>
+<p>D 级算例：10 MW 泵站，降载 30% 持续 2 h：</p>
+<pre tabindex="0"><code>P_flex = 3 MW
+E = 3 × 2 = 6 MWh</code></pre>
+<p>若清水池只能容纳 6 MWh 的欠供，超过就会影响供水；这是硬约束。</p>
+<h3 id="s28">5.3 压缩空气/传送带/破碎机</h3>
+<ul><li>压缩空气系统有储气罐缓冲，可短时降载；</li><li>传送带/破碎机受物料库存和下游工序约束；</li><li>频繁启停增加机械磨损；</li><li>适合分钟级削峰，不适合长时调节。</li></ul>
+<hr>
+<h2 id="s29">6. 算力负荷：三层边界</h2>
+<h3 id="s30">6.1 三层结构</h3>
+<p>数据中心负荷分三层：</p>
+<ol><li><strong>IT 负荷</strong>：服务器、存储、网络；</li><li><strong>制冷负荷</strong>：空调、冷机、冷却塔、水泵；</li><li><strong>UPS/储能</strong>：秒级备用。</li></ol>
+<h3 id="s31">6.2 各层的可调性</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>可调手段</th><th>时间尺度</th><th>硬约束</th></tr></thead><tbody><tr><td>IT 实时业务</td><td>基本不可中断</td><td>秒–分钟</td><td>SLA、可用性</td></tr><tr><td>IT 批处理/训练</td><td>时移、降频、暂停</td><td>分钟–小时</td><td>交付期限</td></tr><tr><td>制冷</td><td>提高送风温度、预冷、轮停</td><td>分钟–小时</td><td>机房温度/湿度上限</td></tr><tr><td>UPS/储能</td><td>放电、充放电策略</td><td>秒–分钟</td><td>SOC、备电时长</td></tr></tbody></table></div>
+<h3 id="s32">6.3 D 级算例</h3>
+<ul><li>IT 负荷 10 MW，批处理占 30%，可时移 2 h：<code>3 MW / 6 MWh</code>；</li><li>制冷负荷 2 MW，可降 20% 持续 30 min：<code>0.4 MW / 0.2 MWh</code>；</li><li>UPS 1 MW/0.5 MWh，可支撑 30 min（仅应急，不常规调用）。</li></ul>
+<p><strong>读图</strong>：数据中心的“可调”主要是批处理时移和制冷削峰，实时业务不能动。把数据中心当“大储能”是误判；它的硬约束是 SLA 和机房温度。</p>
+<h3 id="s33">6.4 算力负荷的特殊性</h3>
+<ul><li>任务有截止时间，时移会反弹；</li><li>GPU/CPU 降频会影响算力，可能违反合同；</li><li>制冷与 IT 负荷耦合，IT 降载后制冷也会降；</li><li>数据中心的备用电源通常不能用于电网常规调节（除非专门设计）。</li></ul>
+<hr>
+<h2 id="s34">7. 楼宇与市政负荷：小单体、大聚合</h2>
+<h3 id="s35">7.1 照明</h3>
+<ul><li>可降照度或分区关闭；</li><li>反弹小（不需要“补光”）；</li><li>硬约束：安全照明、应急照明、商业合同照度；</li><li>适合短时削峰，单体容量小。</li></ul>
+<h3 id="s36">7.2 电梯/扶梯</h3>
+<ul><li>可错峰运行/降速；</li><li>硬约束：安全、消防、无障碍；</li><li>反弹：高峰后恢复运行；</li><li>不适合频繁调节。</li></ul>
+<h3 id="s37">7.3 区域供热/电锅炉</h3>
+<ul><li>有热网/水箱缓冲，可短时降载；</li><li>硬约束：最低供水温度、用户舒适度；</li><li>反弹：恢复时热负荷上升；</li><li>适合分钟–小时级调节。</li></ul>
+<h3 id="s38">7.4 市政水处理/海水淡化</h3>
+<ul><li>有水池/水库缓冲，可错峰；</li><li>硬约束：供水压力、水质；</li><li>适合小时级错峰。</li></ul>
+<hr>
+<h2 id="s39">8. 硬约束 vs 软约束：两层边界</h2>
+<h3 id="s40">8.1 硬约束圈定物理可行域</h3>
+<p>物理/安全/质量边界<strong>不可协商</strong>：</p>
+<ul><li>电解槽凝固温度；</li><li>数据中心 SLA；</li><li>冷库药品温度上限；</li><li>电梯安全；</li><li>电池 SOC 极限；</li><li>供水压力/水质。</li></ul>
+<p>违反 → 事故/产品报废/安全风险。<strong>可调能力的物理上限由硬约束决定。</strong></p>
+<h3 id="s41">8.2 软约束收窄经济可行域</h3>
+<p>舒适度温度区间、生产计划、批任务交付时间、用户充电偏好——这些是<strong>合同约定但可协商</strong>的。违反 → 违约/补偿，不是物理不可能。软约束在硬约束可行域内进一步收窄“经济上愿意调”的范围。</p>
+<h3 id="s42">8.3 报价纪律</h3>
+<ul><li><strong>聚合上限按硬约束算</strong>，不能把软约束当物理极限（否则高估能力、调用时违约）；</li><li><strong>经济报价按软约束算</strong>，补偿要覆盖用户让渡的舒适度/计划损失（机会成本）；</li><li>两层边界都要在调用协议里写清，硬约束不可被补偿“买断”。</li></ul>
+<h3 id="s43">8.4 边界分类表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>边界</th><th>类型</th><th>例子</th><th>违反后果</th><th>可否补偿</th></tr></thead><tbody><tr><td>温度上限</td><td>硬</td><td>药品冷库 2–8°C</td><td>药品报废</td><td>不可</td></tr><tr><td>舒适度</td><td>软</td><td>办公室 24–26°C</td><td>投诉/违约</td><td>可</td></tr><tr><td>电解槽温度</td><td>硬</td><td>槽温低于凝固点</td><td>设备损坏</td><td>不可</td></tr><tr><td>生产计划</td><td>软</td><td>当月产量</td><td>违约/延期</td><td>可</td></tr><tr><td>SLA</td><td>硬</td><td>可用性 99.99%</td><td>赔偿/客户流失</td><td>不可</td></tr><tr><td>批任务交付</td><td>软</td><td>训练任务 24 h 内</td><td>延期</td><td>可</td></tr><tr><td>电池 SOC</td><td>硬</td><td>10%–90%</td><td>寿命/安全</td><td>不可</td></tr><tr><td>用户充电偏好</td><td>软</td><td>充到 80%</td><td>不满</td><td>可</td></tr></tbody></table></div>
+<hr>
+<h2 id="s44">9. 基线、反弹与净效果</h2>
+<h3 id="s45">9.1 基线是什么</h3>
+<p>基线是“未调用时的反事实负荷”，用于计算响应量：</p>
+<pre tabindex="0"><code>响应量 = 基线负荷 - 实际负荷</code></pre>
+<p>基线方法包括：</p>
+<ul><li>历史平均（前 3–5 日同时段平均）；</li><li>回归模型（温度、生产计划、日期类型）；</li><li>对照组（相似用户/设备）；</li><li>物理模型（工艺负荷）。</li></ul>
+<p>具体方法与考核见<a href="需求响应、车网互动与灵活性资源-2026-11.html">《需求响应、车网互动与灵活性资源》</a> §4。</p>
+<h3 id="s46">9.2 反弹是时移的代价</h3>
+<p>温控、充电、算力时移类负荷，调用期间少用的电量大多要在结束后补回：</p>
 <pre tabindex="0"><code>净节能 ≈ 0（多数情况）
 净削峰效果 = 削峰时段转移走的电量 - 反弹时段补回的电量（若反弹仍在高峰内则无效）</code></pre>
-<p><strong>需求响应的价值在时移，不在省电</strong>。把 DR 当节能卖是常见误区。</p>
-<h3 id="s18">4.2 反弹管理决定成败</h3>
-<ul><li>若反弹落在<strong>高峰外</strong>（如空调在深夜回温），削峰有效；</li><li>若反弹落在<strong>高峰内</strong>（调用刚结束负荷又冲回来），削峰失败甚至制造二次尖峰；</li><li>聚合调度要<strong>错峰恢复</strong>、分批回补，避免反弹叠加。见 <a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度</a> §6。</li></ul>
-<h3 id="s19">4.3 基线认定</h3>
-<p>基线是&quot;未调用时的反事实负荷&quot;，决定结算电量。反弹使基线认定更难——调用后的负荷偏离不能简单外推。基线方法（历史平均、回归、对照组）与考核见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a> §4。</p>
+<p><strong>需求响应的价值在时移，不在省电。</strong> 把 DR 当节能卖是常见误区。</p>
+<h3 id="s47">9.3 反弹管理</h3>
+<ul><li>若反弹落在<strong>高峰外</strong>（如空调在深夜回温），削峰有效；</li><li>若反弹落在<strong>高峰内</strong>（调用刚结束负荷又冲回来），削峰失败甚至制造二次尖峰；</li><li>聚合调度要<strong>错峰恢复</strong>、分批回补，避免反弹叠加。见<a href="虚拟电厂聚合调度与商业模式-2026-11.html">《虚拟电厂聚合调度与商业模式》</a> §6。</li></ul>
+<h3 id="s48">9.4 D 级算例：基线、响应与反弹</h3>
+<p>某用户基线 9.5 MW，调用期间实际 8.0 MW：</p>
+<pre tabindex="0"><code>响应功率 = 9.5 - 8.0 = 1.5 MW
+响应电量（1 h）= 1.5 MWh</code></pre>
+<p>调用结束后反弹 1.2 MWh：</p>
+<pre tabindex="0"><code>净转移电量 = 1.5 - 1.2 = 0.3 MWh</code></pre>
+<p>若基线误差 ±0.5 MW，则结算响应量可能在 1.0–2.0 MW 之间波动。<strong>基线不是精确值，是一个统计估计；反弹会放大基线争议。</strong></p>
+<h3 id="s49">9.5 基线操纵与防作弊</h3>
+<ul><li>调用前刻意抬高基线；</li><li>调用期间把负荷转移到未计量设备；</li><li>用发电/储能冒充负荷响应；</li><li>重复申报同一响应。</li></ul>
+<p>防作弊靠：计量点校验、基线审计、对照组、随机抽查、历史行为分析。本文不展开，见 DR 模块。</p>
 <hr>
-<h2 id="s20">5. 合成算例（D 级）</h2>
-<h3 id="s21">5.1 算例一：空调集群削峰与恢复反弹</h3>
-<p>1,000 台商用空调机组，单台制冷输入功率 50 kW，可降载比例 30%（变频/轮停）。</p>
-<pre tabindex="0"><code>可调上限 = 1000 * 50 kW * 0.30 = 15,000 kW = 15 MW</code></pre>
-<p>调用 30 min（持续时长受热容与允许温升约束，D 级假设 30 min）：</p>
-<pre tabindex="0"><code>削峰电量 = 15 MW * 0.5 h = 7.5 MWh</code></pre>
-<p>调用结束后回补欠冷，反弹功率 18 MW（高于削峰，因需快速回温），持续 25 min：</p>
-<pre tabindex="0"><code>反弹电量 = 18 MW * (25/60) h = 7.5 MWh
-净电量 ≈ 7.5 - 7.5 = 0（时移，不省电）</code></pre>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情形</th><th>反弹时段</th><th>净削峰效果</th></tr></thead><tbody><tr><td>反弹落在高峰外（深夜回温）</td><td>低谷</td><td>有效转移 7.5 MWh</td></tr><tr><td>反弹落在高峰内（调用刚结束）</td><td>仍高峰</td><td>无效，可能制造二次尖峰</td></tr></tbody></table></div>
-<p><strong>读图</strong>：15 MW 可调上限看着可观，但净效果完全取决于反弹时段管理。聚合 1,000 台若同时恢复，18 MW 反弹叠加会制造新尖峰——必须分批错峰恢复。</p>
-<h3 id="s22">5.2 算例二：电解铝&quot;功率大、灵活性小&quot;</h3>
-<p>电解系列 500 kA，平均槽电压 4.2 V，串联 400 台槽（D 级假设）：</p>
-<pre tabindex="0"><code>系列功率 = 500,000 A * 4.2 V * 400 = 840,000,000 W = 840 MW
-短期可调 ±5% -&gt; ±42 MW</code></pre>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>数值</th><th>含义</th></tr></thead><tbody><tr><td>负荷功率</td><td>840 MW</td><td>巨大</td></tr><tr><td>可调上限</td><td>±42 MW（5%）</td><td>极窄</td></tr><tr><td>断电容忍</td><td>&lt; 2 h（D 级）</td><td>槽温下降、电解质凝固风险</td></tr><tr><td>硬约束</td><td>槽温/电流效率/安全</td><td>不可协商</td></tr></tbody></table></div>
-<p><strong>读图</strong>：840 MW 负荷只能调 42 MW，且不能长时间断电。把电解铝当&quot;大储能&quot;聚合是危险的——它的灵活性被工艺硬约束锁死。可调负荷评估必须先看硬约束，再看功率规模。</p>
+<h2 id="s50">10. 聚合：闵可夫斯基和、同时率与相关性</h2>
+<h3 id="s51">10.1 聚合可行域不是简单相加</h3>
+<p>若两个负荷的可行域分别为 <code>F_1</code>、<code>F_2</code>，聚合可行域是闵可夫斯基和：</p>
+<pre tabindex="0"><code>F_agg = F_1 ⊕ F_2 = {p_1 + p_2 | p_1 ∈ F_1, p_2 ∈ F_2}</code></pre>
+<p>功率上限可以相加，但<strong>能量、持续时间、反弹</strong>不一定能相加：</p>
+<ul><li>两个 1 MW/1 MWh 的负荷，聚合不一定是 2 MW/2 MWh（如果它们同时受同一变压器/工艺约束）；</li><li>反弹时段重叠会互相挤占；</li><li>相关性（同时率）决定实际可用容量。</li></ul>
+<h3 id="s52">10.2 同时率</h3>
+<pre tabindex="0"><code>P_agg = Σ P_i × k_sim</code></pre>
+<ul><li><code>k_sim</code>：同时率，通常小于 1；</li><li>同时率随季节、时段、用户类型变化；</li><li>不能用“桩数 × 单桩功率”直接当聚合上限。</li></ul>
+<h3 id="s53">10.3 D 级算例：20 个工业负荷</h3>
+<ul><li>每个负荷可调 3 MW；</li><li>20 个总铭牌 60 MW；</li><li>同时率 0.6 → 实际可调 36 MW；</li><li>若 20 个同时恢复，反弹 36 MW；</li><li>分 6 组错峰恢复，每组 6 MW，反弹峰值降到 6 MW。</li></ul>
+<h3 id="s54">10.4 聚合的四个陷阱</h3>
+<ol><li><strong>同时率过高</strong>：把理论值当实际值；</li><li><strong>反弹叠加</strong>：所有资源同时恢复；</li><li><strong>基线相关</strong>：同一天气/同一行业，基线误差同向；</li><li><strong>控制时延</strong>：通信/指令时延导致响应不达标。</li></ol>
+<h3 id="s55">10.5 容量认定</h3>
+<p>产品要求持续 <code>T_req</code> 时：</p>
+<pre tabindex="0"><code>C = min(P_flex, E_flex / T_req)</code></pre>
+<p>D 级算例：某聚合可调 20 MW、可转移 10 MWh：</p>
+<ul><li>要求 1 h：<code>C=min(20,10/1)=10 MW</code>；</li><li>要求 30 min：<code>C=min(20,10/0.5)=20 MW</code>。</li></ul>
+<p><strong>容量认定不是看最大功率，而是看“功率—能量—时长”三者匹配。</strong></p>
 <hr>
-<h2 id="s23">6. 对聚合与调度的含义</h2>
-<h3 id="s24">6.1 能力测算逐维实测</h3>
-<p>聚合前对每类资源填九维表（§1），用实测/工艺手册定硬约束上限，用同时率折减聚合规模。资源盘点方法见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a> §2 与 <a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度</a> §2。</p>
-<h3 id="s25">6.2 调度建模</h3>
-<p>可调负荷在 EMS 里建模为&quot;功率上限 + 持续时长 + 反弹约束&quot;的柔性资源，不同于储能的 SOC 递推。建模与优化见 <a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度</a> §6 与 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>。</p>
-<h3 id="s26">6.3 与储能对比</h3>
-<p>储能功率/能量可独立配置、反弹可控（充电即回补，可调度）；可调负荷反弹受工艺/用户约束、不可完全调度。<strong>储能是&quot;可控时移&quot;，可调负荷是&quot;受限时移&quot;</strong>——两者互补，不是替代。</p>
+<h2 id="s56">11. 市场与合同含义</h2>
+<h3 id="s57">11.1 可参与的产品</h3>
+<ul><li>需求响应（削峰/填谷）；</li><li>辅助服务（调频、备用）；</li><li>现货/中长期（通过聚合商/售电公司）；</li><li>容量市场/容量补偿（如适用）。</li></ul>
+<p>具体资格、考核、结算见 DR 模块与各省规则。</p>
+<h3 id="s58">11.2 合同条款</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>条款</th><th>问什么</th><th>常见坑</th></tr></thead><tbody><tr><td>可调容量</td><td>按硬约束还是软约束</td><td>高估能力，调用违约</td></tr><tr><td>持续时长</td><td>能维持多久</td><td>只看功率不看能量</td></tr><tr><td>反弹管理</td><td>谁负责错峰恢复</td><td>反弹叠加制造尖峰</td></tr><tr><td>基线方法</td><td>用哪种反事实</td><td>基线争议导致结算失败</td></tr><tr><td>计量点</td><td>在哪里计量</td><td>转移负荷/未计量设备</td></tr><tr><td>考核</td><td>未响应/少响应怎么罚</td><td>罚则不清</td></tr><tr><td>安全边界</td><td>硬约束是否写清</td><td>用补偿“买断”安全</td></tr></tbody></table></div>
+<h3 id="s59">11.3 与储能的分工</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>储能</th><th>可调负荷</th></tr></thead><tbody><tr><td>功率/能量</td><td>可独立配置</td><td>受工艺/用户约束</td></tr><tr><td>反弹</td><td>可控（充电即回补）</td><td>受工艺/用户约束，不完全可控</td></tr><tr><td>响应速度</td><td>毫秒–秒</td><td>秒–分钟（分层）</td></tr><tr><td>持续时间</td><td>1–4 h 为主</td><td>分钟–小时</td></tr><tr><td>成本</td><td>投资高、边际成本低</td><td>补偿/机会成本</td></tr><tr><td>适合</td><td>快速调频、短时套利</td><td>削峰、填谷、分钟级备用</td></tr></tbody></table></div>
+<p><strong>储能是“可控时移”，可调负荷是“受限时移”</strong>——两者互补，不是替代。</p>
 <hr>
-<h2 id="s27">7. 常见错误（10 条）</h2>
-<ol><li>把可调负荷当储能，忽略恢复反弹与净节能为零。</li><li>用功率规模代替灵活性（电解铝 840 MW 只能调 42 MW）。</li><li>把合同软约束当物理硬约束，高估或低估可调上限。</li><li>用三个示例冒充负荷全集，不逐维评估新类型。</li><li>忽略反弹时段，调用刚结束负荷冲回制造二次尖峰。</li><li>聚合同时恢复，反弹叠加。</li><li>不扣同时率，把桩数×单桩功率当聚合上限。</li><li>把温控负荷拿去做秒级调频（热惯性慢，响应不够快）。</li><li>基线简单外推，忽略调用后反弹使反事实失真。</li><li>用补偿&quot;买断&quot;硬约束（安全/质量边界不可协商）。</li></ol>
+<h2 id="s60">12. 综合算例：一个 VPP 的容量认定</h2>
+<h3 id="s61">12.1 资源组合</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th>可调功率</th><th>可转移电量</th><th>响应速度</th><th>反弹</th></tr></thead><tbody><tr><td>空调集群</td><td>15 MW</td><td>7.5 MWh</td><td>慢（分钟）</td><td>18 MW/25 min</td></tr><tr><td>电解铝</td><td>42 MW</td><td>21 MWh（30 min）</td><td>中</td><td>小</td></tr><tr><td>充电桩</td><td>4.2 MW</td><td>45 MWh</td><td>快（秒）</td><td>显著</td></tr><tr><td>数据中心</td><td>3.4 MW</td><td>6.2 MWh</td><td>分层</td><td>任务补算</td></tr><tr><td>楼宇照明</td><td>2 MW</td><td>4 MWh</td><td>快</td><td>小</td></tr></tbody></table></div>
+<h3 id="s62">12.2 容量认定</h3>
+<p>若产品要求 30 分钟：</p>
+<pre tabindex="0"><code>C_空调 = min(15, 7.5/0.5) = 15 MW
+C_电解铝 = min(42, 21/0.5) = 42 MW
+C_充电 = min(4.2, 45/0.5) = 4.2 MW
+C_数据中心 = min(3.4, 6.2/0.5) = 3.4 MW
+C_照明 = min(2, 4/0.5) = 2 MW
+合计 = 66.6 MW</code></pre>
+<p>但考虑同时率 0.7：</p>
+<pre tabindex="0"><code>实际可申报 ≈ 66.6 × 0.7 = 46.6 MW</code></pre>
+<p>再考虑反弹：空调 18 MW、充电桩反弹可能叠加，若都在调用后 30 min 内恢复，净削峰可能大打折扣。<strong>容量认定要扣同时率，还要扣反弹。</strong></p>
+<h3 id="s63">12.3 报价策略</h3>
+<ul><li>空调：报价覆盖舒适度损失 + 反弹管理成本；</li><li>电解铝：报价覆盖降流损失/效率损失，不能按“储能套利”定价；</li><li>充电桩：报价覆盖用户补偿 + 电池衰减；</li><li>数据中心：报价覆盖 SLA 风险 + 任务延期成本；</li><li>照明：报价低，但容量小。</li></ul>
 <hr>
-<h2 id="s28">8. 待核实与未定事项</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各类负荷可调比例/持续时长实测值</td><td>逐项目差异大</td><td>实测 + 工艺手册</td></tr><tr><td>电解铝断电容忍与降流窗口</td><td>按槽型/保温差异</td><td>工艺规程 + 供电协议</td></tr><tr><td>数据中心 SLA 与算力时移可行范围</td><td>逐业务</td><td>业务 SLA + 运维</td></tr><tr><td>V2G 反向放电质保与用户意愿</td><td>演进中</td><td>车企质保 + 调用协议</td></tr><tr><td>基线认定方法与反弹处理</td><td>分省/分品种</td><td>各省需求响应实施细则</td></tr></tbody></table></div>
+<h2 id="s64">13. 常见错误（12 条）</h2>
+<ol><li>把可调负荷当储能，忽略恢复反弹与净节能为零。</li><li>用功率规模代替灵活性（电解铝 840 MW 只能调 42 MW）。</li><li>把合同软约束当物理硬约束，高估或低估可调上限。</li><li>用三个示例冒充负荷全集，不逐维评估新类型。</li><li>忽略反弹时段，调用刚结束负荷冲回制造二次尖峰。</li><li>聚合同时恢复，反弹叠加。</li><li>不扣同时率，把桩数×单桩功率当聚合上限。</li><li>把温控负荷拿去做秒级调频（热惯性慢，响应不够快）。</li><li>基线简单外推，忽略调用后反弹使反事实失真。</li><li>用补偿“买断”硬约束（安全/质量边界不可协商）。</li><li>容量认定只看功率，不看能量和持续时长。</li><li>忽略通信/控制时延，申报能力与实际交付不符。</li></ol>
 <hr>
-<h2 id="s29">9. 与技能和其他笔记的分工</h2>
-<ul><li><strong>本文</strong>：可调负荷的九维能力框架 + 五类物理边界 + 硬/软约束 + 反弹，是&quot;需求侧到底能调多少&quot;的地基。</li><li><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a>：DR 产品体系、基线认定、V2G、省级规则。</li><li><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a>：资源聚合、控制架构、调度优化、分成。</li><li><a href="频率惯量与灵活性供需-2026-11.html">频率惯量与灵活性供需</a>：灵活性供需货架（本文是需求侧资源的物理细化）。</li><li><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>：储能建模（与可调负荷对照）。</li><li>技能正文引用本文，不复述九维表。</li></ul>
-<h2 id="s30">速查</h2>
+<h2 id="s65">14. 待核实与未定事项</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各类负荷可调比例/持续时长实测值</td><td>逐项目差异大</td><td>实测 + 工艺手册</td></tr><tr><td>电解铝断电容忍与降流窗口</td><td>按槽型/保温差异</td><td>工艺规程 + 供电协议</td></tr><tr><td>数据中心 SLA 与算力时移可行范围</td><td>逐业务</td><td>业务 SLA + 运维</td></tr><tr><td>V2G 反向放电质保与用户意愿</td><td>演进中</td><td>车企质保 + 调用协议</td></tr><tr><td>基线认定方法与反弹处理</td><td>分省/分品种</td><td>各省需求响应实施细则</td></tr><tr><td>聚合容量认定是否扣同时率/反弹</td><td>分省/分品种</td><td>各省 VPP/DR 规则</td></tr></tbody></table></div>
+<hr>
+<h2 id="s66">15. 与技能和其他笔记的分工</h2>
+<ul><li><strong>本文</strong>：可调负荷的九维框架 + 按缓冲介质分类 + 热力/工艺/算力/充电/楼宇的可行域 + 硬/软约束 + 基线反弹 + 聚合容量认定，是“需求侧到底能调多少”的物理底座。</li><li><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a>：DR 产品体系、基线认定流程、V2G、省级规则。</li><li><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a>：资源聚合、控制架构、调度优化、分成。</li><li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>：灵活性供需货架（本文是需求侧资源的物理细化）。</li><li><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a>：储能建模（与可调负荷对照）。</li><li>技能正文引用本文，不复述九维表。</li></ul>
+<hr>
+<h2 id="s67">附录 A：公式速查</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>公式</th><th>说明</th></tr></thead><tbody><tr><td>热平衡</td><td><code>C_th dT/dt = (T_out-T)/R_th + Q_int - COP×P_cool</code></td><td>一阶 RC</td></tr><tr><td>温升</td><td><code>ΔT ≈ COP×ΔP×Δt/C_th</code></td><td>降载</td></tr><tr><td>持续时间</td><td><code>T ≈ C_th×ΔT_max/(COP×ΔP)</code></td><td>到温度上限</td></tr><tr><td>反弹功率</td><td><code>P_reb = C_th×ΔT/(COP×t_reb)</code></td><td>回温</td></tr><tr><td>电解铝功率</td><td><code>P = I×U×N</code></td><td>系列</td></tr><tr><td>聚合功率</td><td><code>P_agg = ΣP_i×k_sim</code></td><td>同时率</td></tr><tr><td>聚合可行域</td><td><code>F_agg = F_1 ⊕ F_2</code></td><td>闵可夫斯基和</td></tr><tr><td>容量认定</td><td><code>C = min(P_flex, E_flex/T_req)</code></td><td>功率—能量—时长</td></tr><tr><td>响应量</td><td><code>响应 = 基线 - 实际</code></td><td>基线</td></tr><tr><td>净转移</td><td><code>E_net = E_up - E_reb</code></td><td>反弹</td></tr></tbody></table></div>
+<h2 id="s68">附录 B：10 道习题（含答案）</h2>
+<p><strong>题 1</strong>：C_th=30 MWh/°C，COP=3，ΔP=10 MW，允许温升 1°C，求持续时间。</p>
+<p>答：<code>T=30×1/(3×10)=1 h</code>。</p>
+<p><strong>题 2</strong>：上题若调用 1 h，削峰电量多少？若反弹在 30 min 内完成，反弹功率多少？</p>
+<p>答：<code>E=10×1=10 MWh</code>；<code>P_reb=30×1/(3×0.5)=20 MW</code>。</p>
+<p><strong>题 3</strong>：电解铝 600 kA、4.3 V、300 台槽，求功率；若可调 ±4%，求可调功率。</p>
+<p>答：<code>P=600,000×4.3×300=774 MW</code>；<code>ΔP=774×4%=30.96 MW</code>。</p>
+<p><strong>题 4</strong>：2,000 台 11 kW 充电桩，同时率 0.3，可调比例 0.4，求聚合可调功率；每车 40 kWh，求可调电量。</p>
+<p>答：<code>P=2,000×11×0.3×0.4=2.64 MW</code>；<code>E=2,000×40×0.4=32 MWh</code>。</p>
+<p><strong>题 5</strong>：数据中心 IT 20 MW，批处理 25% 可时移 3 h；制冷 4 MW 可降 20% 持续 30 min；UPS 2 MW/1 MWh。求各层功率/电量。</p>
+<p>答：批处理 <code>5 MW/15 MWh</code>；制冷 <code>0.8 MW/0.4 MWh</code>；UPS <code>2 MW/1 MWh</code>（仅应急）。</p>
+<p><strong>题 6</strong>：20 个负荷各 3 MW，同时率 0.6，求聚合可调功率；若分 6 组错峰恢复，反弹峰值多少？</p>
+<p>答：<code>20×3×0.6=36 MW</code>；分 6 组，每组 6 MW，反弹峰值 6 MW。</p>
+<p><strong>题 7</strong>：基线取前 3 日同时段平均：12、11、10 MW；实际 9 MW；反弹 1.5 MWh。求响应功率、响应电量（1 h）、净转移电量。</p>
+<p>答：基线 <code>(12+11+10)/3=11 MW</code>；响应 <code>2 MW</code>；响应电量 <code>2 MWh</code>；净转移 <code>2-1.5=0.5 MWh</code>。</p>
+<p><strong>题 8</strong>：某聚合可调 20 MW、可转移 10 MWh，产品要求 1 h 和 30 min 的容量分别是多少？</p>
+<p>答：1 h <code>min(20,10/1)=10 MW</code>；30 min <code>min(20,10/0.5)=20 MW</code>。</p>
+<p><strong>题 9</strong>：判断硬约束/软约束：药品冷库温度上限、办公室舒适度、电解槽温度、批任务交付时间、电池 SOC 上限、用户充电偏好。</p>
+<p>答：硬/软/硬/软/硬/软。</p>
+<p><strong>题 10</strong>：为什么“1,000 台空调 15 MW”不能直接等同于“15 MW 储能”？</p>
+<p>答：空调有热惯性、持续时间受温度上限约束、调用后反弹 18 MW；储能功率/能量可配置、反弹可控。两者时间尺度和净效果不同。</p>
+<h2 id="s69">附录 C：可调负荷尽调清单</h2>
+<ol><li>缓冲介质是什么？能存多久、存多少？</li><li>可调功率、方向、持续时长、爬坡速率？</li><li>硬约束有哪些？违反后果是什么？</li><li>软约束有哪些？补偿机制是什么？</li><li>反弹多大、多久、落在什么时段？</li><li>基线怎么认定？误差多大？</li><li>计量点在哪里？是否有未计量负荷转移？</li><li>通信/控制时延？能否接受实时指令？</li><li>同时率、相关性、季节差异？</li><li>容量认定是否扣同时率、反弹和能量？</li></ol>
+<hr>
+<h2 id="s70">速查</h2>
 <pre tabindex="0"><code>九维：功率上限/方向/持续时长/响应速度/反弹/精度/硬约束/软约束/基线机会成本
-五类：温控/工艺连续/算力/充电/楼宇市政
+六类缓冲：热/化学/机械/电化学/信息/无缓冲
 硬约束圈物理可行域，软约束收经济可行域，报价上限按硬约束
 反弹：DR 是时移不是节能，净削峰看反弹时段，聚合要错峰恢复
+容量认定：C = min(功率, 能量/时长)，再扣同时率与反弹
 反例：电解铝 840 MW 只能调 ±42 MW，功率大不等于灵活性大</code></pre>
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>4</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
       <div class="related-grid">
         <a class="related-card" href="需求响应、车网互动与灵活性资源-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -206,8 +404,8 @@
         </a>
         <a class="related-card" href="频率惯量与灵活性供需-2026-11.html">
           <span class="related-type">跨区对照</span>
-          <b>频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</b>
-          <span>有功平衡与频率、转动惯量与 RoCoF、惯量/一次/二次/三次响应分层、新能源占比下的爬坡需求、灵活性供需货架与国内运行视角。</span>
+          <b>频率、惯量与灵活性供需：从摇摆方程到低惯量系统</b>
+          <span>教材级原创长文：从摇摆方程、惯量与 RoCoF 出发，讲清一次/二次/三次调频、ACE/CPS、备用与爬坡、UFLS、低惯量系统、惯量市场与灵活性货架；含公式表、8 道习题与 D 级合成算例。</span>
         </a>
         <a class="related-card" href="储能EMS优化调度-算法与工程-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -215,7 +413,7 @@
           <span>把储能调度建成 MILP：96 点经济调度、多市场堆叠、SOC/退化、MPC 与安全联锁，并给出与交易层的四种融合模式。</span>
         </a>
       </div>
-
+      <p class="related-rest"><b>更多关联</b><a href="水电与抽水蓄能-2026-11.html">水电与抽水蓄能：来水、库容与市场价值</a><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a></p>
     </section>
 
 <section class="related" aria-labelledby="paired-skills-title">
@@ -247,37 +445,77 @@
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
     <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv3"><a href="#s2">0.1 三句话</a></li>
-            <li class="lv3"><a href="#s3">0.2 关键数字与口径</a></li>
-            <li class="lv2"><a href="#s4">1. 能力维度：先穷举，再分类</a></li>
-            <li class="lv2"><a href="#s5">2. 五类负荷的物理边界</a></li>
-            <li class="lv3"><a href="#s6">2.1 温控类（空调/制冷/冷库/热泵）</a></li>
-            <li class="lv3"><a href="#s7">2.2 工艺连续类（电解铝/电解槽/氯碱/水泥磨）</a></li>
-            <li class="lv3"><a href="#s8">2.3 算力类（数据中心）</a></li>
-            <li class="lv3"><a href="#s9">2.4 充电类（充电桩/V2G）</a></li>
-            <li class="lv3"><a href="#s10">2.5 楼宇商业与市政类（照明/电梯/给排水/水处理/供热）</a></li>
-            <li class="lv3"><a href="#s11">2.6 五类九维对照（D 级定性）</a></li>
-            <li class="lv2"><a href="#s12">3. 硬约束 vs 软约束：真值的两层边界</a></li>
-            <li class="lv3"><a href="#s13">3.1 硬约束圈定物理可行域</a></li>
-            <li class="lv3"><a href="#s14">3.2 软约束收窄经济可行域</a></li>
-            <li class="lv3"><a href="#s15">3.3 报价纪律</a></li>
-            <li class="lv2"><a href="#s16">4. 恢复反弹与基线：净效果怎么算</a></li>
-            <li class="lv3"><a href="#s17">4.1 反弹是时移的代价</a></li>
-            <li class="lv3"><a href="#s18">4.2 反弹管理决定成败</a></li>
-            <li class="lv3"><a href="#s19">4.3 基线认定</a></li>
-            <li class="lv2"><a href="#s20">5. 合成算例（D 级）</a></li>
-            <li class="lv3"><a href="#s21">5.1 算例一：空调集群削峰与恢复反弹</a></li>
-            <li class="lv3"><a href="#s22">5.2 算例二：电解铝"功率大、灵活性小"</a></li>
-            <li class="lv2"><a href="#s23">6. 对聚合与调度的含义</a></li>
-            <li class="lv3"><a href="#s24">6.1 能力测算逐维实测</a></li>
-            <li class="lv3"><a href="#s25">6.2 调度建模</a></li>
-            <li class="lv3"><a href="#s26">6.3 与储能对比</a></li>
-            <li class="lv2"><a href="#s27">7. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s28">8. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s29">9. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s30">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="19" data-more-label="展开 19 个小节" data-less-label="收起小节">展开 19 个小节</button>
+            <li class="lv2"><a href="#s1">0. 导读：五个问题与一套符号</a></li>
+            <li class="lv3"><a href="#s2">0.1 五个问题</a></li>
+            <li class="lv3"><a href="#s3">0.2 符号与单位</a></li>
+            <li class="lv3"><a href="#s4">0.3 一条学习路线</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话结论</a></li>
+            <li class="lv2"><a href="#s6">1. 能力不是功率：九维与可行域</a></li>
+            <li class="lv3"><a href="#s7">1.1 九个正交维度</a></li>
+            <li class="lv3"><a href="#s8">1.2 可行域的数学表达</a></li>
+            <li class="lv3"><a href="#s9">1.3 功率、能量、时长的关系</a></li>
+            <li class="lv2"><a href="#s10">2. 按缓冲介质穷举负荷类型</a></li>
+            <li class="lv3"><a href="#s11">2.1 为什么按缓冲介质分类</a></li>
+            <li class="lv3"><a href="#s12">2.2 六类缓冲与典型负荷</a></li>
+            <li class="lv3"><a href="#s13">2.3 五类常见负荷的九维对照（D 级定性）</a></li>
+            <li class="lv2"><a href="#s14">3. 热力负荷：RC 模型与持续时间</a></li>
+            <li class="lv3"><a href="#s15">3.1 一阶热模型</a></li>
+            <li class="lv3"><a href="#s16">3.2 基线平衡</a></li>
+            <li class="lv3"><a href="#s17">3.3 降载后的温升</a></li>
+            <li class="lv3"><a href="#s18">3.4 D 级算例：1,000 台商用空调</a></li>
+            <li class="lv3"><a href="#s19">3.5 热力负荷的三个边界</a></li>
+            <li class="lv2"><a href="#s20">4. 工艺连续负荷：功率大，窗口窄</a></li>
+            <li class="lv3"><a href="#s21">4.1 电解铝</a></li>
+            <li class="lv3"><a href="#s22">4.2 电解水/氯碱</a></li>
+            <li class="lv3"><a href="#s23">4.3 水泥/钢铁/玻璃</a></li>
+            <li class="lv3"><a href="#s24">4.4 工艺负荷的可行域特征</a></li>
+            <li class="lv2"><a href="#s25">5. 机械、运输与水处理负荷</a></li>
+            <li class="lv3"><a href="#s26">5.1 电动车充电</a></li>
+            <li class="lv3"><a href="#s27">5.2 泵站/水处理</a></li>
+            <li class="lv3"><a href="#s28">5.3 压缩空气/传送带/破碎机</a></li>
+            <li class="lv2"><a href="#s29">6. 算力负荷：三层边界</a></li>
+            <li class="lv3"><a href="#s30">6.1 三层结构</a></li>
+            <li class="lv3"><a href="#s31">6.2 各层的可调性</a></li>
+            <li class="lv3"><a href="#s32">6.3 D 级算例</a></li>
+            <li class="lv3"><a href="#s33">6.4 算力负荷的特殊性</a></li>
+            <li class="lv2"><a href="#s34">7. 楼宇与市政负荷：小单体、大聚合</a></li>
+            <li class="lv3"><a href="#s35">7.1 照明</a></li>
+            <li class="lv3"><a href="#s36">7.2 电梯/扶梯</a></li>
+            <li class="lv3"><a href="#s37">7.3 区域供热/电锅炉</a></li>
+            <li class="lv3"><a href="#s38">7.4 市政水处理/海水淡化</a></li>
+            <li class="lv2"><a href="#s39">8. 硬约束 vs 软约束：两层边界</a></li>
+            <li class="lv3"><a href="#s40">8.1 硬约束圈定物理可行域</a></li>
+            <li class="lv3"><a href="#s41">8.2 软约束收窄经济可行域</a></li>
+            <li class="lv3"><a href="#s42">8.3 报价纪律</a></li>
+            <li class="lv3"><a href="#s43">8.4 边界分类表</a></li>
+            <li class="lv2"><a href="#s44">9. 基线、反弹与净效果</a></li>
+            <li class="lv3"><a href="#s45">9.1 基线是什么</a></li>
+            <li class="lv3"><a href="#s46">9.2 反弹是时移的代价</a></li>
+            <li class="lv3"><a href="#s47">9.3 反弹管理</a></li>
+            <li class="lv3"><a href="#s48">9.4 D 级算例：基线、响应与反弹</a></li>
+            <li class="lv3"><a href="#s49">9.5 基线操纵与防作弊</a></li>
+            <li class="lv2"><a href="#s50">10. 聚合：闵可夫斯基和、同时率与相关性</a></li>
+            <li class="lv3"><a href="#s51">10.1 聚合可行域不是简单相加</a></li>
+            <li class="lv3"><a href="#s52">10.2 同时率</a></li>
+            <li class="lv3"><a href="#s53">10.3 D 级算例：20 个工业负荷</a></li>
+            <li class="lv3"><a href="#s54">10.4 聚合的四个陷阱</a></li>
+            <li class="lv3"><a href="#s55">10.5 容量认定</a></li>
+            <li class="lv2"><a href="#s56">11. 市场与合同含义</a></li>
+            <li class="lv3"><a href="#s57">11.1 可参与的产品</a></li>
+            <li class="lv3"><a href="#s58">11.2 合同条款</a></li>
+            <li class="lv3"><a href="#s59">11.3 与储能的分工</a></li>
+            <li class="lv2"><a href="#s60">12. 综合算例：一个 VPP 的容量认定</a></li>
+            <li class="lv3"><a href="#s61">12.1 资源组合</a></li>
+            <li class="lv3"><a href="#s62">12.2 容量认定</a></li>
+            <li class="lv3"><a href="#s63">12.3 报价策略</a></li>
+            <li class="lv2"><a href="#s64">13. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s65">14. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s66">15. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s67">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s68">附录 B：10 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s69">附录 C：可调负荷尽调清单</a></li>
+            <li class="lv2"><a href="#s70">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="50" data-more-label="展开 50 个小节" data-less-label="收起小节">展开 50 个小节</button>
   </aside>
 </div>
 

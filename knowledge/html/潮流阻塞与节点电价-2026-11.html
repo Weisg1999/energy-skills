@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>从潮流到节点电价：阻塞、断面与网损的价格传导 | energy-skills 知识库</title>
-<meta name="description" content="DC 潮流直觉、节点价三分量、断面约束与阻塞租金、网损因子、国内出清与结算口径、三节点手算与选址报价含义。">
+<meta name="description" content="工程级原创长文：从 AC/DC 潮流、B 矩阵与 PTDF/LODF 出发，推导 SCED/AC OPF 的节点价、阻塞租金、N-1 开断、边际网损与负价；含三节点手算、N-1 越限、网损与 10 道习题，算例均为 D 级合成。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -92,157 +92,332 @@
     <header class="doc-head">
       <div class="kicker">02 · SPOT<i>知识模块</i></div>
       <h1 class="doc-title">从潮流到节点电价：阻塞、断面与网损的价格传导（2026-11）</h1>
-      <p class="lede">DC 潮流直觉、节点价三分量、断面约束与阻塞租金、网损因子、国内出清与结算口径、三节点手算与选址报价含义。</p>
+      <p class="lede">工程级原创长文：从 AC/DC 潮流、B 矩阵与 PTDF/LODF 出发，推导 SCED/AC OPF 的节点价、阻塞租金、N-1 开断、边际网损与负价；含三节点手算、N-1 越限、网损与 10 道习题，算例均为 D 级合成。</p>
       <p class="hook">潮流、阻塞与节点价</p>
-      <div class="tags"><span class="tag">节点电价</span><span class="tag">阻塞价差</span><span class="tag">断面约束</span><span class="tag">网损</span></div>
-      <div class="doc-meta"><span>约 7.2k 字</span><span>阅读约 14 分钟</span><span>13 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="tags"><span class="tag">节点电价</span><span class="tag">阻塞价差</span><span class="tag">断面约束</span><span class="tag">网损</span><span class="tag">PTDF</span><span class="tag">LODF</span><span class="tag">N-1</span><span class="tag">AC OPF</span></div>
+      <div class="doc-meta"><span>约 12.8k 字</span><span>阅读约 23 分钟</span><span>17 节</span><span>数据截止 2026-11-19</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（13）</summary>
+      <summary>本页目录（17）</summary>
       <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv2"><a href="#s4">1. 物理底座：潮流为什么这样流</a></li>
-            <li class="lv2"><a href="#s8">2. 节点电价分解：能量 + 阻塞 + 网损</a></li>
-            <li class="lv2"><a href="#s12">3. 阻塞与断面约束</a></li>
-            <li class="lv2"><a href="#s17">4. 网损：边际网损不是平均网损</a></li>
-            <li class="lv2"><a href="#s20">5. 国内实践：出清侧与结算侧分开看</a></li>
-            <li class="lv2"><a href="#s24">6. 价差交易与对冲含义</a></li>
-            <li class="lv2"><a href="#s29">7. 合成算例（D 级）：三节点阻塞价差手算</a></li>
-            <li class="lv2"><a href="#s36">8. 对储能、新能源与 VPP 的含义</a></li>
-            <li class="lv2"><a href="#s39">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s40">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s41">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s42">速查</a></li>
+            <li class="lv2"><a href="#s1">0. 导读：三个问题与一套符号</a></li>
+            <li class="lv2"><a href="#s6">1. 从交流潮流到直流潮流</a></li>
+            <li class="lv2"><a href="#s12">2. 三节点手算：B 矩阵、相角与潮流</a></li>
+            <li class="lv2"><a href="#s19">3. LODF 与 N-1：一条线断开后潮流怎么转移</a></li>
+            <li class="lv2"><a href="#s24">4. 从 SCED 到节点价：优化模型与对偶</a></li>
+            <li class="lv2"><a href="#s32">5. 阻塞、断面与负价</a></li>
+            <li class="lv2"><a href="#s37">6. 网损：平均网损不是边际网损</a></li>
+            <li class="lv2"><a href="#s42">7. 国内实践：出清侧与结算侧分开看</a></li>
+            <li class="lv2"><a href="#s47">8. 对储能、新能源与 VPP 的含义</a></li>
+            <li class="lv2"><a href="#s51">9. 综合算例：从运行点到节点价</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s58">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s59">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s60">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s61">附录 B：10 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s62">附录 C：符号与单位</a></li>
+            <li class="lv2"><a href="#s63">速查</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（现货价格的物理底座）</p><p>相关技能：<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（出清与结算）、<a href="../../skills/spot-bidding-quant/SKILL.md">现货报价量化专家</a>（节点价预测与报价）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（选址与捕获价）</p><p>用途：回答&quot;同一省内为什么不同节点价格不同、阻塞价差从哪来、断面约束怎么影响出清、网损怎么进价格、储能/新能源该看哪个价&quot;五类问题。本文只做物理与机制整理；具体省份的出清与结算口径以现行规则和省级模块为准。</p><p>网络状态：节点价背后的运行方式、坏数据与 N-1/ATC，见<a href="状态估计与安全分析-2026-11.html">《状态估计与安全分析》</a>。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（现货价格的物理底座，工程级）</p><p>相关技能：<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（出清与结算）、<a href="../../skills/spot-bidding-quant/SKILL.md">现货报价量化专家</a>（节点价预测与报价）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（选址与捕获价）</p><p>用途：回答“同一省内为什么不同节点价格不同、阻塞价差从哪来、断面约束怎么影响出清、网损怎么进价格、储能/新能源该看哪个价”五类问题。本文只做物理与机制推导；具体省份的出清与结算口径以现行规则和省级模块为准。</p><p>网络状态衔接：节点价背后的运行方式、坏数据与 N-1/ATC，见<a href="状态估计与安全分析-2026-11.html">《状态估计与安全分析》</a>。</p><p>算例口径：本文所有数字均为 <strong>D 级合成数据</strong>，电抗、出力、限价均为教学假设，不对应任何真实电网或真实价格。</p></aside>
 <hr>
-<h2 id="s1">0. 一页看懂</h2>
-<h3 id="s2">0.1 三句话</h3>
-<ul><li><strong>电不按合同路径走，按阻抗走</strong>：潮流分布由网络电抗决定，不由&quot;谁卖给谁&quot;决定。这是阻塞价差的物理根源。</li><li><strong>节点价 = 能量分量 + 阻塞分量 + 网损分量</strong>：参考节点的能量价全网共享，阻塞和网损把各节点价格拉开。没有阻塞、忽略网损时，全网一个价。</li><li><strong>出清价 ≠ 结算价</strong>：国内现货普遍按节点价出清（安全约束经济调度 SCED），但结算侧有的省按节点、有的省按统一加权或分区口径。报价前必须先确认所在省的<strong>结算口径</strong>，否则预测对了出清价也算错了收益。</li></ul>
-<h3 id="s3">0.2 关键数字与口径</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>概念</th><th>含义</th><th>来源与级别</th></tr></thead><tbody><tr><td>LMP</td><td>节点边际电价，某节点多供 1 MW 负荷的系统边际成本</td><td>现货市场通用定义，A（机制）</td></tr><tr><td>能量分量</td><td>参考节点（平衡节点）的边际能量价</td><td>出清模型，A</td></tr><tr><td>阻塞分量</td><td>输电约束的影子价格 × 该节点对约束的灵敏度</td><td>出清模型，A</td></tr><tr><td>网损分量</td><td>边际网损引起的价格修正</td><td>出清模型，A</td></tr><tr><td>N-1</td><td>任一元件断开后系统仍安全，断面限额常按 N-1 校核</td><td>调度运行准则，A</td></tr><tr><td>阻塞租金</td><td>负荷侧付费 − 电源侧收入之差，等于约束影子价格 × 限额</td><td>机制恒等式，A</td></tr><tr><td>捕获价</td><td>某主体实际结算均价，不等于全省平均价</td><td>口径提醒，A</td></tr></tbody></table></div>
-<aside class="note"><p>本文所有算例为 <strong>D 级合成数据</strong>，电抗、出力、限价均为教学假设，不对应任何真实电网或真实价格。</p></aside>
+<h2 id="s1">0. 导读：三个问题与一套符号</h2>
+<h3 id="s2">0.1 三个问题</h3>
+<ol><li>电为什么不按合同路径走？潮流到底由什么决定？</li><li>同一个省、同一时刻，为什么不同节点价格不同？价差归谁？</li><li>出清价、结算价、捕获价为什么不是一回事？</li></ol>
+<h3 id="s3">0.2 符号与单位</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th><th>备注</th></tr></thead><tbody><tr><td>θ_i</td><td>节点电压相角</td><td>rad 或 pu</td><td>DC 潮流的状态变量</td></tr><tr><td>V_i</td><td>节点电压幅值</td><td>pu</td><td>AC 潮流</td></tr><tr><td>P_ij</td><td>线路 i-j 有功潮流</td><td>MW 或 pu</td><td>正方向需约定</td></tr><tr><td>x_ij</td><td>线路电抗</td><td>pu</td><td>DC 潮流的参数</td></tr><tr><td>B_bus</td><td>节点电纳矩阵</td><td>pu</td><td>DC 潮流</td></tr><tr><td>H</td><td>PTDF 矩阵</td><td>pu</td><td>注入转移分布因子</td></tr><tr><td>L</td><td>LODF 矩阵</td><td>pu</td><td>开断分布因子</td></tr><tr><td>λ</td><td>能量分量</td><td>元/MWh</td><td>参考节点边际价</td></tr><tr><td>μ_k</td><td>约束 k 的影子价格</td><td>元/MWh</td><td>阻塞分量来源</td></tr><tr><td>LF_i</td><td>节点 i 的边际网损因子</td><td>pu</td><td>网损分量</td></tr></tbody></table></div>
+<h3 id="s4">0.3 一条学习路线</h3>
+<pre tabindex="0"><code>AC 潮流方程
+  -&gt; DC 线性化（R&lt;&lt;X，V≈1）
+  -&gt; B 矩阵与 PTDF
+  -&gt; 线路/断面约束
+  -&gt; SCED/AC OPF 的节点价
+  -&gt; 阻塞租金与 FTR
+  -&gt; 网损、负价与结算口径</code></pre>
+<h3 id="s5">0.4 一句话结论</h3>
+<p><strong>节点价是“再多供 1 MW 负荷，系统最便宜地重新调度要花多少钱”。</strong> 能量分量回答“电本身值多少”，阻塞分量回答“位置值多少”，网损分量回答“路上损耗值多少”。三者相加，才是节点价。</p>
 <hr>
-<h2 id="s4">1. 物理底座：潮流为什么这样流</h2>
-<h3 id="s5">1.1 直流潮流近似</h3>
-<p>高压输电网电阻远小于电抗（R ≪ X），电压幅值近似恒定，潮流主要由相角差驱动。直流（DC）潮流把交流潮流线性化：</p>
-<pre tabindex="0"><code>P_ij = (theta_i - theta_j) / x_ij</code></pre>
-<ul><li><code>P_ij</code>：节点 i 到 j 的有功潮流（MW 或标幺）</li><li><code>theta_i</code>：节点 i 的电压相角</li><li><code>x_ij</code>：线路 i-j 的电抗（标幺）</li></ul>
-<p>每个节点满足功率平衡（KCL）：注入 = 流出之和。整个网络是一组线性方程，给定注入就能解出各线路潮流。</p>
-<h3 id="s6">1.2 并联路径按电抗反比分流</h3>
-<p>两点之间若有多条路径，潮流按<strong>路径总电抗的反比</strong>分配，而不是平均分配，更不是按合同分配。</p>
-<ul><li>路径 A 电抗 0.1、路径 B 电抗 0.3 → A 承担 0.3/(0.1+0.3) = 75%，B 承担 25%。</li><li>这意味着：即使你&quot;买的是隔壁电厂的电&quot;，潮流也可能绕远路经过一条重载线路，把它压到限额。</li></ul>
-<h3 id="s7">1.3 环流与平行路径问题</h3>
-<p>环网中，一笔交易会沿所有并联路径分流。某条线路可能因为别人的交易而过载——这就是<strong>平行路径潮流（loop flow）</strong>，也是阻塞管理难按&quot;谁引起谁付费&quot;简单切分的原因。省间交易里的穿越潮流同理，见 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a>。</p>
+<h2 id="s6">1. 从交流潮流到直流潮流</h2>
+<h3 id="s7">1.1 交流潮流方程</h3>
+<p>对节点 i，注入复功率：</p>
+<pre tabindex="0"><code>S_i = P_i + jQ_i = V_i × I_i*
+I_i = Σ_j Y_ij × V_j</code></pre>
+<p>展开成实部/虚部：</p>
+<pre tabindex="0"><code>P_i = V_i Σ_j V_j (G_ij cos θ_ij + B_ij sin θ_ij)
+Q_i = V_i Σ_j V_j (G_ij sin θ_ij - B_ij cos θ_ij)</code></pre>
+<ul><li><code>Y_ij = G_ij + jB_ij</code>：节点导纳矩阵元素；</li><li><code>θ_ij = θ_i - θ_j</code>：节点相角差；</li><li><code>V_i</code>：电压幅值。</li></ul>
+<p>这是<strong>非线性</strong>方程组。给定注入和边界条件，求解各节点电压幅值与相角，就是潮流计算。</p>
+<h3 id="s8">1.2 三类节点</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点类型</th><th>已知量</th><th>未知量</th><th>典型</th></tr></thead><tbody><tr><td>PQ 节点</td><td>P、Q</td><td>V、θ</td><td>负荷节点</td></tr><tr><td>PV 节点</td><td>P、V</td><td>Q、θ</td><td>发电机节点、调压节点</td></tr><tr><td>平衡节点（slack）</td><td>V、θ</td><td>P、Q</td><td>参考节点，吸收系统不平衡</td></tr></tbody></table></div>
+<p>实际电网中，平衡节点不是“真实有一台机在兜底”，而是数学上的参考。市场出清里常用<strong>分布式平衡</strong>，把不平衡分摊到多台机组，避免参考节点价格异常。</p>
+<h3 id="s9">1.3 牛顿—拉夫逊法</h3>
+<p>牛顿法把潮流方程线性化，迭代求解：</p>
+<pre tabindex="0"><code>J × Δx = -ΔS
+x_{k+1} = x_k + Δx</code></pre>
+<ul><li><code>J</code>：雅可比矩阵；</li><li><code>ΔS</code>：功率不平衡量；</li><li><code>Δx</code>：电压幅值/相角的修正量。</li></ul>
+<p>工程上还有快速解耦法、PQ 分解法等。本文不展开数值细节，只记住：<strong>AC 潮流解是非线性的，可能存在多解、无解、电压崩溃边界。</strong></p>
+<h3 id="s10">1.4 直流潮流近似</h3>
+<p>高压输电网中，电阻远小于电抗（<code>R &lt;&lt; X</code>），电压幅值接近 1 pu，相角差小。于是：</p>
+<ul><li>忽略电阻和网损；</li><li>忽略无功和电压幅值变化；</li><li><code>sin θ_ij ≈ θ_ij</code>，<code>cos θ_ij ≈ 1</code>。</li></ul>
+<p>得到直流潮流：</p>
+<pre tabindex="0"><code>P_ij = (θ_i - θ_j) / x_ij</code></pre>
+<p>节点功率平衡：</p>
+<pre tabindex="0"><code>B_bus × θ = P_inj</code></pre>
+<ul><li><code>B_bus</code>：节点电纳矩阵，对角元为连接线路电纳之和，非对角元为 <code>-1/x_ij</code>；</li><li><code>P_inj</code>：节点净注入（发电减负荷）；</li><li><code>θ</code>：节点相角。</li></ul>
+<p><code>B_bus</code> 是奇异的（所有节点相角同时平移不改变潮流），必须选一个参考节点，令其相角为 0，去掉对应行和列后求解。</p>
+<h3 id="s11">1.5 直流潮流什么时候不够用</h3>
+<p>直流潮流适合：</p>
+<ul><li>高压输电网、线路 <code>R/X</code> 小；</li><li>只关心有功和阻塞；</li><li>做日前/实时 SCED 的线性化模型；</li><li>快速 N-1 扫描。</li></ul>
+<p>直流潮流不适合：</p>
+<ul><li>配电网、低压网络，<code>R/X</code> 不小；</li><li>电压/无功受限的场景；</li><li>高比例电力电子设备、弱电网、构网型控制；</li><li>需要精确网损、电压稳定、暂态稳定的场景。</li></ul>
+<p><strong>节点价工程里常见的做法是“DC 优化 + AC 校核”</strong>：用 DC 模型出清，再用 AC 潮流校验电压、无功和稳定；若 AC 校核不通过，人工调整或重新出清。</p>
 <hr>
-<h2 id="s8">2. 节点电价分解：能量 + 阻塞 + 网损</h2>
-<h3 id="s9">2.1 定义</h3>
-<p>节点边际电价（LMP）= 在该节点增加 1 MW 负荷、系统重新最优调度后的<strong>边际供电成本</strong>。它天然分解为三部分：</p>
-<pre tabindex="0"><code>LMP_i = lambda_energy + congestion_i + loss_i</code></pre>
-<ul><li><strong>能量分量</strong> <code>lambda_energy</code>：参考节点的边际能量价，全网相同。</li><li><strong>阻塞分量</strong> <code>congestion_i</code>：输电约束被压限时，为守住限额而再调度产生的额外成本，按节点对约束的灵敏度（PTDF）分摊。</li><li><strong>网损分量</strong> <code>loss_i</code>：该节点注入功率引起的边际网损成本。</li></ul>
-<h3 id="s10">2.2 参考节点</h3>
-<p>出清模型选一个平衡节点（reference / slack bus）作为能量分量的锚。参考节点本身的阻塞分量定义为零，其他节点的阻塞分量是相对它的差。<strong>换参考节点不改变任意两节点的价差</strong>，只改变各节点价格的&quot;绝对锚&quot;。</p>
-<h3 id="s11">2.3 什么时候全网一个价</h3>
-<ul><li>没有任何输电约束压限（阻塞分量全为 0）；</li><li>且忽略网损（或网损因子全网一致）。</li></ul>
-<p>此时 LMP 退化为统一系统边际价。国内部分省份结算侧采用的&quot;统一加权价&quot;，可以理解为对节点价做了事后平均，<strong>不是出清时没有阻塞</strong>。</p>
+<h2 id="s12">2. 三节点手算：B 矩阵、相角与潮流</h2>
+<h3 id="s13">2.1 网络与参数</h3>
+<p>三节点环网：</p>
+<ul><li>线路 A-B：x=0.1 pu；</li><li>线路 B-C：x=0.1 pu；</li><li>线路 A-C：x=0.2 pu；</li><li>节点 B 负荷 300 MW；</li><li>节点 A、C 各有一台发电机；</li><li>忽略网损，基准 100 MVA。</li></ul>
+<h3 id="s14">2.2 建 B 矩阵</h3>
+<p>以 B 为参考节点，令 θ_B=0。未知量为 θ_A、θ_C。</p>
+<p>对 A：</p>
+<pre tabindex="0"><code>B_AA = 1/0.1 + 1/0.2 = 10 + 5 = 15
+B_AC = -1/0.2 = -5</code></pre>
+<p>对 C：</p>
+<pre tabindex="0"><code>B_CC = 1/0.1 + 1/0.2 = 10 + 5 = 15
+B_CA = -5</code></pre>
+<p>所以：</p>
+<pre tabindex="0"><code>[ 15  -5 ] [θ_A]   [P_A]
+[ -5  15 ] [θ_C] = [P_C]</code></pre>
+<h3 id="s15">2.3 解相角</h3>
+<p>若 <code>P_A=150 MW</code>、<code>P_C=150 MW</code>（标幺 1.5、1.5）：</p>
+<pre tabindex="0"><code>15θ_A - 5θ_C = 1.5
+-5θ_A + 15θ_C = 1.5</code></pre>
+<p>两式相加/相减可得 <code>θ_A=θ_C=0.15 rad</code>（标幺计算中常直接以 pu 表示）。</p>
+<h3 id="s16">2.4 算潮流</h3>
+<pre tabindex="0"><code>f_AB = (θ_A - θ_B)/0.1 = 0.15/0.1 = 1.5 pu = 150 MW
+f_BC = (θ_B - θ_C)/0.1 = -0.15/0.1 = -1.5 pu = -150 MW
+f_AC = (θ_A - θ_C)/0.2 = 0/0.2 = 0 MW</code></pre>
+<p>解释：</p>
+<ul><li>A 向 B 送 150 MW；</li><li>C 向 B 送 150 MW（<code>f_BC=-150</code> 表示实际方向 C→B）；</li><li>A-C 线潮流为 0（两端相角相等）。</li></ul>
+<h3 id="s17">2.5 PTDF 矩阵</h3>
+<p>PTDF（Power Transfer Distribution Factor）回答：<strong>在节点 i 注入 1 MW、在参考节点 withdrawal 1 MW，线路 k 的潮流变化多少。</strong></p>
+<p>对上例，以 B 为参考，PTDF 矩阵为：</p>
+<pre tabindex="0"><code>          P_A     P_B     P_C
+f_AB     0.75     0      0.25
+f_BC    -0.25     0     -0.75
+f_AC     0.25     0     -0.25</code></pre>
+<p>读法：</p>
+<ul><li>在 A 注入 1 MW、B 吸收 1 MW，A-B 线增加 0.75 MW，B-C 线变化 -0.25 MW，A-C 线增加 0.25 MW；</li><li>在 C 注入 1 MW、B 吸收 1 MW，A-B 线增加 0.25 MW，B-C 线变化 -0.75 MW，A-C 线变化 -0.25 MW；</li><li>参考节点 B 的列全为 0（在 B 注入并在 B 吸收，不改变潮流）。</li></ul>
+<p><strong>重要性质</strong>：PTDF 只取决于网络拓扑和电抗，与发电计划无关；但换参考节点会改变矩阵的“基准列”，不改变任意两节点之间的价差。</p>
+<h3 id="s18">2.6 参考节点不变性</h3>
+<p>节点价差 <code>LMP_i - LMP_j</code> 不随参考节点改变；改变的是各节点价格的“绝对锚”和阻塞分量的分摊。报价和结算关心的是价差，不是参考节点选谁。</p>
 <hr>
-<h2 id="s12">3. 阻塞与断面约束</h2>
-<h3 id="s13">3.1 断面与输电限额</h3>
-<ul><li><strong>断面</strong>：一组输电线路的集合，潮流之和受一个稳定限额约束（如&quot;某送出断面 ≤ 8,000 MW&quot;）。限额常由热稳定、暂态稳定、N-1 校核中最严者决定。</li><li><strong>N-1</strong>：任一线路/变压器断开后，剩余网络不能过载。因此正常运行时的断面限额往往低于物理热极限，留出事故裕度。</li><li>阻塞不一定发生在单条线路，也可能发生在整个断面；断面约束压限时，断面内各节点价格被一起拉开。</li></ul>
-<h3 id="s14">3.2 阻塞如何改写出清</h3>
-<p>无约束时，便宜机组多发、贵机组少发。一旦某断面压限：</p>
-<ol><li>便宜侧机组被<strong>压低出力</strong>（back down），即使它报价低；</li><li>贵侧机组被<strong>抬高</strong>，承担本可由便宜机组供的负荷；</li><li>系统总成本上升，上升的边际成本就是阻塞分量。</li></ol>
-<h3 id="s15">3.3 阻塞租金</h3>
-<pre tabindex="0"><code>阻塞租金 = sum(LMP_load × 负荷) - sum(LMP_gen × 出力)
-         = sum(约束影子价格 × 约束限额)</code></pre>
-<ul><li>阻塞租金是负荷侧多付、电源侧少收形成的&quot; merchandising surplus&quot;。</li><li>在成熟市场，这部分通过<strong>金融输电权（FTR）/ 输电权拍卖</strong>分配或返还；国内输电权机制仍在演进，具体以各省规则为准（见 §10 待核实）。</li><li>阻塞租金为正，说明存在被压限的约束；它的大小直接反映&quot;该断面值多少钱&quot;。</li></ul>
-<h3 id="s16">3.4 日前与实时阻塞</h3>
-<p>日前出清按预测潮流校核断面，实时按实际潮流再校核。预测偏差、机组跳闸、新能源骤变都会让实时阻塞与日前不同，产生<strong>日前-实时价差</strong>。这也是 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> 里两结算差异桥的物理来源之一。</p>
+<h2 id="s19">3. LODF 与 N-1：一条线断开后潮流怎么转移</h2>
+<h3 id="s20">3.1 LODF 的定义</h3>
+<p>LODF（Line Outage Distribution Factor）回答：<strong>线路 k 断开后，线路 l 的潮流变化多少。</strong></p>
+<pre tabindex="0"><code>L_{l,k} = (H_{l,m} - H_{l,n}) / (1 - (H_{k,m} - H_{k,n}))</code></pre>
+<ul><li>线路 k 从节点 m 到 n；</li><li><code>H_{l,m}</code>：在 m 注入、参考节点吸收时，线路 l 的 PTDF；</li><li>分母接近 0 表示开断后可能形成孤岛或潮流转移极大。</li></ul>
+<p>开断后线路 l 的潮流：</p>
+<pre tabindex="0"><code>f_l' = f_l + L_{l,k} × f_k</code></pre>
+<h3 id="s21">3.2 D 级算例：A-C 线断开</h3>
+<p>仍用三节点网络。设当前运行点：</p>
+<ul><li><code>P_A=200 MW</code>、<code>P_C=100 MW</code>、负荷 B=300 MW。</li></ul>
+<p>由 PTDF：</p>
+<pre tabindex="0"><code>f_AB = 0.75×200 + 0.25×100 = 175 MW
+f_BC = -0.25×200 - 0.75×100 = -125 MW
+f_AC = 0.25×200 - 0.25×100 = 25 MW</code></pre>
+<p>现在 A-C 线断开（k=AC），监视 A-B 线（l=AB）：</p>
+<pre tabindex="0"><code>L_{AB,AC} = (0.75 - 0.25) / (1 - (0.25 - (-0.25)))
+          = 0.5 / 0.5 = 1.0</code></pre>
+<p>所以：</p>
+<pre tabindex="0"><code>f_AB' = 175 + 1.0×25 = 200 MW</code></pre>
+<p>同理，B-C 线：</p>
+<pre tabindex="0"><code>f_BC' = -125 + 1.0×25 = -100 MW</code></pre>
+<p>校验：B 节点负荷 300 MW，A-B 送 200 MW，C-B 送 100 MW，平衡。</p>
+<h3 id="s22">3.3 N-1 限额</h3>
+<p>若 A-B 线限额为 180 MW：</p>
+<ul><li>开断前 <code>f_AB=175 MW</code>，看似安全；</li><li>开断后 <code>f_AB'=200 MW</code>，越限。</li></ul>
+<p>因此，<strong>N-1 校核不能用开断前潮流判断，必须看开断后潮流。</strong> 对本例，A-C 断开后 A 的功率只能走 A-B，故：</p>
+<pre tabindex="0"><code>f_AB' = P_A</code></pre>
+<p>要满足 <code>f_AB' ≤ 180 MW</code>，必须 <code>P_A ≤ 180 MW</code>，即 <code>P_C ≥ 120 MW</code>。这就是 N-1 安全约束对发电计划的反向限制。</p>
+<h3 id="s23">3.4 ATC 与断面限额</h3>
+<p>ATC（Available Transfer Capability）表示剩余可用输电能力：</p>
+<pre tabindex="0"><code>ATC = TTC - TRM - CBM - 已有潮流</code></pre>
+<ul><li>TTC：总输电能力；</li><li>TRM：输电可靠性裕度；</li><li>CBM：容量效益裕度；</li><li>已有潮流：当前已占用的容量。</li></ul>
+<p>断面限额常由热稳定、暂态稳定、电压稳定、N-1 校核中最严者决定。<strong>调度看到的限额不是物理热极限，而是安全裕度后的值。</strong></p>
 <hr>
-<h2 id="s17">4. 网损：边际网损不是平均网损</h2>
-<h3 id="s18">4.1 两个口径</h3>
-<ul><li><strong>平均网损率</strong>：网损电量 ÷ 供电量，是个统计比例（如 5%）。</li><li><strong>边际网损</strong>：某节点多注入 1 MW 引起的网损增量，随潮流分布变化，可正可负、可大于平均网损率。</li></ul>
-<p>节点价里的网损分量用的是<strong>边际网损</strong>，不是平均网损率。重载断面附近，边际网损可能远高于平均值；轻载或反送潮流的节点，边际网损甚至为负。</p>
-<h3 id="s19">4.2 网损因子</h3>
-<p>工程上常用网损因子（loss factor）把节点注入折算到参考节点：</p>
-<pre tabindex="0"><code>等效注入_i = 注入_i × (1 - 边际网损因子_i)</code></pre>
-<p>出清模型据此修正节点平衡。不同省份/市场是否显式建模网损、网损因子如何发布，口径不一，报价前需确认（见 §10）。</p>
+<h2 id="s24">4. 从 SCED 到节点价：优化模型与对偶</h2>
+<h3 id="s25">4.1 SCED 的标准形式</h3>
+<p>单时段安全约束经济调度（SCED）：</p>
+<pre tabindex="0"><code>min Σ_i C_i(P_i)
+s.t. Σ_i P_i = D
+     P_i^min ≤ P_i ≤ P_i^max
+     f_k(P) ≤ F_k        （线路/断面约束）
+     R_i 约束（如含备用）</code></pre>
+<ul><li><code>C_i(P_i)</code>：机组成本函数；</li><li><code>D</code>：系统负荷；</li><li><code>f_k(P)</code>：线路/断面潮流，是注入的线性函数（DC 模型）；</li><li><code>F_k</code>：限额。</li></ul>
+<h3 id="s26">4.2 节点价是对偶变量</h3>
+<p>给每个节点加功率平衡约束，其对偶变量就是该节点的 LMP：</p>
+<pre tabindex="0"><code>LMP_i = ∂(最优成本) / ∂D_i</code></pre>
+<p>物理含义：在节点 i 增加 1 MW 负荷，系统重新最优调度后的边际成本。</p>
+<h3 id="s27">4.3 三节点算例：有约束出清</h3>
+<p>参数：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>角色</th><th>边际成本（元/MWh）</th><th>出力上限（MW）</th></tr></thead><tbody><tr><td>A</td><td>便宜电源</td><td>200</td><td>300</td></tr><tr><td>C</td><td>贵电源</td><td>400</td><td>300</td></tr><tr><td>B</td><td>负荷 300 MW</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>线路 A-B 限额 150 MW，忽略网损。</p>
+<p>无约束时，便宜电源 A 供全部 300 MW，但：</p>
+<pre tabindex="0"><code>f_AB = 0.75×300 = 225 MW &gt; 150 MW</code></pre>
+<p>约束绑定。设 <code>P_A+P_C=300</code>，<code>0.75P_A+0.25P_C=150</code>：</p>
+<pre tabindex="0"><code>0.75P_A + 0.25(300-P_A) = 150
+0.5P_A + 75 = 150
+P_A = 150, P_C = 150</code></pre>
+<h3 id="s28">4.4 节点价</h3>
+<ul><li><strong>节点 A</strong>：+1 MW 负荷由 A 本地增发，净注入不变，潮流不变，边际成本 <strong>200</strong>；</li><li><strong>节点 C</strong>：+1 MW 负荷由 C 本地增发，净注入不变，潮流不变，边际成本 <strong>400</strong>；</li><li><strong>节点 B</strong>：+1 MW 负荷需要 A、C 共同增发，且保持 A-B 潮流不越限。解 <code>0.75ΔP_A+0.25ΔP_C=0</code>、<code>ΔP_A+ΔP_C=1</code>，得 <code>ΔP_A=-0.5</code>、<code>ΔP_C=1.5</code>，成本 <code>-0.5×200+1.5×400=500</code>。</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>LMP（元/MWh）</th><th>能量分量</th><th>阻塞分量</th></tr></thead><tbody><tr><td>A（参考）</td><td>200</td><td>200</td><td>0</td></tr><tr><td>B（负荷）</td><td>500</td><td>200</td><td>+300</td></tr><tr><td>C（电源）</td><td>400</td><td>200</td><td>+200</td></tr></tbody></table></div>
+<p><strong>读图</strong>：B 的高价不是“电贵”，而是“位置贵”——B 的负荷必须让 A 压低、C 多发，才能守住 A-B 断面。C 的价格高于 A，是因为 C 是贵机组；C 的阻塞分量为正，是因为 C 的注入能替代 A 的部分送出。</p>
+<h3 id="s29">4.5 阻塞租金</h3>
+<pre tabindex="0"><code>阻塞租金 = Σ(LMP_load × 负荷) - Σ(LMP_gen × 出力)
+         = 500×300 - (200×150 + 400×150)
+         = 150,000 - 90,000
+         = 60,000 元/h</code></pre>
+<p>约束影子价格 μ=400 元/MWh，限额 150 MW：</p>
+<pre tabindex="0"><code>μ × F = 400 × 150 = 60,000 元/h</code></pre>
+<p>两者一致。<strong>阻塞租金不是电网的“利润”</strong>，而是输电阻塞产生的稀缺租金，成熟市场通过 FTR/CRR 返还或分配。</p>
+<h3 id="s30">4.6 FTR 与收益充足性</h3>
+<p>金融输电权（FTR）是对“两节点价差”的金融头寸。若 FTR 同时可行，阻塞租金应不少于 FTR 的总赔付，这就是<strong>收益充足性</strong>（revenue adequacy）。</p>
+<p>上例：A→B 价差 300 元/MWh，若 FTR 100 MW，赔付 30,000 元/h；C→B 价差 100 元/MWh，若 FTR 100 MW，赔付 10,000 元/h；总赔付 40,000 元/h ≤ 阻塞租金 60,000 元/h。剩余 20,000 元/h 可作为输电权拍卖收入或返还用户。</p>
+<aside class="note"><p>FTR 的同时可行性、拍卖与结算细节见<a href="输电权与阻塞对冲-2026-11.html">《输电权与阻塞对冲》</a>；本文只讲它与节点价的关系。</p></aside>
+<h3 id="s31">4.7 AC OPF 与 DC OPF 的差别</h3>
+<p>AC OPF 的约束还包括：</p>
+<ul><li>电压幅值上下限；</li><li>发电机无功出力上下限；</li><li>线路视在功率/电流限值；</li><li>变压器分接头、无功补偿；</li><li>暂态/电压稳定约束（有时外挂校核）。</li></ul>
+<p>AC OPF 是非凸问题，求解器可能给出局部最优；节点价可能出现非凸定价、需要 uplift 补偿。DC OPF 是线性规划，价格性质好，但可能低估电压/无功受限的阻塞。</p>
+<p><strong>工程判断</strong>：若阻塞主要由有功断面引起，DC OPF 够用；若涉及电压支撑、无功短缺、重载线路，必须做 AC 校核。</p>
 <hr>
-<h2 id="s20">5. 国内实践：出清侧与结算侧分开看</h2>
-<h3 id="s21">5.1 出清侧</h3>
-<p>国内现货试点普遍采用<strong>安全约束机组组合（SCUC）+ 安全约束经济调度（SCED）</strong>，出清按节点价形成，模型内含断面/线路约束与网损处理。这是&quot;节点价出清&quot;的机制基础，见 <a href="电力现货市场101问-B-出清结算与省域实践.html">101 问 B 出清结算</a>。</p>
-<h3 id="s22">5.2 结算侧（分省，必须查证）</h3>
+<h2 id="s32">5. 阻塞、断面与负价</h2>
+<h3 id="s33">5.1 断面不是一条线</h3>
+<p>断面是一组线路的集合，潮流之和受一个限额约束：</p>
+<pre tabindex="0"><code>Σ_{l∈S} f_l ≤ F_S</code></pre>
+<p>断面限额常由以下因素中最严者决定：</p>
+<ul><li>线路热稳定；</li><li>暂态稳定；</li><li>电压稳定；</li><li>N-1 开断后的潮流；</li><li>短路电流、保护配合。</li></ul>
+<h3 id="s34">5.2 阻塞如何改写出清</h3>
+<p>无约束时，便宜机组多发。断面压限后：</p>
+<ol><li>便宜侧机组被压低出力（back down）；</li><li>贵侧机组被抬高；</li><li>系统总成本上升；</li><li>上升的边际成本进入节点价的阻塞分量。</li></ol>
+<h3 id="s35">5.3 环流与平行路径</h3>
+<p>环网中，一笔交易会沿所有并联路径分流。某条线路可能因为别人的交易而过载——这就是<strong>平行路径潮流（loop flow）</strong>。省间交易里的穿越潮流同理，见<a href="省间与跨区交易-2026-11.html">《省间与跨区交易》</a>。</p>
+<p><strong>含义</strong>：阻塞不能简单按“谁交易谁负责”切分；必须用 PTDF/LODF 或潮流追踪来分摊责任。</p>
+<h3 id="s36">5.4 负电价的形成</h3>
+<p>负电价常出现在：</p>
+<ul><li>新能源大发，局部供过于求；</li><li>送出断面压限，便宜电“困”在局部；</li><li>机组必须运行（最小出力、供热、调试）；</li><li>合同/考核要求必须发电；</li><li>补贴与负价叠加。</li></ul>
+<p>D 级算例：某局部电网新能源出力 120 MW，本地负荷 80 MW，外送通道限额 30 MW，必须运行机组 10 MW。净盈余 40 MW，外送只能 30 MW，剩余 10 MW 无处消纳。若机组和新能源都不能快速降出力，价格必须跌到负值，激励用户多用电或储能充电。</p>
+<p><strong>负价不是“电太多”这么简单，它是“局部过剩 + 外送受限 + 刚性出力”的合成结果。</strong></p>
+<hr>
+<h2 id="s37">6. 网损：平均网损不是边际网损</h2>
+<h3 id="s38">6.1 两个口径</h3>
+<ul><li><strong>平均网损率</strong>：网损电量 ÷ 供电量，统计比例；</li><li><strong>边际网损</strong>：某节点多注入 1 MW 引起的网损增量，随潮流分布变化，可正可负。</li></ul>
+<p>节点价里的网损分量用的是<strong>边际网损</strong>，不是平均网损率。</p>
+<h3 id="s39">6.2 两节点算例</h3>
+<p>一条线路，电阻 R=0.01 pu，电抗 X=0.1 pu，电压 1 pu，线路潮流 P=1 pu（100 MW）。网损近似：</p>
+<pre tabindex="0"><code>P_loss ≈ R × P^2 / V^2 = 0.01×1 = 0.01 pu = 1 MW</code></pre>
+<p>平均网损率 = 1 MW / 100 MW = <strong>1%</strong>。</p>
+<p>边际网损：</p>
+<pre tabindex="0"><code>dP_loss/dP = 2 R P / V^2 = 2×0.01×1 = 0.02 pu</code></pre>
+<p>即每增加 1 MW 负荷，需要多发 1.02 MW，边际网损率 <strong>2%</strong>，是平均网损率的两倍。</p>
+<p>若能量价 λ=100 元/MWh，负荷节点 LMP：</p>
+<pre tabindex="0"><code>LMP_load ≈ λ × (1 + 2RP) = 100 × 1.02 = 102 元/MWh</code></pre>
+<h3 id="s40">6.3 网损因子</h3>
+<p>工程上用网损因子把节点注入折算到参考节点：</p>
+<pre tabindex="0"><code>等效注入_i = 注入_i × (1 - LF_i)</code></pre>
+<ul><li><code>LF_i</code>：节点 i 的边际网损因子；</li><li>正网损因子表示该节点注入增加会增加网损；</li><li>负网损因子表示该节点注入增加会减少网损（如反送潮流）。</li></ul>
+<h3 id="s41">6.4 网损在出清中的处理</h3>
+<p>不同市场处理方式不同：</p>
+<ul><li>显式建模网损：在 OPF 中加入网损项或网损因子；</li><li>事后调整：先按无网损出清，再按网损因子修正结算；</li><li>忽略网损：只用于教学或粗略分析。</li></ul>
+<p><strong>报价前必须确认</strong>：所在市场是否显式建模网损、网损因子如何发布、结算时是否另收输配电价。见 §8。</p>
+<hr>
+<h2 id="s42">7. 国内实践：出清侧与结算侧分开看</h2>
+<h3 id="s43">7.1 出清侧</h3>
+<p>国内现货试点普遍采用<strong>安全约束机组组合（SCUC）+ 安全约束经济调度（SCED）</strong>，出清按节点价形成，模型内含断面/线路约束与网损处理。这是“节点价出清”的机制基础，见<a href="现货出清与价格形成-2026-11.html">《现货出清与价格形成》</a>。</p>
+<h3 id="s44">7.2 结算侧（分省，必须查证）</h3>
 <p>结算口径与出清口径<strong>可以不同</strong>，常见三类：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>结算口径</th><th>含义</th><th>对主体的影响</th></tr></thead><tbody><tr><td>节点价结算</td><td>按主体所在节点 LMP 结算</td><td>选址直接决定收益，阻塞价差真实落袋</td></tr><tr><td>统一加权价</td><td>全省节点价按电量加权平均后结算</td><td>单主体无法独享节点价差，选址影响被稀释</td></tr><tr><td>分区价</td><td>若干价区，区内统一</td><td>介于两者之间，跨区价差保留</td></tr></tbody></table></div>
-<aside class="note"><p><strong>口径纪律</strong>：具体某省采用哪一类、发电侧与用户侧是否一致、新能源/储能是否有特殊结算口径，<strong>逐省不同且会调整</strong>。本文不锁定省份结论，查证入口见 <a href="省级市场状态表-2026-11.html">省级市场状态表</a> 与各省模块（如 <a href="山东电力市场-2026-11.html">山东</a>、<a href="山西电力市场-2026-11.html">山西</a>、<a href="广东电力市场-2026-11.html">广东</a>、<a href="蒙西电力市场-2026-11.html">蒙西</a>）。回答&quot;某省储能按什么价结算&quot;时，先确认结算口径，再谈价格水平。</p></aside>
-<h3 id="s23">5.3 与海外对照</h3>
-<p>海外成熟市场（PJM、ERCOT、CAISO、NEM 等）节点价/分区价 + FTR 是标配；阻塞管理四法（节点价、分区价、再调度、金融输电权）的横向对照见 <a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a> 与 <a href="电力现货市场101问-A-基础与价格机制.html">101 问 A</a>。海外储能缓解拥堵的接入优先见 <a href="海外并网与合规-2026-11.html">海外并网与合规</a>。</p>
+<aside class="note"><p><strong>口径纪律</strong>：具体某省采用哪一类、发电侧与用户侧是否一致、新能源/储能是否有特殊结算口径，<strong>逐省不同且会调整</strong>。本文不锁定省份结论，查证入口见<a href="省级市场状态表-2026-11.html">《省级市场状态表》</a> 与各省模块（如<a href="山东电力市场-2026-11.html">山东</a>、<a href="山西电力市场-2026-11.html">山西</a>、<a href="广东电力市场-2026-11.html">广东</a>、<a href="蒙西电力市场-2026-11.html">蒙西</a>）。回答“某省储能按什么价结算”时，先确认结算口径，再谈价格水平。</p></aside>
+<h3 id="s45">7.3 与海外对照</h3>
+<p>海外成熟市场（PJM、ERCOT、CAISO、NEM 等）节点价/分区价 + FTR 是常见组合；阻塞管理四法（节点价、分区价、再调度、金融输电权）的横向对照见<a href="电力系统经济学原理-主题笔记.html">《电力系统经济学原理》</a> 与<a href="电力现货市场101问-A-基础与价格机制.html">《101 问 A》</a>。海外储能缓解拥堵的接入优先见<a href="海外并网与合规-2026-11.html">《海外并网与合规》</a>。</p>
+<h3 id="s46">7.4 国内输电权试点</h3>
+<p>国内输电权/金融输电权机制仍在试点与演进。是否可用、如何拍卖、是否覆盖日前-实时价差，<strong>以各省现行规则为准</strong>。回答“能不能用 FTR 对冲阻塞”时，先确认当地是否有这个品种，不要把海外 FTR 直接套用。</p>
 <hr>
-<h2 id="s24">6. 价差交易与对冲含义</h2>
-<h3 id="s25">6.1 节点价差是信号，不是套利保证</h3>
-<ul><li>节点价差反映<strong>阻塞的位置与强度</strong>：长期高价差节点意味着断面紧张，适合布局储能/需求响应缓解阻塞；但结算口径若是统一加权价，单主体吃不到这个价差。</li><li>价差会随网架加强、电源投产、规则调整而收敛，<strong>不能把当前价差当永久收益</strong>。</li></ul>
-<h3 id="s26">6.2 中长期合约的曲线分解</h3>
-<p>中长期合约通常约定电量与价格，但现货结算要落到<strong>节点 + 时段曲线</strong>。合约分解到哪个节点、哪条曲线，决定了合约与现货的偏差暴露。分解口径见 <a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a> 与合同条款库。</p>
-<h3 id="s27">6.3 金融输电权（FTR）</h3>
-<p>FTR 是对&quot;两点价差&quot;的金融头寸，用于对冲阻塞引起的价差风险。国内输电权/金融输电权机制仍在试点与演进，是否可用、如何拍卖、是否覆盖日前-实时价差，<strong>以各省现行规则为准</strong>（§10 待核实）。</p>
-<h3 id="s28">6.4 负价与阻塞的关系</h3>
-<p>负价常出现在新能源大发、送出断面压限的节点：便宜电源被阻塞&quot;困&quot;在局部，供过于求把节点价压到负。负价复盘见 <a href="合成案例复盘库-2026-11.html">合成案例复盘库</a> 案例 1（山东午间负价）。<strong>负价是阻塞 + 供给过剩的合成结果，不是单纯&quot;电太多&quot;</strong>。</p>
+<h2 id="s47">8. 对储能、新能源与 VPP 的含义</h2>
+<h3 id="s48">8.1 选址</h3>
+<ul><li><strong>储能</strong>：装在阻塞断面的受端/负荷节点，放电缓解阻塞、充电吸收过剩，理论上捕获节点价差；装在送端新能源节点则主要做时移。选址收益必须用<strong>该节点</strong>价格序列测算，不能用全省均价。</li><li><strong>新能源</strong>：捕获价（capture price）= 实际结算均价，受节点阻塞与同时率影响，常低于全省平均价。<strong>捕获价 ≠ 捕获率</strong>：捕获率是捕获价 ÷ 基准价的比值，两者口径不同，见<a href="储能收益建模与数据源-2026-11.html">《储能收益建模与数据源》</a> 与口径字典。</li><li><strong>VPP/可调负荷</strong>：聚合资源分散在多节点，结算口径决定能否按节点优化；统一加权价下，节点级优化价值被稀释。</li></ul>
+<h3 id="s49">8.2 报价</h3>
+<ul><li>预测对象要分清：预测<strong>出清节点价</strong>还是<strong>结算口径价</strong>。两者在统一加权/分区结算省份不同。</li><li>阻塞高发时段（新能源大发 + 断面紧张）节点价波动剧烈，报价与 CVaR 约束应针对该节点而非全省，见<a href="量化报价与交易风控-工程化-2026-11.html">《量化报价与交易风控》</a>。</li><li>若市场用 DC 出清、AC 校核，报价模型要同时考虑“出清价”和“校核后调整”的差异。</li></ul>
+<h3 id="s50">8.3 节点价预测的最小数据清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>数据</th><th>用途</th><th>常见坑</th></tr></thead><tbody><tr><td>网络拓扑与检修</td><td>算 PTDF/LODF</td><td>拓扑变更未更新</td></tr><tr><td>线路/断面限额</td><td>判断阻塞</td><td>用热极限代替 N-1 限额</td></tr><tr><td>机组报价与检修</td><td>推边际机组</td><td>报价段、启停成本缺失</td></tr><tr><td>负荷预测</td><td>推注入</td><td>只做总量不做分布</td></tr><tr><td>新能源预测</td><td>推注入</td><td>同时率、弃电未考虑</td></tr><tr><td>外送/受电计划</td><td>推跨区潮流</td><td>通道检修未跟踪</td></tr><tr><td>结算规则</td><td>换算收益</td><td>出清价当结算价</td></tr></tbody></table></div>
 <hr>
-<h2 id="s29">7. 合成算例（D 级）：三节点阻塞价差手算</h2>
-<h3 id="s30">7.1 网络与参数</h3>
-<p>三节点环网，电抗标幺：A-B = 0.1，B-C = 0.1，A-C = 0.2。</p>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>角色</th><th>边际成本（元/MWh）</th><th>出力上限（MW）</th></tr></thead><tbody><tr><td>A</td><td>便宜电源</td><td>200</td><td>300</td></tr><tr><td>C</td><td>贵电源</td><td>400</td><td>300</td></tr><tr><td>B</td><td>负荷 300 MW</td><td>—</td><td>—</td></tr></tbody></table></div>
-<p>输电约束：线路 A-B 潮流 ≤ 150 MW。忽略网损。</p>
-<h3 id="s31">7.2 潮流分布（并联分流）</h3>
-<p>A 供 B 有两条路径：A-B 直连（电抗 0.1）与 A-C-B（0.2+0.1=0.3）。直连承担 0.3/(0.1+0.3) = <strong>75%</strong>，绕行承担 25%。</p>
-<p>C 供 B 也有两条：C-B 直连（0.1）与 C-A-B（0.2+0.1=0.3）。C-B 直连承担 75%，经 A-B 的绕行承担 25%（方向 A→B）。</p>
-<p>因此线路 A-B 潮流：</p>
-<pre tabindex="0"><code>Flow_AB = 0.75 × g_A + 0.25 × g_C</code></pre>
-<h3 id="s32">7.3 无约束 vs 有约束出清</h3>
-<ul><li><strong>无约束</strong>：全由便宜电源 A 供，g_A=300、g_C=0 → Flow_AB = 225 MW &gt; 150，<strong>压限</strong>。</li><li><strong>有约束</strong>：g_A + g_C = 300，且 0.75 g_A + 0.25 g_C = 150。代入 g_C = 300 − g_A：</li></ul>
-<pre tabindex="0"><code>0.75 g_A + 0.25 (300 - g_A) = 150
-0.5 g_A + 75 = 150  -&gt;  g_A = 150, g_C = 150</code></pre>
-<p>便宜电源 A 被压到 150 MW，贵电源 C 抬到 150 MW。</p>
-<h3 id="s33">7.4 节点价（再调度边际成本法）</h3>
-<p>节点价 = 在该节点 +1 MW 负荷、守住约束的最便宜再调度成本。</p>
-<ul><li><strong>节点 A</strong>：+1 MW 由 A 本地多发，注入- withdrawal 同点，不改潮流 → 成本 <strong>200</strong>。</li><li><strong>节点 C</strong>：+1 MW 由 C 本地多发，同样不改 A-B 潮流 → 成本 <strong>400</strong>。</li><li><strong>节点 B</strong>：+1 MW 若全由 C 供，会使 Flow_AB +0.25 → 越限。须 A 减 0.5、C 增 1.5（净 +1，潮流变化 0.75×(−0.5)+0.25×1.5 = 0）→ 成本 = −0.5×200 + 1.5×400 = <strong>500</strong>。</li></ul>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>LMP（元/MWh）</th><th>能量分量</th><th>阻塞分量</th></tr></thead><tbody><tr><td>A（参考）</td><td>200</td><td>200</td><td>0</td></tr><tr><td>B（负荷）</td><td>500</td><td>200</td><td>+300</td></tr><tr><td>C（电源）</td><td>400</td><td>200</td><td>+200</td></tr></tbody></table></div>
-<h3 id="s34">7.5 阻塞租金核对</h3>
-<pre tabindex="0"><code>负荷付费 = 500 × 300 = 150,000 元/h
-电源收入 = 200 × 150 + 400 × 150 = 90,000 元/h
-阻塞租金 = 150,000 - 90,000 = 60,000 元/h</code></pre>
-<p>约束影子价格 μ = 400 元/MWh（每 MW 限额），μ × 限额 = 400 × 150 = 60,000 元/h，与上式一致。</p>
-<h3 id="s35">7.6 读图</h3>
-<ul><li>B 与 A 价差 300 元/MWh，是 A-B 断面紧张的价格信号。</li><li>若网架加强使 A-B 限额提到 225 MW 以上，阻塞消失，三节点同价 200，价差归零——<strong>价差收益依赖约束持续存在</strong>。</li><li>储能若装在 B（负荷节点），放电可缓解 A-B 潮流、压低阻塞分量；但是否能拿到这个收益，取决于 §5.2 的结算口径。</li></ul>
+<h2 id="s51">9. 综合算例：从运行点到节点价</h2>
+<h3 id="s52">9.1 基础算例</h3>
+<p>三节点网络、A-B 限额 150 MW、A 成本 200、C 成本 400、B 负荷 300 MW。结果：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody><tr><td>调度</td><td>P_A=150 MW，P_C=150 MW</td></tr><tr><td>潮流</td><td>f_AB=150 MW，f_BC=-150 MW，f_AC=0</td></tr><tr><td>LMP</td><td>A=200，B=500，C=400 元/MWh</td></tr><tr><td>阻塞租金</td><td>60,000 元/h</td></tr><tr><td>影子价格</td><td>μ=400 元/MWh</td></tr></tbody></table></div>
+<h3 id="s53">9.2 线路扩容</h3>
+<p>若 A-B 限额提高到 225 MW，无约束调度 <code>P_A=300</code>、<code>P_C=0</code> 可行：</p>
+<pre tabindex="0"><code>f_AB = 0.75×300 = 225 MW
+f_BC = -0.25×300 = -75 MW
+f_AC = 0.25×300 = 75 MW</code></pre>
+<p>三节点同价 200 元/MWh，阻塞租金为 0。<strong>价差收益依赖约束持续存在；网架加强后价差会收敛。</strong></p>
+<h3 id="s54">9.3 N-1 开断</h3>
+<p>运行点 <code>P_A=200</code>、<code>P_C=100</code>，A-C 线断开后 <code>f_AB'=200 MW</code>。若 A-B 限额 180 MW，则：</p>
+<ul><li>开断前 175 MW，安全；</li><li>开断后 200 MW，越限；</li><li>N-1 安全要求 <code>P_A≤180 MW</code>。</li></ul>
+<p>这说明<strong>日前出清必须把 N-1 约束纳入 SCED/SCUC</strong>，否则实时可能无解或被迫再调度。</p>
+<h3 id="s55">9.4 网损修正</h3>
+<p>若负荷节点边际网损因子为 +2%，能量价 100 元/MWh，则负荷节点 LMP 约 102 元/MWh。若忽略网损，会低估 2% 的供电成本；若用平均网损率 1%，会低估一半。</p>
+<h3 id="s56">9.5 负价</h3>
+<p>局部盈余 10 MW、外送受限、刚性出力时，节点价可能为负。负价不是“电太多”，而是“局部无处可去”。储能充电、可调负荷增加用电、机组降出力都是缓解手段；但若必须运行，负价可能持续。</p>
 <hr>
-<h2 id="s36">8. 对储能、新能源与 VPP 的含义</h2>
-<h3 id="s37">8.1 选址</h3>
-<ul><li><strong>储能</strong>：装在阻塞断面的受端/负荷节点，放电缓解阻塞、充电吸收过剩，理论上捕获节点价差；装在送端新能源节点则主要做时移。选址收益必须用<strong>该节点</strong>价格序列测算，不能用全省均价。</li><li><strong>新能源</strong>：捕获价（capture price）= 实际结算均价，受节点阻塞与同时率影响，常低于全省平均价。<strong>捕获价 ≠ 捕获率</strong>：捕获率是捕获价 ÷ 基准价的比值，两者口径不同，见 <a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a> 与口径字典。</li><li><strong>VPP/可调负荷</strong>：聚合资源分散在多节点，结算口径决定能否按节点优化；统一加权价下，节点级优化价值被稀释。</li></ul>
-<h3 id="s38">8.2 报价</h3>
-<ul><li>预测对象要分清：预测<strong>出清节点价</strong>还是<strong>结算口径价</strong>。两者在统一加权/分区结算省份不同。</li><li>阻塞高发时段（新能源大发 + 断面紧张）节点价波动剧烈，报价与 CVaR 约束应针对该节点而非全省，见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>。</li></ul>
+<h2 id="s57">10. 常见错误（12 条）</h2>
+<ol><li>以为“电按合同路径走”，忽略并联分流与环流。</li><li>把出清节点价直接当结算价，不确认所在省结算口径。</li><li>用平均网损率代替边际网损进价格测算。</li><li>把当前节点价差当永久套利空间，忽略网架加强会收敛价差。</li><li>用全省平均价测算某节点储能/新能源收益（捕获价口径错）。</li><li>把捕获价与捕获率混为一谈。</li><li>认为负价只是“电太多”，忽略阻塞把便宜电源困在局部。</li><li>忽略 N-1 裕度，用物理热极限当断面限额。</li><li>换参考节点后以为价差变了（价差不随参考节点改变）。</li><li>把日前出清价当实时结算价，忽略日前-实时阻塞差异。</li><li>用 DC 潮流算电压/无功受限的节点价，忽略 AC 校核。</li><li>以为 FTR 一定能完全对冲阻塞风险，忽略同时可行性与结算口径。</li></ol>
 <hr>
-<h2 id="s39">9. 常见错误（10 条）</h2>
-<ol><li>以为&quot;电按合同路径走&quot;，忽略并联分流与环流。</li><li>把出清节点价直接当结算价，不确认所在省结算口径。</li><li>用平均网损率代替边际网损进价格测算。</li><li>把当前节点价差当永久套利空间，忽略网架加强会收敛价差。</li><li>用全省平均价测算某节点储能/新能源收益（捕获价口径错）。</li><li>把捕获价与捕获率混为一谈。</li><li>认为负价只是&quot;电太多&quot;，忽略阻塞把便宜电源困在局部。</li><li>忽略 N-1 裕度，用物理热极限当断面限额。</li><li>换参考节点后以为价差变了（价差不随参考节点改变）。</li><li>把日前出清价当实时结算价，忽略日前-实时阻塞差异。</li></ol>
+<h2 id="s58">11. 待核实与未定事项</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省结算口径（节点/统一加权/分区）及发电-用户侧是否一致</td><td>逐省不同、会调整</td><td>省级市场状态表 + 各省模块</td></tr><tr><td>国内金融输电权/输电权拍卖机制覆盖范围</td><td>试点演进中</td><td>各省交易中心规则</td></tr><tr><td>各省是否显式建模网损、网损因子发布口径</td><td>不一</td><td>各省现货规则与技术支持系统说明</td></tr><tr><td>断面限额与 N-1 校核的具体数值</td><td>不公开/动态</td><td>调度机构运行方式</td></tr><tr><td>新能源/储能特殊结算口径</td><td>分省</td><td>各省 136 号文衔接细则</td></tr><tr><td>AC 校核不通过时的再调度规则</td><td>分省</td><td>各省现货规则</td></tr></tbody></table></div>
 <hr>
-<h2 id="s40">10. 待核实与未定事项</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省结算口径（节点/统一加权/分区）及发电-用户侧是否一致</td><td>逐省不同、会调整</td><td>省级市场状态表 + 各省模块</td></tr><tr><td>国内金融输电权/输电权拍卖机制覆盖范围</td><td>试点演进中</td><td>各省交易中心规则</td></tr><tr><td>各省是否显式建模网损、网损因子发布口径</td><td>不一</td><td>各省现货规则与技术支持系统说明</td></tr><tr><td>断面限额与 N-1 校核的具体数值</td><td>不公开/动态</td><td>调度机构运行方式</td></tr><tr><td>新能源/储能特殊结算口径</td><td>分省</td><td>各省 136 号文衔接细则</td></tr></tbody></table></div>
+<h2 id="s59">12. 与技能和其他笔记的分工</h2>
+<ul><li><strong>本文</strong>：AC/DC 潮流 → PTDF/LODF → SCED/AC OPF → 节点价/阻塞/网损 → 结算与选址含义，是“价格从哪来”的工程底座。</li><li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>：节点定价、阻塞租金、FTR 同时可行性的理论推导。</li><li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>：报价曲线如何进入 SCUC/SCED、边际机组与节点价如何形成；本文负责物理推导，该模块负责出清引擎。</li><li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>：把节点价分量用于事后归因与盘前情景；本文负责物理推导，该模块负责因子分摊与推演。</li><li><a href="状态估计与安全分析-2026-11.html">状态估计与安全分析</a>：运行方式、坏数据、N-1/ATC 的 EMS 实现。</li><li><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲</a>：FTR/CRR 的拍卖、结算与对冲策略。</li><li><a href="省级市场状态表-2026-11.html">省级市场状态表</a> 与各省模块：结算口径与限价的权威落点。</li><li>技能正文引用本文，不复述潮流公式。</li></ul>
 <hr>
-<h2 id="s41">11. 与技能和其他笔记的分工</h2>
-<ul><li><strong>本文</strong>：潮流物理 → 节点价分解 → 阻塞/网损 → 选址报价含义，是&quot;价格从哪来&quot;的地基。</li><li><a href="电力现货市场101问-A-基础与价格机制.html">101 问 A</a> / <a href="电力现货市场101问-B-出清结算与省域实践.html">B</a>：出清结算机制与省域实践细节。</li><li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>：节点定价、阻塞租金、输电权的理论推导。</li><li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>：把节点价预测落成报价与回测。</li><li><a href="省级市场状态表-2026-11.html">省级市场状态表</a> 与各省模块：结算口径与限价的权威落点。</li><li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>：报价曲线如何进入 SCUC/SCED、边际机组与节点价如何形成；本文负责物理推导，该模块负责出清引擎。</li><li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>：把节点价分量用于事后归因与盘前情景；本文负责物理推导，该模块负责因子分摊与推演。</li><li>技能正文引用本文，不复述潮流公式。</li></ul>
-<h2 id="s42">速查</h2>
+<h2 id="s60">附录 A：公式速查</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>公式</th><th>说明</th></tr></thead><tbody><tr><td>AC 有功</td><td><code>P_i = V_i Σ_j V_j (G_ij cos θ_ij + B_ij sin θ_ij)</code></td><td>非线性</td></tr><tr><td>AC 无功</td><td><code>Q_i = V_i Σ_j V_j (G_ij sin θ_ij - B_ij cos θ_ij)</code></td><td>非线性</td></tr><tr><td>DC 潮流</td><td><code>P_ij = (θ_i - θ_j)/x_ij</code></td><td>R&lt;&lt;X，V≈1</td></tr><tr><td>DC 平衡</td><td><code>B_bus θ = P_inj</code></td><td>需参考节点</td></tr><tr><td>PTDF</td><td><code>H = B_f B_bus^{-1}</code></td><td>注入转移分布因子</td></tr><tr><td>LODF</td><td><code>L_{l,k} = (H_{l,m}-H_{l,n})/(1-(H_{k,m}-H_{k,n}))</code></td><td>开断分布因子</td></tr><tr><td>开断后潮流</td><td><code>f_l' = f_l + L_{l,k} f_k</code></td><td>N-1</td></tr><tr><td>LMP</td><td><code>LMP_i = ∂最优成本/∂D_i</code></td><td>节点边际价</td></tr><tr><td>阻塞租金</td><td><code>Σ LMP_load D - Σ LMP_gen P = Σ μ_k F_k</code></td><td>收益充足性</td></tr><tr><td>边际网损</td><td><code>dP_loss/dP = 2RP/V^2</code></td><td>两节点近似</td></tr><tr><td>网损修正</td><td><code>LMP_load ≈ λ(1+2RP)</code></td><td>单负荷节点</td></tr></tbody></table></div>
+<h2 id="s61">附录 B：10 道习题（含答案）</h2>
+<p><strong>题 1</strong>：三节点网络中，<code>P_A=200 MW</code>、<code>P_C=100 MW</code>、B 负荷 300 MW，求 θ_A、θ_C 和三条线潮流。</p>
+<p>答：由 B 矩阵解 <code>15θ_A-5θ_C=2.0</code>、<code>-5θ_A+15θ_C=1.0</code>，得 <code>θ_A=0.175</code>、<code>θ_C=0.125</code>；<code>f_AB=175 MW</code>、<code>f_BC=-125 MW</code>、<code>f_AC=25 MW</code>。</p>
+<p><strong>题 2</strong>：在 A 注入 1 MW、B 吸收 1 MW，求三条线潮流变化。</p>
+<p>答：<code>Δf_AB=0.75 MW</code>、<code>Δf_BC=-0.25 MW</code>、<code>Δf_AC=0.25 MW</code>。</p>
+<p><strong>题 3</strong>：A-C 线断开，监视 A-B 线，求 LODF。</p>
+<p>答：<code>(0.75-0.25)/(1-(0.25-(-0.25)))=1.0</code>；若开断前 <code>f_AC=25 MW</code>，则 <code>f_AB</code> 增加 25 MW。</p>
+<p><strong>题 4</strong>：上题若 A-B 限额 180 MW，求 N-1 安全要求的 <code>P_A</code> 上限。</p>
+<p>答：A-C 断开后 <code>f_AB'=P_A</code>，故 <code>P_A≤180 MW</code>；负荷 300 MW 时 <code>P_C≥120 MW</code>。</p>
+<p><strong>题 5</strong>：基础算例中，求三个节点 LMP 与阻塞租金。</p>
+<p>答：A=200、B=500、C=400 元/MWh；租金 <code>500×300-(200×150+400×150)=60,000 元/h</code>。</p>
+<p><strong>题 6</strong>：若 A-B 限额降到 120 MW，求调度、LMP 与阻塞租金。</p>
+<p>答：<code>0.75P_A+0.25(300-P_A)=120</code>，得 <code>P_A=90</code>、<code>P_C=210</code>；LMP A=200、C=400、B=500；租金 <code>150,000-(200×90+400×210)=48,000 元/h</code>。</p>
+<p><strong>题 7</strong>：两节点线路 R=0.02 pu、P=0.8 pu、V=1 pu，求边际网损率；若 λ=100 元/MWh，求负荷节点 LMP。</p>
+<p>答：<code>2RP=2×0.02×0.8=0.032</code>，边际网损率 3.2%；<code>LMP=100×1.032=103.2 元/MWh</code>。</p>
+<p><strong>题 8</strong>：局部盈余 10 MW、外送受限、机组必须运行，节点价为什么可能为负？</p>
+<p>答：多余电量无处消纳，必须靠负价激励用户多用电或储能充电；若刚性出力无法下调，负价可能持续。</p>
+<p><strong>题 9</strong>：DC 潮流为什么可能低估节点价？举一个场景。</p>
+<p>答：DC 忽略电压/无功约束；若某节点电压支撑不足，AC OPF 会额外限制出力，DC 模型看不到，节点价被低估。</p>
+<p><strong>题 10</strong>：基础算例中，若 FTR A→B 100 MW、C→B 100 MW，阻塞租金是否足够赔付？</p>
+<p>答：赔付 <code>100×300+100×100=40,000 元/h</code>，小于租金 60,000 元/h，足够；剩余 20,000 元/h 可返还或拍卖。</p>
+<h2 id="s62">附录 C：符号与单位</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th></tr></thead><tbody><tr><td>θ_i</td><td>电压相角</td><td>rad/pu</td></tr><tr><td>V_i</td><td>电压幅值</td><td>pu</td></tr><tr><td>P_ij</td><td>线路有功</td><td>MW/pu</td></tr><tr><td>x_ij</td><td>线路电抗</td><td>pu</td></tr><tr><td>B_bus</td><td>节点电纳矩阵</td><td>pu</td></tr><tr><td>H</td><td>PTDF 矩阵</td><td>pu</td></tr><tr><td>L</td><td>LODF 矩阵</td><td>pu</td></tr><tr><td>λ</td><td>能量分量</td><td>元/MWh</td></tr><tr><td>μ_k</td><td>约束影子价格</td><td>元/MWh</td></tr><tr><td>LF_i</td><td>边际网损因子</td><td>pu</td></tr></tbody></table></div>
+<hr>
+<h2 id="s63">速查</h2>
 <pre tabindex="0"><code>潮流分流：并联路径按总电抗反比分配
 节点价：LMP = 能量 + 阻塞 + 网损
 阻塞租金 = 负荷付费 - 电源收入 = 影子价格 × 限额
 节点价定义：该节点 +1 MW 的最便宜再调度成本
+N-1：开断后潮流 = 开断前 + LODF × 开断线路潮流
 口径铁律：出清价 ≠ 结算价；捕获价 ≠ 捕获率；平均网损 ≠ 边际网损</code></pre>
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>12</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>13</span></div>
       <div class="related-grid">
         <a class="related-card" href="电力现货市场101问-A-基础与价格机制.html">
           <span class="related-type">同区延伸</span>
@@ -265,7 +440,7 @@
           <span>预测→报价→申报→结算→归因的工程闭环，含风控限额、对账与 2026 规则版本管理。</span>
         </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="电力系统通识-B-发输配变用.html">电力系统通识 B · 发输配变用</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a><a href="状态估计与安全分析-2026-11.html">状态估计与安全分析：从 SCADA 量测到可信运行方式</a><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制：从静态 N-1 到暂态稳定</a><a href="电网侧储能选址定容与可靠性韧性价值-2026-11.html">电网侧储能选址定容与可靠性/韧性价值</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="电力系统通识-B-发输配变用.html">电力系统通识 B · 发输配变用</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a><a href="状态估计与安全分析-2026-11.html">状态估计与安全分析：从 SCADA 量测到可信运行方式</a><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制：从静态 N-1 到暂态稳定</a><a href="电网侧储能选址定容与可靠性韧性价值-2026-11.html">电网侧储能选址定容与可靠性/韧性价值</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a></p>
     </section>
 
 <section class="related" aria-labelledby="paired-skills-title">
@@ -302,49 +477,70 @@
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
     <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv3"><a href="#s2">0.1 三句话</a></li>
-            <li class="lv3"><a href="#s3">0.2 关键数字与口径</a></li>
-            <li class="lv2"><a href="#s4">1. 物理底座：潮流为什么这样流</a></li>
-            <li class="lv3"><a href="#s5">1.1 直流潮流近似</a></li>
-            <li class="lv3"><a href="#s6">1.2 并联路径按电抗反比分流</a></li>
-            <li class="lv3"><a href="#s7">1.3 环流与平行路径问题</a></li>
-            <li class="lv2"><a href="#s8">2. 节点电价分解：能量 + 阻塞 + 网损</a></li>
-            <li class="lv3"><a href="#s9">2.1 定义</a></li>
-            <li class="lv3"><a href="#s10">2.2 参考节点</a></li>
-            <li class="lv3"><a href="#s11">2.3 什么时候全网一个价</a></li>
-            <li class="lv2"><a href="#s12">3. 阻塞与断面约束</a></li>
-            <li class="lv3"><a href="#s13">3.1 断面与输电限额</a></li>
-            <li class="lv3"><a href="#s14">3.2 阻塞如何改写出清</a></li>
-            <li class="lv3"><a href="#s15">3.3 阻塞租金</a></li>
-            <li class="lv3"><a href="#s16">3.4 日前与实时阻塞</a></li>
-            <li class="lv2"><a href="#s17">4. 网损：边际网损不是平均网损</a></li>
-            <li class="lv3"><a href="#s18">4.1 两个口径</a></li>
-            <li class="lv3"><a href="#s19">4.2 网损因子</a></li>
-            <li class="lv2"><a href="#s20">5. 国内实践：出清侧与结算侧分开看</a></li>
-            <li class="lv3"><a href="#s21">5.1 出清侧</a></li>
-            <li class="lv3"><a href="#s22">5.2 结算侧（分省，必须查证）</a></li>
-            <li class="lv3"><a href="#s23">5.3 与海外对照</a></li>
-            <li class="lv2"><a href="#s24">6. 价差交易与对冲含义</a></li>
-            <li class="lv3"><a href="#s25">6.1 节点价差是信号，不是套利保证</a></li>
-            <li class="lv3"><a href="#s26">6.2 中长期合约的曲线分解</a></li>
-            <li class="lv3"><a href="#s27">6.3 金融输电权（FTR）</a></li>
-            <li class="lv3"><a href="#s28">6.4 负价与阻塞的关系</a></li>
-            <li class="lv2"><a href="#s29">7. 合成算例（D 级）：三节点阻塞价差手算</a></li>
-            <li class="lv3"><a href="#s30">7.1 网络与参数</a></li>
-            <li class="lv3"><a href="#s31">7.2 潮流分布（并联分流）</a></li>
-            <li class="lv3"><a href="#s32">7.3 无约束 vs 有约束出清</a></li>
-            <li class="lv3"><a href="#s33">7.4 节点价（再调度边际成本法）</a></li>
-            <li class="lv3"><a href="#s34">7.5 阻塞租金核对</a></li>
-            <li class="lv3"><a href="#s35">7.6 读图</a></li>
-            <li class="lv2"><a href="#s36">8. 对储能、新能源与 VPP 的含义</a></li>
-            <li class="lv3"><a href="#s37">8.1 选址</a></li>
-            <li class="lv3"><a href="#s38">8.2 报价</a></li>
-            <li class="lv2"><a href="#s39">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s40">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s41">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s42">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="29" data-more-label="展开 29 个小节" data-less-label="收起小节">展开 29 个小节</button>
+            <li class="lv2"><a href="#s1">0. 导读：三个问题与一套符号</a></li>
+            <li class="lv3"><a href="#s2">0.1 三个问题</a></li>
+            <li class="lv3"><a href="#s3">0.2 符号与单位</a></li>
+            <li class="lv3"><a href="#s4">0.3 一条学习路线</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话结论</a></li>
+            <li class="lv2"><a href="#s6">1. 从交流潮流到直流潮流</a></li>
+            <li class="lv3"><a href="#s7">1.1 交流潮流方程</a></li>
+            <li class="lv3"><a href="#s8">1.2 三类节点</a></li>
+            <li class="lv3"><a href="#s9">1.3 牛顿—拉夫逊法</a></li>
+            <li class="lv3"><a href="#s10">1.4 直流潮流近似</a></li>
+            <li class="lv3"><a href="#s11">1.5 直流潮流什么时候不够用</a></li>
+            <li class="lv2"><a href="#s12">2. 三节点手算：B 矩阵、相角与潮流</a></li>
+            <li class="lv3"><a href="#s13">2.1 网络与参数</a></li>
+            <li class="lv3"><a href="#s14">2.2 建 B 矩阵</a></li>
+            <li class="lv3"><a href="#s15">2.3 解相角</a></li>
+            <li class="lv3"><a href="#s16">2.4 算潮流</a></li>
+            <li class="lv3"><a href="#s17">2.5 PTDF 矩阵</a></li>
+            <li class="lv3"><a href="#s18">2.6 参考节点不变性</a></li>
+            <li class="lv2"><a href="#s19">3. LODF 与 N-1：一条线断开后潮流怎么转移</a></li>
+            <li class="lv3"><a href="#s20">3.1 LODF 的定义</a></li>
+            <li class="lv3"><a href="#s21">3.2 D 级算例：A-C 线断开</a></li>
+            <li class="lv3"><a href="#s22">3.3 N-1 限额</a></li>
+            <li class="lv3"><a href="#s23">3.4 ATC 与断面限额</a></li>
+            <li class="lv2"><a href="#s24">4. 从 SCED 到节点价：优化模型与对偶</a></li>
+            <li class="lv3"><a href="#s25">4.1 SCED 的标准形式</a></li>
+            <li class="lv3"><a href="#s26">4.2 节点价是对偶变量</a></li>
+            <li class="lv3"><a href="#s27">4.3 三节点算例：有约束出清</a></li>
+            <li class="lv3"><a href="#s28">4.4 节点价</a></li>
+            <li class="lv3"><a href="#s29">4.5 阻塞租金</a></li>
+            <li class="lv3"><a href="#s30">4.6 FTR 与收益充足性</a></li>
+            <li class="lv3"><a href="#s31">4.7 AC OPF 与 DC OPF 的差别</a></li>
+            <li class="lv2"><a href="#s32">5. 阻塞、断面与负价</a></li>
+            <li class="lv3"><a href="#s33">5.1 断面不是一条线</a></li>
+            <li class="lv3"><a href="#s34">5.2 阻塞如何改写出清</a></li>
+            <li class="lv3"><a href="#s35">5.3 环流与平行路径</a></li>
+            <li class="lv3"><a href="#s36">5.4 负电价的形成</a></li>
+            <li class="lv2"><a href="#s37">6. 网损：平均网损不是边际网损</a></li>
+            <li class="lv3"><a href="#s38">6.1 两个口径</a></li>
+            <li class="lv3"><a href="#s39">6.2 两节点算例</a></li>
+            <li class="lv3"><a href="#s40">6.3 网损因子</a></li>
+            <li class="lv3"><a href="#s41">6.4 网损在出清中的处理</a></li>
+            <li class="lv2"><a href="#s42">7. 国内实践：出清侧与结算侧分开看</a></li>
+            <li class="lv3"><a href="#s43">7.1 出清侧</a></li>
+            <li class="lv3"><a href="#s44">7.2 结算侧（分省，必须查证）</a></li>
+            <li class="lv3"><a href="#s45">7.3 与海外对照</a></li>
+            <li class="lv3"><a href="#s46">7.4 国内输电权试点</a></li>
+            <li class="lv2"><a href="#s47">8. 对储能、新能源与 VPP 的含义</a></li>
+            <li class="lv3"><a href="#s48">8.1 选址</a></li>
+            <li class="lv3"><a href="#s49">8.2 报价</a></li>
+            <li class="lv3"><a href="#s50">8.3 节点价预测的最小数据清单</a></li>
+            <li class="lv2"><a href="#s51">9. 综合算例：从运行点到节点价</a></li>
+            <li class="lv3"><a href="#s52">9.1 基础算例</a></li>
+            <li class="lv3"><a href="#s53">9.2 线路扩容</a></li>
+            <li class="lv3"><a href="#s54">9.3 N-1 开断</a></li>
+            <li class="lv3"><a href="#s55">9.4 网损修正</a></li>
+            <li class="lv3"><a href="#s56">9.5 负价</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s58">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s59">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s60">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s61">附录 B：10 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s62">附录 C：符号与单位</a></li>
+            <li class="lv2"><a href="#s63">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="46" data-more-label="展开 46 个小节" data-less-label="收起小节">展开 46 个小节</button>
   </aside>
 </div>
 

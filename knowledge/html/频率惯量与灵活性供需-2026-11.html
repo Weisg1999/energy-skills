@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架 | energy-skills 知识库</title>
-<meta name="description" content="有功平衡与频率、转动惯量与 RoCoF、惯量/一次/二次/三次响应分层、新能源占比下的爬坡需求、灵活性供需货架与国内运行视角。">
+<title>频率、惯量与灵活性供需：从摇摆方程到低惯量系统 | energy-skills 知识库</title>
+<meta name="description" content="教材级原创长文：从摇摆方程、惯量与 RoCoF 出发，讲清一次/二次/三次调频、ACE/CPS、备用与爬坡、UFLS、低惯量系统、惯量市场与灵活性货架；含公式表、8 道习题与 D 级合成算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -25,7 +25,7 @@
   <div class="crumb">
     <span class="crumb-cat">05 · CROSS</span>
     <span class="crumb-sep">/</span>
-    <span class="crumb-doc">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</span>
+    <span class="crumb-doc">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</span>
   </div>
   <div class="topbar-act">
     <div class="theme-picker" data-theme-picker>
@@ -59,7 +59,7 @@
               <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
               <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
               <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
-              <li class="on" aria-current="page"><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架</a></li>
+              <li class="on" aria-current="page"><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></li>
               <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
               <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
               <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
@@ -86,140 +86,328 @@
 
   <main class="main" id="main">
     <header class="doc-head">
-      <div class="kicker">05 · CROSS<i>知识模块</i></div>
-      <h1 class="doc-title">频率、惯量与灵活性供需：从物理缓冲到分时间尺度货架（2026-11）</h1>
-      <p class="lede">有功平衡与频率、转动惯量与 RoCoF、惯量/一次/二次/三次响应分层、新能源占比下的爬坡需求、灵活性供需货架与国内运行视角。</p>
+      <div class="kicker">05 · CROSS<i>教材</i></div>
+      <h1 class="doc-title">频率、惯量与灵活性供需：从摇摆方程到低惯量系统（2026-11）</h1>
+      <p class="lede">教材级原创长文：从摇摆方程、惯量与 RoCoF 出发，讲清一次/二次/三次调频、ACE/CPS、备用与爬坡、UFLS、低惯量系统、惯量市场与灵活性货架；含公式表、8 道习题与 D 级合成算例。</p>
       <p class="hook">频率、惯量与灵活性</p>
-      <div class="tags"><span class="tag">频率</span><span class="tag">转动惯量</span><span class="tag">一次调频</span><span class="tag">灵活性</span></div>
-      <div class="doc-meta"><span>约 6.7k 字</span><span>阅读约 12 分钟</span><span>13 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="tags"><span class="tag">频率</span><span class="tag">转动惯量</span><span class="tag">RoCoF</span><span class="tag">一次调频</span><span class="tag">AGC</span><span class="tag">备用</span><span class="tag">灵活性</span><span class="tag">低惯量</span><span class="tag">UFLS</span></div>
+      <div class="doc-meta"><span>约 15.2k 字</span><span>阅读约 28 分钟</span><span>19 节</span><span>数据截止 2026-11-19</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（13）</summary>
+      <summary>本页目录（19）</summary>
       <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv2"><a href="#s4">1. 频率与有功平衡</a></li>
-            <li class="lv2"><a href="#s7">2. 转动惯量：为什么新能源让它变稀缺</a></li>
-            <li class="lv2"><a href="#s11">3. 频率响应的分层时间尺度</a></li>
-            <li class="lv2"><a href="#s15">4. 灵活性供需：净负荷爬坡是真正的需求</a></li>
-            <li class="lv2"><a href="#s19">5. 为什么惯量与快速调频值钱</a></li>
-            <li class="lv2"><a href="#s24">6. 国内运行视角：考核与市场两条线</a></li>
-            <li class="lv2"><a href="#s28">7. 合成算例（D 级）</a></li>
-            <li class="lv2"><a href="#s31">8. 对储能、新能源与 VPP 的含义</a></li>
-            <li class="lv2"><a href="#s35">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s36">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s37">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s38">速查</a></li>
+            <li class="lv2"><a href="#s1">0. 导读：先把五个问题问清楚</a></li>
+            <li class="lv2"><a href="#s6">1. 频率是有功平衡的全局信号</a></li>
+            <li class="lv2"><a href="#s10">2. 摇摆方程：频率变化的“牛顿第二定律”</a></li>
+            <li class="lv2"><a href="#s16">3. 惯量从哪里来，为什么新能源让它变稀缺</a></li>
+            <li class="lv2"><a href="#s22">4. 一次调频：调速器下垂与“有差调节”</a></li>
+            <li class="lv2"><a href="#s29">5. 二次调频与 AGC：从“止血”到“回中”</a></li>
+            <li class="lv2"><a href="#s36">6. 三次调频、备用与爬坡：把“临时”变成“可持续”</a></li>
+            <li class="lv2"><a href="#s41">7. 频率安全：nadir、UFLS 与三道防线</a></li>
+            <li class="lv2"><a href="#s47">8. 低惯量系统：新能源高占比下的新问题</a></li>
+            <li class="lv2"><a href="#s52">9. 灵活性供需：净负荷爬坡才是真正的需求</a></li>
+            <li class="lv2"><a href="#s59">10. 中国运行视角：考核与市场两条线</a></li>
+            <li class="lv2"><a href="#s64">11. 综合算例：一台机组跳闸后发生了什么</a></li>
+            <li class="lv2"><a href="#s68">12. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s69">13. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s70">14. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s71">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s72">附录 B：8 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s73">附录 C：符号与单位</a></li>
+            <li class="lv2"><a href="#s74">速查</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（横向专题·系统物理与灵活性）</p><p>相关技能：<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（调频/备用堆叠）、<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（秒级资源聚合）、<a href="../../skills/renewable-project-development/SKILL.md">新能源开发与并网专家</a>（涉网性能）</p><p>用途：回答&quot;频率为什么波动、惯量为什么值钱、新能源占比升高后系统需要什么灵活性、一次/二次/三次调频怎么分工、储能/可调负荷能补哪一段&quot;五类问题。本文做物理与机制整理；具体考核公式与省份辅助服务规则以现行细则和省级模块为准。</p><p>控制层衔接：ACE 计算、AGC 指令分配、一次调频与场站考核的闭环，见<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（横向专题·系统物理与灵活性，教材级）</p><p>相关技能：<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（调频/备用堆叠）、<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（秒级资源聚合）、<a href="../../skills/renewable-project-development/SKILL.md">新能源开发与并网专家</a>（涉网性能）</p><p>用途：回答“频率为什么波动、惯量为什么值钱、新能源占比升高后系统需要什么灵活性、一次/二次/三次调频怎么分工、储能/可调负荷能补哪一段”五类问题。本文做物理与机制推导；具体考核公式与省份辅助服务规则以现行细则和省级模块为准。</p><p>控制层衔接：ACE 计算、AGC 指令分配、一次调频与场站考核的闭环，见<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>。</p><p>算例口径：本文所有数字均为 <strong>D 级合成数据</strong>，系统容量、惯量、爬坡、价格均为教学假设，不对应任何真实电网。</p></aside>
 <hr>
-<h2 id="s1">0. 一页看懂</h2>
-<h3 id="s2">0.1 三句话</h3>
-<ul><li><strong>频率是有功平衡的实时仪表</strong>：发电 &gt; 负荷频率升，发电 &lt; 负荷频率降。50 Hz 是平衡点，偏差就是失衡信号。</li><li><strong>惯量是缓冲，不是电源</strong>：同步机转子动能在失衡瞬间自动吞吐功率，争取响应时间；它不发电，只&quot;拖住&quot;频率变化速度。新能源经变流器并网，天然不提供这部分惯量。</li><li><strong>灵活性是分时间尺度的供需匹配</strong>：秒级靠惯量与一次调频，分钟级靠 AGC 与储能，小时级靠水电/燃机/可调负荷，跨日靠长时储能。新能源占比越高，净负荷爬坡越陡，各时间尺度的灵活性越稀缺、越值钱。</li></ul>
-<h3 id="s3">0.2 关键数字与口径</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>概念</th><th>含义</th><th>来源与级别</th></tr></thead><tbody><tr><td>f0</td><td>额定频率，中国 50 Hz</td><td>国标，A</td></tr><tr><td>H</td><td>惯量常数 = 转子存储动能(MJ) ÷ 额定容量(MVA)，单位秒</td><td>电机学定义，A</td></tr><tr><td>同步机 H</td><td>汽轮发电机约 3–5 s，水轮发电机约 2–4 s</td><td>工程典型值，B</td></tr><tr><td>RoCoF</td><td>频率变化率 = (ΔP/S) × f0 ÷ (2H)，Hz/s</td><td>摇摆方程，A</td></tr><tr><td>一次调频</td><td>机组调速器下垂响应，秒级（约 2–30 s）</td><td>运行机制，A</td></tr><tr><td>AGC（二次）</td><td>调度集中控制，分钟级（约 30 s–15 min）</td><td>运行机制，A</td></tr><tr><td>备用（三次）</td><td>旋转/非旋转备用，15 min 以上</td><td>运行机制，A</td></tr><tr><td>净负荷</td><td>负荷 − 新能源出力，是灵活性需求的真正对象</td><td>口径定义，A</td></tr></tbody></table></div>
-<aside class="note"><p>本文所有算例为 <strong>D 级合成数据</strong>，系统容量、惯量、爬坡与价格均为教学假设，不对应任何真实电网。</p></aside>
+<h2 id="s1">0. 导读：先把五个问题问清楚</h2>
+<h3 id="s2">0.1 五个问题</h3>
+<ol><li>频率为什么是一个<strong>全局</strong>信号，而节点电价是<strong>局部</strong>信号？</li><li>同样的功率缺额，为什么惯量越大频率跌得越慢？惯量到底能顶多久？</li><li>一次调频、AGC、备用各管哪一段？为什么一次调频“有差”、AGC“无差”？</li><li>新能源占比升高后，稀缺的到底是“电量”还是“灵活性”？灵活性怎么量化？</li><li>储能、可调负荷、水电、燃机分别能补哪个时间尺度？为什么同一容量不能重复卖？</li></ol>
+<h3 id="s3">0.2 符号与单位</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th><th>备注</th></tr></thead><tbody><tr><td>f</td><td>频率</td><td>Hz</td><td>中国额定 50 Hz</td></tr><tr><td>Δf</td><td>频率偏差</td><td>Hz</td><td>相对 50 Hz</td></tr><tr><td>S</td><td>系统/机组容量基准</td><td>MVA</td><td>计算惯量基准</td></tr><tr><td>H</td><td>惯量常数</td><td>s</td><td>转子动能 ÷ 额定容量</td></tr><tr><td>D</td><td>负荷频率阻尼系数</td><td>pu/pu</td><td>频率变化 1 pu 时负荷变化的比例</td></tr><tr><td>R</td><td>调差系数（droop）</td><td>pu/pu 或 %</td><td>常见 4%–5%</td></tr><tr><td>P_n</td><td>机组额定功率</td><td>MW</td><td>一次调频按 P_n 折算</td></tr><tr><td>ACE</td><td>区域控制偏差</td><td>MW</td><td>AGC 的输入</td></tr><tr><td>B</td><td>频率偏差系数</td><td>MW/0.1Hz</td><td>区域参数</td></tr><tr><td>t_d</td><td>响应延迟</td><td>s</td><td>一次调频开始有效的时间</td></tr></tbody></table></div>
+<h3 id="s4">0.3 一条学习路线</h3>
+<pre tabindex="0"><code>频率是有功平衡的仪表
+  -&gt; 摇摆方程给出 RoCoF
+  -&gt; 惯量决定“跌多快”
+  -&gt; 一次调频决定“跌到哪”
+  -&gt; AGC 决定“回不回 50 Hz”
+  -&gt; 备用/爬坡决定“能不能持续”
+  -&gt; 灵活性决定“高新能源下够不够”</code></pre>
+<h3 id="s5">0.4 一句话结论</h3>
+<p><strong>频率问题不是“发电够不够”，而是“每一秒的功率平衡有没有人负责”。</strong> 惯量负责最初的几秒，一次调频负责几秒到几十秒，AGC 负责几十秒到十几分钟，备用与爬坡负责十几分钟到几小时；任何一个时间尺度缺位，频率都会出问题。</p>
 <hr>
-<h2 id="s4">1. 频率与有功平衡</h2>
-<h3 id="s5">1.1 频率是全局信号</h3>
-<p>交流电网里所有同步机转子以同一电速度旋转，频率反映全网有功的瞬时平衡：</p>
-<ul><li>发电 &gt; 负荷：多余能量加速转子，频率上升；</li><li>发电 &lt; 负荷：转子动能被抽出补负荷，频率下降。</li></ul>
-<p>频率是<strong>全网统一</strong>的（忽略局部振荡），而节点电价是局部的。这决定了频率响应是系统级公共品，阻塞是局部问题——两者机制不同。</p>
-<h3 id="s6">1.2 摇摆方程与 RoCoF</h3>
-<p>失衡瞬间，频率变化速度由系统惯量决定：</p>
-<pre tabindex="0"><code>RoCoF = (DeltaP / S) * f0 / (2 * H)   [Hz/s]</code></pre>
-<ul><li><code>DeltaP</code>：有功失衡（MW），如跳一台机；</li><li><code>S</code>：系统惯量基准容量（MVA）；</li><li><code>f0</code>：额定频率 50 Hz；</li><li><code>H</code>：系统等效惯量常数（s）。</li></ul>
-<p><strong>惯量越大，RoCoF 越小</strong>，频率跌得越慢，留给响应的时间越多。</p>
+<h2 id="s6">1. 频率是有功平衡的全局信号</h2>
+<h3 id="s7">1.1 同步机把全网“绑”在一个频率上</h3>
+<p>交流电网中，所有同步发电机转子以同一电角速度旋转。频率与转速的关系：</p>
+<pre tabindex="0"><code>f = p × n / 60</code></pre>
+<ul><li><code>p</code>：极对数；</li><li><code>n</code>：转速（r/min）。</li></ul>
+<p>所有同步机通过电网电磁耦合保持同步，因此频率是<strong>全网统一</strong>的（忽略局部振荡和孤网）。这与节点电价不同：节点电价是局部的，频率是全局公共品。</p>
+<h3 id="s8">1.2 频率偏差的物理含义</h3>
+<ul><li>发电功率 &gt; 负荷功率：多余能量加速转子，频率上升；</li><li>发电功率 &lt; 负荷功率：转子动能被抽出补负荷，频率下降。</li></ul>
+<p>频率偏差是<strong>功率失衡的积分结果</strong>，不是原因。看到频率下降，不要先问“频率为什么低”，要问“谁少发了、谁多用了、哪台机跳了”。</p>
+<h3 id="s9">1.3 三个时间尺度</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时间尺度</th><th>物理过程</th><th>主要控制</th><th>本文章节</th></tr></thead><tbody><tr><td>毫秒–秒</td><td>电磁暂态、转子动能吞吐</td><td>惯量、保护</td><td>§2、§3</td></tr><tr><td>秒–分钟</td><td>调速器、AGC</td><td>一次/二次调频</td><td>§4、§5</td></tr><tr><td>分钟–小时</td><td>经济调度、备用、爬坡</td><td>三次调频、SCED/SCUC</td><td>§6、§9</td></tr></tbody></table></div>
+<aside class="note"><p>功角稳定、电压稳定、暂态过程见<a href="动态安全评估与紧急控制-2026-11.html">《动态安全评估与紧急控制》</a>；本文只抓有功—频率主线。</p></aside>
 <hr>
-<h2 id="s7">2. 转动惯量：为什么新能源让它变稀缺</h2>
-<h3 id="s8">2.1 惯量从哪来</h3>
-<p>传统同步发电机（火电、水电、核电）的转子直接并网，旋转动能 <code>E = H × S</code> 在频率下降时自动释放、频率上升时自动吸收。这是<strong>物理本能</strong>，不需要控制指令，响应在毫秒到秒级。</p>
-<h3 id="s9">2.2 新能源为什么不提供天然惯量</h3>
-<p>风电、光伏经电力电子变流器并网，转子（风机）或直流侧（光伏）与电网频率<strong>解耦</strong>。变流器按指令注入功率，频率变化不会自动触发功率吞吐——除非专门设计控制（虚拟惯量/构网型，见 §5）。</p>
-<p>因此：<strong>新能源占比升高 → 在线同步机容量下降 → 系统惯量 H 下降 → 同样跳机事故下 RoCoF 更大、频率 nadir（最低点）更深</strong>。这是高比例新能源系统的安全核心矛盾。</p>
-<h3 id="s10">2.3 系统惯量是加权量</h3>
-<pre tabindex="0"><code>H_sys = sum(H_i * S_i) / S_base</code></pre>
-<p>只有<strong>在线且同步并网</strong>的机组贡献惯量。停机备用、经变流器并网的新能源不计入。系统惯量随开机方式实时变化，调度需在线监测。</p>
+<h2 id="s10">2. 摇摆方程：频率变化的“牛顿第二定律”</h2>
+<h3 id="s11">2.1 从转子动能开始</h3>
+<p>同步机转子储存的动能为：</p>
+<pre tabindex="0"><code>E_k = 1/2 J ω_m^2</code></pre>
+<p>用惯量常数 H 表示：</p>
+<pre tabindex="0"><code>H = E_k / S = 1/2 J ω_m^2 / S</code></pre>
+<ul><li><code>E_k</code>：额定转速下的转子动能（MJ）；</li><li><code>S</code>：机组额定容量（MVA）；</li><li><code>H</code>：惯量常数（s），物理含义是“额定容量下，转子动能能顶多少秒”。</li></ul>
+<p>典型量级：汽轮发电机 H 约 3–5 s，水轮发电机约 2–4 s。这是工程典型值（B 级），具体机型以铭牌和试验为准。</p>
+<h3 id="s12">2.2 摇摆方程</h3>
+<p>忽略阻尼和绕组暂态，单机对无穷大系统的摇摆方程为：</p>
+<pre tabindex="0"><code>(2H / ω_0) dω/dt = P_m - P_e</code></pre>
+<p>用频率偏差表示（<code>ω/ω_0 ≈ f/f_0</code>）：</p>
+<pre tabindex="0"><code>2H d(Δf/f_0)/dt = ΔP_m - ΔP_e - D(Δf/f_0)</code></pre>
+<ul><li><code>ΔP_m</code>：机械功率偏差（pu）；</li><li><code>ΔP_e</code>：电磁功率偏差（pu）；</li><li><code>D</code>：负荷频率阻尼（pu/pu），负荷随频率下降而减少，起到一定“自稳住”作用。</li></ul>
+<h3 id="s13">2.3 初始 RoCoF</h3>
+<p>失衡瞬间，一次调频还没动作，<code>ΔP_m=0</code>，阻尼项相对惯量项很小，于是：</p>
+<pre tabindex="0"><code>RoCoF_0 = dΔf/dt |_{t=0} = f_0 × ΔP / (2 H S)</code></pre>
+<ul><li><code>ΔP</code>：功率缺额（MW，正数表示缺额）；</li><li><code>S</code>：系统容量基准（MVA）；</li><li><code>H</code>：系统等效惯量常数（s）；</li><li><code>f_0</code>：额定频率（Hz）。</li></ul>
+<p><strong>惯量越大，RoCoF 越小</strong>。RoCoF 是频率安全的“第一道指标”：它决定频率跌到低频减载门槛需要多久。</p>
+<h3 id="s14">2.4 D 级算例：惯量下降如何放大 RoCoF</h3>
+<p>系统基准容量 <code>S = 40,000 MVA</code>，突然失去 <code>ΔP = 3,000 MW</code> 电源，<code>f_0 = 50 Hz</code>，<code>ΔP/S = 0.075 pu</code>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>系统惯量 H</th><th>RoCoF = 50 × 0.075 ÷ (2H)</th><th>含义</th></tr></thead><tbody><tr><td>6.0 s（同步机充足）</td><td>3.75 ÷ 12 = <strong>0.3125 Hz/s</strong></td><td>跌得慢，响应裕度大</td></tr><tr><td>5.0 s（基准）</td><td>3.75 ÷ 10 = <strong>0.375 Hz/s</strong></td><td>中间情形</td></tr><tr><td>3.5 s（新能源高占比）</td><td>3.75 ÷ 7 ≈ <strong>0.536 Hz/s</strong></td><td>跌得快，nadir 风险高</td></tr></tbody></table></div>
+<p><strong>读图</strong>：同样的 3,000 MW 跳机，惯量从 6 s 降到 3.5 s，RoCoF 放大约 71%。若一次调频动作时间不变，频率最低点（nadir）会更深，可能触发低频减载。这就是高比例新能源系统要补惯量/快速调频的原因。</p>
+<aside class="note"><p>注意：RoCoF 是失衡<strong>瞬间</strong>的初始斜率；实际频率轨迹还受一次调频、负荷阻尼、调速器死区影响，nadir 需要动态仿真，本文只演示初始斜率。</p></aside>
+<h3 id="s15">2.5 惯量不是能量</h3>
+<p>惯量能提供的能量是有限的：</p>
+<pre tabindex="0"><code>E_k = H × S</code></pre>
+<p>以 H=4 s、S=40,000 MVA 为例，系统转子动能约 160,000 MJ = 44.4 MWh。听起来很大，但这是<strong>全部同步机转速从 50 Hz 降到 0</strong> 才能释放的能量；实际允许的频率跌落只有 1–2 Hz，可用能量按比例更小。所以：</p>
+<ul><li>惯量是<strong>功率缓冲</strong>，不是持续电源；</li><li>惯量争取的是<strong>时间</strong>，不是电量；</li><li>真正补回能量要靠一次调频、AGC、备用和爬坡。</li></ul>
 <hr>
-<h2 id="s11">3. 频率响应的分层时间尺度</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>时间尺度</th><th>机制</th><th>国内对应</th><th>海外对应</th></tr></thead><tbody><tr><td>惯量响应</td><td>0–2 s</td><td>转子动能物理吞吐</td><td>同步机本能</td><td>同步惯量</td></tr><tr><td>一次调频</td><td>2–30 s</td><td>调速器下垂，有差调节</td><td>机组一次调频</td><td>FCR / 一次备用</td></tr><tr><td>二次调频</td><td>30 s–15 min</td><td>调度集中闭环，无差恢复</td><td>AGC</td><td>aFRR / 二次备用</td></tr><tr><td>三次调频/备用</td><td>15 min+</td><td>调度再分配、启停备用</td><td>旋转/非旋转备用、调峰</td><td>mFRR / 三次备用</td></tr></tbody></table></div>
-<h3 id="s12">3.1 一次调频（下垂）</h3>
-<p>机组调速器按频率偏差自动调出力，下垂特性：</p>
-<pre tabindex="0"><code>DeltaP = - (1 / R) * (Deltaf / f0) * Pn</code></pre>
-<p><code>R</code> 为调差系数（常见 4%–5%）。一次调频是<strong>有差</strong>的：动作后频率稳在一个新偏差，不能自己回到 50 Hz。它的作用是&quot;止血&quot;，阻止频率继续跌。</p>
-<h3 id="s13">3.2 二次调频（AGC）</h3>
-<p>调度端 AGC 按区域控制偏差（ACE）集中下发指令，把频率拉回 50 Hz 并恢复联络线计划。AGC 是<strong>无差</strong>的，分钟级闭环。国内 AGC 考核调节速率、调节精度、响应时间，见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>。</p>
-<h3 id="s14">3.3 三次/备用</h3>
-<p>一次、二次动作后，部分机组已偏离经济出力或耗尽调节裕度，调度通过三次调频/备用重新分配，恢复备用容量、回到经济调度。备用分旋转（在线可调）与非旋转（可快速启动）。</p>
-<aside class="note"><p>海外 FCR/aFRR/mFRR 的资格、价格与储能参与细节见 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a> §1、§5、§7。本文不重复国别规则。</p></aside>
+<h2 id="s16">3. 惯量从哪里来，为什么新能源让它变稀缺</h2>
+<h3 id="s17">3.1 同步机惯量</h3>
+<p>传统同步发电机（火电、水电、核电）的转子直接并网，旋转动能与电网频率耦合。频率下降时，转子自动释放动能；频率上升时，自动吸收能量。这是<strong>物理本能</strong>，不需要控制指令，响应在毫秒到秒级。</p>
+<h3 id="s18">3.2 变流器并网为什么没有天然惯量</h3>
+<p>风电、光伏经电力电子变流器并网，转子（风机）或直流侧（光伏）与电网频率<strong>解耦</strong>。变流器按指令注入功率，频率变化不会自动触发功率吞吐——除非专门设计控制：</p>
+<ul><li><strong>虚拟惯量（synthetic inertia）</strong>：用频率变化率 <code>df/dt</code> 计算附加功率；</li><li><strong>快速频率响应（FFR）</strong>：用频率偏差或 RoCoF 触发功率支撑；</li><li><strong>构网型（grid-forming）</strong>：变流器模拟同步机外特性，提供电压和频率支撑。</li></ul>
+<p>这些控制都需要<strong>预留能量或功率裕度</strong>，不是“免费惯量”。</p>
+<h3 id="s19">3.3 系统惯量是加权量</h3>
+<pre tabindex="0"><code>H_sys = Σ(H_i × S_i) / S_sys</code></pre>
+<p>只有<strong>在线且同步并网</strong>的机组贡献惯量。停机备用、经变流器并网的新能源不计入天然惯量。系统惯量随开机方式实时变化，调度需在线监测。</p>
+<h3 id="s20">3.4 D 级算例：H_sys 的计算</h3>
+<p>三台同步机在线：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机组</th><th>H（s）</th><th>S（MVA）</th><th>H×S</th></tr></thead><tbody><tr><td>G1</td><td>4.0</td><td>500</td><td>2,000</td></tr><tr><td>G2</td><td>3.0</td><td>300</td><td>900</td></tr><tr><td>G3</td><td>5.0</td><td>200</td><td>1,000</td></tr><tr><td>合计</td><td>—</td><td>1,000</td><td>3,900</td></tr></tbody></table></div>
+<pre tabindex="0"><code>H_sys = 3,900 / 1,000 = 3.9 s</code></pre>
+<p>若 G1 停机，只剩 G2、G3：</p>
+<pre tabindex="0"><code>H_sys = (900 + 1,000) / 500 = 3.8 s</code></pre>
+<p>注意：容量基准也变了。<strong>惯量下降不仅是 H 变小，更是“在线同步容量”变小</strong>。新能源替代同步机后，这两个效应叠加。</p>
+<h3 id="s21">3.5 虚拟惯量的边界</h3>
+<p>虚拟惯量不是无限的：</p>
+<ul><li>变流器要有功率裕度（不能满发时还要提供惯量）；</li><li>要有能量来源（直流侧电容、储能、风机转子动能）；</li><li>频率测量和锁相环有延迟，RoCoF 测量噪声大；</li><li>构网型控制与跟网型控制的切换、限流、保护配合复杂。</li></ul>
+<p>因此，虚拟惯量可以<strong>改善</strong>频率轨迹，但不能简单按“H 等效”折算成同步机惯量。工程上要做仿真和并网测试，见<a href="储能技术路线安全与构网型并网-2026-11.html">《储能技术路线、安全与构网型并网》</a> §5。</p>
 <hr>
-<h2 id="s15">4. 灵活性供需：净负荷爬坡是真正的需求</h2>
-<h3 id="s16">4.1 需求侧：净负荷而非负荷</h3>
-<p>灵活性需求看的不是总负荷，而是<strong>净负荷 = 负荷 − 新能源出力</strong>。新能源占比升高后：</p>
-<ul><li>午间光伏大发，净负荷被压低（甚至为负，见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a> 负价）；</li><li>傍晚光伏退坡 + 负荷晚高峰叠加，净负荷<strong>陡峭爬坡</strong>（&quot;鸭子曲线&quot;脖颈）；</li><li>风电骤变、云团遮挡带来分钟级波动。</li></ul>
+<h2 id="s22">4. 一次调频：调速器下垂与“有差调节”</h2>
+<h3 id="s23">4.1 下垂特性</h3>
+<p>机组调速器按频率偏差自动调整出力，稳态下垂特性：</p>
+<pre tabindex="0"><code>ΔP = -(1/R) × (Δf/f_0) × P_n</code></pre>
+<ul><li><code>R</code>：调差系数，常见 4%–5%；</li><li><code>P_n</code>：机组额定功率；</li><li><code>Δf</code>：频率偏差（负值表示频率下降）；</li><li><code>ΔP</code>：出力增量（正值表示增加）。</li></ul>
+<p>物理含义：频率下降 1%，机组增加 <code>1/R</code> 倍的额定功率。若 R=5%，频率下降 1%（0.5 Hz），机组增加 20% P_n。</p>
+<h3 id="s24">4.2 死区与响应时间</h3>
+<ul><li><strong>死区</strong>：频率偏差小于死区（如 ±0.03 Hz）时，调速器不动作，避免频繁调节；</li><li><strong>响应时间</strong>：从频率越过死区到功率明显变化，通常几秒；</li><li><strong>爬坡速率</strong>：受阀门/导叶、锅炉蓄热、水锤等限制；</li><li><strong>持续能力</strong>：受备用容量和能量限制。</li></ul>
+<p>一次调频是<strong>有差</strong>的：动作后频率稳定在一个新偏差，不能自己回到 50 Hz。它的作用是“止血”，阻止频率继续跌；恢复到 50 Hz 要靠 AGC。</p>
+<h3 id="s25">4.3 稳态频率偏差</h3>
+<p>假设所有在线机组都参与一次调频，且仍有备用容量。按系统基准（S_sys）归算：</p>
+<pre tabindex="0"><code>K_G = Σ(P_n,i / (R_i × S_sys))
+Δf_ss / f_0 = ΔP / (K_G + D)</code></pre>
+<ul><li><code>K_G</code>：系统一次调频增益（pu/pu）；</li><li><code>D</code>：负荷阻尼；</li><li><code>ΔP</code>：功率缺额（pu）。</li></ul>
+<p>若所有在线机组容量为 S_on、调差系数相同 R：</p>
+<pre tabindex="0"><code>K_G = S_on / (R × S_sys)</code></pre>
+<h3 id="s26">4.4 D 级算例：在线同步容量决定稳态偏差</h3>
+<p>系统 <code>S_sys=40,000 MVA</code>，<code>ΔP=3,000 MW</code>（0.075 pu），<code>R=0.05</code>，<code>D=0.02</code>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>在线同步容量 S_on</th><th>K_G = S_on/(0.05×40,000)</th><th>Δf_ss（Hz）</th></tr></thead><tbody><tr><td>40,000 MVA（100%）</td><td>20</td><td>0.075/(20+0.02)×50 = <strong>0.187 Hz</strong></td></tr><tr><td>24,000 MVA（60%）</td><td>12</td><td>0.075/(12+0.02)×50 = <strong>0.312 Hz</strong></td></tr><tr><td>16,000 MVA（40%）</td><td>8</td><td>0.075/(8+0.02)×50 = <strong>0.468 Hz</strong></td></tr></tbody></table></div>
+<p><strong>读图</strong>：同样的缺额，在线同步容量越少，稳态偏差越大。注意这里假设一次调频备用充足；若机组已满发、没有上调空间，实际偏差会更大，只能靠低频减载。</p>
+<h3 id="s27">4.5 一次调频备用要求</h3>
+<p>为把稳态偏差控制在 <code>Δf_max</code> 以内，所需的一次调频备用至少为：</p>
+<pre tabindex="0"><code>R_req ≥ ΔP_contingency - D × S_sys × (Δf_max / f_0)</code></pre>
+<p>负荷阻尼项通常很小。以 <code>ΔP=3,000 MW</code>、<code>Δf_max=0.2 Hz</code>、<code>D=0.02</code>、<code>S=40,000 MVA</code> 为例：</p>
+<pre tabindex="0"><code>D 项 = 0.02 × 40,000 × (0.2/50) = 3.2 MW
+R_req ≈ 3,000 - 3.2 = 2,996.8 MW</code></pre>
+<p>所以一次调频备用几乎要覆盖整个最大单一故障。<strong>“备用够不够”不是看总容量，而是看最大故障后 10–30 s 内能实际调出的功率。</strong></p>
+<h3 id="s28">4.6 一次调频的两种考核口径</h3>
+<ul><li><strong>动作合格率</strong>：频率越过死区后，机组是否在规定时间内达到规定功率变化；</li><li><strong>贡献电量</strong>：一次调频动作期间少发/多发的电量是否达到门槛。</li></ul>
+<p>具体门槛分区域、分机型，见<a href="并网运行考核与两个细则-2026-11.html">《并网运行考核与两个细则》</a>。本文不锁定具体百分比。</p>
+<hr>
+<h2 id="s29">5. 二次调频与 AGC：从“止血”到“回中”</h2>
+<h3 id="s30">5.1 为什么需要二次调频</h3>
+<p>一次调频有差，频率会停在新偏差。二次调频（AGC）由调度中心集中控制，把频率拉回 50 Hz，并恢复联络线计划。AGC 是<strong>无差</strong>调节，时间尺度约 30 s–15 min。</p>
+<h3 id="s31">5.2 ACE：AGC 的输入</h3>
+<p>区域控制偏差（ACE）衡量“本区域应该发多少、实际发了多少”：</p>
+<pre tabindex="0"><code>ACE = ΔP_tie - 10 × B × Δf</code></pre>
+<ul><li><code>ΔP_tie</code>：联络线实际功率与计划值之差（MW，正表示多送/少受）；</li><li><code>B</code>：区域频率偏差系数（MW/0.1Hz）；</li><li><code>Δf</code>：频率偏差（Hz）；</li><li><code>10B</code>：把 B 从 MW/0.1Hz 换算为 MW/Hz。</li></ul>
+<p>符号约定因系统而异，关键是理解两项的物理含义：</p>
+<ul><li>联络线多送（<code>ΔP_tie&gt;0</code>）说明本区域发电相对负荷偏多，ACE 为正，AGC 应减出力；</li><li>频率偏低（<code>Δf&lt;0</code>）说明全网缺功率，<code>-10BΔf</code> 为正，ACE 为正，AGC 应加出力。</li></ul>
+<h3 id="s32">5.3 D 级算例：ACE 的符号</h3>
+<p>设 <code>B=100 MW/0.1Hz</code>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情形</th><th>ΔP_tie（MW）</th><th>Δf（Hz）</th><th>ACE = ΔP_tie - 10BΔf</th><th>AGC 方向</th></tr></thead><tbody><tr><td>多送且频率低</td><td>+40</td><td>-0.05</td><td>40 + 50 = <strong>+90 MW</strong></td><td>减出力（但频率低，需协调）</td></tr><tr><td>多送且频率高</td><td>+40</td><td>+0.02</td><td>40 - 20 = <strong>+20 MW</strong></td><td>减出力</td></tr><tr><td>少送且频率低</td><td>-30</td><td>-0.03</td><td>-30 + 30 = <strong>0 MW</strong></td><td>维持</td></tr></tbody></table></div>
+<p>第一种情形说明：ACE 两项可能“打架”。实际 AGC 还要结合区域责任、频率支撑需求和安全约束，不是简单按 ACE 符号动作。</p>
+<h3 id="s33">5.4 CPS1/CPS2 是什么</h3>
+<p>CPS1/CPS2 是北美用来评价区域频率控制质量的指标，核心思想是：</p>
+<ul><li><strong>CPS1</strong>：本区域 ACE 是否与全网频率偏差“同向帮忙”，而不是“雪上加霜”；</li><li><strong>CPS2</strong>：ACE 的 10 分钟平均值是否在限值内。</li></ul>
+<p>CPS1 的简化表达：</p>
+<pre tabindex="0"><code>CF = Σ(ACE_i × Δf_i) / (10 × B × ε_1^2)
+CPS1 = (2 - CF) × 100%</code></pre>
+<ul><li><code>ε_1</code>：1 分钟频率偏差目标；</li><li>求和按 1 分钟采样。</li></ul>
+<p>不需要背公式，记住结论：<strong>CPS 评价的是“你有没有在频率需要的时候帮上忙”，不是单纯看你ACE小不小。</strong></p>
+<h3 id="s34">5.5 AGC 的指令周期与性能</h3>
+<p>AGC 的关键参数：</p>
+<ul><li><strong>指令周期</strong>：几秒到十几秒；</li><li><strong>调节速率</strong>：MW/min；</li><li><strong>调节精度</strong>：跟踪指令的稳态误差；</li><li><strong>响应时间</strong>：从指令下达到出力开始变化；</li><li><strong>调节方向</strong>：上调/下调；</li><li><strong>可用容量</strong>：申报的调频容量，不等于实际可交付容量。</li></ul>
+<p>国内 AGC 考核通常看调节速率、调节精度、响应时间，具体公式见<a href="并网运行考核与两个细则-2026-11.html">《并网运行考核与两个细则》</a> 与<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>。</p>
+<h3 id="s35">5.6 AGC 与一次调频的衔接</h3>
+<ul><li>一次调频是<strong>本地、自动、有差</strong>的快速响应；</li><li>AGC 是<strong>集中、指令、无差</strong>的慢速恢复；</li><li>一次调频动作后，AGC 要把机组出力拉回经济点，并恢复备用；</li><li>若 AGC 指令与一次调频方向冲突，可能引起机组反复调节，需要在控制逻辑上设置死区、延时和优先级。</li></ul>
+<hr>
+<h2 id="s36">6. 三次调频、备用与爬坡：把“临时”变成“可持续”</h2>
+<h3 id="s37">6.1 三次调频/备用的定位</h3>
+<p>一次调频和 AGC 动作后，部分机组已偏离经济出力，备用被消耗。三次调频/备用负责：</p>
+<ul><li>恢复旋转备用和非旋转备用；</li><li>重新分配出力，回到经济调度；</li><li>启动备用机组，应对持续缺额；</li><li>为下一次故障预留裕度。</li></ul>
+<h3 id="s38">6.2 备用分类</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类型</th><th>是否在线</th><th>响应时间</th><th>典型用途</th></tr></thead><tbody><tr><td>旋转备用（spin）</td><td>在线</td><td>秒–分钟</td><td>一次/二次调频之后的持续支撑</td></tr><tr><td>非旋转备用（non-spin）</td><td>离线</td><td>分钟–十几分钟</td><td>替代旋转备用、应对持续缺额</td></tr><tr><td>替代备用（replacement）</td><td>离线</td><td>十几分钟–小时</td><td>经济再调度、检修/计划偏差</td></tr><tr><td>调频备用（regulation）</td><td>在线</td><td>秒–分钟</td><td>AGC 自动调用</td></tr><tr><td>爬坡产品（ramping）</td><td>在线/离线</td><td>分钟–小时</td><td>净负荷爬坡</td></tr></tbody></table></div>
+<h3 id="s39">6.3 备用为什么要和能量联合出清</h3>
+<p>备用不是“免费的容量”。机组提供备用，意味着它不能把全部容量卖给能量市场，存在<strong>机会成本</strong>：</p>
+<pre tabindex="0"><code>备用机会成本 ≈ 能量市场价格 - 机组边际成本（在该出力点）</code></pre>
+<p>如果机组在能量市场是边际机组，备用机会成本接近零；如果机组是低价机组、被要求压低出力留备用，机会成本就高。成熟市场通常把能量和备用<strong>联合优化</strong>：</p>
+<pre tabindex="0"><code>min Σ C_i(P_i) + C_i^R(R_i)
+s.t. Σ P_i = D
+     Σ R_i ≥ R_req
+     P_i + R_i ≤ P_max,i
+     P_i ≥ P_min,i
+     R_i ≥ 0</code></pre>
+<p>KKT 条件里，能量价 <code>λ_E</code> 和备用价 <code>λ_R</code> 会相互影响；具体推导见<a href="电力系统经济学原理-主题笔记.html">《电力系统经济学原理》</a> 第 6 章。本文只强调：<strong>备用价格不是拍脑袋定的，它是机会成本与稀缺性的结果。</strong></p>
+<h3 id="s40">6.4 爬坡：有容量不等于有可交付容量</h3>
+<p>一台机组额定 300 MW，当前出力 250 MW，爬坡速率 10 MW/min。它能在 5 分钟内加 50 MW，但前提是：</p>
+<ul><li>有 50 MW 上调空间；</li><li>有足够燃料/水头/压气；</li><li>不违反最小停机时间、排放、振动区；</li><li>不被备用容量占用。</li></ul>
+<p>所以“可用容量”要同时看 <code>P_max - P</code>、爬坡速率、能量和备用占用。调度里常说“有容量没爬坡”，指的就是这个。</p>
+<hr>
+<h2 id="s41">7. 频率安全：nadir、UFLS 与三道防线</h2>
+<h3 id="s42">7.1 频率轨迹的四个阶段</h3>
+<p>一次功率缺额后，频率轨迹大致分四段：</p>
+<ol><li><strong>惯量段</strong>（0–2 s）：转子动能吞吐，频率按 RoCoF 下降；</li><li><strong>一次调频段</strong>（2–30 s）：调速器动作，频率下降变缓；</li><li><strong>nadir</strong>：频率最低点，取决于惯量、一次调频速度和备用；</li><li><strong>恢复段</strong>：AGC/三次调频把频率拉回 50 Hz。</li></ol>
+<h3 id="s43">7.2 nadir 由什么决定</h3>
+<ul><li><strong>惯量</strong>：决定初始 RoCoF；</li><li><strong>一次调频速度</strong>：越早动作，nadir 越浅；</li><li><strong>一次调频备用</strong>：越多，能顶住的缺额越大；</li><li><strong>负荷阻尼</strong>：频率下降时负荷减少，天然帮忙；</li><li><strong>故障切除时间</strong>：故障越早切除，缺额越小。</li></ul>
+<p>不要把 RoCoF 当 nadir。RoCoF 只描述“起点斜率”，nadir 是动态过程的极值，需要仿真。</p>
+<h3 id="s44">7.3 低频减载（UFLS）</h3>
+<p>低频减载是频率安全的最后一道防线。典型逻辑：</p>
+<ul><li>频率低于第一轮门槛（如 49.0 Hz），切除部分负荷；</li><li>频率继续下降，第二轮、第三轮依次动作；</li><li>有些系统还用 <code>df/dt</code> 加速判据，提前动作。</li></ul>
+<p>D 级算例：RoCoF=0.5 Hz/s，从 50.0 Hz 跌到 49.0 Hz 需要 2 s；若 UFLS 第一轮延时 0.3 s，留给它的时间只有 1.7 s。若 RoCoF=0.3 Hz/s，则时间裕度更大。</p>
+<h3 id="s45">7.4 高频问题</h3>
+<p>新能源大发、负荷骤降、直流闭锁送端功率过剩时，频率会上升。应对手段：</p>
+<ul><li>机组快速减出力；</li><li>新能源快速降功率；</li><li>储能充电；</li><li>高频切机；</li><li>必要时解列。</li></ul>
+<p>高频问题常被忽视，但在高比例新能源送端省份同样重要。</p>
+<h3 id="s46">7.5 三道防线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>防线</th><th>目标</th><th>手段</th></tr></thead><tbody><tr><td>第一道</td><td>防止事故扩大</td><td>继电保护、安稳控制、快速切除故障</td></tr><tr><td>第二道</td><td>防止系统失稳</td><td>切机、切负荷、快关汽门、储能快速响应</td></tr><tr><td>第三道</td><td>防止大面积停电</td><td>低频/低压减载、解列、黑启动</td></tr></tbody></table></div>
+<p>频率问题横跨三道防线：惯量和一次调频属于第一/第二道防线的快速支撑，UFLS 属于第三道防线。详见<a href="动态安全评估与紧急控制-2026-11.html">《动态安全评估与紧急控制》</a>。</p>
+<hr>
+<h2 id="s47">8. 低惯量系统：新能源高占比下的新问题</h2>
+<h3 id="s48">8.1 低惯量的三个后果</h3>
+<ol><li><strong>RoCoF 变大</strong>：同样故障，频率跌得更快；</li><li><strong>nadir 更深</strong>：一次调频来不及，容易触发 UFLS；</li><li><strong>频率空间分布不均</strong>：大电网不同区域频率在暂态过程中可能不同，局部孤网风险上升。</li></ol>
+<h3 id="s49">8.2 解决手段</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>手段</th><th>作用</th><th>限制</th></tr></thead><tbody><tr><td>同步调相机</td><td>提供真实惯量和短路容量</td><td>投资、损耗、选址</td></tr><tr><td>构网型储能/新能源</td><td>提供虚拟惯量、电压支撑</td><td>能量/功率裕度、控制复杂度</td></tr><tr><td>快速频率响应（FFR）</td><td>频率越过死区后快速加功率</td><td>需要预留容量、测量延迟</td></tr><tr><td>一次调频改造</td><td>提高现有机组响应速度</td><td>锅炉/水轮机约束</td></tr><tr><td>UFLS 优化</td><td>更早、更精细地切负荷</td><td>用户影响、误动风险</td></tr><tr><td>惯量市场/辅助服务</td><td>给惯量/FFR 定价</td><td>测量、资格、成本分摊</td></tr></tbody></table></div>
+<h3 id="s50">8.3 惯量与快速调频值钱的原因</h3>
+<ul><li>新能源挤占同步机开机 → 惯量与快速调频供给收缩；</li><li>系统对频率安全的刚需不变甚至更高；</li><li>供给收缩 + 需求刚性 → 稀缺溢价。</li></ul>
+<p>海外已有把秒级/快速响应做成可交易品种的实践，如澳大利亚 FCAS、英国频率响应服务、ERCOT ECRS 等；具体产品、资格与价格见<a href="辅助服务与平衡市场对照-2026-11.html">《辅助服务与平衡市场对照》</a>。本文不重复国别规则。</p>
+<h3 id="s51">8.4 国内现状</h3>
+<ul><li>一次调频以<strong>考核</strong>为主，部分区域有补偿；</li><li>调频/备用以<strong>辅助服务补偿/市场</strong>为主；</li><li>惯量尚未普遍做成独立交易品种；</li><li>构网型、快速频率响应在部分新能源场站和储能项目里示范应用。</li></ul>
+<p>具体规则分区域、分省，见<a href="并网运行考核与两个细则-2026-11.html">《并网运行考核与两个细则》</a> 与各省模块。回答“某省惯量怎么计价”时，先确认当地是否真的有这个品种，不要把海外机制直接套用。</p>
+<hr>
+<h2 id="s52">9. 灵活性供需：净负荷爬坡才是真正的需求</h2>
+<h3 id="s53">9.1 需求侧：净负荷而非总负荷</h3>
+<p>灵活性需求看的不是总负荷，而是：</p>
+<pre tabindex="0"><code>净负荷 = 负荷 - 新能源出力</code></pre>
+<p>新能源占比升高后：</p>
+<ul><li>午间光伏大发，净负荷被压低，甚至为负；</li><li>傍晚光伏退坡 + 负荷晚高峰叠加，净负荷<strong>陡峭爬坡</strong>（“鸭子曲线”脖颈）；</li><li>风电骤变、云团遮挡带来分钟级波动。</li></ul>
 <p>新能源装机越多，净负荷的<strong>爬坡幅度与变化率</strong>越大，这才是灵活性需求的来源。</p>
-<h3 id="s17">4.2 供给侧：分时间尺度的货架</h3>
+<h3 id="s54">9.2 供给侧：分时间尺度的货架</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时间尺度</th><th>灵活性资源</th><th>特点</th></tr></thead><tbody><tr><td>秒级</td><td>同步惯量、一次调频、储能（调频）、构网型</td><td>响应快，容量/能量有限</td></tr><tr><td>分钟级</td><td>AGC 机组、燃气、储能、可调负荷</td><td>爬坡速率受限</td></tr><tr><td>小时级</td><td>水电、燃机、煤电灵活性改造、储能（2–4 h）、需求响应</td><td>能量充足，受燃料/水情约束</td></tr><tr><td>跨日/季节</td><td>长时储能、氢、跨区互济</td><td>解决连续无风无光</td></tr></tbody></table></div>
-<h3 id="s18">4.3 供需匹配的三个维度</h3>
+<h3 id="s55">9.3 灵活性三维度</h3>
 <ul><li><strong>功率（MW）</strong>：能瞬时顶多少；</li><li><strong>爬坡速率（MW/min）</strong>：能多快跟上净负荷变化；</li><li><strong>能量（MWh）/持续时长</strong>：能顶多久。</li></ul>
-<p>储能的优势是功率与爬坡极快，短板是能量有限（时长）；水电/燃机能量足但爬坡受机械约束；可调负荷功率可观但持续时长与恢复反弹受工艺约束（见 <a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值</a>）。<strong>没有一种资源通吃所有时间尺度</strong>，这是灵活性市场分品种的根本原因。</p>
-<hr>
-<h2 id="s19">5. 为什么惯量与快速调频值钱</h2>
-<h3 id="s20">5.1 稀缺性 + 安全刚需</h3>
-<ul><li>新能源挤占同步机开机 → 惯量与快速调频供给收缩；</li><li>系统对频率安全的刚需不变甚至更高（RoCoF 大了，nadir 风险高了）；</li><li>供给收缩 + 需求刚性 → 稀缺溢价。</li></ul>
-<h3 id="s21">5.2 海外已商品化</h3>
-<p>澳大利亚 FCAS（含快速调频）、英国 DC/DR（动态遏制/动态调节）、ERCOT ECRS（快速备用）等已把秒级/快速响应做成可交易品种。机制对照见 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>。</p>
-<h3 id="s22">5.3 构网型储能提供虚拟惯量</h3>
-<p>构网型（grid-forming）变流器可模拟同步机外特性，提供虚拟惯量与电压支撑，弥补新能源解耦带来的惯量缺口。控制路线、关键指标与并网测试见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a> §5。</p>
-<h3 id="s23">5.4 国内现状</h3>
-<p>国内一次调频以<strong>考核</strong>为主（动作合格率、贡献电量门槛），调频/备用以<strong>辅助服务补偿/市场</strong>为主，惯量尚未普遍做成独立交易品种。具体补偿标准与考核公式分区域，见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> 与各省模块（§10 待核实）。</p>
-<hr>
-<h2 id="s24">6. 国内运行视角：考核与市场两条线</h2>
-<h3 id="s25">6.1 考核线（两个细则）</h3>
-<ul><li><strong>一次调频</strong>：考核动作合格率、贡献电量是否达门槛（如南方 70%/35% 档），不达标考核电量；</li><li><strong>AGC</strong>：考核调节速率、调节精度、响应时间（火电 60 s、水电 20 s 标准）；</li><li><strong>AVC</strong>：电压/无功调节考核。</li></ul>
-<p>公式、罚则与免考见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>。</p>
-<h3 id="s26">6.2 市场线（辅助服务）</h3>
-<p>调峰、调频、备用等辅助服务按&quot;谁提供、谁受益；谁污染、谁付费&quot;补偿或市场出清。储能、可调负荷、虚拟电厂可作为独立主体参与，资格与分成见各省模块与 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>。</p>
-<h3 id="s27">6.3 新能源涉网要求</h3>
-<p>高比例新能源地区对新能源场站提出一次调频、快速频率响应、构网型能力等要求，部分与配储挂钩。具体以所在区域现行并网细则与调度协议为准（§10 待核实）。</p>
-<hr>
-<h2 id="s28">7. 合成算例（D 级）</h2>
-<h3 id="s29">7.1 算例一：惯量下降如何放大 RoCoF</h3>
-<p>系统基准容量 S = 40,000 MVA，突然失去 ΔP = 3,000 MW 电源（ΔP/S = 0.075 pu），f0 = 50 Hz。</p>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>系统惯量 H</th><th>RoCoF = 0.075 × 50 ÷ (2H)</th><th>含义</th></tr></thead><tbody><tr><td>6.0 s（同步机充足）</td><td>3.75 ÷ 12 = <strong>0.3125 Hz/s</strong></td><td>频率跌得慢，响应裕度大</td></tr><tr><td>5.0 s（基准）</td><td>3.75 ÷ 10 = <strong>0.375 Hz/s</strong></td><td>中间情形</td></tr><tr><td>3.5 s（新能源高占比）</td><td>3.75 ÷ 7 ≈ <strong>0.536 Hz/s</strong></td><td>频率跌得快，nadir 风险高</td></tr></tbody></table></div>
-<p><strong>读图</strong>：同样的 3,000 MW 跳机，惯量从 6 s 降到 3.5 s，RoCoF 放大约 71%。若一次调频动作时间不变，频率最低点（nadir）会更深，可能触发低频减载。这就是为什么高比例新能源系统要补惯量/快速调频。</p>
-<aside class="note"><p>注：RoCoF 是失衡<strong>瞬间</strong>的初始变化率；实际频率轨迹还受一次调频动作、负荷频率特性影响，nadir 需动态仿真，本文只演示初始斜率。</p></aside>
-<h3 id="s30">7.2 算例二：晚高峰净负荷爬坡缺口</h3>
-<p>某省级系统晚高峰净负荷爬坡（D 级假设）：</p>
+<p>储能的优势是功率与爬坡极快，短板是能量有限；水电/燃机能量足但爬坡受机械约束；可调负荷功率可观但持续时长与恢复反弹受工艺约束（见<a href="可调负荷的物理真值-2026-11.html">《可调负荷的物理真值》</a>）。<strong>没有一种资源通吃所有时间尺度</strong>，这是灵活性市场分品种的根本原因。</p>
+<h3 id="s56">9.4 灵活性指标</h3>
+<p><strong>爬坡需求</strong>：</p>
+<pre tabindex="0"><code>R_req = max_t (NetLoad_t - NetLoad_{t-1}) / Δt</code></pre>
+<p><strong>爬坡供给</strong>：</p>
+<pre tabindex="0"><code>R_sup,t = Σ_i min(Ramp_i, P_max,i - P_i,t)   （上调）</code></pre>
+<p><strong>爬坡缺口</strong>：</p>
+<pre tabindex="0"><code>Gap_t = R_req,t - R_sup,t</code></pre>
+<p><strong>缺口能量</strong>：</p>
+<pre tabindex="0"><code>E_gap = ∫ Gap_t dt</code></pre>
+<h3 id="s57">9.5 D 级算例：晚高峰净负荷爬坡缺口</h3>
+<p>某省级系统晚高峰净负荷（D 级假设）：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时刻</th><th>负荷（MW）</th><th>光伏（MW）</th><th>净负荷（MW）</th></tr></thead><tbody><tr><td>17:00</td><td>30,000</td><td>8,000</td><td>22,000</td></tr><tr><td>18:00</td><td>32,000</td><td>2,000</td><td>30,000</td></tr></tbody></table></div>
-<p>60 分钟内净负荷爬坡 8,000 MW，平均需求 <strong>133 MW/min</strong>（峰值时段更陡）。</p>
-<p>常规机组爬坡供给能力（D 级假设）：</p>
+<p>60 分钟内净负荷爬坡 8,000 MW，平均 <strong>133 MW/min</strong>。</p>
+<p>常规机组爬坡供给（D 级假设）：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th>爬坡能力（MW/min）</th></tr></thead><tbody><tr><td>水电/抽蓄</td><td>50</td></tr><tr><td>燃气</td><td>40</td></tr><tr><td>煤电（灵活性改造后）</td><td>30</td></tr><tr><td>合计</td><td><strong>120</strong></td></tr></tbody></table></div>
-<p>缺口 = 133 − 120 = <strong>13 MW/min</strong>，需储能、需求响应等快速资源补足。储能功率响应近乎瞬时，2,000 MW 储能可在分钟级满发顶住缺口；但需校核<strong>持续时长</strong>——若爬坡持续 1 h，储能需放约 8,000 MWh 中的缺口部分，4 h 储能（8,000 MWh）能量充足，1 h 储能则可能耗尽。</p>
-<p><strong>读图</strong>：灵活性缺口要同时看<strong>爬坡速率（MW/min）</strong>与<strong>能量（MWh）</strong>两个维度，只比功率会误判储能能否顶住整段爬坡。</p>
+<p>缺口 = 133 - 120 = <strong>13 MW/min</strong>。</p>
+<p>按缺口线性扩大估算：</p>
+<ul><li>60 分钟后功率缺口 ≈ 13 × 60 = <strong>780 MW</strong>；</li><li>60 分钟内累计能量缺口 ≈ 0.5 × 780 × 1 h = <strong>390 MWh</strong>。</li></ul>
+<p>储能选型要同时满足：</p>
+<ul><li>功率 ≥ 780 MW；</li><li>能量 ≥ 390 MWh（若缺口持续 1 h）；</li><li>若缺口持续 2 h，能量需求约 1,560 MWh。</li></ul>
+<p><strong>读图</strong>：只比功率会误判。1,000 MW/500 MWh 的储能功率够、能量也够 1 h；500 MW/1,000 MWh 的储能能量够、功率不够。<strong>功率、爬坡、能量三个维度必须同时校核。</strong></p>
+<h3 id="s58">9.6 灵活性的“稀缺”怎么变成价格</h3>
+<ul><li>现货价格尖峰：爬坡紧张时，贵机组边际定价；</li><li>辅助服务价格：调频/备用/爬坡产品稀缺；</li><li>容量机制：可靠容量不足时，容量价格上升；</li><li>弃风弃光：灵活性不足时，新能源被迫降出力；</li><li>负电价：局部过剩 + 外送受限时，价格跌到负。</li></ul>
+<p>灵活性不是抽象概念，它最终会通过这五个渠道变成钱。</p>
 <hr>
-<h2 id="s31">8. 对储能、新能源与 VPP 的含义</h2>
-<h3 id="s32">8.1 储能：多时间尺度堆叠</h3>
-<p>同一储能可在不同时间尺度提供惯量/调频（秒级）、备用（分钟级）、套利（小时级），但<strong>容量互斥</strong>——留给调频的 SOC 裕度就不能用于套利。收益堆叠与机会成本见 <a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a> 与 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a> §7。</p>
-<h3 id="s33">8.2 新能源：涉网能力是并网门槛</h3>
-<p>一次调频、快速频率响应、构网型能力日益成为并网与考核要求，影响项目可研与设备选型，见 <a href="../../skills/renewable-project-development/SKILL.md">新能源开发与并网</a> 与 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a>。</p>
-<h3 id="s34">8.3 VPP/可调负荷：秒级资源有门槛</h3>
-<p>聚合资源参与调频需满足响应时间、调节精度、通信时延与基线认定门槛；不是所有可调负荷都能做秒级调频，多数更适合分钟级备用与需求响应。资源盘点与基线见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a>。</p>
+<h2 id="s59">10. 中国运行视角：考核与市场两条线</h2>
+<h3 id="s60">10.1 考核线（两个细则）</h3>
+<ul><li><strong>一次调频</strong>：考核动作合格率、贡献电量是否达门槛；</li><li><strong>AGC</strong>：考核调节速率、调节精度、响应时间；</li><li><strong>AVC</strong>：电压/无功调节考核。</li></ul>
+<p>公式、罚则与免考见<a href="并网运行考核与两个细则-2026-11.html">《并网运行考核与两个细则》</a>。</p>
+<h3 id="s61">10.2 市场线（辅助服务）</h3>
+<p>调峰、调频、备用等辅助服务按“谁提供、谁受益；谁污染、谁付费”补偿或市场出清。储能、可调负荷、虚拟电厂可作为独立主体参与，资格与分成见各省模块与<a href="辅助服务与平衡市场对照-2026-11.html">《辅助服务与平衡市场对照》</a>。</p>
+<h3 id="s62">10.3 新能源涉网要求</h3>
+<p>高比例新能源地区对新能源场站提出一次调频、快速频率响应、构网型能力等要求，部分与配储挂钩。具体以所在区域现行并网细则与调度协议为准。</p>
+<h3 id="s63">10.4 国内与海外的三个差异</h3>
+<ol><li><strong>产品命名不同</strong>：国内叫一次调频、AGC、备用；海外叫 FCR、aFRR、mFRR、FFR 等。名称不同，物理功能相近，但资格、考核、结算不同。</li><li><strong>惯量商品化程度不同</strong>：海外部分市场有惯量/快速频率产品；国内以考核和辅助服务为主。</li><li><strong>结算口径不同</strong>：国内辅助服务补偿/分摊规则分省；海外有的按容量、有的按能量、有的按调用。</li></ol>
+<p><strong>不要直接把海外价格套到国内项目测算。</strong></p>
 <hr>
-<h2 id="s35">9. 常见错误（10 条）</h2>
-<ol><li>把惯量当成&quot;电源&quot;，以为它能持续供电（它只是缓冲，不发电）。</li><li>用总负荷而非净负荷评估灵活性需求，忽略新能源退坡的爬坡。</li><li>只比储能功率（MW）不比能量/时长（MWh），误判能否顶住整段爬坡。</li><li>以为一次调频能把频率拉回 50 Hz（它有差，需 AGC 无差恢复）。</li><li>把新能源装机直接计入系统惯量（变流器解耦，不计天然惯量）。</li><li>用停机备用机组的 H 计入在线惯量（只有在线同步并网才贡献）。</li><li>把 RoCoF 初始斜率当全程频率轨迹，忽略一次调频与负荷特性对 nadir 的影响。</li><li>认为储能调频与套利容量可叠加（SOC 裕度互斥）。</li><li>把海外 FCR/aFRR 价格直接套国内（机制与补偿口径不同）。</li><li>以为所有可调负荷都能做秒级调频（多数受工艺与通信约束，只适合分钟级）。</li></ol>
+<h2 id="s64">11. 综合算例：一台机组跳闸后发生了什么</h2>
+<h3 id="s65">11.1 设定</h3>
+<p>D 级系统：</p>
+<ul><li>系统容量 S=40,000 MVA；</li><li>负荷 30,000 MW；</li><li>在线同步机 H_sys=4.0 s；</li><li>最大机组 3,000 MW 跳闸；</li><li>一次调频 R=5%，在线同步容量 24,000 MVA；</li><li>负荷阻尼 D=0.02；</li><li>AGC 可用上调容量 1,500 MW；</li><li>UFLS 第一轮 49.0 Hz。</li></ul>
+<h3 id="s66">11.2 时间线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时间</th><th>事件</th><th>频率/功率</th></tr></thead><tbody><tr><td>t=0</td><td>3,000 MW 机组跳闸</td><td>缺额 3,000 MW</td></tr><tr><td>t=0+</td><td>惯量响应</td><td>RoCoF=50×0.075/(2×4)=<strong>0.469 Hz/s</strong></td></tr><tr><td>t=2 s</td><td>一次调频开始动作</td><td>频率已跌约 0.9 Hz（近似）</td></tr><tr><td>t=10 s</td><td>一次调频出力增加</td><td>稳态偏差目标 0.312 Hz（若备用充足）</td></tr><tr><td>t=30 s</td><td>AGC 开始上调</td><td>恢复频率、恢复备用</td></tr><tr><td>t=5 min</td><td>三次调频/备用</td><td>恢复旋转备用</td></tr></tbody></table></div>
+<aside class="note"><p>上表的“频率已跌约 0.9 Hz”是按初始 RoCoF 线性外推的示意，实际 nadir 受一次调频和阻尼影响，必须仿真。写在这里是为了说明：<strong>惯量不足时，UFLS 可能在一次调频完全动作前就触发。</strong></p></aside>
+<h3 id="s67">11.3 关键判断</h3>
+<ul><li>RoCoF=0.469 Hz/s，离 49.0 Hz 只有约 2.1 s；</li><li>一次调频若 2 s 才开始，UFLS 时间裕度很窄；</li><li>若 H_sys 降到 3.0 s，RoCoF=0.625 Hz/s，时间裕度只有 1.6 s；</li><li>所以低惯量系统需要更快的 FFR/构网型支撑，或者更早的 UFLS 策略。</li></ul>
 <hr>
-<h2 id="s36">10. 待核实与未定事项</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省一次调频/AGC 考核公式与补偿标准</td><td>分区域、会调整</td><td>区域两个细则 + 省级模块</td></tr><tr><td>国内惯量/快速调频是否做成独立交易品种</td><td>演进中</td><td>各省辅助服务规则</td></tr><tr><td>新能源场站构网型/一次调频强制要求范围</td><td>分地区</td><td>区域并网细则与调度协议</td></tr><tr><td>系统惯量在线监测与发布口径</td><td>调度内部</td><td>调度机构运行信息</td></tr><tr><td>储能参与调频的 SOC/容量门槛与分成</td><td>分省</td><td>各省辅助服务实施细则</td></tr></tbody></table></div>
+<h2 id="s68">12. 常见错误（12 条）</h2>
+<ol><li>把惯量当“电源”，以为它能持续供电（它只是缓冲，不发电）。</li><li>用总负荷而非净负荷评估灵活性需求，忽略新能源退坡的爬坡。</li><li>只比储能功率（MW）不比能量/时长（MWh），误判能否顶住整段爬坡。</li><li>以为一次调频能把频率拉回 50 Hz（它有差，需 AGC 无差恢复）。</li><li>把新能源装机直接计入系统惯量（变流器解耦，不计天然惯量）。</li><li>用停机备用机组的 H 计入在线惯量（只有在线同步并网才贡献）。</li><li>把 RoCoF 初始斜率当全程频率轨迹，忽略一次调频与负荷特性对 nadir 的影响。</li><li>认为储能调频与套利容量可叠加（SOC 裕度互斥）。</li><li>把海外 FCR/aFRR 价格直接套国内（机制与补偿口径不同）。</li><li>以为所有可调负荷都能做秒级调频（多数受工艺与通信约束，只适合分钟级）。</li><li>把“备用容量”当“可交付容量”，忽略爬坡、能量和备用占用。</li><li>用“装机容量”算惯量，忽略在线方式和同步/变流器区别。</li></ol>
 <hr>
-<h2 id="s37">11. 与技能和其他笔记的分工</h2>
-<ul><li><strong>本文</strong>：频率/惯量物理 → 响应分层 → 灵活性供需货架 → 国内运行视角，是&quot;系统为什么需要灵活性&quot;的地基。</li><li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>：FCR/aFRR/mFRR 等国别机制与储能参与细节。</li><li><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a> §5：构网型/虚拟惯量的控制与指标。</li><li><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>：AGC/一次调频考核公式与罚则。</li><li><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值</a>：需求侧灵活性的工艺约束。</li><li><a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>：局部阻塞问题（与全局频率问题对照）。</li><li>技能正文引用本文，不复述摇摆方程。</li></ul>
-<h2 id="s38">速查</h2>
+<h2 id="s69">13. 待核实与未定事项</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省一次调频/AGC 考核公式与补偿标准</td><td>分区域、会调整</td><td>区域两个细则 + 省级模块</td></tr><tr><td>国内惯量/快速调频是否做成独立交易品种</td><td>演进中</td><td>各省辅助服务规则</td></tr><tr><td>新能源场站构网型/一次调频强制要求范围</td><td>分地区</td><td>区域并网细则与调度协议</td></tr><tr><td>系统惯量在线监测与发布口径</td><td>调度内部</td><td>调度机构运行信息</td></tr><tr><td>储能参与调频的 SOC/容量门槛与分成</td><td>分省</td><td>各省辅助服务实施细则</td></tr><tr><td>虚拟惯量的性能测试与并网验收标准</td><td>演进中</td><td>构网型相关标准与并网测试</td></tr><tr><td>UFLS 各轮门槛与延时</td><td>分区域</td><td>区域安稳规程</td></tr></tbody></table></div>
+<hr>
+<h2 id="s70">14. 与技能和其他笔记的分工</h2>
+<ul><li><strong>本文</strong>：频率/惯量物理 → 响应分层 → 灵活性供需 → 低惯量系统 → 国内运行视角，是“系统为什么需要灵活性”的地基。</li><li><a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环</a>：ACE 计算、AGC 指令分配、场站考核的工程闭环。</li><li><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制</a>：功角/电压/频率稳定的动态仿真、UFLS 与三道防线。</li><li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>：FCR/aFRR/mFRR 等国别机制与储能参与细节。</li><li><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a> §5：构网型/虚拟惯量的控制与指标。</li><li><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>：AGC/一次调频考核公式与罚则。</li><li><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值</a>：需求侧灵活性的工艺约束。</li><li><a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>：局部阻塞问题（与全局频率问题对照）。</li><li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>：备用联合出清、稀缺定价与容量机制的理论。</li><li>技能正文引用本文，不复述摇摆方程。</li></ul>
+<hr>
+<h2 id="s71">附录 A：公式速查</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>公式</th><th>说明</th></tr></thead><tbody><tr><td>频率</td><td><code>f = p × n / 60</code></td><td>p 极对数，n r/min</td></tr><tr><td>转子动能</td><td><code>E_k = H × S</code></td><td>MJ（S 用 MVA）</td></tr><tr><td>系统惯量</td><td><code>H_sys = Σ(H_i S_i) / S_sys</code></td><td>只算在线同步机</td></tr><tr><td>摇摆方程</td><td><code>2H d(Δf/f_0)/dt = ΔP_m - ΔP_e - D(Δf/f_0)</code></td><td>pu</td></tr><tr><td>初始 RoCoF</td><td><code>RoCoF_0 = f_0 ΔP / (2 H S)</code></td><td>Hz/s</td></tr><tr><td>一次调频</td><td><code>ΔP = -(1/R)(Δf/f_0)P_n</code></td><td>有差</td></tr><tr><td>稳态偏差</td><td><code>Δf_ss/f_0 = ΔP/(K_G + D)</code></td><td><code>K_G=ΣP_n,i/(R_i S_sys)</code></td></tr><tr><td>一次备用</td><td><code>R_req ≥ ΔP - D S (Δf_max/f_0)</code></td><td>MW</td></tr><tr><td>ACE</td><td><code>ACE = ΔP_tie - 10 B Δf</code></td><td>B 用 MW/0.1Hz</td></tr><tr><td>爬坡需求</td><td><code>R_req = max_t ΔNetLoad/Δt</code></td><td>MW/min</td></tr><tr><td>爬坡缺口</td><td><code>Gap_t = R_req,t - Σ min(Ramp_i, Headroom_i)</code></td><td>MW/min</td></tr><tr><td>缺口能量</td><td><code>E_gap = ∫ Gap_t dt</code></td><td>MWh</td></tr></tbody></table></div>
+<h2 id="s72">附录 B：8 道习题（含答案）</h2>
+<p><strong>题 1</strong>：三台机组 H=4 s/S=500 MVA、H=3 s/S=300 MVA、H=5 s/S=200 MVA，求 H_sys。</p>
+<p>答：<code>(4×500+3×300+5×200)/1000 = (2000+900+1000)/1000 = 3.9 s</code>。</p>
+<p><strong>题 2</strong>：S=20,000 MVA，ΔP=1,200 MW，H=4.5 s，求初始 RoCoF。</p>
+<p>答：<code>ΔP/S=0.06</code>；<code>RoCoF=50×0.06/(2×4.5)=3/9=0.333 Hz/s</code>。</p>
+<p><strong>题 3</strong>：上题若全部机组参与一次调频，R=5%，D=0.01，求稳态频率偏差。</p>
+<p>答：<code>K_G=1/0.05=20</code>；<code>Δf/f_0=0.06/(20+0.01)=0.0029985</code>；<code>Δf=0.1499 Hz</code>。</p>
+<p><strong>题 4</strong>：上题若要求 Δf_max=0.2 Hz，求一次调频备用至少多少？</p>
+<p>答：<code>D 项=0.01×20,000×(0.2/50)=0.8 MW</code>；<code>R_req=1,200-0.8=1,199.2 MW</code>，取 1,200 MW。</p>
+<p><strong>题 5</strong>：B=80 MW/0.1Hz，ΔP_tie=+25 MW，Δf=-0.03 Hz，求 ACE。</p>
+<p>答：<code>ACE=25-10×80×(-0.03)=25+24=49 MW</code>。</p>
+<p><strong>题 6</strong>：净负荷 30 分钟从 10,000 MW 升到 16,000 MW，常规爬坡 170 MW/min，求缺口功率与缺口能量（按线性扩大）。</p>
+<p>答：需求 <code>(16,000-10,000)/30=200 MW/min</code>；缺口 <code>200-170=30 MW/min</code>；30 分钟后功率缺口 <code>900 MW</code>；能量缺口 <code>0.5×900×0.5=225 MWh</code>。</p>
+<p><strong>题 7</strong>：上题若用储能顶缺口，至少需要多大功率和能量（缺口持续 30 分钟）？</p>
+<p>答：功率 ≥900 MW；能量 ≥225 MWh；例如 1,000 MW/500 MWh 可行，500 MW/1,000 MWh 功率不够。</p>
+<p><strong>题 8</strong>：RoCoF=0.4 Hz/s，UFLS 第一轮 49.0 Hz，保护延时 0.3 s，求从 50.0 Hz 到 UFLS 动作的时间裕度。</p>
+<p>答：跌到 49.0 Hz 需 <code>1.0/0.4=2.5 s</code>；扣除延时 0.3 s，裕度约 <strong>2.2 s</strong>。</p>
+<h2 id="s73">附录 C：符号与单位</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th></tr></thead><tbody><tr><td>f_0</td><td>额定频率</td><td>Hz</td></tr><tr><td>Δf</td><td>频率偏差</td><td>Hz</td></tr><tr><td>S</td><td>容量基准</td><td>MVA</td></tr><tr><td>H</td><td>惯量常数</td><td>s</td></tr><tr><td>D</td><td>负荷阻尼</td><td>pu/pu</td></tr><tr><td>R</td><td>调差系数</td><td>pu/pu</td></tr><tr><td>K_G</td><td>一次调频增益</td><td>pu/pu</td></tr><tr><td>ACE</td><td>区域控制偏差</td><td>MW</td></tr><tr><td>B</td><td>频率偏差系数</td><td>MW/0.1Hz</td></tr><tr><td>R_req</td><td>备用需求</td><td>MW</td></tr><tr><td>E_gap</td><td>缺口能量</td><td>MWh</td></tr></tbody></table></div>
+<hr>
+<h2 id="s74">速查</h2>
 <pre tabindex="0"><code>频率：有功平衡的全局仪表，50 Hz 是平衡点
-RoCoF = (DeltaP / S) * f0 / (2 * H)，惯量越大跌得越慢
+RoCoF = f0 × ΔP / (2 H S)，惯量越大跌得越慢
 响应分层：惯量(0-2s) -&gt; 一次(2-30s,有差) -&gt; AGC(30s-15min,无差) -&gt; 备用(15min+)
 灵活性需求看净负荷爬坡，供给分时间尺度货架
 三维校核：功率 MW、爬坡 MW/min、能量 MWh，缺一不可
@@ -227,7 +415,7 @@ RoCoF = (DeltaP / S) * f0 / (2 * H)，惯量越大跌得越慢
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>11</span></div>
       <div class="related-grid">
         <a class="related-card" href="辅助服务与平衡市场对照-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -250,7 +438,7 @@ RoCoF = (DeltaP / S) * f0 / (2 * H)，惯量越大跌得越慢
           <span>从资源盘点、基线认定到考核结算，补齐 DR 产品体系与 V2G 参与市场的空白。</span>
         </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环：从 ACE 到场站考核</a><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制：从静态 N-1 到暂态稳定</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环：从 ACE 到场站考核</a><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制：从静态 N-1 到暂态稳定</a><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：从可行域到聚合</a><a href="水电与抽水蓄能-2026-11.html">水电与抽水蓄能：来水、库容与市场价值</a></p>
     </section>
 
 <section class="related" aria-labelledby="paired-skills-title">
@@ -287,45 +475,81 @@ RoCoF = (DeltaP / S) * f0 / (2 * H)，惯量越大跌得越慢
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
     <ol>
-            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv3"><a href="#s2">0.1 三句话</a></li>
-            <li class="lv3"><a href="#s3">0.2 关键数字与口径</a></li>
-            <li class="lv2"><a href="#s4">1. 频率与有功平衡</a></li>
-            <li class="lv3"><a href="#s5">1.1 频率是全局信号</a></li>
-            <li class="lv3"><a href="#s6">1.2 摇摆方程与 RoCoF</a></li>
-            <li class="lv2"><a href="#s7">2. 转动惯量：为什么新能源让它变稀缺</a></li>
-            <li class="lv3"><a href="#s8">2.1 惯量从哪来</a></li>
-            <li class="lv3"><a href="#s9">2.2 新能源为什么不提供天然惯量</a></li>
-            <li class="lv3"><a href="#s10">2.3 系统惯量是加权量</a></li>
-            <li class="lv2"><a href="#s11">3. 频率响应的分层时间尺度</a></li>
-            <li class="lv3"><a href="#s12">3.1 一次调频（下垂）</a></li>
-            <li class="lv3"><a href="#s13">3.2 二次调频（AGC）</a></li>
-            <li class="lv3"><a href="#s14">3.3 三次/备用</a></li>
-            <li class="lv2"><a href="#s15">4. 灵活性供需：净负荷爬坡是真正的需求</a></li>
-            <li class="lv3"><a href="#s16">4.1 需求侧：净负荷而非负荷</a></li>
-            <li class="lv3"><a href="#s17">4.2 供给侧：分时间尺度的货架</a></li>
-            <li class="lv3"><a href="#s18">4.3 供需匹配的三个维度</a></li>
-            <li class="lv2"><a href="#s19">5. 为什么惯量与快速调频值钱</a></li>
-            <li class="lv3"><a href="#s20">5.1 稀缺性 + 安全刚需</a></li>
-            <li class="lv3"><a href="#s21">5.2 海外已商品化</a></li>
-            <li class="lv3"><a href="#s22">5.3 构网型储能提供虚拟惯量</a></li>
-            <li class="lv3"><a href="#s23">5.4 国内现状</a></li>
-            <li class="lv2"><a href="#s24">6. 国内运行视角：考核与市场两条线</a></li>
-            <li class="lv3"><a href="#s25">6.1 考核线（两个细则）</a></li>
-            <li class="lv3"><a href="#s26">6.2 市场线（辅助服务）</a></li>
-            <li class="lv3"><a href="#s27">6.3 新能源涉网要求</a></li>
-            <li class="lv2"><a href="#s28">7. 合成算例（D 级）</a></li>
-            <li class="lv3"><a href="#s29">7.1 算例一：惯量下降如何放大 RoCoF</a></li>
-            <li class="lv3"><a href="#s30">7.2 算例二：晚高峰净负荷爬坡缺口</a></li>
-            <li class="lv2"><a href="#s31">8. 对储能、新能源与 VPP 的含义</a></li>
-            <li class="lv3"><a href="#s32">8.1 储能：多时间尺度堆叠</a></li>
-            <li class="lv3"><a href="#s33">8.2 新能源：涉网能力是并网门槛</a></li>
-            <li class="lv3"><a href="#s34">8.3 VPP/可调负荷：秒级资源有门槛</a></li>
-            <li class="lv2"><a href="#s35">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s36">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s37">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s38">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="25" data-more-label="展开 25 个小节" data-less-label="收起小节">展开 25 个小节</button>
+            <li class="lv2"><a href="#s1">0. 导读：先把五个问题问清楚</a></li>
+            <li class="lv3"><a href="#s2">0.1 五个问题</a></li>
+            <li class="lv3"><a href="#s3">0.2 符号与单位</a></li>
+            <li class="lv3"><a href="#s4">0.3 一条学习路线</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话结论</a></li>
+            <li class="lv2"><a href="#s6">1. 频率是有功平衡的全局信号</a></li>
+            <li class="lv3"><a href="#s7">1.1 同步机把全网“绑”在一个频率上</a></li>
+            <li class="lv3"><a href="#s8">1.2 频率偏差的物理含义</a></li>
+            <li class="lv3"><a href="#s9">1.3 三个时间尺度</a></li>
+            <li class="lv2"><a href="#s10">2. 摇摆方程：频率变化的“牛顿第二定律”</a></li>
+            <li class="lv3"><a href="#s11">2.1 从转子动能开始</a></li>
+            <li class="lv3"><a href="#s12">2.2 摇摆方程</a></li>
+            <li class="lv3"><a href="#s13">2.3 初始 RoCoF</a></li>
+            <li class="lv3"><a href="#s14">2.4 D 级算例：惯量下降如何放大 RoCoF</a></li>
+            <li class="lv3"><a href="#s15">2.5 惯量不是能量</a></li>
+            <li class="lv2"><a href="#s16">3. 惯量从哪里来，为什么新能源让它变稀缺</a></li>
+            <li class="lv3"><a href="#s17">3.1 同步机惯量</a></li>
+            <li class="lv3"><a href="#s18">3.2 变流器并网为什么没有天然惯量</a></li>
+            <li class="lv3"><a href="#s19">3.3 系统惯量是加权量</a></li>
+            <li class="lv3"><a href="#s20">3.4 D 级算例：H_sys 的计算</a></li>
+            <li class="lv3"><a href="#s21">3.5 虚拟惯量的边界</a></li>
+            <li class="lv2"><a href="#s22">4. 一次调频：调速器下垂与“有差调节”</a></li>
+            <li class="lv3"><a href="#s23">4.1 下垂特性</a></li>
+            <li class="lv3"><a href="#s24">4.2 死区与响应时间</a></li>
+            <li class="lv3"><a href="#s25">4.3 稳态频率偏差</a></li>
+            <li class="lv3"><a href="#s26">4.4 D 级算例：在线同步容量决定稳态偏差</a></li>
+            <li class="lv3"><a href="#s27">4.5 一次调频备用要求</a></li>
+            <li class="lv3"><a href="#s28">4.6 一次调频的两种考核口径</a></li>
+            <li class="lv2"><a href="#s29">5. 二次调频与 AGC：从“止血”到“回中”</a></li>
+            <li class="lv3"><a href="#s30">5.1 为什么需要二次调频</a></li>
+            <li class="lv3"><a href="#s31">5.2 ACE：AGC 的输入</a></li>
+            <li class="lv3"><a href="#s32">5.3 D 级算例：ACE 的符号</a></li>
+            <li class="lv3"><a href="#s33">5.4 CPS1/CPS2 是什么</a></li>
+            <li class="lv3"><a href="#s34">5.5 AGC 的指令周期与性能</a></li>
+            <li class="lv3"><a href="#s35">5.6 AGC 与一次调频的衔接</a></li>
+            <li class="lv2"><a href="#s36">6. 三次调频、备用与爬坡：把“临时”变成“可持续”</a></li>
+            <li class="lv3"><a href="#s37">6.1 三次调频/备用的定位</a></li>
+            <li class="lv3"><a href="#s38">6.2 备用分类</a></li>
+            <li class="lv3"><a href="#s39">6.3 备用为什么要和能量联合出清</a></li>
+            <li class="lv3"><a href="#s40">6.4 爬坡：有容量不等于有可交付容量</a></li>
+            <li class="lv2"><a href="#s41">7. 频率安全：nadir、UFLS 与三道防线</a></li>
+            <li class="lv3"><a href="#s42">7.1 频率轨迹的四个阶段</a></li>
+            <li class="lv3"><a href="#s43">7.2 nadir 由什么决定</a></li>
+            <li class="lv3"><a href="#s44">7.3 低频减载（UFLS）</a></li>
+            <li class="lv3"><a href="#s45">7.4 高频问题</a></li>
+            <li class="lv3"><a href="#s46">7.5 三道防线</a></li>
+            <li class="lv2"><a href="#s47">8. 低惯量系统：新能源高占比下的新问题</a></li>
+            <li class="lv3"><a href="#s48">8.1 低惯量的三个后果</a></li>
+            <li class="lv3"><a href="#s49">8.2 解决手段</a></li>
+            <li class="lv3"><a href="#s50">8.3 惯量与快速调频值钱的原因</a></li>
+            <li class="lv3"><a href="#s51">8.4 国内现状</a></li>
+            <li class="lv2"><a href="#s52">9. 灵活性供需：净负荷爬坡才是真正的需求</a></li>
+            <li class="lv3"><a href="#s53">9.1 需求侧：净负荷而非总负荷</a></li>
+            <li class="lv3"><a href="#s54">9.2 供给侧：分时间尺度的货架</a></li>
+            <li class="lv3"><a href="#s55">9.3 灵活性三维度</a></li>
+            <li class="lv3"><a href="#s56">9.4 灵活性指标</a></li>
+            <li class="lv3"><a href="#s57">9.5 D 级算例：晚高峰净负荷爬坡缺口</a></li>
+            <li class="lv3"><a href="#s58">9.6 灵活性的“稀缺”怎么变成价格</a></li>
+            <li class="lv2"><a href="#s59">10. 中国运行视角：考核与市场两条线</a></li>
+            <li class="lv3"><a href="#s60">10.1 考核线（两个细则）</a></li>
+            <li class="lv3"><a href="#s61">10.2 市场线（辅助服务）</a></li>
+            <li class="lv3"><a href="#s62">10.3 新能源涉网要求</a></li>
+            <li class="lv3"><a href="#s63">10.4 国内与海外的三个差异</a></li>
+            <li class="lv2"><a href="#s64">11. 综合算例：一台机组跳闸后发生了什么</a></li>
+            <li class="lv3"><a href="#s65">11.1 设定</a></li>
+            <li class="lv3"><a href="#s66">11.2 时间线</a></li>
+            <li class="lv3"><a href="#s67">11.3 关键判断</a></li>
+            <li class="lv2"><a href="#s68">12. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s69">13. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s70">14. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s71">附录 A：公式速查</a></li>
+            <li class="lv2"><a href="#s72">附录 B：8 道习题（含答案）</a></li>
+            <li class="lv2"><a href="#s73">附录 C：符号与单位</a></li>
+            <li class="lv2"><a href="#s74">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="55" data-more-label="展开 55 个小节" data-less-label="收起小节">展开 55 个小节</button>
   </aside>
 </div>
 
