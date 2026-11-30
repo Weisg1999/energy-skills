@@ -1259,6 +1259,7 @@ const KIND_EN = {
   '知识模块': 'Knowledge note',
   '索引': 'Index',
   '教材笔记': 'Book note',
+  '教材': 'Textbook',
   '主题笔记': 'Thematic note',
   '算法底稿': 'Algorithm note',
   '口径字典': 'Glossary',
