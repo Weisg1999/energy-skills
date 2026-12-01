@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X | energy-skills 知识库</title>
+<meta name="description" content="从电解槽负荷特性、绿氢成本与电价敏感性出发，讨论氢在电力系统中的位置：可再生能源消纳、长时储能、调峰、工业耦合与 Power-to-X；给出可复核的测算框架和常见误区。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../氢能与电力系统-2026-12.md">.md 源文件<small>knowledge/氢能与电力系统-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></li>
+              <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+              <li><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></li>
+              <li><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a></li>
+              <li><a href="核电参与电力市场-2026-12.html">核电参与电力市场：基荷价值、机制电价与延寿投资</a></li>
+              <li><a href="南方区域电力市场-2026-12.html">南方区域电力市场：1+N+5X、区域现货与五省区衔接</a></li>
+              <li class="on" aria-current="page"><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · CROSS<i>知识模块</i></div>
+      <h1 class="doc-title">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X（2026-12）</h1>
+      <p class="lede">从电解槽负荷特性、绿氢成本与电价敏感性出发，讨论氢在电力系统中的位置：可再生能源消纳、长时储能、调峰、工业耦合与 Power-to-X；给出可复核的测算框架和常见误区。</p>
+      <p class="hook">氢能与电力系统（P2）</p>
+      <div class="tags"><span class="tag">氢能</span><span class="tag">绿氢</span><span class="tag">电解槽</span><span class="tag">Power-to-X</span><span class="tag">长时储能</span><span class="tag">灵活性</span></div>
+      <div class="doc-meta"><span>约 14.4k 字</span><span>阅读约 26 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s6">1. 氢的颜色与电力系统位置</a></li>
+            <li class="lv2"><a href="#s11">2. 电解槽负荷特性</a></li>
+            <li class="lv2"><a href="#s18">3. 绿氢成本与电价敏感性</a></li>
+            <li class="lv2"><a href="#s25">4. 长时储能与调峰</a></li>
+            <li class="lv2"><a href="#s31">5. Power-to-X 与工业耦合</a></li>
+            <li class="lv2"><a href="#s37">6. 政策、市场与碳口径</a></li>
+            <li class="lv2"><a href="#s44">7. D 级合成算例</a></li>
+            <li class="lv2"><a href="#s49">8. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s50">9. 来源与维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-02｜定位：知识模块（cross，第 19 篇）</p><p>适用边界：覆盖碱性（ALK）、质子交换膜（PEM）、固体氧化物（SOEC）三类电解槽的负荷特性与系统口径，绿氢成本测算，氢作为长时储能与灵活负荷的边界，以及合成氨、甲醇、炼化、钢铁等 Power-to-X 路线与电力市场的接口。氢的运输、加注、燃烧设备与安全规范只在与电力系统相关时展开。</p><p>用途：回答“绿氢为什么贵、电解槽能不能跟着风光和电价调节、氢适合多长时长的储能、P2X 项目怎么和电力市场结算”四类问题。本文只做口径与测算框架整理，不构成投资建议；所有算例均为合成假设，不能直接作为项目基准。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 一条主线</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>绿电（风光/核电/电网） <span class="d-arrow">→</span> 电解槽 <span class="d-arrow">→</span> 氢气 <span class="d-arrow">→</span> 储运 <span class="d-arrow">→</span> 工业/发电/交通
+                         ↑                ↓
+                    灵活负荷          长时储能（电—氢—电）</pre>
+    </div>
+  </figure>
+<p>电解槽把电能变成氢的化学能；氢可以再变回电，也可以直接进入工业流程。电力系统真正需要的不是“氢”，而是<strong>可调节负荷、长时储能和工业脱碳</strong>三种能力；氢只是其中一种载体。</p>
+<h3 id="s3">0.2 关键数字</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>数字</th><th>口径</th><th>级别</th></tr></thead><tbody><tr><td>碱性电解槽电耗</td><td>4.5–5.5 kWh/Nm³ H₂</td><td>系统口径，含辅助电耗</td><td>B/C</td></tr><tr><td>PEM 电解槽电耗</td><td>4.5–5.5 kWh/Nm³ H₂</td><td>随负荷与压力变化</td><td>B/C</td></tr><tr><td>SOEC 电耗</td><td>3.7–4.5 kWh/Nm³ H₂</td><td>需高温热源，边界差异大</td><td>B/C</td></tr><tr><td>1 kg 氢气体积</td><td>约 11.1 Nm³</td><td>0 ℃、1 atm</td><td>A</td></tr><tr><td>氢气热值</td><td>LHV 33.3 kWh/kg；HHV 39.4 kWh/kg</td><td>低位/高位热值</td><td>A</td></tr><tr><td>系统电耗折算</td><td>约 50–60 kWh/kg H₂</td><td>4.5–5.5 × 11.1</td><td>B/C</td></tr><tr><td>电—氢—电往返效率</td><td>30–40%</td><td>电解 + 压缩 + 发电</td><td>B/C</td></tr><tr><td>制氢水耗</td><td>约 10–20 L/kg H₂</td><td>含冷却与纯水制备</td><td>C</td></tr><tr><td>绿氢成本（中国量级）</td><td>约 20–40 元/kg</td><td>电价、利用率、CAPEX 差异大</td><td>C</td></tr><tr><td>灰氢成本（中国量级）</td><td>约 10–15 元/kg</td><td>煤制氢/天然气重整</td><td>C</td></tr><tr><td>电解槽年利用小时</td><td>3,000–5,000 h</td><td>并网/离网差异大</td><td>C</td></tr><tr><td>CBAM 覆盖氢</td><td>2026 年起</td><td>欧盟正式期</td><td>A/B</td></tr></tbody></table></div>
+<aside class="note"><p>数字纪律：4.5–5.5 kWh/Nm³ 是<strong>系统电耗</strong>的常用区间，不是理论极限；引用时必须写清“槽体电耗、系统电耗、含不含压缩”。</p></aside>
+<h3 id="s4">0.3 五个判断</h3>
+<ol><li><strong>氢的第一身份是工业原料，不是发电燃料。</strong> 合成氨、甲醇、炼化、钢铁的需求远大于“氢发电”；电—氢—电只是长时储能的补充。</li><li><strong>电解槽是可调负荷，不是电池。</strong> 它可以下调、上调、启停，但受最低负荷、爬坡、热循环、气体纯度和下游连续性约束，不能按秒级储能建模。</li><li><strong>绿氢成本由电价、利用小时、CAPEX 三件事决定。</strong> 电价占 50–70%，利用小时决定 CAPEX 摊薄，CAPEX 决定固定成本；三者必须一起算。</li><li><strong>长时储能是氢的机会，但只对“长时段、跨周/跨季、有承购”成立。</strong> 2–4 小时的日调节，锂电更便宜。</li><li><strong>绿证不等于绿氢。</strong> 绿电证书、绿氢认证、碳足迹核算是三套东西；欧盟 RFNBO 与 CBAM 对“绿”的认定有额外条件。</li></ol>
+<h3 id="s5">0.4 一句话记住</h3>
+<p><strong>电解槽是“用电价买氢”的灵活负荷；绿氢贵在电和利用率，氢储能赢在时长，P2X 赢在有工业承购。</strong></p>
+<hr>
+<h2 id="s6">1. 氢的颜色与电力系统位置</h2>
+<h3 id="s7">1.1 颜色分类</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>颜色</th><th>主要工艺</th><th>碳强度（kg CO₂/kg H₂，量级）</th><th>与电力系统的关系</th><th>级别</th></tr></thead><tbody><tr><td>灰氢</td><td>天然气重整、煤气化</td><td>9–11</td><td>当前主力；替代基准</td><td>A/B</td></tr><tr><td>蓝氢</td><td>化石制氢 + CCS</td><td>1–3</td><td>过渡路线；依赖捕集率与上游泄漏</td><td>B/C</td></tr><tr><td>绿氢</td><td>可再生电力电解</td><td>0–1</td><td>与电力系统耦合最深</td><td>A/B</td></tr><tr><td>绿松石氢</td><td>甲烷热解，副产固体碳</td><td>较低，取决于热源</td><td>早期技术；电力关联弱</td><td>C</td></tr><tr><td>粉氢</td><td>核电电解/热化学</td><td>较低</td><td>核电基荷制氢；政策争议</td><td>C</td></tr><tr><td>白氢</td><td>地质氢气开采</td><td>待核实</td><td>勘探早期；电力关联弱</td><td>C</td></tr></tbody></table></div>
+<ul><li>颜色是“工艺标签”，不是碳足迹证明；同一颜色下，碳强度可以差一个量级。</li><li>蓝氢的关键不是“有没有 CCS”，而是捕集率、上游甲烷泄漏、全生命周期核算边界。</li></ul>
+<h3 id="s8">1.2 氢在电力系统的五个位置</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>位置</th><th>作用</th><th>关键约束</th><th>典型时长/规模</th><th>级别</th></tr></thead><tbody><tr><td>可再生能源消纳</td><td>把弃风弃光变成氢</td><td>电解槽利用率、储氢、下游承购</td><td>3,000–5,000 h/年</td><td>B/C</td></tr><tr><td>长时储能</td><td>跨日、跨周、跨季调节</td><td>往返效率、储氢成本、发电设备</td><td>数十小时—季节</td><td>B/C</td></tr><tr><td>调峰/灵活负荷</td><td>提供下调/上调能力</td><td>最低负荷、爬坡、启停、下游连续性</td><td>分钟—小时</td><td>B/C</td></tr><tr><td>工业耦合</td><td>合成氨、甲醇、炼化、钢铁</td><td>承购、成本、认证</td><td>连续/大负荷</td><td>B/C</td></tr><tr><td>跨区/贸易</td><td>氨、甲醇等载体运输</td><td>转化损失、运输成本、标准</td><td>跨国/跨区</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>五个位置不是互斥的</strong>：一个项目可能同时做消纳、灵活负荷和工业承购；但收入来源必须分开算，不能把“政策补贴 + 工业承购 + 辅助服务”重复计入。</li><li><strong>电力系统视角</strong>：氢的价值主要在“吸收低价/弃电”和“在长时段上搬移能量”，而不是“替代短时电池”。</li></ul>
+<h3 id="s9">1.3 三个边界</h3>
+<ul><li><strong>效率边界</strong>：电—氢—电往返 30–40%，1 kWh 放电需要 2.5–3.3 kWh 输入；电价不够低时，氢储能不可能算得过锂电。</li><li><strong>规模边界</strong>：电解槽、储氢、合成装置都有最小经济规模；小项目单位成本高，不能拿大项目可研数据套小项目。</li><li><strong>安全与选址边界</strong>：氢的爆炸极限、泄漏、渗透、储罐间距、消防审批，都会影响项目能否落地；这些不是电力市场模型能解决的。</li></ul>
+<h3 id="s10">1.4 中国政策状态（现行/待核实）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件/事项</th><th>时间</th><th>与本模块的关系</th><th>状态/级别</th></tr></thead><tbody><tr><td>《中华人民共和国能源法》</td><td>2024-11-08 通过，2025-01-01 施行</td><td>氢能纳入能源范畴，确立法律地位</td><td>现行，A</td></tr><tr><td>《氢能产业发展中长期规划（2021—2035年）》</td><td>2022-03-23</td><td>国家层面顶层规划</td><td>现行，A</td></tr><tr><td>地方“非化工园区制氢”政策</td><td>2024–2025 多地</td><td>允许在化工园区外制氢，影响选址</td><td>现行但省间差异大，B/C</td></tr><tr><td>国家能源局氢能试点</td><td>2025 起</td><td>试点批次、名单、支持方式</td><td>待核实，B/C</td></tr><tr><td>“十五五”氢能专项规划</td><td>2026</td><td>是否出台、目标与口径</td><td>待核实，C</td></tr><tr><td>绿氢认证/碳足迹标准</td><td>2026</td><td>与绿证、CBAM 的衔接</td><td>待核实，C</td></tr></tbody></table></div>
+<ul><li>国家规划是“方向”，不是“补贴承诺”；地方政策是“选址条件”，不是“收入保证”。</li><li>引用时必须写“文件 + 年份 + 现行/待核实”，不能把地方试点写成全国制度。</li></ul>
+<hr>
+<h2 id="s11">2. 电解槽负荷特性</h2>
+<h3 id="s12">2.1 三类电解槽的技术对比</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>碱性（ALK）</th><th>质子交换膜（PEM）</th><th>固体氧化物（SOEC）</th><th>级别</th></tr></thead><tbody><tr><td>电解质</td><td>KOH/NaOH 水溶液</td><td>质子交换膜</td><td>固体氧化物</td><td>A/B</td></tr><tr><td>工作温度</td><td>60–90 ℃</td><td>50–80 ℃</td><td>700–850 ℃</td><td>B</td></tr><tr><td>系统电耗</td><td>4.5–5.5 kWh/Nm³</td><td>4.5–5.5 kWh/Nm³</td><td>3.7–4.5 kWh/Nm³</td><td>B/C</td></tr><tr><td>效率（LHV）</td><td>60–70%</td><td>55–70%</td><td>75–85%（含高温热）</td><td>B/C</td></tr><tr><td>最小负荷</td><td>20–40%</td><td>5–20%</td><td>20–40%</td><td>B/C</td></tr><tr><td>爬坡</td><td>分钟级</td><td>秒—分钟级</td><td>受热惯性限制</td><td>B/C</td></tr><tr><td>冷启动</td><td>30–60 min</td><td>5–15 min</td><td>4–12 h</td><td>C</td></tr><tr><td>单槽规模</td><td>大</td><td>中</td><td>小—中</td><td>B</td></tr><tr><td>CAPEX</td><td>低</td><td>中</td><td>高</td><td>B/C</td></tr><tr><td>成熟度</td><td>商业</td><td>商业</td><td>示范/早期商业</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>ALK</strong>：成本低、寿命长、适合基荷；缺点是电流密度低、动态响应慢、最低负荷较高。</li><li><strong>PEM</strong>：动态响应快、适合波动电源；缺点是膜与贵金属成本高、对水质要求高。</li><li><strong>SOEC</strong>：效率潜力最高、可逆运行；缺点是高温、热循环、材料寿命与系统复杂度。</li><li><strong>系统电耗区间</strong>：三类电解槽的典型系统电耗多落在 4.5–5.5 kWh/Nm³（B/C）；SOEC 在高温热源下可降至 3.7–4.5 kWh/Nm³，但系统边界与辅助电耗差异大。</li><li>厂家样本里的“电耗”通常是最佳工况；低负荷、高压、高温环境下的实际电耗会上升。</li></ul>
+<h3 id="s13">2.2 电耗口径：kWh/Nm³ 与 kWh/kg 不能混</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>1 kg H₂ ≈ 11.1 Nm³（0 ℃、1 atm）
+系统电耗（kWh/kg）= 电耗（kWh/Nm³）× 11.1
+4.5–5.5 kWh/Nm³ <span class="d-arrow">→</span> 约 50–61 kWh/kg
+效率（LHV）= 33.3 ÷ 系统电耗（kWh/kg）</pre>
+    </div>
+  </figure>
+<ul><li>50 kWh/kg 对应约 66.6% LHV 效率；55 kWh/kg 对应约 60.5%；60 kWh/kg 对应约 55.5%。</li><li><strong>系统边界</strong>：槽体、整流器、水泵、冷却、控制、纯水、压缩机的电耗要分开列；只写“槽体电耗”会低估 5–15%。</li><li><strong>压缩/液化</strong>：从常压到 30 MPa，压缩功约 2–4 kWh/kg（C）；液化约 6–12 kWh/kg（C）。</li><li>报价必须写“kWh/Nm³ 还是 kWh/kg、LHV 还是 HHV、含不含压缩和辅助”；三个口径混用，成本会差 20% 以上。</li></ul>
+<h3 id="s14">2.3 负荷范围与启停约束</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>约束</th><th>ALK</th><th>PEM</th><th>SOEC</th><th>对运行的影响</th></tr></thead><tbody><tr><td>最低负荷</td><td>20–40%</td><td>5–20%</td><td>20–40%</td><td>低负荷时氧中氢升高，需停运或降纯</td></tr><tr><td>调节速率</td><td>分钟级</td><td>秒—分钟级</td><td>受热惯性限制</td><td>不能按 BESS 的秒级调频建模</td></tr><tr><td>冷启动</td><td>30–60 min</td><td>5–15 min</td><td>4–12 h</td><td>频繁冷启动消耗时间与寿命</td></tr><tr><td>热启动</td><td>5–15 min</td><td>&lt;5 min</td><td>30–60 min</td><td>日内启停可行，但仍有代价</td></tr><tr><td>频繁启停</td><td>有寿命代价</td><td>相对耐受</td><td>热循环敏感</td><td>需按厂家质保与实测数据</td></tr><tr><td>最低负荷运行</td><td>纯度下降</td><td>相对较好</td><td>需外部热</td><td>可能触发停机保护</td></tr></tbody></table></div>
+<ul><li><strong>低负荷风险</strong>：ALK 低负荷下氢气中氧含量上升，存在安全与纯度问题；PEM 相对好，但膜两侧压差与水质要求高；SOEC 低负荷需要维持温度，经济性差。</li><li><strong>启停代价</strong>：每次启停都伴随热循环、电极/膜应力、密封件磨损；启停次数应作为运行约束进入优化模型，而不是“免费开关”。</li></ul>
+<h3 id="s15">2.4 灵活性价值与代价</h3>
+<ul><li><strong>向下调节</strong>（增加用电）：低价/弃电时段多用电，提供“填谷”与消纳；上限受整流器、槽体、下游储氢与气体处理能力限制。</li><li><strong>向上调节</strong>（减少用电）：高价时段少用电，提供“削峰”与需求响应；下限受最低负荷、下游连续性限制。</li><li><strong>代价</strong>：低负荷效率下降、纯度下降、寿命损耗、启停人工与维护；灵活性有物理边界和寿命代价，不能描述为“零成本”。</li><li>持续时间由储氢缓冲、下游合成装置、电网指令决定；没有储氢时，减少用电意味着氢产量下降，可能影响工业承购。</li></ul>
+<h3 id="s16">2.5 与电力市场的接口</h3>
+<ul><li><strong>现货/中长期</strong>：电解槽作为可调负荷，低价多用电、高价少用电；PPA 可锁定绿电与电价，但要约定曲线、绿证归属。</li><li><strong>需求响应/辅助服务</strong>：可中断/可调节负荷、下调/上调备用；调频能力有限，不能按 BESS 的秒级响应建模。</li><li><strong>绿电直连/容量补偿</strong>：电源—电解槽—园区直供要算自用比例、上网限制、容需量；容量补偿资格与考核以当地规则为准（C）。</li><li><strong>计量分界</strong>：电解槽用电、厂用电、辅助电耗、储氢压缩电耗要分开计量；否则需求响应基线、绿电比例、碳足迹都会算错。</li><li>可调容量不等于铭牌容量；可调范围 = 当前负荷 − 最低负荷（向上）/ 最大负荷 − 当前负荷（向下），还要扣除下游约束。</li></ul>
+<h3 id="s17">2.6 三种运行策略</h3>
+<ul><li><strong>恒定运行</strong>：稳定负荷、稳定产量，寿命长、工艺稳定，但不能响应电价；适合工业承购为主的项目。</li><li><strong>跟随风光</strong>：出力波动直接制氢，提高绿电比例、减少弃电；低负荷效率低、启停多，适合离网/弱并网。</li><li><strong>跟随电价</strong>：低价多制、高价少制，降低电费、提供灵活性；产量波动，需要储氢/下游缓冲，适合并网/现货市场。</li><li><strong>混合策略</strong>：基荷 + 调节区间，兼顾产量与灵活性；控制复杂，是大多数商业项目的选择。</li><li><strong>储氢缓冲</strong>是“跟随电价/风光”的前提；没有储氢，电解槽的调节会直接传导到下游，工业用户通常不接受。</li><li>运行策略要用 8,760 小时或至少 15 分钟粒度模拟；用年电量平衡会高估灵活性、低估启停与低负荷损失。</li></ul>
+<hr>
+<h2 id="s18">3. 绿氢成本与电价敏感性</h2>
+<h3 id="s19">3.1 LCOH 公式</h3>
+<pre tabindex="0"><code>LCOH = [CAPEX × CRF + OPEX_fixed] ÷ (P × H ÷ e)
+       + p_el × e + c_water + c_other
+
+CRF = r(1+r)^N ÷ [(1+r)^N − 1]</code></pre>
+<ul><li><code>P</code>：电解槽功率（kW）；<code>H</code>：年利用小时；<code>e</code>：系统电耗（kWh/kg）；<code>p_el</code>：用电价格（元/kWh）；<code>CRF</code>：资本回收系数。</li><li>分子是年固定成本，分母是年产量；电价按每 kg 氢所需的电量直接乘。</li><li>LCOH 必须写清“含不含压缩、储运、合成、水处理、土地、建设期利息”；不同边界下的 LCOH 不可比。</li></ul>
+<h3 id="s20">3.2 成本构成</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成本项</th><th>占比（量级）</th><th>关键变量</th><th>级别</th></tr></thead><tbody><tr><td>电力</td><td>50–70%</td><td>电价、电耗、利用小时</td><td>B/C</td></tr><tr><td>电解槽 CAPEX</td><td>20–40%</td><td>技术路线、规模、国产化</td><td>B/C</td></tr><tr><td>固定运维</td><td>5–10%</td><td>人工、备件、保险</td><td>B/C</td></tr><tr><td>水与纯水</td><td>1–5%</td><td>水质、冷却方式</td><td>C</td></tr><tr><td>压缩/储运</td><td>另计</td><td>压力、距离、储氢方式</td><td>C</td></tr><tr><td>合成/转换</td><td>另计</td><td>氨/甲醇/钢铁工艺</td><td>C</td></tr></tbody></table></div>
+<ul><li>电价是最大变量；在 50 kWh/kg 下，电价每涨 0.1 元/kWh，LCOH 增加约 5 元/kg。</li><li>CAPEX 的影响取决于利用小时；利用小时越低，CAPEX 摊薄越差，固定成本占比越高。</li></ul>
+<h3 id="s21">3.3 电价敏感性（D 级合成）</h3>
+<p>假设：系统电耗 50 kWh/kg、CAPEX 3,000 元/kW、OPEX 3%/年、20 年、折现率 8%、年利用 4,000 h、水与其他 0.3 元/kg。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>电价（元/kWh）</th><th>电费（元/kg）</th><th>LCOH（元/kg）</th></tr></thead><tbody><tr><td>0.10</td><td>5.00</td><td>10.25</td></tr><tr><td>0.15</td><td>7.50</td><td>12.75</td></tr><tr><td>0.20</td><td>10.00</td><td>15.25</td></tr><tr><td>0.25</td><td>12.50</td><td>17.75</td></tr><tr><td>0.30</td><td>15.00</td><td>20.25</td></tr><tr><td>0.35</td><td>17.50</td><td>22.75</td></tr></tbody></table></div>
+<ul><li>电价从 0.10 涨到 0.35，LCOH 翻一倍多；绿氢项目的电价假设比电解槽报价更关键。</li><li>不能用“全年平均电价”替代“制氢用电曲线价格”；弃电、峰谷、绿电直连的价格结构不同。</li></ul>
+<h3 id="s22">3.4 利用小时与 CAPEX 敏感性（D 级合成）</h3>
+<p>假设：CAPEX 3,000 元/kW、OPEX 3%/年、20 年、8%、电耗 50 kWh/kg、电价 0.25 元/kWh。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>年利用小时</th><th>年产量（kg/kW）</th><th>固定成本（元/kg）</th><th>LCOH（元/kg）</th></tr></thead><tbody><tr><td>2,000</td><td>40</td><td>9.89</td><td>22.69</td></tr><tr><td>3,000</td><td>60</td><td>6.59</td><td>19.39</td></tr><tr><td>4,000</td><td>80</td><td>4.95</td><td>17.75</td></tr><tr><td>5,000</td><td>100</td><td>3.96</td><td>16.76</td></tr><tr><td>6,000</td><td>120</td><td>3.30</td><td>16.10</td></tr></tbody></table></div>
+<ul><li>CAPEX 1,500/2,000/3,000/4,000/5,000 元/kW 对应 LCOH 约 15.27/16.10/17.75/19.39/21.04 元/kg（其他假设同上）。</li><li>利用小时从 2,000 提到 4,000，LCOH 下降约 22%；但利用小时受电源、电网、下游承购限制。</li><li>CAPEX 从 3,000 降到 2,000，LCOH 只降约 1.65 元/kg；电价降 0.05 元/kWh 就能降 2.5 元/kg。<strong>电价优先于 CAPEX。</strong></li><li>CAPEX 要含整流器、辅助系统、安装、土建、并网；只拿槽体报价会低估 30–50%。</li></ul>
+<h3 id="s23">3.5 与灰氢/蓝氢比较</h3>
+<ul><li>煤制氢 10–15 元/kg、天然气重整 12–18 元/kg、蓝氢 15–25 元/kg、绿氢 20–40 元/kg（C）；碳强度分别为 18–22、9–11、1–3、0–1 kg CO₂/kg（C）。</li><li>绿氢目前普遍比灰氢贵 1–2 倍；在没有碳价、绿氢溢价或补贴时，纯市场条件下难以竞争。</li><li>比较必须同边界、同热值、同碳核算；把“灰氢出厂价”与“绿氢含储运价”直接比，是常见错误。</li></ul>
+<h3 id="s24">3.6 三个常见误算</h3>
+<ul><li><strong>用平均电价代替制氢用电曲线</strong>：低估或高估电费；应使用 8,760 h/15 min 电价曲线。</li><li><strong>只算槽体电耗</strong>：漏掉整流、水泵、冷却、纯水、压缩，低估 5–15% 电耗；应列清系统边界。</li><li><strong>忽略低负荷/启停损失</strong>：高估产量、低估成本；应把最低负荷、启停次数进模型。</li></ul>
+<h2 id="s25">4. 长时储能与调峰</h2>
+<h3 id="s26">4.1 氢储能链条</h3>
+<figure class="flow-diagram" aria-label="流程示意">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">流程 · FLOW</span>
+        <span class="diagram-meta">7 个步骤</span>
+      </span>
+
+    </figcaption>
+    <ol class="flow-steps"><li>
+      <span class="flow-index" aria-hidden="true">01</span>
+      <span class="flow-text">低价/弃电</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">02</span>
+      <span class="flow-text">电解槽</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">03</span>
+      <span class="flow-text">压缩/液化</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">04</span>
+      <span class="flow-text">储氢（盐穴/储罐/液氢）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">05</span>
+      <span class="flow-text">燃料电池/燃机</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">06</span>
+      <span class="flow-text">电</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">07</span>
+      <span class="flow-text">工业承购（氨/甲醇/炼化/钢铁）</span>
+
+    </li></ol>
+
+  </figure>
+<ul><li>链条越长，效率损失越大；电—氢—电的往返效率通常 30–40%，加上压缩/液化后可能更低。</li><li><strong>储氢方式</strong>：高压气态（20–70 MPa）、液氢（−253 ℃）、盐穴、氨/甲醇载体；不同方式的成本、自放电、安全距离差异很大。</li><li>氢储能的“容量成本”要按<strong>可用放电量</strong>折算；把储氢罐的几何容量当可用电量，会高估价值。</li></ul>
+<h3 id="s27">4.2 与其他长时储能比较</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>技术</th><th>典型时长</th><th>往返效率</th><th>CAPEX 量级</th><th>成熟度</th><th>适用场景</th><th>级别</th></tr></thead><tbody><tr><td>锂电</td><td>2–4 h</td><td>85–90%</td><td>1,000–1,500 元/kWh</td><td>商业</td><td>日调节、调频</td><td>A/B</td></tr><tr><td>抽水蓄能</td><td>6–20 h</td><td>70–80%</td><td>6,000–9,000 元/kW</td><td>商业</td><td>日/周调节</td><td>A/B</td></tr><tr><td>压缩空气</td><td>4–24 h</td><td>50–70%</td><td>5,000–8,000 元/kW</td><td>商业/示范</td><td>日/周调节</td><td>B</td></tr><tr><td>液流电池</td><td>4–12 h</td><td>60–75%</td><td>2,000–3,000 元/kWh</td><td>商业/示范</td><td>日调节</td><td>B/C</td></tr><tr><td>氢储能</td><td>数十小时—季节</td><td>30–40%</td><td>储氢 100–400 元/kWh + 电解/发电</td><td>示范</td><td>跨周/跨季、弃电</td><td>C</td></tr></tbody></table></div>
+<ul><li>氢的容量成本可能低于锂电，但效率低、辅助设备多；它适合“很少循环、很长时间”的场景，不适合每天充放。</li><li>比较要用 LCOS（平准化储能成本），不能只比 CAPEX/kWh；循环次数、效率、电价、运维都要进模型。</li></ul>
+<h3 id="s28">4.3 氢储能成立的边界</h3>
+<ul><li><strong>时长与循环</strong>：数十小时到季节；年循环次数很少（数十次以内）；2–4 h 日调节不经济（B/C）。</li><li><strong>电价与储氢</strong>：弃电/低价电才经济；盐穴、枯竭油气藏、大型储罐选址受限（C）。</li><li><strong>承购与设备</strong>：有氨/甲醇/炼化/钢铁承购可分摊成本；燃料电池/氢燃机的 CAPEX 与效率决定放电成本（B/C）。</li><li><strong>水与安全</strong>：水源、消防、间距、许可都是前置条件（C）。</li><li>氢储能不是锂电的替代，而是“长时、低频、有承购”场景的补充；在没有工业承购时，纯电—氢—电项目很难算得过其他长时储能。</li></ul>
+<h3 id="s29">4.4 LCOS 公式与算例（D 级合成）</h3>
+<pre tabindex="0"><code>LCOS = [CAPEX × CRF + OPEX] ÷ E_out
+       + p_el ÷ RTE + c_fuel + c_om</code></pre>
+<p>假设：100 MW/8,000 MWh 氢储能，CAPEX 400 元/kWh，OPEX 2%/年，20 年、8%，年放电 50 次，RTE 35%，电价 0.15 元/kWh。</p>
+<ul><li>固定成本约 0.975 元/kWh；电费约 0.429 元/kWh；LCOS 约 1.40 元/kWh。</li><li><strong>锂电对照</strong>：CAPEX 1,000 元/kWh、300 次/年、RTE 88%、固定成本约 0.406 元/kWh、电费约 0.170 元/kWh、LCOS 约 0.58 元/kWh。</li><li>在日循环场景，氢储能 LCOS 明显高于锂电；只有循环次数更低、电价更低、或工业承购分摊成本时，氢才有优势。</li><li>算例是合成假设，不含储氢选址、发电设备、水处理、土地与安全成本；不能当项目报价。</li></ul>
+<h3 id="s30">4.5 调峰与跨周/跨季储存</h3>
+<ul><li><strong>氢燃机</strong>：可改造现役燃气轮机掺氢，或新建纯氢燃机；掺氢比例受燃烧器、NOx、材料限制，当前示范多在 10–30%（C）。</li><li><strong>燃料电池</strong>：响应快、效率较高，但成本高、寿命与氢纯度要求高；适合分布式/备用，不适合大规模基荷。</li><li><strong>调峰成本</strong>：氢燃机的度电燃料成本 = 氢价 ÷（33.3 × 发电效率）；氢价 20 元/kg、效率 50% 时约 1.20 元/kWh，还要加启停、维护、NOx 控制。</li><li><strong>跨周/跨季</strong>：盐穴储氢 10–50 元/kWh、高压储罐 100–300 元/kWh、液氢 200–400 元/kWh（C）；盐穴选址、液氢蒸发、氨/甲醇再转化损失都要计入。</li><li>中国盐穴资源分布、可用性、审批规则需按项目核实；不能假设“有盐矿就能建盐穴储氢”。</li></ul>
+<hr>
+<h2 id="s31">5. Power-to-X 与工业耦合</h2>
+<h3 id="s32">5.1 P2X 路线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>路线</th><th>产品</th><th>氢耗（量级）</th><th>关键约束</th><th>电力市场接口</th><th>级别</th></tr></thead><tbody><tr><td>合成氨</td><td>NH₃</td><td>0.176 kg H₂/kg NH₃</td><td>高温高压、连续运行、氮气</td><td>可调负荷、PPA</td><td>B/C</td></tr><tr><td>甲醇</td><td>CH₃OH</td><td>0.1875 kg H₂/kg</td><td>CO₂ 来源、合成</td><td>可调负荷</td><td>B/C</td></tr><tr><td>炼化</td><td>加氢产品</td><td>现有氢需求</td><td>纯度、压力、连续</td><td>可中断</td><td>B</td></tr><tr><td>钢铁</td><td>DRI/绿钢</td><td>50–60 kg H₂/t 钢</td><td>铁矿、电炉、温度</td><td>大负荷、PPA</td><td>B/C</td></tr><tr><td>化工</td><td>合成气/化学品</td><td>现有</td><td>工艺、催化剂</td><td>可中断</td><td>B/C</td></tr><tr><td>交通</td><td>燃料电池</td><td>—</td><td>加氢站、成本</td><td>充电/换氢</td><td>B/C</td></tr></tbody></table></div>
+<ul><li>P2X 的经济性由“氢成本 + 转换成本 + 产品价格”决定；电力市场只影响氢成本这一段，不能把 P2X 当“卖电”生意。</li><li>P2X 项目的收入主要来自产品承购，不是电力市场；辅助服务/需求响应只是增量。</li></ul>
+<h3 id="s33">5.2 合成氨与甲醇</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>N₂ + 3H₂ <span class="d-arrow">→</span> 2NH₃（Haber-Bosch，约 350–500 ℃、100–300 bar）
+CO₂ + 3H₂ <span class="d-arrow">→</span> CH₃OH + H₂O</pre>
+    </div>
+  </figure>
+<ul><li>每吨氨约需 0.176 吨氢（理论 0.178）；按 50 kWh/kg 氢、18 元/kg 氢计算，氢成本约 3,168 元/吨氨；合成与压缩电耗约 0.5–1.5 MWh/吨氨（C）。</li><li>传统合成氨追求连续运行，最低负荷 30–50%；柔性合成氨可更低，但催化剂、温度、压力与循环系统要改造。</li><li>每吨甲醇约需 0.1875 吨氢和 1.375 吨 CO₂；CO₂ 必须来自生物质/捕集/工业副产，否则不算绿甲醇。</li><li>绿氨/绿甲醇的市场是化肥、船用燃料、化工原料；溢价取决于认证、承购与碳价。</li></ul>
+<h3 id="s34">5.3 炼化、化工与钢铁</h3>
+<ul><li>炼化加氢、化工合成气是当前最大的氢用户；绿氢替代灰氢的边际成本 = 绿氢价 − 灰氢价 + 碳成本 − 改造投资。</li><li>连续生产装置对氢供应稳定性要求高；电解槽波动需要储氢或备用灰氢，不能假设“随时停”。</li><li>氢直接还原铁（DRI）+ 电炉是钢铁脱碳的主要路线；每吨钢约需 50–60 kg 氢（C）。</li><li>按 18 元/kg 氢计算，仅氢成本约 900–1,080 元/吨钢；加上铁矿、电炉、石灰、合金与人工，绿钢溢价明显。</li><li>DRI 不是“把煤换成氢”那么简单；炉型、矿石品位、温度、电炉配套都要改。</li></ul>
+<h3 id="s35">5.4 与电力市场接口</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th>可调范围</th><th>响应时间</th><th>持续时间</th><th>关键约束</th></tr></thead><tbody><tr><td>电解槽</td><td>最低负荷—满负荷</td><td>秒—分钟</td><td>由储氢决定</td><td>纯度、寿命、下游</td></tr><tr><td>合成氨</td><td>30–100%</td><td>分钟—小时</td><td>由储氢/缓冲决定</td><td>催化剂、温度、压力</td></tr><tr><td>甲醇合成</td><td>40–100%</td><td>分钟—小时</td><td>由储氢/CO₂ 决定</td><td>CO₂ 供应、合成回路</td></tr><tr><td>炼化</td><td>有限</td><td>分钟—小时</td><td>受工艺限制</td><td>安全、产品质量</td></tr><tr><td>钢铁 DRI</td><td>有限</td><td>小时</td><td>受炉况限制</td><td>温度、矿石、电炉</td></tr></tbody></table></div>
+<ul><li>P2X 可以作为“大负荷、慢响应”的灵活资源，但不能替代 BESS 的秒级调频；它的灵活性价值要按持续时间与响应速度分类。</li><li>把 P2X 写成“可提供调频”之前，先确认工艺允许的调节速率与考核要求。</li></ul>
+<h3 id="s36">5.5 项目结构与风险</h3>
+<ul><li><strong>并网 + 电网购电</strong>：灵活、可利用低价电；风险是电价波动与绿电比例。</li><li><strong>并网 + 绿电 PPA</strong>：锁定绿电与价格；风险是 PPA 对手方与曲线。</li><li><strong>绿电直连/离网</strong>：电源—制氢—园区或风光—电解—储氢；风险是自用比例、上网限制、利用率与可靠性。</li><li><strong>合资/承购</strong>：产品包销，适合大项目；风险是承购信用与价格。</li><li>项目结构要先定“氢卖给谁”，再定“电从哪里来”；反过来做，容易建成没有承购的孤岛项目。</li><li>中国绿氢项目集中在三北/西北（内蒙古、甘肃、新疆、吉林等），多以“风光制氢 + 合成氨/甲醇”或“绿氢替代灰氢”为主；主要风险是电价、利用小时、储运、承购、认证、安全与地方政策变化。</li></ul>
+<hr>
+<h2 id="s37">6. 政策、市场与碳口径</h2>
+<h3 id="s38">6.1 中国政策框架（现行/待核实）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>政策/文件</th><th>时间</th><th>作用</th><th>状态/级别</th></tr></thead><tbody><tr><td>《能源法》</td><td>2024-11-08 通过，2025-01-01 施行</td><td>氢能纳入能源管理</td><td>现行，A</td></tr><tr><td>《氢能产业发展中长期规划（2021—2035年）》</td><td>2022-03-23</td><td>顶层规划、目标与任务</td><td>现行，A</td></tr><tr><td>地方非化工园区制氢</td><td>2024–2025</td><td>选址与审批</td><td>现行但省间差异大，B/C</td></tr><tr><td>国家能源局氢能试点</td><td>2025 起</td><td>示范项目、技术路线</td><td>待核实，B/C</td></tr><tr><td>“十五五”氢能专项规划</td><td>2026</td><td>下一个五年目标</td><td>待核实，C</td></tr><tr><td>绿氢/绿氨认证</td><td>2026</td><td>市场准入与碳足迹</td><td>待核实，C</td></tr></tbody></table></div>
+<ul><li>国家规划确定方向，地方政策决定选址，市场机制决定收入；三者不能混为一谈。</li><li>不要把“规划目标”当“补贴规模”，也不要把“地方允许制氢”当“全国并网/电价政策”。</li></ul>
+<h3 id="s39">6.2 绿证与绿氢</h3>
+<ul><li>中国绿证（GEC）对应 1 MWh 可再生能源电量，证明电力的环境属性；绿氢的“绿”还取决于制氢用电是否与绿证/绿电匹配。</li><li><strong>匹配方式</strong>：绿电交易、PPA、绿电直连、分布式自用；要写清时间尺度（年度/月度/小时）、地理范围、证书注销。</li><li><strong>绿氢认证</strong>：国际上常见 CertifHy、ISCC EU、TÜV 等；中国绿氢认证规则仍在完善，具体标准与互认待核实（C）。</li><li>买了绿证不等于绿氢；绿证只能证明电量属性，不能自动证明制氢全链条的碳足迹。</li></ul>
+<h3 id="s40">6.3 欧盟 RFNBO 与 CBAM</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>规则</th><th>核心要求</th><th>对中国项目的影响</th><th>级别</th></tr></thead><tbody><tr><td>额外性（additionality）</td><td>绿电应来自新增可再生装机，且有窗口期</td><td>需要绑定新项目/新增容量</td><td>B/C</td></tr><tr><td>时间匹配</td><td>2030 年前按月，之后按小时（过渡安排）</td><td>需要小时级购电/储能</td><td>B/C</td></tr><tr><td>地理匹配</td><td>同一 bidding zone 或相邻条件</td><td>跨区绿电受限制</td><td>B/C</td></tr><tr><td>CBAM</td><td>2026 年起覆盖氢等产品</td><td>出口欧盟需申报隐含碳排放</td><td>A/B</td></tr><tr><td>碳价抵扣</td><td>原产国已付碳价可抵扣</td><td>需可核查的碳价凭证</td><td>B/C</td></tr></tbody></table></div>
+<ul><li><strong>CBAM 边界</strong>：氢（CN 2804 10 00）在覆盖范围内；绿氢的隐含碳排放按电力、原料、工艺核算，电网因子与绿电匹配方式是关键。</li><li>中国绿证能否用于欧盟 RFNBO/CBAM，取决于互认与核查规则；在未确认前，不能把“绿证”写进欧盟客户的合规承诺。</li></ul>
+<h3 id="s41">6.4 碳足迹核算</h3>
+<pre tabindex="0"><code>氢气碳强度（kg CO₂/kg H₂）
+= 制氢电耗（kWh/kg）× 电力排放因子（kg CO₂/kWh）
++ 原料/上游排放 + 运输/压缩/液化排放 − 捕集/抵扣（如适用）</code></pre>
+<ul><li>电力排放因子要用“实际购电结构”还是“电网平均”，取决于核算规则；绿电 PPA 能否降低因子，要看时间/地理匹配。</li><li>蓝氢要算上游甲烷泄漏与 CCS 捕集率；绿氢要算电解槽、纯水、压缩、储运的排放。</li><li>碳足迹是“全生命周期”概念，不能用“电解环节零排放”代替全链条。</li></ul>
+<h3 id="s42">6.5 市场机制与成本下降路径</h3>
+<ul><li><strong>长期承购/PPA</strong>：锁定氢价与销量，项目级谈判为主（B/C）。</li><li><strong>CfD/CCfD</strong>：降低氢价波动或补贴绿氢与灰氢价差，欧洲部分项目探索（C）。</li><li><strong>绿氢溢价/拍卖补贴</strong>：客户自愿支付或政府拍卖支持早期项目，取决于认证与承购（C）。</li><li><strong>成本下降路径</strong>：电价下降（绿电、弃电、直连/PPA）、CAPEX 下降（规模化、国产化、标准化）、利用小时提升（电源匹配、储氢、下游承购）、效率提升（PEM/SOEC、系统集成）、认证溢价、碳价上升。</li><li>氢市场还没有像电力现货那样统一的定价中心；项目收入以长期承购为主，不能假设“随时按市场价卖氢”。</li></ul>
+<h3 id="s43">6.6 待核实清单</h3>
+<ol><li>2026 年中国氢能专项规划/实施方案的正式文本。</li><li>国家氢能试点的批次、名单与支持方式。</li><li>绿氢认证的国家标准/行业标准与国际互认。</li><li>绿证与绿氢、CBAM 的衔接规则。</li><li>电解槽实际衰减、低负荷效率、启停寿命的第三方数据。</li><li>盐穴储氢的资源分布、审批与成本。</li><li>绿氨/绿甲醇的国内标准与出口认证。</li><li>各省绿氢项目的电价、土地、用水与安全政策。</li></ol>
+<hr>
+<h2 id="s44">7. D 级合成算例</h2>
+<aside class="note"><p>以下全部为合成假设，用于演示方法，不是任何真实项目的报价、可研或投资建议。</p></aside>
+<h3 id="s45">7.1 100 MW 碱性电解槽 LCOH</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th>假设</th></tr></thead><tbody><tr><td>装机</td><td>100 MW</td></tr><tr><td>系统电耗</td><td>50 kWh/kg</td></tr><tr><td>年利用小时</td><td>4,000 h</td></tr><tr><td>年产量</td><td>8,000 t H₂</td></tr><tr><td>CAPEX</td><td>3,000 元/kW（3 亿元）</td></tr><tr><td>OPEX</td><td>3%/年（900 万元/年）</td></tr><tr><td>折现率/寿命</td><td>8%/20 年</td></tr><tr><td>电价</td><td>0.25 元/kWh</td></tr><tr><td>水与其他</td><td>0.3 元/kg</td></tr></tbody></table></div>
+<ul><li>年固定成本 = 3 亿元 × 0.1019 + 900 万元 ≈ 3,956 万元；固定成本约 4.95 元/kg。</li><li>电费 = 50 × 0.25 = 12.50 元/kg；水与其他 0.30 元/kg。</li><li><strong>LCOH ≈ 17.75 元/kg</strong>。</li></ul>
+<h3 id="s46">7.2 电价与利用小时组合（D 级）</h3>
+<ul><li>在 CAPEX 3,000 元/kW、OPEX 3%、20 年、8%、电耗 50 kWh/kg 的假设下，电价 0.10/0.20/0.30/0.40 元/kWh 对应 4,000 h 的 LCOH 约 10.25/15.25/20.25/25.25 元/kg。</li><li>低电价 + 高利用小时是绿氢竞争力的核心；两者缺一，LCOH 很难降到 20 元/kg 以下。</li><li>表内数字会随 CAPEX、折现率、辅助电耗变化；不要直接引用。</li></ul>
+<h3 id="s47">7.3 氢储能 vs 锂电（D 级）</h3>
+<ul><li><strong>氢储能</strong>：100 MW/100 h、10,000 MWh、CAPEX 400 元/kWh、年循环 50 次、RTE 35%、电价 0.15 元/kWh，LCOS 约 1.40 元/kWh。</li><li><strong>锂电</strong>：100 MW/4 h、400 MWh、CAPEX 1,000 元/kWh、年循环 300 次、RTE 88%，LCOS 约 0.58 元/kWh。</li><li>日循环场景锂电更便宜；氢储能只在“长时长、低循环、低电价、有工业承购”时才有机会。</li><li>氢储能的 CAPEX 不含电解槽、燃料电池、储氢选址；实际项目要全链条核算。</li></ul>
+<h3 id="s48">7.4 绿氨与弃电制氢（D 级）</h3>
+<ul><li><strong>绿氨</strong>：氢价 18 元/kg、氢耗 0.176 kg/kg、合成/压缩 1.0 MWh/t、电价 0.25 元/kWh、其他 800 元/t，则氢成本约 3,168 元/t、电费 250 元/t，绿氨成本约 4,218 元/t NH₃；不含储运、认证、碳价与融资。</li><li><strong>弃电制氢</strong>：弃电 1 亿 kWh/年、利用小时 2,000 h、电耗 50 kWh/kg、电价 0.10 元/kWh、CAPEX 3,000 元/kW，年产量约 2,000 t H₂，LCOH 约 15.2 元/kg；电便宜会被利用率低抵消。</li><li>弃电电量、利用小时、电价要来自同一时间序列，不能用年度总量拼凑。</li></ul>
+<hr>
+<h2 id="s49">8. 常见错误（12 条）</h2>
+<ol><li><strong>把氢当“零碳燃料”直接烧。</strong> 氢燃烧会产生 NOx；绿氢的碳足迹还取决于制氢电力与全链条。</li><li><strong>把 4.5–5.5 kWh/Nm³ 当理论极限。</strong> 这是系统电耗的常用区间，低负荷、高压、辅助系统会让实际值更高。</li><li><strong>用槽体电耗代替系统电耗。</strong> 漏掉整流、水泵、冷却、纯水、压缩，成本会低估 5–15%。</li><li><strong>把 kWh/Nm³ 与 kWh/kg 混用。</strong> 1 kg 约 11.1 Nm³；不换算就会把成本算错一个量级。</li><li><strong>用平均电价算绿氢成本。</strong> 制氢用电曲线、弃电、峰谷、绿电直连的价格结构完全不同。</li><li><strong>忽略利用小时。</strong> 电解槽 CAPEX 摊薄依赖利用小时；2,000 h 与 4,000 h 的 LCOH 差 20% 以上。</li><li><strong>把电解槽当电池。</strong> 最低负荷、爬坡、启停、热循环、气体纯度都是硬约束，不能按秒级储能建模。</li><li><strong>认为氢储能可以替代锂电。</strong> 电—氢—电 RTE 30–40%，2–4 小时日调节不经济。</li><li><strong>把储氢罐容量当可用电量。</strong> 压力、温度、放电深度、蒸发/泄漏都会降低可用电量。</li><li><strong>把绿证当绿氢认证。</strong> 绿证证明电量属性，不自动证明制氢全链条低碳；欧盟 RFNBO/CBAM 有额外要求。</li><li><strong>把 P2X 当“卖电”生意。</strong> P2X 的收入主要来自产品承购；电力市场只是成本与灵活性的接口。</li><li><strong>把规划目标当补贴承诺。</strong> 国家/地方规划确定方向，不保证电价、补贴或承购；项目必须自己锁合同。</li></ol>
+<hr>
+<h2 id="s50">9. 来源与维护</h2>
+<aside class="note"><p>以下为查证入口，链接与数字以官网最新版本为准；未能稳定访问的页面只作线索。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>来源</th><th>用途</th><th>级别</th><th>链接/状态</th></tr></thead><tbody><tr><td>IEA · Global Hydrogen Review</td><td>全球氢供需、成本、政策</td><td>A</td><td><a href="https://www.iea.org/reports/global-hydrogen-review-2025" target="_blank" rel="noopener">https://www.iea.org/reports/global-hydrogen-review-2025</a></td></tr><tr><td>IRENA · Publications</td><td>绿氢成本、电解槽</td><td>A</td><td><a href="https://www.irena.org/Publications" target="_blank" rel="noopener">https://www.irena.org/Publications</a></td></tr><tr><td>Hydrogen Council</td><td>项目管线、行业展望</td><td>B</td><td><a href="https://hydrogencouncil.com/" target="_blank" rel="noopener">https://hydrogencouncil.com/</a></td></tr><tr><td>国家发展改革委</td><td>氢能中长期规划、产业政策</td><td>A</td><td><a href="https://www.ndrc.gov.cn/" target="_blank" rel="noopener">https://www.ndrc.gov.cn/</a></td></tr><tr><td>国家能源局</td><td>氢能试点、能源规划、绿证</td><td>A</td><td><a href="https://www.nea.gov.cn/" target="_blank" rel="noopener">https://www.nea.gov.cn/</a></td></tr><tr><td>中国政府网 · 能源法</td><td>氢能法律地位</td><td>A</td><td><a href="https://www.gov.cn/" target="_blank" rel="noopener">https://www.gov.cn/</a></td></tr><tr><td>欧盟 · CBAM</td><td>覆盖范围、正式期规则</td><td>A</td><td><a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" target="_blank" rel="noopener">https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en</a></td></tr><tr><td>欧盟 · RFNBO 委托法案</td><td>额外性、时间/地理匹配</td><td>A/B</td><td><a href="https://energy.ec.europa.eu/" target="_blank" rel="noopener">https://energy.ec.europa.eu/</a></td></tr><tr><td>IEC/ISO · 氢能标准</td><td>电解槽、储氢、安全</td><td>B</td><td><a href="https://www.iec.ch/" target="_blank" rel="noopener">https://www.iec.ch/</a></td></tr></tbody></table></div>
+<h3 id="s51">口径提醒</h3>
+<ul><li><strong>电耗</strong>：kWh/Nm³ 与 kWh/kg 必须换算；系统电耗要含辅助与压缩。</li><li><strong>热值</strong>：LHV 33.3 kWh/kg、HHV 39.4 kWh/kg；效率与价格必须同口径。</li><li><strong>成本</strong>：LCOH 要写清边界（含不含储运、合成、水、土地、建设期利息）。</li><li><strong>利用率</strong>：年利用小时、循环次数、启停次数要一起看；不能用年电量平衡代替时序模拟。</li><li><strong>碳</strong>：电力排放因子、绿证匹配、CCS 捕集率、上游甲烷都要进核算边界。</li><li><strong>政策</strong>：中国氢能专项规划、绿氢认证、CBAM 细则仍在演进；引用时标“现行/待核实”。</li></ul>
+<h3 id="s52">更新记录</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>2026-12-02</td><td>首版：新增氢能与电力系统模块；覆盖电解槽负荷、LCOH、长时储能、P2X、政策与碳口径，附 D 级合成算例与 12 条常见错误</td></tr></tbody></table></div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="新能源项目开发与并网-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>新能源项目开发与并网</b>
+          <span>136 号机制电价、省级竞价、P50/P90、LCOE、并网标准、海上风电与省别画像。</span>
+        </a>
+        <a class="related-card" href="综合能源与零碳园区-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>综合能源与零碳园区</b>
+          <span>910/1082/国发 22/650/688/1192 号，园区评价与验收、绿电直连结算与多用户分摊、源网荷储配置、商业模式与融资、碳核算与 CBAM 接口，附 D 级算例。</span>
+        </a>
+        <a class="related-card" href="绿证-CCER-CBAM衔接-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>绿证、CCER 与 CBAM 的衔接与重复计算边界</b>
+          <span>回答同一度绿电、同一吨减排量能否同时在绿证、CCER、CBAM、Scope 2 里使用：给出归属总表、六组能不能、四种重复计算错法、三条申报留痕清单与 D 级合成算例。只写交叉边界，单体系规则留指针。</span>
+        </a>
+        <a class="related-card" href="常规电源资产经济学-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>常规电源资产经济学：煤电、气电与核电（2026-11）</b>
+          <span>把煤电、气电、核电当成可估值、可调度、可退出的资产：从热耗率、煤耗、气耗、最小出力与启停成本，到 LCOE、DCF、容量电价、辅助服务与退役转型，附公式、算例与十道练习。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>3</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-carbon-asset-expert.html">
+          <span class="related-type">履约、CCER、碳足迹与碳金融（含山东水泥履约实例包）</span>
+          <b>碳资产管理专家</b>
+          <span>技能 · 履约 · CCER · CBAM</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-storage-investment-operations.html">
+          <span class="related-type">收益堆叠、投决、退化与考核（含安徽容量电价、广东现货+调频实例包），并接入选址定容、保护整定、BMS 状态边界、EMS 网络安全、资源充裕性与抽水蓄能</span>
+          <b>储能投资与运营</b>
+          <span>技能 · 储能 · 投决 · LCOS · 选址</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-renewable-project-development.html">
+          <span class="related-type">资源、LCOE、机制电价与并网（含云南风电 2027 投决实例包），并接入保护整定、水电与抽蓄、直流送出</span>
+          <b>新能源开发与并网</b>
+          <span>技能 · 新能源 · LCOE · 并网</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="南方区域电力市场-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">南方区域电力市场：1+N+5X、区域现货与五省区衔接</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../氢能与电力系统-2026-12.md">knowledge/氢能与电力系统-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话记住</a></li>
+            <li class="lv2"><a href="#s6">1. 氢的颜色与电力系统位置</a></li>
+            <li class="lv3"><a href="#s7">1.1 颜色分类</a></li>
+            <li class="lv3"><a href="#s8">1.2 氢在电力系统的五个位置</a></li>
+            <li class="lv3"><a href="#s9">1.3 三个边界</a></li>
+            <li class="lv3"><a href="#s10">1.4 中国政策状态（现行/待核实）</a></li>
+            <li class="lv2"><a href="#s11">2. 电解槽负荷特性</a></li>
+            <li class="lv3"><a href="#s12">2.1 三类电解槽的技术对比</a></li>
+            <li class="lv3"><a href="#s13">2.2 电耗口径：kWh/Nm³ 与 kWh/kg 不能混</a></li>
+            <li class="lv3"><a href="#s14">2.3 负荷范围与启停约束</a></li>
+            <li class="lv3"><a href="#s15">2.4 灵活性价值与代价</a></li>
+            <li class="lv3"><a href="#s16">2.5 与电力市场的接口</a></li>
+            <li class="lv3"><a href="#s17">2.6 三种运行策略</a></li>
+            <li class="lv2"><a href="#s18">3. 绿氢成本与电价敏感性</a></li>
+            <li class="lv3"><a href="#s19">3.1 LCOH 公式</a></li>
+            <li class="lv3"><a href="#s20">3.2 成本构成</a></li>
+            <li class="lv3"><a href="#s21">3.3 电价敏感性（D 级合成）</a></li>
+            <li class="lv3"><a href="#s22">3.4 利用小时与 CAPEX 敏感性（D 级合成）</a></li>
+            <li class="lv3"><a href="#s23">3.5 与灰氢/蓝氢比较</a></li>
+            <li class="lv3"><a href="#s24">3.6 三个常见误算</a></li>
+            <li class="lv2"><a href="#s25">4. 长时储能与调峰</a></li>
+            <li class="lv3"><a href="#s26">4.1 氢储能链条</a></li>
+            <li class="lv3"><a href="#s27">4.2 与其他长时储能比较</a></li>
+            <li class="lv3"><a href="#s28">4.3 氢储能成立的边界</a></li>
+            <li class="lv3"><a href="#s29">4.4 LCOS 公式与算例（D 级合成）</a></li>
+            <li class="lv3"><a href="#s30">4.5 调峰与跨周/跨季储存</a></li>
+            <li class="lv2"><a href="#s31">5. Power-to-X 与工业耦合</a></li>
+            <li class="lv3"><a href="#s32">5.1 P2X 路线</a></li>
+            <li class="lv3"><a href="#s33">5.2 合成氨与甲醇</a></li>
+            <li class="lv3"><a href="#s34">5.3 炼化、化工与钢铁</a></li>
+            <li class="lv3"><a href="#s35">5.4 与电力市场接口</a></li>
+            <li class="lv3"><a href="#s36">5.5 项目结构与风险</a></li>
+            <li class="lv2"><a href="#s37">6. 政策、市场与碳口径</a></li>
+            <li class="lv3"><a href="#s38">6.1 中国政策框架（现行/待核实）</a></li>
+            <li class="lv3"><a href="#s39">6.2 绿证与绿氢</a></li>
+            <li class="lv3"><a href="#s40">6.3 欧盟 RFNBO 与 CBAM</a></li>
+            <li class="lv3"><a href="#s41">6.4 碳足迹核算</a></li>
+            <li class="lv3"><a href="#s42">6.5 市场机制与成本下降路径</a></li>
+            <li class="lv3"><a href="#s43">6.6 待核实清单</a></li>
+            <li class="lv2"><a href="#s44">7. D 级合成算例</a></li>
+            <li class="lv3"><a href="#s45">7.1 100 MW 碱性电解槽 LCOH</a></li>
+            <li class="lv3"><a href="#s46">7.2 电价与利用小时组合（D 级）</a></li>
+            <li class="lv3"><a href="#s47">7.3 氢储能 vs 锂电（D 级）</a></li>
+            <li class="lv3"><a href="#s48">7.4 绿氨与弃电制氢（D 级）</a></li>
+            <li class="lv2"><a href="#s49">8. 常见错误（12 条）</a></li>
+            <li class="lv2"><a href="#s50">9. 来源与维护</a></li>
+            <li class="lv3"><a href="#s51">口径提醒</a></li>
+            <li class="lv3"><a href="#s52">更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="42" data-more-label="展开 42 个小节" data-less-label="收起小节">展开 42 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.9" data-cutoff="2026-12-02" data-latest="2026-12-02" data-count="109">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.9）" title="查看更新记录（当前 v2.9）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.9</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.9</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.9 · 数据截止 2026-12-02 · 109 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.9 · 2026-12-02 · 109 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

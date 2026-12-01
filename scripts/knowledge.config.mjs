@@ -6,7 +6,7 @@
 export const site = {
   skills: 9,
   repository: 'https://github.com/Weisg1999/energy-skills',
-  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流）、输电权与阻塞对冲、电价机制与管制、电价预测方法、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典',
+  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流）、输电权与阻塞对冲、电价机制与管制、电价预测方法、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典、2026 年度复盘与 2027 观察、规则条款库、VPP 聚合商运营、绿电直连、核电参与市场、南方区域市场、氢能、海上风电与韩国市场',
 };
 
 export const sections = [
@@ -44,7 +44,7 @@ export const sections = [
     title: '海外市场',
     navLabel: '海外市场',
     comment: '06 Global',
-    desc: '澳大利亚 NEM、德国、英国、意大利、西班牙、法国、荷兰、波兰、比利时/北欧、美国（ERCOT/PJM/CAISO）与日本是十一套设计取向不同的市场：澳洲用区域价 + 5 分钟结算，德国用欧盟耦合 + 平衡市场，英国用单一市场 + 平衡机制 + 容量市场，意大利用七个报价区 + MACSE 长周期储能拍卖，西班牙用伊比利亚双区 + 15 分钟结算 + 2026 年容量市场，法国用核电主导 + RTE 单一买方容量机制 + ARENH 退场，荷兰用单一报价区 + 无容量市场 + 拥堵接入，波兰用容量市场 + OZE 拍卖 + 储能补贴，比利时/北欧用 CRM 与分区水电市场，美国用 ISO/RTO 拼图 + 能量-only/容量市场/RA 三种范式，日本用 30 分钟现货 + 容量市场 + LTDA。{n}份笔记只讲交易与结算，不替代当地法律意见。',
+    desc: '澳大利亚 NEM、德国、英国、意大利、西班牙、法国、荷兰、波兰、比利时/北欧、美国（ERCOT/PJM/CAISO）与日本是十一套设计取向不同的市场：澳洲用区域价 + 5 分钟结算，德国用欧盟耦合 + 平衡市场，英国用单一市场 + 平衡机制 + 容量市场，意大利用七个报价区 + MACSE 长周期储能拍卖，西班牙用伊比利亚双区 + 15 分钟结算 + 2026 年容量市场，法国用核电主导 + RTE 单一买方容量机制 + ARENH 退场，荷兰用单一报价区 + 无容量市场 + 拥堵接入，波兰用容量市场 + OZE 拍卖 + 储能补贴，比利时/北欧用 CRM 与分区水电市场，美国用 ISO/RTO 拼图 + 能量-only/容量市场/RA 三种范式，日本用 30 分钟现货 + 容量市场 + LTDA。{n}份笔记只讲交易与结算，不替代当地法律意见；新增韩国市场，补 KPX、容量市场与 REC。',
   },
   {
     id: 'cross',
@@ -53,7 +53,7 @@ export const sections = [
     title: '横向专题',
     navLabel: '横向专题',
     comment: '07 Cross',
-    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易的数据源/四条转换链/天气风险、数据中心与算力负荷的训练/推理特性、PUE、容需量、绿电直连与 24/7 CFE、燃料与电力交易的长协双轨/边际成本/点火价差、配电网灵活性与 DSO-TSO 协同、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口。',
+    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易的数据源/四条转换链/天气风险、数据中心与算力负荷的训练/推理特性、PUE、容需量、绿电直连与 24/7 CFE、燃料与电力交易的长协双轨/边际成本/点火价差、配电网灵活性与 DSO-TSO 协同、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口；新增绿电直连、核电参与市场、南方区域市场与氢能四条纵向专题。',
   },
   {
     id: 'price',
@@ -71,7 +71,7 @@ export const sections = [
     title: '新能源与并网',
     navLabel: '新能源与并网',
     comment: '09 Renewable',
-    desc: '项目侧看资源、机制电价与 LCOE；运行侧看涉网性能、考核电量与免考；水电侧看来水、库容、水头、水值与抽蓄套利。{n}份笔记把“能不能建”“建完怎么被考核”和“水怎么变成电、电怎么定价”接起来。',
+    desc: '项目侧看资源、机制电价与 LCOE；运行侧看涉网性能、考核电量与免考；水电侧看来水、库容、水头、水值与抽蓄套利。{n}份笔记把“能不能建”“建完怎么被考核”和“水怎么变成电、电怎么定价”接起来；海上风电独立成篇，补送出、CfD、施工与运维。',
   },
   {
     id: 'storage',
@@ -107,7 +107,7 @@ export const sections = [
     title: '虚拟电厂',
     navLabel: '虚拟电厂',
     comment: '13 VPP',
-    desc: '2026 版核心模块补齐聚合资源、准入接入、云边控制、市场参与、结算分成、商业模式与省级门槛；另有 2020 年系统读物与需求响应/车网互动模块，分别补概念源流与基线考核。',
+    desc: '2026 版核心模块补齐聚合资源、准入接入、云边控制、市场参与、结算分成、商业模式与省级门槛；另有 2020 年系统读物与需求响应/车网互动模块，分别补概念源流与基线考核；新增聚合商运营手册，按 814 号拆客户开发、接入、基线、结算与争议。',
   },
   {
     id: 'index',
@@ -116,7 +116,7 @@ export const sections = [
     title: '索引、查证与工具',
     navLabel: '索引与查证',
     comment: '14 Index',
-    desc: '回答前的四个入口：文号与口径、省级状态、高频问答、英文摘要。先查状态与来源级别，再下结论。',
+    desc: '回答前的入口：文号与口径、省级状态、高频问答、英文摘要，以及 2026 年度复盘与规则条款库两个决策层入口。先查状态与来源级别，再下结论。',
   },
   {
     id: 'research',
@@ -125,7 +125,7 @@ export const sections = [
     title: '调研底稿',
     navLabel: '调研底稿',
     comment: '15 Research',
-    desc: '{n}份按时间归档的增量调研。它们保留信源日期、核实状态与冲突口径，是“为什么这么写”的证据链；正式引用仍以索引与原文为准。',
+    desc: '{n}份按时间归档的增量调研。它们保留信源日期、核实状态与冲突口径，是“为什么这么写”的证据链；正式引用仍以索引与原文为准。2026-12 增量按日期归档，保留 814 号、现货规则征求意见与 2027 竞价进度。',
   },
 ];
 
@@ -142,7 +142,7 @@ export const skillDocs = [
     summaryEn: 'Spot, medium/long-term, settlement and risk (incl. Shandong position and negative-price replay, Sichuan/Yunnan hydro, Liaoning nuclear, Gansu coal capacity plus ancillary, and Gansu-to-Shandong interprovincial instance packs), plus transmission rights and congestion hedging, power derivatives, operations, resource adequacy, market-power compliance, HVDC, thermal asset economics, price forecasting and a five-bus simulation lab',
     tags: ['技能', '现货', '结算', '风控'],
     tagsEn: ['skill', 'spot', 'settlement', 'risk'],
-    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-transmission-rights', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-power-derivatives', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-price-forecast', 'm-forecast-loop', 'm-cross-flex', 'm-dso-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-thermal-assets', 'm-market-sim-lab', 'm-ts-f', 'm-ts-g'],
+    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-transmission-rights', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-power-derivatives', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-price-forecast', 'm-forecast-loop', 'm-cross-flex', 'm-dso-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-thermal-assets', 'm-market-sim-lab', 'm-ts-f', 'm-ts-g', 'm-year-2026', 'm-rule-clauses', 'm-southern-region', 'm-nuclear-market', 'm-intl-kr', 'm-green-direct'],
   },
   {
     slug: 'virtual-power-plant',
@@ -152,7 +152,7 @@ export const skillDocs = [
     summaryEn: 'Aggregation, response and operations (incl. Shanghai, Shanghai datacenter, Zhejiang, Jiangsu fast-response, Liaoning and Shenzhen V2G instance packs), plus data-center load characteristics, PUE, demand charges and demand response',
     tags: ['技能', 'VPP', '聚合', '商业模式'],
     tagsEn: ['skill', 'VPP', 'aggregation', 'business model'],
-    modules: ['m-vpp-core', 'm-vpp-book', 'm-dr-v2g', 'm-datacenter', 'm-contracts-clauses', 'm-load-physics', 'm-distribution', 'm-dso-flex', 'm-forecast-loop'],
+    modules: ['m-vpp-core', 'm-vpp-book', 'm-dr-v2g', 'm-datacenter', 'm-contracts-clauses', 'm-load-physics', 'm-distribution', 'm-dso-flex', 'm-forecast-loop', 'm-year-2026', 'm-vpp-ops', 'm-green-direct', 'm-rule-clauses'],
   },
   {
     slug: 'carbon-asset-expert',
@@ -162,7 +162,7 @@ export const skillDocs = [
     summaryEn: 'Compliance, CCER, carbon footprint and carbon finance (incl. the Shandong cement compliance instance pack)',
     tags: ['技能', '履约', 'CCER', 'CBAM'],
     tagsEn: ['skill', 'compliance', 'CCER', 'CBAM'],
-    modules: ['m-carbon-trade', 'm-carbon-mgmt', 'm-carbon-asset', 'm-carbon-link'],
+    modules: ['m-carbon-trade', 'm-carbon-mgmt', 'm-carbon-asset', 'm-carbon-link', 'm-year-2026', 'm-green-direct', 'm-hydrogen'],
   },
   {
     slug: 'storage-investment-operations',
@@ -172,7 +172,7 @@ export const skillDocs = [
     summaryEn: 'Revenue stacking, investment decisions, degradation and assessment (incl. Anhui capacity-price and Guangdong spot-plus-frequency instance packs), plus siting, protection setting, BMS state boundaries, EMS cybersecurity, resource adequacy and pumped storage',
     tags: ['技能', '储能', '投决', 'LCOS', '选址'],
     tagsEn: ['skill', 'storage', 'investment', 'LCOS', 'siting'],
-    modules: ['m-storage-invest', 'm-storage-tech', 'm-storage-ems', 'm-ems-cyber', 'm-contracts-clauses', 'm-cluster-ems', 'm-ems-interface', 'm-cross-flex', 'm-agc-avc', 'm-dynamic-security', 'm-protection-setting', 'm-bms-ems', 'm-storage-siting', 'm-hydro-storage', 'm-ts-g', 'm-asset-agency'],
+    modules: ['m-storage-invest', 'm-storage-tech', 'm-storage-ems', 'm-ems-cyber', 'm-contracts-clauses', 'm-cluster-ems', 'm-ems-interface', 'm-cross-flex', 'm-agc-avc', 'm-dynamic-security', 'm-protection-setting', 'm-bms-ems', 'm-storage-siting', 'm-hydro-storage', 'm-ts-g', 'm-asset-agency', 'm-year-2026', 'm-nuclear-market', 'm-hydrogen', 'm-offshore-wind', 'm-green-direct'],
   },
   {
     slug: 'renewable-project-development',
@@ -182,7 +182,7 @@ export const skillDocs = [
     summaryEn: 'Resources, LCOE, mechanism pricing and grid connection (incl. the Yunnan 2027 wind decision instance pack), plus protection setting, hydro/pumped storage and HVDC export',
     tags: ['技能', '新能源', 'LCOE', '并网'],
     tagsEn: ['skill', 'renewables', 'LCOE', 'grid'],
-    modules: ['m-renewable', 'm-hydro-storage', 'm-hvdc', 'm-grid', 'm-price-policy', 'm-grid-test', 'm-grid-quality', 'm-distribution', 'm-agc-avc', 'm-oscillation-impedance', 'm-protection-setting', 'm-asset-agency'],
+    modules: ['m-renewable', 'm-hydro-storage', 'm-hvdc', 'm-grid', 'm-price-policy', 'm-grid-test', 'm-grid-quality', 'm-distribution', 'm-agc-avc', 'm-oscillation-impedance', 'm-protection-setting', 'm-asset-agency', 'm-year-2026', 'm-offshore-wind', 'm-green-direct', 'm-hydrogen', 'm-nuclear-market'],
   },
   {
     slug: 'spot-bidding-quant',
@@ -192,7 +192,7 @@ export const skillDocs = [
     summaryEn: 'Forecasting, bidding and backtesting (incl. Shandong thermal/storage/PV-plus-storage, Zhejiang spot storage, Mengxi wind-solar-storage, Shanxi storage, Gansu and Inner Mongolia West renewables instance packs), plus price forecasting methods, market-power compliance, forecast-service procurement and a five-bus simulation lab',
     tags: ['技能', '预测', '报价', '回测'],
     tagsEn: ['skill', 'forecast', 'bidding', 'backtest'],
-    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-price-forecast', 'm-forecast-loop', 'm-transmission-rights', 'm-power-derivatives', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation', 'm-market-sim-lab'],
+    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-price-forecast', 'm-forecast-loop', 'm-transmission-rights', 'm-power-derivatives', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation', 'm-market-sim-lab', 'm-year-2026', 'm-rule-clauses', 'm-southern-region', 'm-green-direct'],
   },
   {
     slug: 'ems-dispatch',
@@ -212,7 +212,7 @@ export const skillDocs = [
     summaryEn: 'Bill line items, demand charges, TOU and package comparison (incl. Jiangsu C&I storage instance pack)',
     tags: ['技能', '电费', '两部制', '套餐'],
     tagsEn: ['skill', 'tariff', 'two-part', 'packages'],
-    modules: ['m-price-system', 'm-price-policy', 'm-price-history', 'm-grid-quality'],
+    modules: ['m-price-system', 'm-price-policy', 'm-price-history', 'm-grid-quality', 'm-year-2026', 'm-green-direct'],
   },
   {
     slug: 'retail-electricity-risk',
@@ -222,7 +222,7 @@ export const skillDocs = [
     summaryEn: 'Packages, customer portfolio, deviation and guarantees (incl. Guangdong, Guangdong retail-wholesale inversion replay, Jiangsu and multi-user direct-connection instance packs)',
     tags: ['技能', '零售', '偏差', '保函'],
     tagsEn: ['skill', 'retail', 'deviation', 'guarantee'],
-    modules: ['m-risk-credit', 'm-province', 'm-vpp-core', 'm-contracts-clauses', 'm-cases-replay', 'm-mlt-structure', 'm-retail-procurement', 'm-power-derivatives'],
+    modules: ['m-risk-credit', 'm-province', 'm-vpp-core', 'm-contracts-clauses', 'm-cases-replay', 'm-mlt-structure', 'm-retail-procurement', 'm-power-derivatives', 'm-rule-clauses', 'm-southern-region', 'm-green-direct', 'm-year-2026'],
   },
 ].map((item, i) => ({ ...item, order: i + 1 }));
 

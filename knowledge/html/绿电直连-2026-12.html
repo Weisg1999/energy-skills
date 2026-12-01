@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>绿电直连：650/688/1192 号文、结算分摊与项目开发 | energy-skills 知识库</title>
+<meta name="description" content="把绿电直连的政策谱系、四种模式、自用与上网比例、输配电价与基金附加、1192 结算单与多用户分摊、项目开发流程和经济性测算拆开；与零碳园区、VPP、售电、碳核算的边界单独说明。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">绿电直连：650/688/1192 号文、结算分摊与项目开发</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../绿电直连-2026-12.md">.md 源文件<small>knowledge/绿电直连-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></li>
+              <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+              <li><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></li>
+              <li class="on" aria-current="page"><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a></li>
+              <li><a href="核电参与电力市场-2026-12.html">核电参与电力市场：基荷价值、机制电价与延寿投资</a></li>
+              <li><a href="南方区域电力市场-2026-12.html">南方区域电力市场：1+N+5X、区域现货与五省区衔接</a></li>
+              <li><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · CROSS<i>知识模块</i></div>
+      <h1 class="doc-title">绿电直连：政策、结算与项目开发</h1>
+      <p class="lede">把绿电直连的政策谱系、四种模式、自用与上网比例、输配电价与基金附加、1192 结算单与多用户分摊、项目开发流程和经济性测算拆开；与零碳园区、VPP、售电、碳核算的边界单独说明。</p>
+      <p class="hook">绿电直连（P1）</p>
+      <div class="tags"><span class="tag">绿电直连</span><span class="tag">650号</span><span class="tag">688号</span><span class="tag">1192号</span><span class="tag">零碳园区</span><span class="tag">多用户分摊</span><span class="tag">项目开发</span></div>
+      <div class="doc-meta"><span>约 13.5k 字</span><span>阅读约 25 分钟</span><span>12 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（12）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 政策谱系：650 / 688 / 1192</a></li>
+            <li class="lv2"><a href="#s10">2. 四种模式与适用边界</a></li>
+            <li class="lv2"><a href="#s15">3. 自用比例、上网比例与消纳责任</a></li>
+            <li class="lv2"><a href="#s21">4. 电价、输配电价与基金附加</a></li>
+            <li class="lv2"><a href="#s27">5. 计量、结算与多用户分摊</a></li>
+            <li class="lv2"><a href="#s33">6. 项目开发流程</a></li>
+            <li class="lv2"><a href="#s37">7. 经济性测算</a></li>
+            <li class="lv2"><a href="#s42">8. 与零碳园区、VPP、售电、碳核算的边界</a></li>
+            <li class="lv2"><a href="#s49">9. D 级合成算例</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s58">11. 来源与维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-02｜定位：知识库模块（不替代技能）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源项目开发与并网专家</a>（资源、并网、投决）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（配储与收益）、<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（聚合与市场参与）、<a href="../../skills/carbon-asset-expert/SKILL.md">碳资产管理专家</a>（Scope 2、CBAM）、<a href="../../skills/tariff-bill-optimization/SKILL.md">电价与电费优化</a>（用户账单）</p><p>用途：回答&quot;能不能直连、走哪种模式、自用和上网够不够、输配电价和基金怎么缴、多用户怎么分摊、项目怎么开发、算不算得过账、和零碳园区/VPP/售电/碳核算什么关系&quot;八类问题。</p><p>来源分级：<strong>A</strong> 国家/省级正式文件、国家标准；<strong>B</strong> 省级价格细则、电网与交易中心披露；<strong>C</strong> 行业媒体、研报、企业口径；<strong>D</strong> 本文合成测算。全文算例均为 D 级合成，不对应任何真实项目，不构成投资建议。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 定义与三个要件</h3>
+<p>绿电直连是新能源不接入或少量接入公共电网，通过专线向用户供电、实现电量物理溯源的就近消纳模式。判断一个项目是不是绿电直连，看三个要件：</p>
+<ol><li><strong>专线</strong>：电源与负荷之间有独立线路，不与公共电网混接；</li><li><strong>物理溯源</strong>：电量可对应到具体电源，不是只买绿证或绿电合同；</li><li><strong>清晰界面</strong>：产权分界、计量点、安全责任、调度关系能画清楚。</li></ol>
+<p>只有&quot;绿电交易合同&quot;没有专线，不是直连；只有&quot;专线&quot;但不能证明电量来源，也不是直连；把直连专线当增量配电网，更是概念错误。</p>
+<h3 id="s3">0.2 关键数字</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>数字</th><th>含义</th><th>来源与级别</th></tr></thead><tbody><tr><td>60%</td><td>自用电量占可用发电量下限</td><td>650/688 号，A</td></tr><tr><td>30%</td><td>自用电量占总用电量下限</td><td>650/688 号，A</td></tr><tr><td>35%</td><td>2030 年前自用电量占总用电量的更高要求；部分省按“2030 年起新增项目 ≥35%”执行，以省级细则为准</td><td>650/688/1192 号，A/B</td></tr><tr><td>20%</td><td>上网电量占年发电量上限（一般，具体分母按省级细则）</td><td>650 号，A/B</td></tr><tr><td>220 kV</td><td>接入电压等级原则上限值（省级细化）</td><td>省级细则，B</td></tr><tr><td>52 个</td><td>首批国家级零碳园区</td><td>发改办环资〔2025〕1082号，A</td></tr><tr><td>100 个左右</td><td>&quot;十五五&quot;国家级零碳园区目标</td><td>国发〔2026〕22号，A</td></tr><tr><td>100 个 / 3,410 万 kW</td><td>绿电直连项目与新能源装机（2026-07 媒体口径）</td><td>C，引用须带日期</td></tr><tr><td>730 小时</td><td>容需量电费折算小时数（省级参数）</td><td>广东 1848 号，B</td></tr><tr><td>0.25 元/kWh</td><td>本文算例的新能源 LCOE</td><td>合成，D</td></tr></tbody></table></div>
+<h3 id="s4">0.3 六个判断</h3>
+<ol><li><strong>先看负荷，再看资源</strong>：直连是&quot;以荷定源&quot;，不是&quot;以源找荷&quot;；负荷曲线吃不下自发电，自用比例就不达标。</li><li><strong>60% 和 30% 是两个分母</strong>：前者对可用发电量，后者对总用电量；只算年度总量不够，要逐时匹配。</li><li><strong>20% 上网是硬上限</strong>：超过就要减装机、配储、增负荷或弃电；弃电是直连项目最大的隐性成本。</li><li><strong>直连不等于便宜</strong>：省的是电量电费，可能新增专线、储能、容量输配电费与系统运行费；临界点在 LCOE 与全口径电价之间。</li><li><strong>多用户不是&quot;拼单&quot;</strong>：688 号要求清晰的主责单位、产权界面与分摊机制；分摊规则不清，运营期一定吵架。</li><li><strong>直连不是零碳园区、不是 VPP、不是售电</strong>：它是供电方式；零碳园区是评价，VPP 是聚合运营，售电是零售资质，四者可以叠加但不能互相替代。</li></ol>
+<hr>
+<h2 id="s5">1. 政策谱系：650 / 688 / 1192</h2>
+<h3 id="s6">1.1 三个核心文件</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件</th><th>时间</th><th>管什么</th><th>关键内容</th><th>级别</th></tr></thead><tbody><tr><td>发改能源〔2025〕650号</td><td>2025-05（05-21 印发/05-30 公开，待核实）</td><td>单用户绿电直连</td><td>专线直供、以荷定源、并网/离网、60%/30%/20%</td><td>A</td></tr><tr><td>发改能源〔2026〕688号</td><td>2026-05（05-14/05-20 待核实）</td><td>多用户绿电直连</td><td>多个法人用户、园区整体或部分参与、主责单位</td><td>A</td></tr><tr><td>发改价格〔2025〕1192号</td><td>2025-09-12 发布、2025-10-01 实施；2026 年省级结算细则落地</td><td>价格与结算机制</td><td>按容（需）量缴输配电费、系统运行费、上网不纳机制电价</td><td>A</td></tr></tbody></table></div>
+<h3 id="s7">1.2 三个文件的分工</h3>
+<ul><li><strong>650 号</strong>解决&quot;从 0 到 1&quot;：新能源通过专线向单一用户直供，电源在用户侧、产权分界点以内，以荷定源。</li><li><strong>688 号</strong>解决&quot;从 1 到 N&quot;：多个不同法人实体共用专线或园区直连系统；工业园区、零碳园区、增量配电网可整体或部分参与；主责单位可由电源方与负荷方合资，园区模式可由管委会或第三方组建。</li><li><strong>1192 号</strong>解决&quot;钱怎么算&quot;：直连项目作为整体与公共电网连接，公平承担输配电费、系统运行费；输配电费按容（需）量缴纳；上网电量不纳入机制电价。</li><li><strong>省级细则</strong>：门槛、电压等级、备案、分摊、考核逐省落地，<strong>省级细则待核</strong>。</li></ul>
+<h3 id="s8">1.3 相关文件</h3>
+<ul><li>发改运行〔2021〕280号（源网荷储一体化）、发改环资〔2025〕910号（零碳园区任务）、发改办环资〔2025〕1082号（首批 52 个）、国发〔2026〕22号（&quot;十五五&quot;100 个左右）——均为 A 级。</li><li>省级直连实施细则：门槛、备案、接入、价格、分摊，B 级，<strong>省级细则待核</strong>。</li></ul>
+<h3 id="s9">1.4 口径提醒</h3>
+<ul><li>650 号的印发日期有 05-21 与 05-30 两种说法，引用时写&quot;2025-05，具体日期待核实&quot;。</li><li>688 号的 05-14 与 05-20 两种说法并存，不要写死。</li><li>1192 号是 <strong>2025 年发布、2025-10-01 实施</strong>，2026 年是省级结算细则集中落地年；不要写成&quot;2026 年新出 1192 号&quot;。</li><li>项目数量&quot;100 个/3,410 万 kW&quot;与&quot;99 个/3,405 万 kW&quot;并存，差异在统计时点与口径，引用必须带日期。</li></ul>
+<hr>
+<h2 id="s10">2. 四种模式与适用边界</h2>
+<h3 id="s11">2.1 按并网关系：并网型与离网型</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>定义</th><th>适用</th><th>关键约束</th><th>常见误区</th></tr></thead><tbody><tr><td>并网型</td><td>直连系统与公共电网有连接，可下网、可上网</td><td>负荷有波动、需要备用、绿电比例不必 100%</td><td>按容（需）量缴输配电费；上网 ≤20%；防孤岛、反送电限制</td><td>把并网当&quot;想送就送&quot;</td></tr><tr><td>离网型</td><td>完全不与公共电网连接，独立供用电</td><td>偏远地区、海岛、矿区、特定园区</td><td>供电可靠性靠自身；储能与备用成本高；不缴输配电费</td><td>把离网当&quot;更便宜&quot;</td></tr></tbody></table></div>
+<p>离网型不缴输配电费与系统运行费，但要自建备用、储能与运维体系；可靠性要求高的负荷，离网的综合成本往往高于并网型。</p>
+<h3 id="s12">2.2 按用户数量：单用户与多用户</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>定义</th><th>适用</th><th>关键约束</th><th>常见误区</th></tr></thead><tbody><tr><td>单用户</td><td>一个法人用户与电源方直连</td><td>单一工厂、数据中心、矿山</td><td>以荷定源；产权与安全界面简单</td><td>把关联方当&quot;一个用户&quot;</td></tr><tr><td>多用户</td><td>两个及以上不同法人共用直连系统</td><td>园区、标准厂房、多个企业</td><td>688 号：主责单位、产权界面、分摊机制、备案</td><td>把居民/农业用户拉进来</td></tr></tbody></table></div>
+<p>688 号的多用户指<strong>多个不同法人实体</strong>，不含居民和农业用户；关联企业是否算独立用户，要看股权、结算与用电主体，不能只看营业执照数量。</p>
+<h3 id="s13">2.3 按组织形态：源网荷储一体化与园区级</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>定义</th><th>适用</th><th>关键约束</th><th>常见误区</th></tr></thead><tbody><tr><td>源网荷储一体化</td><td>电源、电网、负荷、储能统一规划运行</td><td>大型基地、区域级项目</td><td>统一主体、统一调度、源荷匹配</td><td>四个项目拼在一起就叫一体化</td></tr><tr><td>园区级</td><td>园区整体或部分负荷参与直连</td><td>工业园区、零碳园区</td><td>园区管委会/平台公司牵头；多用户分摊</td><td>把园区直连当增量配电网</td></tr></tbody></table></div>
+<h3 id="s14">2.4 四种组合怎么选</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>推荐模式</th><th>理由</th></tr></thead><tbody><tr><td>单一高耗能工厂、负荷稳定</td><td>单用户并网型</td><td>界面简单、自用率高</td></tr><tr><td>数据中心、24/7 负荷</td><td>单用户并网型+储能</td><td>负荷平坦，但需备用与绿电匹配</td></tr><tr><td>多企业园区、负荷差异大</td><td>多用户并网型（688）</td><td>分摊与主责单位是关键</td></tr><tr><td>偏远矿区、海岛</td><td>离网型/微网</td><td>无公共电网可依赖</td></tr><tr><td>零碳园区申报</td><td>园区级源网荷储</td><td>评价需要边界内统筹</td></tr></tbody></table></div>
+<p>选择顺序：先问&quot;有没有公共电网可接&quot;（并网/离网），再问&quot;几个法人&quot;（单/多用户），再问&quot;谁负责统筹&quot;（源网荷储/园区级），最后问&quot;要不要申报零碳园区&quot;。</p>
+<hr>
+<h2 id="s15">3. 自用比例、上网比例与消纳责任</h2>
+<h3 id="s16">3.1 三个分母不能混</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>定义</th><th>用途</th><th>常见错误</th></tr></thead><tbody><tr><td>可用发电量</td><td>新能源在给定资源条件下的可发电量（含弃电）</td><td>算 60%、20% 的分母</td><td>用实际发电量当分母，弃电被隐藏</td></tr><tr><td>实际发电量</td><td>实际并网/发电量</td><td>算电量平衡</td><td>与可用发电量混用</td></tr><tr><td>总用电量</td><td>用户全年用电量（含下网与自用）</td><td>算 30%/35% 的分母</td><td>只算白天、只算生产用电</td></tr><tr><td>上网电量</td><td>送入公共电网的电量</td><td>算 20% 的分子</td><td>把&quot;反送&quot;与&quot;上网&quot;混为一谈</td></tr></tbody></table></div>
+<h3 id="s17">3.2 三条比例</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>要求</th><th>说明</th></tr></thead><tbody><tr><td>自用/可用发电量</td><td>≥60%</td><td>可用发电量含弃电，不能先用实际发电量把弃电扣掉</td></tr><tr><td>自用/总用电量</td><td>≥30%，2030 年前 ≥35%</td><td>1192 号及部分省表述为&quot;2030 年起新增项目 ≥35%&quot;，适用对象不同</td></tr><tr><td>上网/可用发电量</td><td>≤20%</td><td>省级可更严；部分项目要求全部自发自用</td></tr></tbody></table></div>
+<p>三个比例要同时满足。只满足 60% 不满足 30%，说明负荷太小；只满足 30% 不满足 60%，说明弃电或上网太多。</p>
+<h3 id="s18">3.3 年度平衡与逐时平衡</h3>
+<p>年度电量平衡只能证明&quot;总量够&quot;，不能证明&quot;每一刻都吃得下&quot;。直连项目要按 8760 小时做三件事：</p>
+<ol><li><strong>逐时匹配</strong>：电源出力曲线与负荷曲线逐时相减，算弃电、下网、上网；</li><li><strong>典型日校核</strong>：夏季、冬季、节假日分别看最大反送与最大下网；</li><li><strong>储能定容</strong>：用储能削峰填谷，把上网压到 20% 以内，同时保证连续阴天/无风时的供电。</li></ol>
+<p>年度自用率 70% 的项目，可能在春秋季中午反送 50%；反过来，年度 60% 的项目也可能在夜间大量下网。</p>
+<h3 id="s19">3.4 不达标怎么办</h3>
+<ul><li><strong>减装机</strong>：直接降可用发电量，代价是绿电规模变小，适合资源过剩、负荷不足。</li><li><strong>增负荷/移负荷</strong>：提高总用电量与自用，或把负荷挪到发电高峰，适合园区扩产、工业可转移负荷。</li><li><strong>配储能</strong>：把弃电搬到缺电时段，代价是投资、效率与寿命，适合反送集中在中午。</li><li><strong>弃电</strong>：放弃多余发电，直接损失电量，只作临时兜底。</li></ul>
+<p>弃电不是&quot;免费&quot;的：它同时降低项目收益、拉高 LCOE，还可能影响绿证核发与零碳园区评价。能配储、能移负荷，就不要靠弃电。</p>
+<h3 id="s20">3.5 消纳责任与省级加码</h3>
+<ul><li>项目业主对自用比例、上网比例承担主体责任，备案与验收时要提交电量平衡方案。</li><li><strong>省级细则可能更严</strong>：广东规定直连项目新能源弃电不纳入新能源利用率统计；内蒙古对非氢基项目原则上要求全部自发自用、不得向公共电网反送；吉林对氢基项目设 2027 年底前上网 ≤40%、2028 年起 ≤20% 的过渡上限（B 级）。</li><li>具体门槛、过渡期与考核方式，<strong>以省级细则为准</strong>；不要把广东、内蒙古、吉林的做法直接套到其他省。</li></ul>
+<hr>
+<h2 id="s21">4. 电价、输配电价与基金附加</h2>
+<h3 id="s22">4.1 费用全景</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>费用项</th><th>是否缴纳</th><th>计费基数</th><th>说明</th><th>级别</th></tr></thead><tbody><tr><td>下网电量电费</td><td>缴</td><td>实际下网电量</td><td>按市场电价或目录电价</td><td>A</td></tr><tr><td>输配电费</td><td>缴，按容（需）量</td><td>接入公共电网容量/需量</td><td>下网电量不再缴输配环节电量电费</td><td>A</td></tr><tr><td>系统运行费</td><td>缴</td><td>按省级规则</td><td>公平承担稳定供应保障费用</td><td>A</td></tr><tr><td>政府性基金及附加</td><td>按政策</td><td>按省级规则</td><td>自用电量是否缴纳，不能默认全免</td><td>B</td></tr><tr><td>上网电量电费</td><td>按市场</td><td>实际上网电量</td><td>不纳入新能源机制电价</td><td>A</td></tr><tr><td>高可靠性供电费</td><td>按合同/省级</td><td>备用容量</td><td>双回路、备用电源可能触发</td><td>B</td></tr><tr><td>力调电费</td><td>按功率因数</td><td>无功电量</td><td>直连系统同样考核</td><td>B</td></tr></tbody></table></div>
+<h3 id="s23">4.2 1192 号的三条规则</h3>
+<ol><li><strong>公平承担</strong>：直连项目作为整体与公共电网连接，要公平承担输配电费、系统运行费等稳定供应保障费用；未接入公共电网的项目不缴纳。</li><li><strong>按容（需）量</strong>：输配电费按容（需）量缴纳；下网电量不再缴纳系统备用费、输配环节的电量电费。</li><li><strong>市场平等</strong>：项目整体参与电力市场，与其他经营主体地位平等；上网电量不纳入新能源机制电价（可持续发展价格结算机制）。</li></ol>
+<h3 id="s24">4.3 省级落地公式</h3>
+<p>输配电价按电压等级与接入方式确定，基金附加按政策执行。以广东 1848 号口径为例（B 级，不能直接套其他省）：</p>
+<pre tabindex="0"><code>月度容（需）量电费 = 现行容（需）量电费
+                  + 所在电压等级平均电量电价（不含价区交叉补贴）
+                  × 平均负荷率 × 730 小时 × 接入公共电网容量</code></pre>
+<p>三个容易读错的点：</p>
+<ul><li><strong>平均负荷率</strong>是省级公布参数，不是园区自己的负荷率；</li><li><strong>730 小时</strong>是折算小时数，不是项目年利用小时；</li><li><strong>接入容量</strong>是公式里唯一由项目可控的变量，储能、负荷管理、错峰生产都能降容量，从而降输配电费。</li></ul>
+<h3 id="s25">4.4 基金附加</h3>
+<ul><li>政府性基金及附加包括国家重大水利工程建设基金、可再生能源电价附加、大中型水库移民后期扶持基金、农网还贷资金等，具体项目与税率按现行政策。</li><li>直连项目自用电量是否缴纳、按什么基数缴纳，<strong>按项目类型与省级细则</strong>；不要把&quot;直连&quot;等同于&quot;全免&quot;。</li><li>基金附加的承担主体要在投资测算与合同中写明；多用户项目还要约定分摊方式。</li></ul>
+<h3 id="s26">4.5 电价比较的正确姿势</h3>
+<p>不要拿&quot;新能源 LCOE&quot;直接对比&quot;用户目录电价&quot;。正确的比较是：</p>
+<pre tabindex="0"><code>直连全口径成本 = LCOE + 专线摊销 + 储能摊销 + 容量输配电费 + 系统运行费
+                 + 基金附加 + 运维 + 弃电损失
+替代方案成本   = 下网电量 × 全口径电价（含输配、基金、力调）</code></pre>
+<p>只有&quot;直连全口径成本 &lt; 替代方案成本&quot;，项目才真正省钱；否则只是把电费换成了投资。</p>
+<hr>
+<h2 id="s27">5. 计量、结算与多用户分摊</h2>
+<h3 id="s28">5.1 计量点</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>计量点</th><th>位置</th><th>计量内容</th><th>注意</th></tr></thead><tbody><tr><td>关口表</td><td>直连系统与公共电网产权分界点</td><td>下网、上网分别计量</td><td>双向表、独立封印</td></tr><tr><td>发电表</td><td>新能源并网点</td><td>发电量、可用发电量</td><td>与关口表时标一致</td></tr><tr><td>储能表</td><td>储能并网点</td><td>充电、放电分别计量</td><td>不能与负荷表混用</td></tr><tr><td>用户分表</td><td>各用户进线</td><td>各用户用电量</td><td>倍率、CT 变比要核</td></tr><tr><td>考核表</td><td>单元/关口</td><td>结算与考核</td><td>与结算表关系写明</td></tr></tbody></table></div>
+<p><strong>上下网电量分别计量、不可互抵</strong>。这是直连结算的第一纪律：储能充电算下网、放电算上网；光伏自发自用与反送要分开。</p>
+<h3 id="s29">5.2 1192 结算单逐项</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>内容</th><th>容易出错的地方</th></tr></thead><tbody><tr><td>电量电费</td><td>下网电量 × 电价</td><td>把自用电量也计入下网</td></tr><tr><td>容（需）量输配电费</td><td>按接入容量/需量</td><td>用错电压等级或平均负荷率</td></tr><tr><td>系统运行费</td><td>按省级规则</td><td>漏计或重复计</td></tr><tr><td>基金附加</td><td>按政策</td><td>默认全免</td></tr><tr><td>上网电量电费</td><td>上网电量 × 市场价</td><td>纳入机制电价</td></tr><tr><td>力调电费</td><td>功率因数考核</td><td>忽略无功补偿</td></tr><tr><td>退补</td><td>计量差错、政策调整</td><td>没有异议期</td></tr></tbody></table></div>
+<h3 id="s30">5.3 多用户分摊的四种方法</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>算法</th><th>适用</th><th>风险</th></tr></thead><tbody><tr><td>按电量</td><td>总费用 × 用户电量/总电量</td><td>用电曲线差异小</td><td>容量占用大的用户占便宜</td></tr><tr><td>按容量</td><td>总费用 × 用户接入容量/总容量</td><td>容量费为主</td><td>低负荷用户觉得不公平</td></tr><tr><td>按约定比例</td><td>合同固定比例</td><td>关联企业、简单园区</td><td>负荷变化后失真</td></tr><tr><td>两部制</td><td>容量部分按容量、电量部分按电量</td><td>大多数园区</td><td>参数需要每年复核</td></tr></tbody></table></div>
+<p>通用公式：</p>
+<pre tabindex="0"><code>用户 i 分摊额 = 总费用 × [α × E_i/ΣE + β × C_i/ΣC + γ × r_i]
+α + β + γ = 1</code></pre>
+<ul><li><code>E_i</code> 是用户电量，<code>C_i</code> 是用户接入容量，<code>r_i</code> 是合同约定比例；</li><li>α、β、γ 由股东协议或园区公约确定，建议每年复核一次；</li><li>线损、辅助服务、考核罚款、绿证收益要单独列，不能混进&quot;总费用&quot;一锅摊。</li></ul>
+<h3 id="s31">5.4 分摊算例（D 级）</h3>
+<p>某多用户直连项目全年容需量输配电费 1,800 万元，三个用户电量占比 50%/30%/20%，容量占比 55%/30%/15%。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>用户</th><th>电量法</th><th>容量法</th><th>70% 容量+30% 电量</th></tr></thead><tbody><tr><td>A</td><td>900 万元</td><td>990 万元</td><td>963 万元</td></tr><tr><td>B</td><td>540 万元</td><td>540 万元</td><td>540 万元</td></tr><tr><td>C</td><td>360 万元</td><td>270 万元</td><td>297 万元</td></tr><tr><td>合计</td><td>1,800 万元</td><td>1,800 万元</td><td>1,800 万元</td></tr></tbody></table></div>
+<p>A 用电量大、容量占比更高，按容量分摊比按电量多 90 万元；C 则相反。选择哪种方法，本质是股东之间的利益分配，不是技术问题。</p>
+<h3 id="s32">5.5 结算流与发票流</h3>
+<ul><li><strong>统一结算</strong>：项目公司/主责单位与电网结算，再向各用户分摊；发票由项目公司开给用户。</li><li><strong>分别结算</strong>：电网按各用户分别计量、分别结算；适用于产权与计量界面清晰的多用户项目。</li><li>两种模式各有税务与现金流影响，<strong>以省级细则与合同为准</strong>；不要假设&quot;电网一定分别结算&quot;。</li><li>绿证归属要单独约定：自用电量对应的绿证归谁、是否随电量转移、是否用于零碳园区评价或 CBAM。</li></ul>
+<hr>
+<h2 id="s33">6. 项目开发流程</h2>
+<h3 id="s34">6.1 九步流程</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>前置条件</th><th>输出</th><th>常见卡点</th></tr></thead><tbody><tr><td>1 资源与负荷匹配</td><td>资源数据、负荷曲线</td><td>初步电量平衡</td><td>只看年度、不看逐时</td></tr><tr><td>2 选址与专线方案</td><td>土地、路由、规划</td><td>专线路径、接入点</td><td>路由跨区、征地</td></tr><tr><td>3 产权与安全界面</td><td>产权分界、保护方案</td><td>界面图、责任清单</td><td>产权不清、责任悬空</td></tr><tr><td>4 备案/纳规</td><td>省级细则、园区规划</td><td>备案回执、纳规意见</td><td>未纳规先建设</td></tr><tr><td>5 接入评审</td><td>接入方案、二次系统</td><td>接入意见</td><td>电压等级、短路容量</td></tr><tr><td>6 价格与结算协议</td><td>1192 号、省级价格细则</td><td>结算协议、分摊规则</td><td>容需量口径不一致</td></tr><tr><td>7 建设与并网</td><td>施工许可、设备验收</td><td>并网验收</td><td>防孤岛、反送电</td></tr><tr><td>8 市场注册/试运行</td><td>资质、计量、通信</td><td>注册回执、试运行报告</td><td>计量不独立</td></tr><tr><td>9 验收/评价</td><td>电量平衡、台账</td><td>验收意见、评价材料</td><td>自用比例不达标</td></tr></tbody></table></div>
+<h3 id="s35">6.2 关键许可与边界</h3>
+<ul><li><strong>备案/纳规</strong>：多数省要求直连项目纳入省级清单或园区规划，未纳规可能无法并网；<strong>省级细则待核</strong>。</li><li><strong>供电业务许可</strong>：直连不是增量配电网，一般不涉及供电类电力业务许可证；但多用户直连是否构成供电业务，要看省级细则与交易结构。</li><li><strong>增量配电网</strong>：需要供电类电力业务许可证，适用增量配电改革规则；不要把直连专线包装成增量配电网。</li><li><strong>隔墙售电</strong>：直连是专线物理直供，不是&quot;隔墙售电&quot;；两者在产权、计量、价格上不同。</li></ul>
+<h3 id="s36">6.3 工期与成本结构</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>阶段</th><th>工期（示例）</th><th>主要成本</th></tr></thead><tbody><tr><td>前期</td><td>3–6 个月</td><td>资源评估、接入方案、法务</td></tr><tr><td>备案/评审</td><td>3–9 个月</td><td>报告、评审、协调</td></tr><tr><td>建设</td><td>6–12 个月</td><td>新能源、专线、升压站、储能</td></tr><tr><td>并网/试运行</td><td>1–3 个月</td><td>二次系统、调试、验收</td></tr></tbody></table></div>
+<p>工期受路由、征地、接入评审影响最大；财务测算要留 6 个月缓冲，不要把&quot;理论工期&quot;当&quot;投产日期&quot;。</p>
+<hr>
+<h2 id="s37">7. 经济性测算</h2>
+<h3 id="s38">7.1 核心公式</h3>
+<pre tabindex="0"><code>年净收益 = E_self × (P_alt − LCOE) + E_export × (P_export − LCOE)
+           − C_line − C_storage − C_cap − C_system − C_om</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>含义</th><th>典型取值（D 级）</th></tr></thead><tbody><tr><td>E_self</td><td>自用电量</td><td>由逐时平衡得出</td></tr><tr><td>E_export</td><td>上网电量</td><td>≤可用发电量 20%</td></tr><tr><td>P_alt</td><td>替代电价（全口径）</td><td>0.55–0.75 元/kWh</td></tr><tr><td>P_export</td><td>上网电价</td><td>0.25–0.40 元/kWh</td></tr><tr><td>LCOE</td><td>新能源平准化度电成本</td><td>0.20–0.35 元/kWh</td></tr><tr><td>C_line</td><td>专线年摊销</td><td>按投资/寿命</td></tr><tr><td>C_storage</td><td>储能年摊销</td><td>按投资/寿命</td></tr><tr><td>C_cap</td><td>容需量输配电费</td><td>按省级公式</td></tr><tr><td>C_system</td><td>系统运行费+基金附加</td><td>按省级规则</td></tr><tr><td>C_om</td><td>运维</td><td>投资的 1%–2%/年</td></tr></tbody></table></div>
+<h3 id="s39">7.2 临界点</h3>
+<ul><li><strong>临界 LCOE</strong>：令年净收益为 0，反解 LCOE；高于它，项目不赚钱。</li><li><strong>临界自用率</strong>：自用率下降，自用收益减少、上网收益增加，但上网价低于替代电价，净收益通常下降。</li><li><strong>临界替代电价</strong>：用户全口径电价越低，直连越难算得过账；数据中心、高耗能工业更容易成立。</li></ul>
+<h3 id="s40">7.3 五个敏感变量</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>影响</th><th>方向</th></tr></thead><tbody><tr><td>自用率</td><td>最敏感</td><td>自用率下降 → 净收益下降</td></tr><tr><td>替代电价</td><td>很敏感</td><td>电价下降 → 净收益下降</td></tr><tr><td>LCOE</td><td>敏感</td><td>投资、融资、利用小时</td></tr><tr><td>容需量输配电费</td><td>中等</td><td>接入容量越大，费用越高</td></tr><tr><td>弃电率</td><td>中等</td><td>弃电增加 → 有效电量与绿证收益下降</td></tr></tbody></table></div>
+<h3 id="s41">7.4 融资与税务</h3>
+<ul><li>直连项目通常按新能源+专线+储能整体融资，银行看 DSCR、现金流稳定性与购电协议。</li><li>&quot;节省的电费&quot;不是收入，不能直接计入营业收入；会计与税务处理要按合同与发票结构设计。</li><li>绿证收益、碳收益要单独核算，不能与电量收益混在一起做 DSCR。</li></ul>
+<hr>
+<h2 id="s42">8. 与零碳园区、VPP、售电、碳核算的边界</h2>
+<h3 id="s43">8.1 一张边界表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>绿电直连</th><th>零碳园区</th><th>VPP</th><th>售电</th><th>碳核算</th></tr></thead><tbody><tr><td>身份</td><td>供电方式</td><td>建设评价</td><td>聚合运营主体</td><td>零售资质</td><td>核算方法</td></tr><tr><td>边界</td><td>专线、产权分界</td><td>园区地理/运营边界</td><td>聚合单元</td><td>用户合同</td><td>组织/产品边界</td></tr><tr><td>核心指标</td><td>自用率、上网率、LCOE</td><td>单位能耗碳排放</td><td>可调能力、响应率</td><td>购售电价差</td><td>Scope 1/2/3</td></tr><tr><td>收益</td><td>电费节省、绿证</td><td>政策/品牌/评价</td><td>现货、辅助服务、DR</td><td>零售利润</td><td>碳资产、CBAM</td></tr><tr><td>常见误用</td><td>当成隔墙售电</td><td>当成碳中和声明</td><td>当成直连</td><td>当成直连主体</td><td>当成绿证抵排</td></tr></tbody></table></div>
+<h3 id="s44">8.2 与零碳园区</h3>
+<ul><li>零碳园区是<strong>建设目标与评价</strong>，绿电直连是<strong>供电方式</strong>之一；园区也可以靠绿电交易、绿证、节能改造，不必直连。</li><li>零碳园区评价看单位能耗碳排放等强度指标，不是&quot;用了绿电就零碳&quot;；直连只降低范围二的外购电排放，不覆盖范围一、范围三。</li><li>首批国家级零碳园区 52 个（1082 号），&quot;十五五&quot;目标 100 个左右（国发 22 号）；两个数字不能相加成&quot;已有 152 个&quot;。</li></ul>
+<h3 id="s45">8.3 与 VPP</h3>
+<ul><li>直连园区内的可调负荷、储能、分布式电源可以交给 VPP 聚合，参与现货、辅助服务、需求响应；直连本身不是 VPP。</li><li>同一资源同一合同周期只能与一家 VPP 运营商确立调节服务或电能量代理关系；直连项目方要查清园区内资源是否已被聚合。</li><li>VPP 的收益来自市场，直连的收益来自电费节省与绿证；两者可以叠加，但不能重复计算同一调节行为。</li></ul>
+<h3 id="s46">8.4 与售电</h3>
+<ul><li>直连项目参与电力市场，可以委托售电公司代理，也可以自己取得售电资质；代理关系、偏差责任、履约保障要在合同中写明。</li><li>售电公司不因代理直连项目而获得&quot;直连身份&quot;；直连的产权、计量、价格仍按 650/688/1192 号执行。</li><li>零售侧倒挂时，售电公司的分成可能无法兑现；直连项目的电费节省是另一本账。</li></ul>
+<h3 id="s47">8.5 与碳核算</h3>
+<ul><li>直连自用电量的排放因子，按 Scope 2 的<strong>市场法</strong>或<strong>位置法</strong>分别核算；市场法需要绿证、PPA 或直连证据，位置法用区域电网因子。</li><li>绿证与环境权益只能主张一次：如果绿证已卖给用户或用于零碳园区评价，就不能再用于企业碳中和声明。</li><li>CBAM 对绿电直连、绿证、PPA 的认可有条件；出口企业要保留电量、证书序列号、注销证据与核查材料。</li><li>直连不等于&quot;零碳&quot;，也不等于&quot;碳中和&quot;；碳核算边界、排放因子与抵消规则要单独说明。</li></ul>
+<h3 id="s48">8.6 与增量配电网、隔墙售电</h3>
+<ul><li><strong>增量配电网</strong>是增量配电改革范围内的配电网，需要供电类电力业务许可证；直连专线不是增量配电网。</li><li><strong>隔墙售电</strong>通常指分布式电源向邻近用户售电，涉及过网费、配电价格与市场规则；直连是专线物理直供，两者不能混用。</li><li>多用户直连的&quot;共用设施&quot;可能涉及配电业务，是否需许可、如何分摊，<strong>省级细则待核</strong>。</li></ul>
+<hr>
+<h2 id="s49">9. D 级合成算例</h2>
+<aside class="note"><p>以下全部为合成假设，不对应任何真实项目；LCOE、电价、投资、费用均为示例，实际以项目条件与省级细则为准。</p></aside>
+<h3 id="s50">9.1 项目设定</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>新能源装机</td><td>120 MW（光伏 80 MW + 风电 40 MW）</td><td>同一园区直连</td></tr><tr><td>可用发电量</td><td>2.40 亿 kWh/年</td><td>含弃电</td></tr><tr><td>园区总用电量</td><td>3.20 亿 kWh/年</td><td>含自用与下网</td></tr><tr><td>自用电量</td><td>1.95 亿 kWh/年</td><td>81.25% 可用发电量</td></tr><tr><td>上网电量</td><td>0.45 亿 kWh/年</td><td>18.75% 可用发电量</td></tr><tr><td>下网电量</td><td>1.25 亿 kWh/年</td><td>39.06% 总用电量</td></tr><tr><td>自用/总用电</td><td>60.94%</td><td>满足 30%/35%</td></tr></tbody></table></div>
+<h3 id="s51">9.2 电量平衡</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>电量（亿 kWh）</th><th>占可用发电</th><th>占总用电</th></tr></thead><tbody><tr><td>可用发电</td><td>2.40</td><td>100%</td><td>—</td></tr><tr><td>自用</td><td>1.95</td><td>81.25%</td><td>60.94%</td></tr><tr><td>上网</td><td>0.45</td><td>18.75%</td><td>—</td></tr><tr><td>下网</td><td>1.25</td><td>—</td><td>39.06%</td></tr><tr><td>总用电</td><td>3.20</td><td>—</td><td>100%</td></tr></tbody></table></div>
+<p>三个比例同时满足：自用/可用 81.25% ≥60%；自用/总用电 60.94% ≥35%；上网/可用 18.75% ≤20%。</p>
+<h3 id="s52">9.3 投资与年成本</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>金额</th><th>说明</th></tr></thead><tbody><tr><td>新能源投资</td><td>5.04 亿元</td><td>120 MW × 4.2 元/W</td></tr><tr><td>专线/升压/储能</td><td>0.96 亿元</td><td>合成假设</td></tr><tr><td>总投资</td><td>6.00 亿元</td><td>—</td></tr><tr><td>专线/储能年摊销</td><td>2,100 万元</td><td>1,200+900</td></tr><tr><td>运维</td><td>700 万元</td><td>约投资的 1.2%</td></tr><tr><td>容需量输配电费</td><td>1,800 万元</td><td>按省级公式简化</td></tr><tr><td>系统运行费/基金</td><td>300 万元</td><td>合成假设</td></tr></tbody></table></div>
+<h3 id="s53">9.4 年收益</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算</th><th>金额</th></tr></thead><tbody><tr><td>自用节省</td><td>1.95 亿 × (0.65 − 0.25)</td><td>7,800 万元</td></tr><tr><td>上网收益</td><td>0.45 亿 × (0.32 − 0.25)</td><td>315 万元</td></tr><tr><td>年成本</td><td>2,100+700+1,800+300</td><td>4,900 万元</td></tr><tr><td>年净收益</td><td>7,800+315−4,900</td><td>3,215 万元</td></tr><tr><td>静态回收期</td><td>6.00 亿 ÷ 3,215 万</td><td>18.7 年</td></tr></tbody></table></div>
+<p>若绿证按 0.03 元/kWh 全部变现，自用电量对应 585 万元/年，年净收益约 3,800 万元，回收期约 15.8 年；但绿证卖给别人后，环境权益随之转移，不能再用于自身碳中和或零碳园区评价。</p>
+<h3 id="s54">9.5 多用户分摊</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>用户</th><th>电量占比</th><th>容量占比</th><th>电量法</th><th>容量法</th><th>70% 容量+30% 电量</th></tr></thead><tbody><tr><td>A</td><td>50%</td><td>55%</td><td>900 万元</td><td>990 万元</td><td>963 万元</td></tr><tr><td>B</td><td>30%</td><td>30%</td><td>540 万元</td><td>540 万元</td><td>540 万元</td></tr><tr><td>C</td><td>20%</td><td>15%</td><td>360 万元</td><td>270 万元</td><td>297 万元</td></tr><tr><td>合计</td><td>100%</td><td>100%</td><td>1,800 万元</td><td>1,800 万元</td><td>1,800 万元</td></tr></tbody></table></div>
+<p>分摊方法要在股东协议/园区公约中写死，并约定年度复核机制；否则每年续签都要重谈一次。</p>
+<h3 id="s55">9.6 敏感性</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>年净收益</th><th>静态回收期</th><th>判断</th></tr></thead><tbody><tr><td>基准（LCOE 0.25，替代 0.65）</td><td>3,215 万元</td><td>18.7 年</td><td>勉强</td></tr><tr><td>替代电价降至 0.55</td><td>1,265 万元</td><td>47.4 年</td><td>算不过</td></tr><tr><td>LCOE 升至 0.30</td><td>2,015 万元</td><td>29.8 年</td><td>偏紧</td></tr><tr><td>自用率降至 64.6%（上网 35.4%）</td><td>不达标</td><td>—</td><td>需减装机/配储</td></tr><tr><td>投资超支 10%</td><td>约 3,215 万元</td><td>20.6 年</td><td>可接受但需压成本</td></tr></tbody></table></div>
+<p>结论：<strong>直连项目的生死线是替代电价与自用率，不是装机规模</strong>。替代电价 0.65 元/kWh 时勉强成立，降到 0.55 元/kWh 就不成立；自用率不达标时，先解决负荷与储能，不要先加装机。</p>
+<h3 id="s56">9.7 算例边界</h3>
+<ul><li>本算例假设 120 MW 全部为同一园区直连，实际项目可能分期、分用户、分电压等级。</li><li>容需量输配电费按简化值 1,800 万元计入，实际要按省级公式与接入容量逐月计算。</li><li>基金附加、系统运行费、力调、高可靠性费用均按合成值，实际以省级政策与电网账单为准。</li><li>绿证收益是否可计入，取决于归属与是否已出售；不能默认&quot;绿证一定能卖 0.03 元/kWh&quot;。</li></ul>
+<hr>
+<h2 id="s57">10. 常见错误</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>错误</th><th>纠正</th></tr></thead><tbody><tr><td>把绿电直连当成&quot;隔墙售电&quot;或 VPP</td><td>直连是专线物理直供；隔墙售电、VPP 是不同概念</td></tr><tr><td>认为直连一定便宜</td><td>省电量电费，但新增专线、储能、容量费、系统运行费</td></tr><tr><td>用实际发电量算自用率</td><td>分母是可用发电量，弃电不能隐藏</td></tr><tr><td>只算年度电量平衡</td><td>要按 8760 逐时匹配，校核反送与下网</td></tr><tr><td>把 30% 当固定值</td><td>2030 年前 35%，1192 号与部分省表述不同</td></tr><tr><td>忽略 20% 上网上限</td><td>超过要减装机、配储、增负荷或弃电</td></tr><tr><td>只算电量成本</td><td>漏算容需量输配电费、系统运行费、基金附加</td></tr><tr><td>把直连当零碳园区</td><td>直连是供电方式，零碳园区是评价</td></tr><tr><td>把直连当碳中和</td><td>直连只降范围二外购电排放，不覆盖全部范围</td></tr><tr><td>多用户分摊只按电量</td><td>容量占用大的用户会占便宜，建议两部制</td></tr><tr><td>把 688 号日期写死</td><td>05-14/05-20 两种说法并存，标&quot;待核实&quot;</td></tr><tr><td>把 100 个/3,410 万 kW 当最新官方数据</td><td>媒体口径、有时点，且与 99 个/3,405 万 kW 并存</td></tr><tr><td>绿证重复主张</td><td>绿证只能主张一次，卖了就不能再用于自身碳中和</td></tr><tr><td>忽略专线、备用、防孤岛成本</td><td>这些是直连的隐性成本，必须进测算</td></tr></tbody></table></div>
+<hr>
+<h2 id="s58">11. 来源与维护</h2>
+<h3 id="s59">11.1 来源分级</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>来源</th><th>本文用法</th></tr></thead><tbody><tr><td>A</td><td>国家发改委、国家能源局、省级发改委/能源局、国家标准</td><td>650/688/1192 号要点、比例、价格规则、零碳园区数量</td></tr><tr><td>B</td><td>省级价格细则、电网企业、交易中心</td><td>容需量公式、接入电压、分摊与结算流程</td></tr><tr><td>C</td><td>行业媒体、券商研报、企业宣传</td><td>项目数量、装机口径；引用标&quot;待核实&quot;</td></tr><tr><td>D</td><td>本文基于公开参数的合成测算</td><td>120 MW 算例、敏感性、分摊示例；不得外推</td></tr></tbody></table></div>
+<h3 id="s60">11.2 查证入口</h3>
+<ul><li>国家发改委官网（价格机制、1192 号）；</li><li>国家能源局官网（650/688 号、零碳园区）；</li><li>各省发改委/能源局（直连实施细则、备案与接入）；</li><li>电网企业/交易中心（结算单、容需量、分摊）；</li><li>全国标准信息公共服务平台（并网、计量、安全标准）。</li></ul>
+<h3 id="s61">11.3 待核实清单</h3>
+<ol><li>650 号的印发日期（05-21 与 05-30 两种说法）。</li><li>688 号的成文与印发日期（05-14 与 05-20）。</li><li>各省直连项目的备案、纳规、接入电压与容量门槛。</li><li>1192 号在各省的容需量公式、平均负荷率与 730 小时参数。</li><li>自用电量对应的政府性基金及附加是否缴纳、按什么基数。</li><li>多用户直连的产权界面、共用设施、分摊与许可要求。</li><li>直连项目参与电力市场的注册、结算与偏差考核规则。</li><li>绿证核发、划转、核销与零碳园区评价的衔接。</li><li>CBAM 对直连、绿证、PPA 的认可条件与核查要求。</li><li>2026 年绿电直连项目清单、省份分布与最新装机口径。</li></ol>
+<h3 id="s62">11.4 与技能、其他笔记的分工</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>零碳园区评价、验收、源网荷储配置</td><td><a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a></td></tr><tr><td>新能源资源评估、LCOE、并网、投决</td><td><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a>、新能源项目开发与并网专家</td></tr><tr><td>配电网承载力、分布式接入</td><td><a href="配电网承载力与分布式接入-2026-11.html">配电网承载力与分布式接入</a></td></tr><tr><td>电价构成、现行政策与查证</td><td><a href="中国电价制度谱系-2026-11.html">中国电价制度谱系</a>、<a href="中国电价现行政策与查证-2026-11.html">中国电价现行政策与查证</a></td></tr><tr><td>绿证、CCER、CBAM 归属</td><td><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 衔接</a></td></tr><tr><td>数据中心负荷、PUE、24/7 CFE</td><td><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷</a></td></tr><tr><td>VPP 聚合、注册、结算</td><td><a href="虚拟电厂聚合商运营手册-2026-12.html">虚拟电厂聚合商运营手册</a></td></tr><tr><td>储能配置、收益、寿命</td><td><a href="储能投资与运营-2026-11.html">储能投资与运营</a></td></tr></tbody></table></div>
+<ul><li>本笔记只保留直连特有的政策、门槛、价格、分摊与算例；不重复新能源投决、储能选型、碳核算公式。</li><li><strong>同一数字冲突时</strong>：比例与门槛以 650/688 号原文为准，价格以 1192 号与省级细则为准，零碳园区数量以 1082 号与国发 22 号为准。</li></ul>
+<h3 id="s63">11.5 维护记录</h3>
+<ul><li>2026-12-02：首版。梳理 650/688/1192 号政策谱系，建立四种模式、60%/30%/35%/20% 比例、1192 费用全景、多用户分摊公式与 120 MW 合成算例；明确与零碳园区、VPP、售电、碳核算的边界；所有测算为 D 级合成。</li><li><strong>下一次复核</strong>：2027-01，重点核对 650/688 号日期、各省直连细则、1192 号省级参数与 2026 年项目清单。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="综合能源与零碳园区-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>综合能源与零碳园区</b>
+          <span>910/1082/国发 22/650/688/1192 号，园区评价与验收、绿电直连结算与多用户分摊、源网荷储配置、商业模式与融资、碳核算与 CBAM 接口，附 D 级算例。</span>
+        </a>
+        <a class="related-card" href="配电网承载力与分布式接入-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>配电网承载力与分布式接入：从可开放容量到绿电直连</b>
+          <span>馈线/配变约束、承载力与可开放容量、反送电压抬升、保护适配、分布式光伏/储能/充电/V2G 差异、绿电直连。</span>
+        </a>
+        <a class="related-card" href="新能源项目开发与并网-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>新能源项目开发与并网</b>
+          <span>136 号机制电价、省级竞价、P50/P90、LCOE、并网标准、海上风电与省别画像。</span>
+        </a>
+        <a class="related-card" href="中国电价现行政策与查证-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>中国电价现行政策与查证</b>
+          <span>14 份现行文件总表、2026 年四条主线、电费计算链、两部制/力率算例与省级差异矩阵。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 的衔接与重复计算边界</a><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂：聚合、调度与商业模式（2026 版）</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规、直流输电、常规电源资产经济学、电价预测方法与 5 节点仿真实验室</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-virtual-power-plant.html">
+          <span class="related-type">聚合、响应与运营（含上海、上海数据中心、浙江、江苏快响、辽宁与深圳 V2G 实例包），并接入数据中心与算力负荷的训练/推理特性、PUE、容需量与需求响应</span>
+          <b>虚拟电厂专家</b>
+          <span>技能 · VPP · 聚合 · 商业模式</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-carbon-asset-expert.html">
+          <span class="related-type">履约、CCER、碳足迹与碳金融（含山东水泥履约实例包）</span>
+          <b>碳资产管理专家</b>
+          <span>技能 · 履约 · CCER · CBAM</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-storage-investment-operations.html">
+          <span class="related-type">收益堆叠、投决、退化与考核（含安徽容量电价、广东现货+调频实例包），并接入选址定容、保护整定、BMS 状态边界、EMS 网络安全、资源充裕性与抽水蓄能</span>
+          <b>储能投资与运营</b>
+          <span>技能 · 储能 · 投决 · LCOS · 选址</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-renewable-project-development.html">
+          <span class="related-type">资源、LCOE、机制电价与并网（含云南风电 2027 投决实例包），并接入保护整定、水电与抽蓄、直流送出</span>
+          <b>新能源开发与并网</b>
+          <span>技能 · 新能源 · LCOE · 并网</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-spot-bidding-quant.html">
+          <span class="related-type">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入电价预测方法、市场力合规、预测服务采购与 5 节点仿真实验室</span>
+          <b>现货报价量化</b>
+          <span>技能 · 预测 · 报价 · 回测</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-tariff-bill-optimization.html">
+          <span class="related-type">账单科目、基本电费、分时与套餐比价（含江苏工商业储能实例包）</span>
+          <b>电价与电费优化</b>
+          <span>技能 · 电费 · 两部制 · 套餐</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-retail-electricity-risk.html">
+          <span class="related-type">套餐、客户组合、偏差与保函（含广东、广东批零倒挂复盘、江苏与多用户直连实例包）</span>
+          <b>售电零售与风险</b>
+          <span>技能 · 零售 · 偏差 · 保函</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="数据中心与算力负荷-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</span></a>
+          <a class="next" href="核电参与电力市场-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">核电参与电力市场：基荷价值、机制电价与延寿投资</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../绿电直连-2026-12.md">knowledge/绿电直连-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 定义与三个要件</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
+            <li class="lv3"><a href="#s4">0.3 六个判断</a></li>
+            <li class="lv2"><a href="#s5">1. 政策谱系：650 / 688 / 1192</a></li>
+            <li class="lv3"><a href="#s6">1.1 三个核心文件</a></li>
+            <li class="lv3"><a href="#s7">1.2 三个文件的分工</a></li>
+            <li class="lv3"><a href="#s8">1.3 相关文件</a></li>
+            <li class="lv3"><a href="#s9">1.4 口径提醒</a></li>
+            <li class="lv2"><a href="#s10">2. 四种模式与适用边界</a></li>
+            <li class="lv3"><a href="#s11">2.1 按并网关系：并网型与离网型</a></li>
+            <li class="lv3"><a href="#s12">2.2 按用户数量：单用户与多用户</a></li>
+            <li class="lv3"><a href="#s13">2.3 按组织形态：源网荷储一体化与园区级</a></li>
+            <li class="lv3"><a href="#s14">2.4 四种组合怎么选</a></li>
+            <li class="lv2"><a href="#s15">3. 自用比例、上网比例与消纳责任</a></li>
+            <li class="lv3"><a href="#s16">3.1 三个分母不能混</a></li>
+            <li class="lv3"><a href="#s17">3.2 三条比例</a></li>
+            <li class="lv3"><a href="#s18">3.3 年度平衡与逐时平衡</a></li>
+            <li class="lv3"><a href="#s19">3.4 不达标怎么办</a></li>
+            <li class="lv3"><a href="#s20">3.5 消纳责任与省级加码</a></li>
+            <li class="lv2"><a href="#s21">4. 电价、输配电价与基金附加</a></li>
+            <li class="lv3"><a href="#s22">4.1 费用全景</a></li>
+            <li class="lv3"><a href="#s23">4.2 1192 号的三条规则</a></li>
+            <li class="lv3"><a href="#s24">4.3 省级落地公式</a></li>
+            <li class="lv3"><a href="#s25">4.4 基金附加</a></li>
+            <li class="lv3"><a href="#s26">4.5 电价比较的正确姿势</a></li>
+            <li class="lv2"><a href="#s27">5. 计量、结算与多用户分摊</a></li>
+            <li class="lv3"><a href="#s28">5.1 计量点</a></li>
+            <li class="lv3"><a href="#s29">5.2 1192 结算单逐项</a></li>
+            <li class="lv3"><a href="#s30">5.3 多用户分摊的四种方法</a></li>
+            <li class="lv3"><a href="#s31">5.4 分摊算例（D 级）</a></li>
+            <li class="lv3"><a href="#s32">5.5 结算流与发票流</a></li>
+            <li class="lv2"><a href="#s33">6. 项目开发流程</a></li>
+            <li class="lv3"><a href="#s34">6.1 九步流程</a></li>
+            <li class="lv3"><a href="#s35">6.2 关键许可与边界</a></li>
+            <li class="lv3"><a href="#s36">6.3 工期与成本结构</a></li>
+            <li class="lv2"><a href="#s37">7. 经济性测算</a></li>
+            <li class="lv3"><a href="#s38">7.1 核心公式</a></li>
+            <li class="lv3"><a href="#s39">7.2 临界点</a></li>
+            <li class="lv3"><a href="#s40">7.3 五个敏感变量</a></li>
+            <li class="lv3"><a href="#s41">7.4 融资与税务</a></li>
+            <li class="lv2"><a href="#s42">8. 与零碳园区、VPP、售电、碳核算的边界</a></li>
+            <li class="lv3"><a href="#s43">8.1 一张边界表</a></li>
+            <li class="lv3"><a href="#s44">8.2 与零碳园区</a></li>
+            <li class="lv3"><a href="#s45">8.3 与 VPP</a></li>
+            <li class="lv3"><a href="#s46">8.4 与售电</a></li>
+            <li class="lv3"><a href="#s47">8.5 与碳核算</a></li>
+            <li class="lv3"><a href="#s48">8.6 与增量配电网、隔墙售电</a></li>
+            <li class="lv2"><a href="#s49">9. D 级合成算例</a></li>
+            <li class="lv3"><a href="#s50">9.1 项目设定</a></li>
+            <li class="lv3"><a href="#s51">9.2 电量平衡</a></li>
+            <li class="lv3"><a href="#s52">9.3 投资与年成本</a></li>
+            <li class="lv3"><a href="#s53">9.4 年收益</a></li>
+            <li class="lv3"><a href="#s54">9.5 多用户分摊</a></li>
+            <li class="lv3"><a href="#s55">9.6 敏感性</a></li>
+            <li class="lv3"><a href="#s56">9.7 算例边界</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s58">11. 来源与维护</a></li>
+            <li class="lv3"><a href="#s59">11.1 来源分级</a></li>
+            <li class="lv3"><a href="#s60">11.2 查证入口</a></li>
+            <li class="lv3"><a href="#s61">11.3 待核实清单</a></li>
+            <li class="lv3"><a href="#s62">11.4 与技能、其他笔记的分工</a></li>
+            <li class="lv3"><a href="#s63">11.5 维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="51" data-more-label="展开 51 个小节" data-less-label="收起小节">展开 51 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.9" data-cutoff="2026-12-02" data-latest="2026-12-02" data-count="109">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.9）" title="查看更新记录（当前 v2.9）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.9</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.9</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.9 · 数据截止 2026-12-02 · 109 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.9 · 2026-12-02 · 109 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

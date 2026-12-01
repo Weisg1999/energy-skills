@@ -1,14 +1,29 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.8",
-  "cutoff": "2026-11-27",
-  "latest": "2026-12-01",
-  "count": 108,
+  "version": "v2.9",
+  "cutoff": "2026-12-02",
+  "latest": "2026-12-02",
+  "count": 109,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-02",
+          "label": "v2.9：814 号 VPP 指引、2026 年度复盘、规则条款库与 10 个新模块，151 模块",
+          "items": [
+            "<strong>范围与状态</strong>：新增 10 个知识模块——2026 年度复盘与 2027 观察、电力市场规则条款库、虚拟电厂聚合商运营手册、绿电直连、核电参与电力市场、南方区域电力市场、氢能与电力系统、海上风电、韩国电力市场、调研-电力市场 2026-12 增量；知识模块 141 → 151（150 个中文模块 + 1 个英文索引）。发布为 v2.9，全站版本 v2.8 → v2.9（18 个 SKILL、中英 README/CHANGELOG、一致性断言、版本徽章与更新记录弹窗），数据截止 2026-11-27 → 2026-12-02；全部算例 D 级合成。",
+            "<strong>814 号 VPP 指引</strong>：2026-12-01 国家发改委办公厅、国家能源局综合司印发《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号，成文 2026-11-20），七部分十六条；聚合单元分直控型/小时响应型/日前响应型；单个聚合单元原则上 ≥1 MW、连续响应 ≥1 h；同一资源同一合同周期只能与一家运营商签约；参与电能量市场应具备售电公司资质并提交履约保障凭证；同一出清节点、上下网分别计量、负荷管理中心定基线、交易机构出结算依据、电网企业收付、披露与应急保供。国家能源局答记者问：截至 2026-06 底全国 592 个项目、最大调节能力 2,042.8 万 kW；更新 VPP 模块与中英技能，不再写“国家 VPP 管理办法未出台”。",
+            "<strong>2026 年度复盘与 2027 观察</strong>：十件大事、33 省状态、2027 政策日历与十个观察点；纳入 2026 年 1—10 月市场化交易 64,971 亿 kWh（+18.3%）、风光装机 20.1 亿 kW（占 48.66%）、新型储能 1.53 亿 kW/3.96 亿 kWh、南方区域 2026-10-24 正式运行（29 万+ 主体、71.2%、33 亿 kWh/日）等。",
+            "<strong>2027 机制电价与容量电价</strong>：截至 2026-11-29，24 省下发 2027 竞价细则、11 省公示结果；辽宁风电 0.3000/光伏 0.2000（省政府 2026-11-12）、甘肃 0.2440/0.2447、江西 0.377/0.352、广西 0.359/0.305、云南风电 0.3351、新疆 0.230/0.259、黑龙江风电 0.2845、广东分布式光伏 0.300（公示值）；114 号建立电网侧独立储能容量电价，安徽 526 号 165 元/kW·年、6 h 分母、2027-01-01 执行。",
+            "<strong>规则条款库与运营手册</strong>：新增条款级索引（现货、中长期、辅助服务、计量结算、省间/区域、容量、136、绿电直连、814），按“文号—条款位置—状态—适用范围—查证入口”组织；新增 VPP 聚合商运营手册，覆盖聚合单元设计、客户开发、合同分成、计量基线、注册申报、调度执行、结算争议、数据安全与运营台账。",
+            "<strong>绿电直连、核电、南方区域、氢能、海上风电与韩国</strong>：绿电直连按 650/688/1192 拆四种模式、60%/30%/35%/20% 门槛、输配电价、1192 结算与多用户分摊；核电覆盖基荷、机制电价、红沿河 0.3823/0.3749、延寿与容量/辅助服务；南方区域覆盖 1+N+5X、区域现货/中长期、结算偏差与五省区差异；氢能覆盖电解槽负荷、绿氢成本、长时储能与 Power-to-X；海上风电覆盖资源、许可、送出、CfD、LCOE、施工运维与保险；韩国覆盖 KPX/CBP、容量市场、RPS/REC、K-ETS 与进入路径（具体价格标 C/待核）。",
+            "<strong>问答与索引</strong>：黄金问答集 86 → 106 问，新增 Q 段“2026-12 新规与年度复盘”10 问、R 段“新模块与海外市场”10 问；INDEX_EN 补 10 行文件地图、关键数字与 814/2027 机制电价状态；更新清单 P1 47 → 53、P2 55 → 59，盘点 151 个模块；config 分区描述、coverage 与 9 个技能 modules 同步。",
+            "<strong>计数与生成物</strong>：正文 71,850 → 77,442 行（+5,592）；章节 6,755、表格 2,180、代码/图块 764；search-index 5,206,731 → <strong>5,562,362 字节</strong>；更新记录 108 → 109 条；README 中英计数、徽章 141 → 151；版本徽章 v2.8 → v2.9、截止徽章 2026-11-27 → 2026-12-02。",
+            "<strong>校验</strong>：构建、省矩阵 <code>--check</code>、一致性、维护检查、<code>git diff --check</code> 与十一个 Python 自测（9 个技能 + 仿真实验室 + 预测实验）待跑；全部算例 D 级合成。"
+          ]
+        },
         {
           "date": "2026-12-01",
           "label": "v2.8：电价预测、数据中心与算力负荷、零碳园区教材化、CBAM 申报附录，141 模块",
@@ -1329,6 +1344,20 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-02",
+          "label": "v2.9: Document No. 814, 2026 year-in-review, clause library and 10 new modules, 151 modules",
+          "items": [
+            "<strong>Scope and status</strong>: adds ten knowledge modules — the 2026 year-in-review and 2027 watchlist, the electricity-market clause library, the VPP aggregator operating manual, green direct connection, nuclear market participation, the Southern regional market, hydrogen and the power system, offshore wind, the Korean market, and the December 2026 research log. Knowledge modules 141 → 151 (150 Chinese modules + 1 English index). Released as v2.9, moving the site version from v2.8 to v2.9 (18 SKILLs, bilingual READMEs/CHANGELOGs, consistency assertion, version badge and changelog dialog); data cutoff 2026-11-27 → 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Document No. 814</strong>: on 2026-12-01 the NDRC General Office and the NEA General Office issued the *Guideline on Virtual Power Plants Participating in Electricity Market Trading* (NDRC General Office Energy〔2026〕No. 814, dated 2026-11-20), in seven parts and sixteen articles. Aggregation units are classified as direct-control, hour-response and day-ahead-response; a unit should in principle be at least 1 MW with continuous response of at least 1 hour; one resource may contract with only one operator in a contract cycle; participation in the energy market requires a retail licence and performance guarantee; same clearing node, separate import/export metering, load-management-centre baseline, trading-institution settlement evidence and grid-company collection/payment, disclosure and emergency obligations. The NEA Q&amp;A puts the national fleet at 592 projects / 20.428 GW by end-June-2026; the VPP module and both skills are updated and no longer say the national measure is unissued.",
+            "<strong>2026 review and 2027 mechanism prices</strong>: the review covers ten events, 33-province status and a 2027 policy calendar; it adds January-October 2026 market-traded volume of 6.4971 trillion kWh (+18.3%), 2.01 TW of wind and solar (48.66% of capacity), 153 GW/396 GWh of new-type storage, and the Southern regional market's formal operation on 2026-10-24 (290k+ entities, 71.2% market share, 3.3 TWh/day). By 2026-11-29, 24 provinces had issued 2027 auction rules and 11 had published results: Liaoning wind 0.3000/PV 0.2000, Gansu 0.2440/0.2447, Jiangxi 0.377/0.352, Guangxi 0.359/0.305, Yunnan wind 0.3351, Xinjiang 0.230/0.259, Heilongjiang wind 0.2845, Guangdong distributed PV 0.300 (public notice). Document No. 114 creates grid-side standalone-storage capacity pricing; Anhui Doc. 526 sets 165 CNY/kW-yr with a 6-hour denominator from 2027-01-01.",
+            "<strong>Clause library and operating manual</strong>: a clause-level index (spot, medium/long-term, ancillary, metering and settlement, interprovincial/regional, capacity, Document 136, green direct connection, Document 814) organised by document number, clause location, status, scope and verification path; a VPP aggregator manual covering unit design, customer acquisition, contracts and revenue sharing, metering and baselines, registration and bidding, dispatch, settlement and disputes, data security and operating ledgers.",
+            "<strong>Green direct connection, nuclear, Southern region, hydrogen, offshore wind and Korea</strong>: green direct connection follows Documents 650/688/1192, four modes, the 60%/30%/35%/20% thresholds, network charges, the 1192 settlement sheet and multi-user allocation; nuclear covers baseload, mechanism pricing, Hongyanhe 0.3823/0.3749, life extension and capacity/ancillary services; the Southern region covers 1+N+5X, regional spot and medium/long-term trading, settlement and the five-province differences; hydrogen covers electrolyser load, green-hydrogen cost, long-duration storage and Power-to-X; offshore wind covers resources, permits, transmission, CfD, LCOE, construction/O&amp;M and insurance; Korea covers KPX/CBP, the capacity market, RPS/REC, K-ETS and entry paths, with specific prices marked grade C/to be verified.",
+            "<strong>Q&amp;A and indexes</strong>: the golden Q&amp;A grows from 86 to 106 questions, adding ten on the December 2026 rules and ten on the new modules and overseas market; INDEX_EN adds ten file-map rows, key figures and the 814/2027 mechanism-price status; the maintenance ledger moves P1 47 → 53 and P2 55 → 59 and covers 151 modules; config descriptions, coverage and the nine skill module lists are synchronized.",
+            "<strong>Counts and artifacts</strong>: body 71,850 → 77,442 lines (+5,592); 6,755 sections, 2,180 tables, 764 code/diagram blocks; search index 5,206,731 → <strong>5,562,362 bytes</strong>; changelog records 108 → 109; README counts and module badge 141 → 151; version badge v2.8 → v2.9 and cutoff badge 2026-11-27 → 2026-12-02.",
+            "<strong>Checks</strong>: build, province-matrix <code>--check</code>, consistency, maintenance, <code>git diff --check</code> and eleven Python self-tests (9 skills + simulation lab + forecasting lab) are to be run; all worked examples are synthetic grade D."
+          ]
+        },
         {
           "date": "2026-12-01",
           "label": "v2.8: price forecasting, data-center loads, zero-carbon park textbook, CBAM filing appendix, 141 modules",

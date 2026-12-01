@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>海上风电：资源、送出、机制电价与投决 | energy-skills 知识库</title>
+<meta name="description" content="把海上风电的资源评估、开发链与许可、送出与并网、机制电价/CfD、LCOE 与投决、施工运维和风险保险拆开；与中国、英国、德国、荷兰最新项目口径对照。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="renewable" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">07 · RENEWABLE</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">海上风电：资源、送出、机制电价与投决</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../海上风电-2026-12.md">.md 源文件<small>knowledge/海上风电-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">07 · RENEWABLE</div>
+    <h2 class="nav-cat"><a href="../index.html#renewable">新能源与并网</a></h2>
+    <ul class="nav-list">
+              <li><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a></li>
+              <li><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a></li>
+              <li><a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单：AGC/AVC/一次调频投运试验与考核点闭环</a></li>
+              <li><a href="无功电压与电能质量-2026-11.html">无功、电压与电能质量：从无功平衡到力调电费</a></li>
+              <li><a href="配电网承载力与分布式接入-2026-11.html">配电网承载力与分布式接入：从可开放容量到绿电直连</a></li>
+              <li><a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析：从阻抗扫描到参数整定</a></li>
+              <li><a href="水电与抽水蓄能-2026-11.html">水电与抽水蓄能：来水、库容与市场价值</a></li>
+              <li class="on" aria-current="page"><a href="海上风电-2026-12.html">海上风电：资源、送出、机制电价与投决</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">07 · RENEWABLE<i>知识模块</i></div>
+      <h1 class="doc-title">海上风电：资源、送出、机制电价与投决（2026-12）</h1>
+      <p class="lede">把海上风电的资源评估、开发链与许可、送出与并网、机制电价/CfD、LCOE 与投决、施工运维和风险保险拆开；与中国、英国、德国、荷兰最新项目口径对照。</p>
+      <p class="hook">海上风电（P2）</p>
+      <div class="tags"><span class="tag">海上风电</span><span class="tag">送出</span><span class="tag">CfD</span><span class="tag">LCOE</span><span class="tag">并网</span><span class="tag">施工</span><span class="tag">运维</span></div>
+      <div class="doc-meta"><span>约 15.3k 字</span><span>阅读约 26 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（11）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s6">1. 资源与规划</a></li>
+            <li class="lv2"><a href="#s11">2. 开发链与许可</a></li>
+            <li class="lv2"><a href="#s18">3. 送出与并网</a></li>
+            <li class="lv2"><a href="#s25">4. 机制电价/CfD</a></li>
+            <li class="lv2"><a href="#s32">5. LCOE 与投决</a></li>
+            <li class="lv2"><a href="#s39">6. 施工与运维</a></li>
+            <li class="lv2"><a href="#s45">7. 风险与保险</a></li>
+            <li class="lv2"><a href="#s50">8. D 级合成算例</a></li>
+            <li class="lv2"><a href="#s55">9. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s56">10. 来源与维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-02｜定位：知识模块（renewable，第 8 篇）</p><p>适用边界：覆盖海上风电从资源评估、场址与许可、送出与并网、收入机制、LCOE 与投决，到施工、运维、退役与保险的全链条。中国、英国、德国、荷兰并行为主，其他市场只在口径需要时提及。海上风电与陆上风电的差异集中在海域权、送出资产、施工窗口、运维物流与退役责任。</p><p>用途：回答“海上风电为什么贵、送出资产归谁、CfD 怎么结算、LCOE 能不能当投标底线、施工与运维风险怎么分”五类问题。本文只做事实、口径与测算框架整理，不构成投资建议；所有算例均为合成假设，不能直接作为项目基准。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 一条主线</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>资源 <span class="d-arrow">→</span> 场址/许可 <span class="d-arrow">→</span> 送出/并网 <span class="d-arrow">→</span> 收入机制 <span class="d-arrow">→</span> 施工 <span class="d-arrow">→</span> 运维 <span class="d-arrow">→</span> 退役
+         ↑              ↑            ↑
+      海域权/环评    海缆/换流站   CfD/机制电价/PPA</pre>
+    </div>
+  </figure>
+<ul><li>海上风电是“开发 + 施工 + 运维”三重资本密集的生意；任何一个环节延期，都会推高 LCOE。</li><li>送出资产可能由项目、TSO、OFTO 或集群持有；归属不同，CAPEX、OPEX 与风险分配完全不同。</li><li>收入端在中国走“机制电价 + 市场”，在欧洲走 CfD/差价合约、零补贴或招标补贴；三种口径不能混。</li></ul>
+<h3 id="s3">0.2 关键数字</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>数字</th><th>口径/来源</th><th>级别</th></tr></thead><tbody><tr><td>中国 2026Q1–Q3 海上风电新增</td><td>2.45 GW</td><td>NEA/仓库既有口径</td><td>B/C</td></tr><tr><td>中国海上风电累计</td><td>49.84 GW</td><td>NEA/仓库既有口径</td><td>B/C</td></tr><tr><td>英国 AR7 授出容量</td><td>8,437.50 MW</td><td>GOV.UK AR7</td><td>B</td></tr><tr><td>英国 AR7 strike</td><td>£91.20 / £89.49 / £216.49 每 MWh（2024 价）</td><td>固定式英格兰/威尔士、固定式苏格兰、漂浮式</td><td>B</td></tr><tr><td>德国零补贴中标</td><td>2.5 GW</td><td>2025-08 场址 N-10.1/N-10.2</td><td>B</td></tr><tr><td>德国 2027 计划拍卖</td><td>约 4 GW</td><td>BSH/政策口径</td><td>B/C</td></tr><tr><td>荷兰 Gamma-A/B</td><td>2 GW</td><td>RVO 招标</td><td>B/C</td></tr><tr><td>荷兰投标窗口</td><td>2026-11-26 至 12-10</td><td>RVO</td><td>B/C</td></tr><tr><td>海上风电 LCOE 参照</td><td>446.43 元/MWh</td><td>仓库 D 级口径</td><td>D</td></tr><tr><td>全球海上风电 LCOE</td><td>$78/MWh</td><td>IRENA 2025</td><td>A</td></tr><tr><td>全球海上风电容量系数</td><td>41%</td><td>IRENA 2025</td><td>A</td></tr><tr><td>中国近海 CAPEX</td><td>9,000–12,500 元/kW</td><td>行业量级</td><td>C</td></tr><tr><td>漂浮式 CAPEX</td><td>40,000–50,000 元/kW</td><td>行业量级</td><td>C</td></tr><tr><td>运维可用率目标</td><td>90–95%</td><td>行业经验</td><td>B/C</td></tr></tbody></table></div>
+<aside class="note"><p>数字纪律：装机是容量，不是发电量；MW 与 MWh、交流侧与直流侧、2024 价与 2012 价、名义价与实际价，必须写清。</p></aside>
+<h3 id="s4">0.3 五个判断</h3>
+<ol><li><strong>海上风电的“贵”主要贵在送出、施工与运维，不只是风机。</strong> 只比风机报价会严重低估全生命周期成本。</li><li><strong>送出资产归属决定商业模式。</strong> 自建送出把 CAPEX 压在项目上；TSO/OFTO 模式把送出变成过网费，项目 CAPEX 低但 OPEX 高。</li><li><strong>CfD 是双向差价，不是“政府按 strike 收购全部电量”。</strong> 市场价高于 strike 时，项目要退还差额；负电价时段还有额外条款。</li><li><strong>LCOE 不是投标底线。</strong> 投决看税后现金流、DSCR、P90、延期、通胀、汇率与退役准备金；LCOE 只是技术经济比较。</li><li><strong>退役与保险必须进模型。</strong> 海上拆除、海床恢复、电缆故障、台风与序列缺陷，都是可能改变股权收益的尾部风险。</li></ol>
+<h3 id="s5">0.4 一句话记住</h3>
+<p><strong>海上风电投决 = 资源可信度 × 送出可控性 × 收入机制 × 施工窗口 × 运维可用率；任何一项打折，LCOE 都会失真。</strong></p>
+<hr>
+<h2 id="s6">1. 资源与规划</h2>
+<h3 id="s7">1.1 资源要素</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>要素</th><th>作用</th><th>常见问题</th><th>级别</th></tr></thead><tbody><tr><td>风速与风向</td><td>发电量、尾流、机组选型</td><td>只用再分析数据，不做实测订正</td><td>A/B</td></tr><tr><td>Weibull 参数</td><td>年发电量分布、P50/P90</td><td>k 值假设过于乐观</td><td>B</td></tr><tr><td>湍流与尾流</td><td>阵列损失、载荷、寿命</td><td>忽略集群尾流</td><td>B/C</td></tr><tr><td>海浪/海流</td><td>基础载荷、施工窗口</td><td>只用常浪，不看极端浪</td><td>B/C</td></tr><tr><td>水深与海床</td><td>基础型式、成本</td><td>低估地质勘察</td><td>B</td></tr><tr><td>离岸距离</td><td>送出方式、运维成本</td><td>只看直线距离，不看路由</td><td>B</td></tr><tr><td>台风/地震</td><td>极端载荷、保险</td><td>用陆上标准套海上</td><td>B/C</td></tr><tr><td>盐雾/结冰</td><td>防腐、可用率</td><td>低估维护成本</td><td>B/C</td></tr></tbody></table></div>
+<ul><li><strong>资源评估的最低要求</strong>：至少 1 年现场测风/测浪，结合 10 年以上再分析数据做长期订正；测风塔/激光雷达覆盖轮毂高度与主要风向。</li><li><strong>尾流</strong>：大基地/集群的尾流损失可达 5–15%（C）；不能把单机功率曲线直接乘装机。</li><li><strong>纪律</strong>：P50 用于基准测算，P90 用于融资；P90 不是“最差情况”，融资还应做 P99 或自定义压力。</li></ul>
+<h3 id="s8">1.2 发电量与不确定性</h3>
+<pre tabindex="0"><code>AEP = P × 8760 × CF
+CF = 年净发电量 ÷ (P × 8760)
+净发电量 = 毛发电量 × (1 − 尾流损失) × (1 − 电气损失)
+           × (1 − 可用率损失) × (1 − 限电率)
+P90 = P50 × (1 − 1.2816 × CV)          （正态近似）</code></pre>
+<ul><li>现代海上风电容量系数通常 40–55%（B/C）；中国部分项目受资源、限电与运维影响，可能低于 40%。</li><li>尾流损失 5–15%、电气损失 2–5%、可用率 90–95%、限电率 0–10%（C）；这些参数必须分项，不能用一个“综合折减”打包。</li><li><strong>纪律</strong>：AEP 要用 8,760 小时或至少小时级时序模拟；用“平均风速 × 功率曲线 × 8760”会高估发电量。</li></ul>
+<h3 id="s9">1.3 中国资源与规划</h3>
+<ul><li>中国海上风电集中在广东、江苏、福建、浙江、山东、辽宁、海南等沿海省份；台湾海峡、粤东、闽南、苏北等区域资源较好。</li><li><strong>装机</strong>：2026 年前三季度新增 2.45 GW、累计 49.84 GW（B/C，仓库既有口径）；2025 年海上新增 6.59 GW、年底累计 47.39 GW（中电联口径，B）。</li><li><strong>规划</strong>：可再生能源“十五五”规划提出 2030 年海上风电装机 ≥100 GW（A/B，以正式文本为准）；“单 30”政策（离岸距离 ≥30 km 或水深 ≥30 m）推动深远海（B/C，待原文核实）。</li><li><strong>省级管理</strong>：省级海上风电规划 + 年度建设方案 + 核准/备案；用海、环评、通航、军事、渔业协调是常见卡点。</li><li><strong>待核实</strong>：省级机制电价细则、用海政策、军事/航道协调口径、退役保证金、深远海示范项目清单。</li></ul>
+<h3 id="s10">1.4 欧洲资源与规划</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>市场</th><th>资源/规划特点</th><th>2026 年状态</th><th>级别</th></tr></thead><tbody><tr><td>英国</td><td>北海、爱尔兰海、凯尔特海；Crown Estate 管海床</td><td>AR7 授出 8,437.50 MW；2030 年 50 GW 目标</td><td>B</td></tr><tr><td>德国</td><td>北海、波罗的海；BSH 场址规划</td><td>2025-08 2.5 GW 零补贴；2027 年约 4 GW</td><td>B/C</td></tr><tr><td>荷兰</td><td>北海；RVO 招标，TenneT 建送出</td><td>Gamma-A/B 2 GW，2026-11-26 至 12-10 投标</td><td>B/C</td></tr></tbody></table></div>
+<ul><li><strong>海洋空间规划</strong>：欧洲多国把渔业、航运、军事、生态、能源放在同一张海图上；场址不是“先到先得”，而是规划分配。</li><li><strong>纪律</strong>：中国是“省级规划 + 年度方案”，欧洲是“海域规划 + 招标/许可”；不能把欧洲的场址分配逻辑套到中国。</li></ul>
+<h2 id="s11">2. 开发链与许可</h2>
+<h3 id="s12">2.1 开发链七步</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>关键产出</th><th>常见卡点</th></tr></thead><tbody><tr><td>1 场址与海域权</td><td>海域使用论证、海床租赁/出让协议</td><td>军事、航道、渔业、生态红线</td></tr><tr><td>2 许可/核准</td><td>核准（备案）、用海、环评、通航安全</td><td>多头审批、公众参与</td></tr><tr><td>3 并网方案</td><td>接入系统批复、送出走廊、登陆点</td><td>陆上电网加固、共享登陆点排队</td></tr><tr><td>4 收入机制</td><td>CfD/机制电价/PPA</td><td>拍卖轮次、价格口径、负电价条款</td></tr><tr><td>5 建设安装</td><td>基础、风机、海缆、升压站</td><td>安装船、基础产能、天气窗口</td></tr><tr><td>6 运维</td><td>可用率、发电量、保险</td><td>母港、备件、远海运维</td></tr><tr><td>7 退役</td><td>拆除方案、保证金</td><td>退役责任与担保安排</td></tr></tbody></table></div>
+<ul><li>中国的海上风电还叠加<strong>省级规划与年度建设方案</strong>；欧洲则多一层<strong>海域空间规划</strong>。两者都不是“拿到路条就完事”。</li></ul>
+<h3 id="s13">2.2 中国：核准/备案与用海</h3>
+<ul><li><strong>规划</strong>：省级海上风电规划、年度建设方案；项目需纳入规划/方案才能推进。</li><li><strong>核准/备案</strong>：按省级权限核准或备案；需提交资源、技术、送出、环评、用海等材料。</li><li><strong>用海</strong>：海域使用论证、海域使用金、海床租赁；军事禁区、航道、锚地、渔业养殖、生态红线是常见冲突。</li><li><strong>环评</strong>：海洋环境影响评价、鸟类/海洋生物/噪声；公众参与与专家评审。</li><li><strong>通航安全</strong>：海事部门审核；施工期与运营期航标、警戒、通信。</li><li><strong>并网</strong>：接入系统批复、送出工程、登陆点、电网加固；海上风电并网标准与涉网试验按现行标准/电网要求。</li><li><strong>纪律</strong>：未取得海域权、环评批复、接入批复就开工，是海上风电最大的合规风险。</li></ul>
+<h3 id="s14">2.3 英国：海床租赁 + 许可 + CfD + OFTO</h3>
+<figure class="flow-diagram" aria-label="流程示意">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">流程 · FLOW</span>
+        <span class="diagram-meta">5 个步骤</span>
+      </span>
+
+    </figcaption>
+    <ol class="flow-steps"><li>
+      <span class="flow-index" aria-hidden="true">01</span>
+      <span class="flow-text">The Crown Estate 海床租赁</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">02</span>
+      <span class="flow-text">开发许可（consent）/海洋许可</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">03</span>
+      <span class="flow-text">CfD 拍卖</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">04</span>
+      <span class="flow-text">建设</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">05</span>
+      <span class="flow-text">OFTO 移交送出资产</span>
+
+    </li></ol>
+
+  </figure>
+<ul><li><strong>海床租赁</strong>：The Crown Estate（英格兰/威尔士/北爱）与 Crown Estate Scotland 负责海域租赁；租约期限、租金、开发义务写入合同。</li><li><strong>开发许可</strong>：大型项目通常走 NSIP/DCO（国家重大基础设施），由国务大臣决定；海洋许可由 MMO 等机构发放。</li><li><strong>CfD</strong>：由 LCCC 签约、Ofgem 管理；AR7 结果见 §4.2。</li><li><strong>OFTO</strong>：海上送出资产在投运后转让给海上输电运营商（OFTO），项目支付过网费；OFTO 牌照约 20 年。</li><li><strong>待核实</strong>：具体项目的 consent 与 CfD 先后、负电价条款、海床租赁租金与开发义务。</li></ul>
+<h3 id="s15">2.4 德国：BSH 场址规划 + 联邦许可</h3>
+<ul><li><strong>场址规划</strong>：BSH 的 Flächenentwicklungsplan（海域发展规划）确定场址、容量、时序；政府做中央预调查，降低开发商前期风险。</li><li><strong>许可</strong>：Planfeststellung（规划确定/联邦许可），审查环境、航运、军事、海底电缆等。</li><li><strong>收入</strong>：2025-08 N-10.1/N-10.2 共 2.5 GW 零补贴中标；2027 年计划拍卖约 4 GW（B/C，以 BSH 公告为准）。</li><li><strong>政策变化</strong>：2026-08 WindSeeG 修订草案拟引入双向 CfD 与 35 年运营期（B，尚未生效）；零补贴不是零成本，中标人仍承担海域、并网、施工与运营成本，且可能向政府支付。</li><li><strong>纪律</strong>：德国“零补贴”是竞标结果，不是收入保证；建模要按市场电价/PPA，不能假设政府兜底。</li></ul>
+<h3 id="s16">2.5 荷兰：RVO 招标 + TenneT 送出</h3>
+<ul><li><strong>招标</strong>：RVO 代表政府组织海上风电招标；场址、容量、补贴上限、并网条件在招标文件中明确。</li><li><strong>送出</strong>：TenneT 负责海上电网与送出资产，项目支付过网费；这降低了项目 CAPEX，但增加了并网依赖。</li><li><strong>Gamma-A/B</strong>：IJmuiden Ver Gamma-A/B 共 2 GW，投标窗口 2026-11-26 至 12-10，2027Q1 出结果，COD 2032（B/C）。</li><li><strong>补贴</strong>：Gamma-A 补贴上限 €117/MWh（原 104）、Gamma-B €116/MWh（原 103），预算约 €62 亿（B/C，以 RVO 公告为准）；补贴上限不是成交价。</li><li><strong>纪律</strong>：荷兰的“补贴”是竞争性招标的上限，不是固定电价；投标人要按市场收入 + 补贴差额测算。</li></ul>
+<h3 id="s17">2.6 许可红线与尽调清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>红线</th><th>后果</th><th>纠正</th></tr></thead><tbody><tr><td>未取得海域权/海床租赁</td><td>无法开工、无法融资</td><td>先锁海域权，再谈设备</td></tr><tr><td>未取得送出批复</td><td>建成无法并网</td><td>送出与许可并行推进</td></tr><tr><td>军事/航道未协调</td><td>场址缩容或重选</td><td>早期做冲突筛查</td></tr><tr><td>环评未批/公众参与不足</td><td>延期、诉讼</td><td>早做环境与利益相关方</td></tr><tr><td>本地内容/供应链不落实</td><td>违约、成本上升</td><td>提前锁产能与本地合作</td></tr><tr><td>退役方案/保证金缺失</td><td>许可不批、财务缺口</td><td>退役准备金进模型</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>尽调事项</th><th>要查</th></tr></thead><tbody><tr><td>海域权</td><td>使用证/租赁协议、期限、续期、使用金</td></tr><tr><td>许可</td><td>核准/备案、环评、通航、军事、生态红线</td></tr><tr><td>送出</td><td>接入批复、海缆路由、登陆点、陆上加固、过网费</td></tr><tr><td>收入</td><td>CfD/机制电价文本、价格口径、负电价条款、结算周期</td></tr><tr><td>施工</td><td>安装船合同、基础产能、海缆排期、天气窗口</td></tr><tr><td>运维</td><td>母港、SOV/CTV、备件、可用率保证、保险</td></tr><tr><td>退役</td><td>拆除方案、保证金/担保、海床恢复</td></tr><tr><td>供应链</td><td>风机/基础/海缆供应商与交付期、国产化要求</td></tr></tbody></table></div>
+<hr>
+<h2 id="s18">3. 送出与并网</h2>
+<h3 id="s19">3.1 送出四模式</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>代表市场</th><th>项目承担</th><th>收入/成本影响</th><th>主要风险</th><th>级别</th></tr></thead><tbody><tr><td>项目自建送出</td><td>中国部分项目</td><td>海缆、升压站、登陆点</td><td>CAPEX 高、过网费低</td><td>送出可用率、海缆故障</td><td>B</td></tr><tr><td>TSO 建送出、项目付费</td><td>德国、荷兰</td><td>过网费/接入费</td><td>CAPEX 低、OPEX 高</td><td>TSO 延期、并网排队</td><td>B</td></tr><tr><td>OFTO 模式</td><td>英国</td><td>付过网费，不持有送出资产</td><td>CAPEX 低；过网费进 OPEX；OFTO 约 20 年牌照</td><td>OFTO 可用性、监管重置</td><td>B</td></tr><tr><td>共享送出/集群</td><td>多国试点</td><td>分摊海缆与登陆点</td><td>降低单项目成本，协调复杂</td><td>共享机制、优先级</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：比较项目 CAPEX 时必须写清“含不含送出、含不含登陆点与陆上加固、含不含建设期利息”；否则不可比。</li><li><strong>并网红旗</strong>：只拿到发电许可、没拿到送出批复；假设登陆点“电网会解决”；把陆上并网标准直接套到海上；海缆路由与渔业/航道冲突未解。</li></ul>
+<h3 id="s20">3.2 HVAC 与 HVDC</h3>
+<ul><li><strong>HVAC</strong>：近岸、容量较小的项目常用交流送出；海缆电容效应、无功补偿、传输距离是约束。</li><li><strong>HVDC</strong>：远距离、大容量项目常用直流送出；需要海上换流站/陆上换流站，成本高但损耗低。</li><li><strong>分界</strong>：没有统一的公里数；取决于海缆参数、电压等级、无功补偿、损耗与可靠性。经验上，离岸远、容量大时 HVDC 更有优势（B/C）。</li><li><strong>纪律</strong>：不能用“离岸 50 km 就必须直流”一刀切；要做技术经济比较。</li></ul>
+<h3 id="s21">3.3 并网技术</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>要求</th><th>级别</th></tr></thead><tbody><tr><td>故障穿越</td><td>低/高电压穿越、频率穿越</td><td>A/B</td></tr><tr><td>无功/电压</td><td>动态无功、电压控制</td><td>A/B</td></tr><tr><td>一次调频/惯量</td><td>按电网要求；海上风电可能需要</td><td>B/C</td></tr><tr><td>谐波/振荡</td><td>谐波、次同步/宽频振荡评估</td><td>B/C</td></tr><tr><td>建模</td><td>机电/电磁暂态模型、参数入库</td><td>A/B</td></tr><tr><td>通信/调度</td><td>SCADA、AGC/AVC、远动</td><td>A/B</td></tr><tr><td>防孤岛/保护</td><td>保护定值、孤岛检测</td><td>A/B</td></tr></tbody></table></div>
+<ul><li>海上风电集群经 HVDC 送出时，换流站控制与风机控制耦合，可能引发宽频振荡；需要在并网前做阻抗/振荡评估（B/C）。</li><li><strong>纪律</strong>：涉网试验项目不全、模型参数未入库，COD 后可能被调度限制出力。</li></ul>
+<h3 id="s22">3.4 中国并网实务</h3>
+<ul><li><strong>流程</strong>：接入系统方案 → 评审/批复 → 送出工程 → 并网调度协议 → 购售电合同 → 质监注册 → 启动验收 → 涉网试验 → COD。</li><li>海上风电的送出工程可能由项目自建，也可能由电网/省级平台统筹；登陆点、海缆路由、陆上加固是常见延期源。</li><li><strong>纪律</strong>：不要把陆上风电的并网标准、试验项目、模型参数直接套到海上；海上送出、无功、故障穿越与陆上不同。</li></ul>
+<h3 id="s23">3.5 欧洲并网实务</h3>
+<ul><li><strong>英国</strong>：OFTO 持有送出资产，项目付过网费；并网按 Grid Code、CUSC 等规则；CfD 与并网是两条线。</li><li><strong>德国/荷兰</strong>：TSO（TenneT 等）建送出，项目按并网协议付费；海上电网规划与项目招标联动。</li><li><strong>纪律</strong>：欧洲项目的“并网已批”不等于“送出已建”；TSO 延期会直接推迟 COD。</li></ul>
+<h3 id="s24">3.6 送出成本口径</h3>
+<ul><li><strong>自建</strong>：海缆、海上升压站/换流站、登陆点、陆上加固进入 CAPEX；送出损耗由项目承担。</li><li><strong>TSO/OFTO</strong>：送出资产由 TSO/OFTO 持有，项目付过网费；CAPEX 低但 OPEX 高，可用率风险转移。</li><li><strong>共同</strong>：登陆点、无功补偿、送出损耗、可用率风险的分配要在并网/过网协议写清。</li></ul>
+<hr>
+<h2 id="s25">4. 机制电价/CfD</h2>
+<h3 id="s26">4.1 收入机制谱系</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机制</th><th>逻辑</th><th>代表市场</th><th>项目风险</th><th>级别</th></tr></thead><tbody><tr><td>固定上网电价（FIT）</td><td>政府定电价、全额收购</td><td>早期中国/部分欧洲</td><td>政策变动</td><td>A/B</td></tr><tr><td>机制电价</td><td>机制电量按差价结算</td><td>中国 136 号文</td><td>机制电量比例、竞价</td><td>A</td></tr><tr><td>CfD（双向）</td><td>市场价与 strike 差额结算</td><td>英国、部分欧洲</td><td>参考价、负电价条款</td><td>A/B</td></tr><tr><td>零补贴/ merchant</td><td>纯市场收入</td><td>德国部分场址</td><td>电价、捕获率</td><td>B</td></tr><tr><td>长期 PPA</td><td>与企业签长期购电</td><td>欧洲/美国</td><td>对手方信用</td><td>B</td></tr><tr><td>招标补贴</td><td>政府按投标给补贴</td><td>荷兰</td><td>补贴上限、预算</td><td>B/C</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：机制电价不是“政府保证电价”；CfD 不是“政府收购全部电量”；零补贴不是“零成本”。三种口径必须分开建模。</li></ul>
+<h3 id="s27">4.2 英国 CfD：AR7 结果</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>容量（MW）</th><th>中标价（£/MWh，2024 价）</th><th>2012 价口径</th><th>行政限价（£/MWh）</th></tr></thead><tbody><tr><td>固定式（英格兰/威尔士）</td><td>6,865</td><td>91.20</td><td>65.45</td><td>113</td></tr><tr><td>固定式（苏格兰）</td><td>1,380</td><td>89.49</td><td>64.23</td><td>113</td></tr><tr><td>漂浮式</td><td>192.50</td><td>216.49</td><td>155.37</td><td>271</td></tr><tr><td><strong>合计</strong></td><td><strong>8,437.50</strong></td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<ul><li>交付年 2028/29–2030/31；相对行政限价的最大节省约 19.29% / 20.81% / 20.11%（按类别）。</li><li><strong>预算影响（2024 价）</strong>：Pot 3（2032/33）约 £17.84 亿；Pot 4（2031/32）约 £1.33 亿（B）。</li><li><strong>CfD 是双向差价合约</strong>：市场参考价低于 strike 时，LCCC 补差；高于 strike 时，项目退还差额。不是“政府按 strike 收购全部电量”。</li><li><strong>价格口径</strong>：英国合同价通常以 2012 年实际价格签订、支付时按 CPI 指数化；2024 价口径只是换算后的等值，两个口径不能混用。</li><li><strong>待核实</strong>：负电价时段的 CfD 支付暂停规则、参考价的具体 index、结算时滞与信用安排。</li></ul>
+<h3 id="s28">4.3 德国：零补贴与 CfD 改革</h3>
+<ul><li>2025-08 N-10.1/N-10.2 共 2.5 GW 零补贴中标；2027 年计划拍卖约 4 GW（B/C，以 BSH 公告为准）。</li><li><strong>零补贴不是零成本</strong>：中标人仍承担海域、并网、施工、运维与退役成本，且可能向政府支付；收入完全暴露于市场电价/PPA。</li><li>2026-08 WindSeeG 修订草案拟引入双向 CfD 与 35 年运营期（B，尚未生效）；若通过，收入机制将从“零补贴”转向“CfD + 市场”。</li><li><strong>纪律</strong>：德国零补贴项目的收入模型要按市场捕获价、负电价、限电与 PPA 折扣测算；不能把“中标”当“有补贴”。</li></ul>
+<h3 id="s29">4.4 荷兰：Gamma-A/B 招标</h3>
+<ul><li>IJmuiden Ver Gamma-A/B 共 2 GW，投标窗口 2026-11-26 至 12-10，2027Q1 出结果，COD 2032（B/C）。</li><li><strong>补贴上限</strong>：Gamma-A €117/MWh（原 104）、Gamma-B €116/MWh（原 103），预算约 €62 亿（B/C，以 RVO 公告为准）。</li><li>TenneT 负责送出；项目按并网协议支付过网费，CAPEX 较低但并网依赖高。</li><li><strong>纪律</strong>：补贴上限是竞争性招标的上限，不是成交价；投标人要按“市场收入 + 补贴差额”测算，不能把上限当收入。</li></ul>
+<h3 id="s30">4.5 中国：机制电价与海上风电</h3>
+<ul><li>海上风电纳入 136 号文“全部入市 + 机制电价”框架；机制电量按“机制电价 − 市场交易均价”差额结算，多退少补。</li><li><strong>省级细则</strong>：海上风电是否单列、机制电量比例、竞价上下限、执行期限仍在落地过程中（待核实）；不能假设海上风电一定有独立机制。</li><li>收入测算至少并列三种情景：机制电量覆盖、全电量市场（含捕获价折减）、以及“机制 + 绿证”。</li><li><strong>纪律</strong>：机制电价只覆盖机制电量；非机制电量按捕获价结算，通常低于市场均价；不能用市场均价乘全部电量。</li></ul>
+<h3 id="s31">4.6 CfD/机制电价建模</h3>
+<pre tabindex="0"><code>CfD 结算 = (strike − reference) × 合格电量
+机制电价结算 = (机制电价 − 市场均价) × 机制电量
+项目收入 = 市场收入 + CfD/机制差价 + 绿证/其他</code></pre>
+<ul><li><strong>参考价</strong>：英国用市场参考价；中国用市场交易均价；两者都不是“项目捕获价”，要按项目出力曲线与结算规则模拟。</li><li><strong>负电价</strong>：英国 CfD 有负电价时段暂停支付的条款（按合同版本）；中国部分省份允许负电价，机制结算规则待核实。</li><li><strong>捕获率</strong>：海上风电出力与负荷相关性、限电、负电价会降低捕获价；不能假设“市场均价 = 项目收入”。</li><li><strong>纪律</strong>：CfD/机制电价是现金流工具，不是“无风险收益”；对手方信用、结算时滞、政策变化都要进模型。</li></ul>
+<hr>
+<h2 id="s32">5. LCOE 与投决</h2>
+<h3 id="s33">5.1 LCOE 公式</h3>
+<pre tabindex="0"><code>LCOE = [CAPEX + Σ(OPEX_t ÷ (1+r)^t) − 残值 ÷ (1+r)^N]
+       ÷ Σ(净发电量_t ÷ (1+r)^t)</code></pre>
+<ul><li>税前 LCOE 用于技术经济比较；税后现金流用于投决。</li><li>LCOE 对折现率、利用小时、CAPEX、限电率最敏感；对 OPEX 相对不敏感。</li></ul>
+<h3 id="s34">5.2 成本结构</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成本项</th><th>占比（量级）</th><th>关键变量</th><th>级别</th></tr></thead><tbody><tr><td>风机（含塔筒）</td><td>35–45%</td><td>单机容量、供应链、国产化</td><td>C</td></tr><tr><td>基础</td><td>20–30%</td><td>单桩/导管架/漂浮式、水深</td><td>C</td></tr><tr><td>海缆/送出</td><td>10–20%</td><td>电压等级、距离、换流站</td><td>C</td></tr><tr><td>安装</td><td>10–20%</td><td>安装船、天气窗口、施工效率</td><td>C</td></tr><tr><td>开发/保险/其他</td><td>5–10%</td><td>许可、融资、保险</td><td>C</td></tr><tr><td>退役</td><td>1–5%</td><td>拆除、海床恢复、保证金</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：CAPEX 要含送出、升压站、登陆点、陆上加固、建设期利息、退役准备金；只比风机报价会低估 30% 以上。</li></ul>
+<h3 id="s35">5.3 LCOE 参照与敏感性（D 级）</h3>
+<p>沿用仓库算例：200 MW、3,200 h、CAPEX 220,000 万元、OPEX 6,000 万元/年、25 年、8% → <strong>446.43 元/MWh</strong>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>LCOE（元/MWh）</th><th>变化</th></tr></thead><tbody><tr><td>基准</td><td>446.43</td><td>—</td></tr><tr><td>CAPEX +20%</td><td>515.58</td><td>+15.5%</td></tr><tr><td>发电量 −10%</td><td>496.03</td><td>+11.1%</td></tr><tr><td>可用率 95%→90%</td><td>471.23</td><td>+5.6%</td></tr><tr><td>OPEX +30%</td><td>476.63</td><td>+6.8%</td></tr><tr><td>折现率 10%</td><td>505.37</td><td>+13.2%</td></tr><tr><td>寿命 30 年</td><td>430.52</td><td>−3.6%</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：CAPEX、发电量、折现率是三大敏感项；可用率下降 5 个百分点，LCOE 上升约 5.6%。</li><li><strong>纪律</strong>：446.43 元/MWh 是 D 级仓库口径，不是报价；实际项目要按当期设备价格、施工合同、融资条件重算。</li></ul>
+<h3 id="s36">5.4 国际基准</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>数值</th><th>来源/级别</th></tr></thead><tbody><tr><td>全球海上风电 LCOE</td><td>$78/MWh</td><td>IRENA 2025，A</td></tr><tr><td>中国海上风电 LCOE</td><td>$49/MWh</td><td>IRENA 2025，A</td></tr><tr><td>美国海上风电 LCOE</td><td>$141/MWh</td><td>IRENA 2025，A</td></tr><tr><td>全球海上风电安装成本</td><td>$2,931/kW</td><td>IRENA 2025，A</td></tr><tr><td>全球海上风电容量系数</td><td>41%</td><td>IRENA 2025，A</td></tr><tr><td>2010 年以来海上 LCOE 降幅</td><td>约 63%</td><td>IRENA 2025，A</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：IRENA 的 $78/MWh 是全球加权平均，包含中国低价项目；不能把 $78 当欧洲项目基准，也不能把中国 $49 当所有项目可实现值。</li></ul>
+<h3 id="s37">5.5 中国 CAPEX 区间</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类型</th><th>CAPEX（元/kW）</th><th>适用</th><th>级别</th></tr></thead><tbody><tr><td>近海固定式</td><td>9,000–12,500</td><td>水深较浅、离岸较近</td><td>C</td></tr><tr><td>深远海固定式</td><td>12,000–15,000</td><td>水深较大、送出更长</td><td>C</td></tr><tr><td>漂浮式</td><td>40,000–50,000</td><td>深水、示范/早期商业</td><td>C</td></tr></tbody></table></div>
+<ul><li>以上为行业量级，不含送出、登陆点、陆上加固、建设期利息与退役；实际报价随钢材、风机、安装船与汇率波动。</li><li><strong>纪律</strong>：不能用“元/kW”直接乘装机得到总投资；海上项目的送出与施工占比高，必须分项。</li></ul>
+<h3 id="s38">5.6 投决指标</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>用途</th><th>注意</th></tr></thead><tbody><tr><td>项目 IRR</td><td>全投资回报</td><td>税前/税后要写清</td></tr><tr><td>equity IRR</td><td>股东回报</td><td>含杠杆、税、分红</td></tr><tr><td>NPV</td><td>价值创造</td><td>折现率与通胀口径</td></tr><tr><td>DSCR</td><td>偿债能力</td><td>融资通常要求 ≥1.2–1.3（B/C）</td></tr><tr><td>LLCR</td><td>全周期偿债</td><td>适合长期项目融资</td></tr><tr><td>回收期</td><td>流动性</td><td>不反映尾部风险</td></tr><tr><td>P50/P90</td><td>资源风险</td><td>P90 用于融资</td></tr><tr><td>压力测试</td><td>CAPEX/发电量/电价/延期</td><td>组合压力比单变量更重要</td></tr></tbody></table></div>
+<ul><li><strong>投决纪律</strong>：至少做 P50/P90、CAPEX +10/20%、发电量 −10%、电价 −20%、延期 1 年、退役成本 +50% 的组合压力；单一看 LCOE 会漏掉尾部风险。</li><li><strong>merchant tail</strong>：CfD 期限通常短于项目寿命，CfD 结束后的市场收入要单独建模；不能假设“CfD 价一直有效”。</li></ul>
+<hr>
+<h2 id="s39">6. 施工与运维</h2>
+<h3 id="s40">6.1 基础型式</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>型式</th><th>适用水深</th><th>优点</th><th>缺点</th><th>级别</th></tr></thead><tbody><tr><td>单桩（monopile）</td><td>浅—中水</td><td>成熟、成本低、施工快</td><td>深水/大机型受限</td><td>A/B</td></tr><tr><td>导管架（jacket）</td><td>中—深水</td><td>刚度好、适应大机型</td><td>成本高、制造复杂</td><td>B</td></tr><tr><td>漂浮式（floating）</td><td>深水</td><td>不受水深限制、可远海</td><td>成本高、产业链早期</td><td>B/C</td></tr><tr><td>吸力桶/其他</td><td>特定海床</td><td>安装快、无打桩</td><td>地质适应性强</td><td>C</td></tr></tbody></table></div>
+<ul><li>基础选型由水深、海床、机型、载荷、施工船与成本共同决定；不能只看水深。</li><li><strong>纪律</strong>：基础成本占 CAPEX 20–30%，且与安装船、天气窗口强相关；不能用一个“元/kW”打包。</li></ul>
+<h3 id="s41">6.2 安装船与施工窗口</h3>
+<ul><li><strong>风电安装船（WTIV）</strong>：自升式/非自升式，起重能力、桩腿长度、甲板面积决定可安装机型与水深；档期是硬约束。</li><li><strong>铺缆船</strong>：海缆路由、埋深、登陆点、渔业保护决定施工难度；铺缆船与 WTIV 的档期要协同。</li><li><strong>天气窗口</strong>：浪高、风速、流速限制施工；错过一年窗口就是一年收入。</li><li><strong>母港</strong>：基础、风机、叶片、海缆的堆场与出运能力；港口水深与航道限制。</li><li><strong>纪律</strong>：施工进度计划要按“可施工天数”而不是“日历天数”排；台风/冬季窗口要留缓冲。</li></ul>
+<h3 id="s42">6.3 海缆与送出施工</h3>
+<ul><li><strong>阵列缆</strong>：连接风机与海上升压站；长度、电压、埋深、保护方式影响成本与可靠性。</li><li><strong>送出缆</strong>：海上升压站/换流站到登陆点；路由许可、埋深、渔业保护、航道穿越是常见延期源。</li><li><strong>登陆点</strong>：陆上电缆沟、顶管、变电站接入；城市/生态敏感区审批复杂。</li><li><strong>保护</strong>：埋深、抛石、混凝土垫块、警示；船锚/拖网是外部破坏的主要来源。</li><li><strong>纪律</strong>：海缆故障修复成本高、时间长；运维合同要含备缆、接头、探测与船舶资源。</li></ul>
+<h3 id="s43">6.4 运维</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>内容</th><th>级别</th></tr></thead><tbody><tr><td>运维基地</td><td>母港、仓库、办公、备件</td><td>B</td></tr><tr><td>交通</td><td>CTV（近海）、SOV（远海）、直升机</td><td>B</td></tr><tr><td>远程监控</td><td>SCADA、振动、油液、叶片监测</td><td>B</td></tr><tr><td>预防性维护</td><td>定期检查、润滑、更换</td><td>B</td></tr><tr><td>故障维修</td><td>大部件更换、叶片修复、海缆修复</td><td>B/C</td></tr><tr><td>可用率</td><td>目标 90–95%</td><td>B/C</td></tr><tr><td>备件</td><td>齿轮箱、发电机、叶片、电缆</td><td>B</td></tr></tbody></table></div>
+<ul><li>近海用 CTV（crew transfer vessel），远海用 SOV（service operation vessel）；远海运维成本高，需要更高的可用率与备件策略。</li><li><strong>纪律</strong>：不要用陆上 97% 可用率直接套海上；海上受海况、船舶、备件与天气影响，90–95% 更常见。</li></ul>
+<h3 id="s44">6.5 供应链与退役</h3>
+<ul><li><strong>供应链</strong>：风机、叶片、基础、海缆、换流阀、安装船；交付期与产能是项目进度的硬约束。</li><li><strong>退役</strong>：风机、基础、海缆拆除与海床恢复；欧洲多国要求退役保证金/担保，中国按海域使用与环评要求执行（细则待核实）。</li><li><strong>纪律</strong>：退役成本必须进全生命周期现金流；不能把退役当“以后再说”。</li></ul>
+<hr>
+<h2 id="s45">7. 风险与保险</h2>
+<h3 id="s46">7.1 风险矩阵</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>风险</th><th>触发</th><th>影响</th><th>缓解</th></tr></thead><tbody><tr><td>开发/许可</td><td>海域权、环评、军事、航道</td><td>延期/取消</td><td>早期尽调、并行审批</td></tr><tr><td>资源</td><td>测风不足、尾流、长期订正</td><td>发电量低于 P50</td><td>实测、P90、独立复核</td></tr><tr><td>送出</td><td>海缆路由、登陆点、TSO 延期</td><td>COD 推迟</td><td>送出批复、备选路由</td></tr><tr><td>施工</td><td>安装船、天气、基础/电缆</td><td>CAPEX/工期超支</td><td>锁船、缓冲、EPC 合同</td></tr><tr><td>运维</td><td>可用率、海缆故障、大部件</td><td>收入下降</td><td>运维合同、备件、保险</td></tr><tr><td>收入</td><td>电价、捕获率、CfD 条款</td><td>现金流不足</td><td>PPA、CfD、压力测试</td></tr><tr><td>政策</td><td>机制电价、用海、补贴</td><td>收入/许可变化</td><td>政策跟踪、合同保护</td></tr><tr><td>对手方</td><td>CfD/PPA/EPC 违约</td><td>收款/交付风险</td><td>信用评估、担保</td></tr><tr><td>汇率/利率</td><td>设备进口、融资</td><td>成本上升</td><td>对冲、本币融资</td></tr><tr><td>退役</td><td>拆除/海床恢复</td><td>尾部成本</td><td>退役准备金、担保</td></tr></tbody></table></div>
+<h3 id="s47">7.2 保险</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>险种</th><th>覆盖</th><th>常见除外</th><th>级别</th></tr></thead><tbody><tr><td>建安一切险（CAR）</td><td>施工期物质损失、第三者责任</td><td>设计缺陷、延误、战争</td><td>B</td></tr><tr><td>延迟开工/预期利润（DSU/ALOP）</td><td>延期导致的收入损失</td><td>政府行为、资金短缺</td><td>B</td></tr><tr><td>运营一切险（OAR）</td><td>运营期物质损失、机械故障</td><td>磨损、维护不善</td><td>B</td></tr><tr><td>海缆险</td><td>海缆损坏、修复</td><td>船锚/拖网若未投保</td><td>B/C</td></tr><tr><td>台风/自然灾害</td><td>极端天气</td><td>免赔额、设计标准</td><td>B/C</td></tr><tr><td>第三者责任</td><td>渔业、航运、人员</td><td>污染、合同责任</td><td>B</td></tr><tr><td>序列缺陷</td><td>批次性设备缺陷</td><td>保修、设计</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>免赔额与除外</strong>：海上保险的免赔额高、除外多；台风、海缆、序列缺陷常是争议点。</li><li><strong>纪律</strong>：保险不能替代风险管理；保险条款要与 EPC/运维/融资合同的风险分配一致。</li></ul>
+<h3 id="s48">7.3 收入与合同风险</h3>
+<ul><li><strong>CfD</strong>：参考价、负电价条款、结算时滞、对手方（LCCC）信用；CfD 期限结束后的 merchant tail 要单独建模。</li><li><strong>机制电价</strong>：机制电量比例、竞价结果、执行期限、结算规则；省级细则变化会影响收入。</li><li><strong>PPA</strong>：对手方信用、曲线、绿证归属、终止条款；长期 PPA 可能要求价格下限/上限。</li><li><strong>零补贴</strong>：完全暴露于市场电价与捕获率；需要更保守的 P50/P90 与压力测试。</li><li><strong>纪律</strong>：不要把“政策文件”当“收入合同”；收入必须落到 CfD/PPA/机制结算规则上。</li></ul>
+<h3 id="s49">7.4 施工、运维与融资风险</h3>
+<ul><li><strong>施工</strong>：天气窗口、安装船档期、基础/海缆接口、EPC 分包管理；延期一年可能损失数亿元现值。</li><li><strong>运维</strong>：可用率保证、响应时间、备件供应、海缆修复；运维合同要写清考核与扣减。</li><li><strong>融资</strong>：DSCR、利率、通胀、汇率、再融资；海上项目资本密集，融资结构对股权收益影响大。</li><li><strong>风险分配</strong>：业主、EPC、风机供应商、海缆供应商、TSO/OFTO、保险公司、融资方之间的风险分配要在合同中写清。</li><li><strong>纪律</strong>：不要把“风机质保”当“全生命周期可用率保证”；质保范围、免赔、响应时间与发电量保证是不同概念。</li></ul>
+<hr>
+<h2 id="s50">8. D 级合成算例</h2>
+<aside class="note"><p>以下全部为合成假设，用于演示方法，不是任何真实项目的报价、可研或投资建议。</p></aside>
+<h3 id="s51">8.1 200 MW 项目 LCOE 与敏感性</h3>
+<ul><li>参数：200 MW、3,200 h、CAPEX 220,000 万元、OPEX 6,000 万元/年、25 年、8%。</li><li>结果：LCOE <strong>446.43 元/MWh</strong>。</li><li><strong>敏感性</strong>：CAPEX +20% → 515.58；发电量 −10% → 496.03；可用率 95%→90% → 471.23；OPEX +30% → 476.63；折现率 10% → 505.37；寿命 30 年 → 430.52。</li><li><strong>读法</strong>：CAPEX 与发电量是主变量；可用率下降 5 个百分点，LCOE 上升约 5.6%。</li></ul>
+<h3 id="s52">8.2 CfD 差额（合成）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>strike（£/MWh）</th><th>参考价（£/MWh）</th><th>电量（TWh）</th><th>结算（£）</th></tr></thead><tbody><tr><td>补差</td><td>91.20</td><td>65</td><td>1.0</td><td>+2,620 万</td></tr><tr><td>回收</td><td>91.20</td><td>110</td><td>1.0</td><td>−1,880 万</td></tr><tr><td>漂浮式补差</td><td>216.49</td><td>65</td><td>0.5</td><td>+7,574.5 万</td></tr></tbody></table></div>
+<ul><li>计算口径：CfD 差额 = (strike − 参考价) × 电量；不含税、融资、汇率与结算时滞。</li><li><strong>读法</strong>：CfD 是双向的；市场价高于 strike 时项目要退还差额，不能只算补差。</li></ul>
+<h3 id="s53">8.3 延期一年（合成）</h3>
+<ul><li>参数：640,000 MWh/年、LCOE 446.43 元/MWh、折现率 10%。</li><li>延期一年现值损失 ≈ 640,000 × 446.43 ÷ 1.10 ≈ <strong>2.60 亿元</strong>。</li><li><strong>读法</strong>：海上项目延期一年不是“少一年收入”那么简单；还要考虑融资成本、PPA/CfD 交付义务与保险。</li><li><strong>纪律</strong>：延期损失要按项目实际电量、LCOE、折现率与合同罚则重算。</li></ul>
+<h3 id="s54">8.4 送出模式比较（合成）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>CAPEX（亿元）</th><th>年过网费（亿元）</th><th>25 年现值（亿元，8%）</th><th>备注</th></tr></thead><tbody><tr><td>自建送出</td><td>30</td><td>0</td><td>30</td><td>含海缆、升压站、登陆点</td></tr><tr><td>TSO/OFTO</td><td>10</td><td>2.0</td><td>31.3</td><td>过网费按年支付</td></tr><tr><td>集群共享</td><td>20</td><td>1.0</td><td>30.7</td><td>分摊海缆与登陆点</td></tr></tbody></table></div>
+<ul><li>以上为合成量级，仅演示“CAPEX vs 过网费”的取舍；实际比较要含可用率、损耗、延期与风险分配。</li><li><strong>纪律</strong>：不能只看 CAPEX 低就选 TSO/OFTO；过网费、可用性与延期风险要一起算。</li></ul>
+<hr>
+<h2 id="s55">9. 常见错误（10 条）</h2>
+<ol><li><strong>把装机当发电量。</strong> 49.84 GW 是容量；发电量取决于利用小时、可用率、限电与尾流。</li><li><strong>用陆上风电成本估海上。</strong> 海上送出、基础、施工、运维、退役都更贵；只比风机报价会低估 30% 以上。</li><li><strong>把行政限价当成交价。</strong> 英国 AR7 行政限价 £113/£271，成交价 £91.20/£216.49；两者不能混。</li><li><strong>把 2012 价与 2024 价混用。</strong> 英国合同以 2012 价签订、支付指数化；比较必须同口径。</li><li><strong>把 CfD 当“政府收购全部电量”。</strong> CfD 是双向差价；市场价高于 strike 时要退还差额。</li><li><strong>把零补贴中标当零成本。</strong> 德国零补贴项目仍有海域、并网、施工、运维与退役成本，且可能向政府支付。</li><li><strong>忽略送出资产归属。</strong> 自建、TSO、OFTO、集群的 CAPEX/OPEX 与风险完全不同；不写清就不可比。</li><li><strong>用陆上并网标准套海上。</strong> 海上送出、无功、故障穿越、宽频振荡与陆上不同，按专项标准/电网要求。</li><li><strong>忽略退役成本。</strong> 拆除、海床恢复、保证金应进入全生命周期现金流。</li><li><strong>用陆上 O&amp;M 估海上。</strong> 海上 O&amp;M 含船舶、母港、直升机与更高保险；可用率通常 90–95%，不是 97%。</li></ol>
+<hr>
+<h2 id="s56">10. 来源与维护</h2>
+<aside class="note"><p>以下为查证入口，链接与数字以官网最新版本为准；未能稳定访问的页面只作线索。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>来源</th><th>用途</th><th>级别</th><th>链接/状态</th></tr></thead><tbody><tr><td>GOV.UK · CfD Allocation Round 7 results</td><td>AR7 容量、strike、行政限价、预算</td><td>B</td><td><a href="https://www.gov.uk/government/publications/contracts-for-difference-cfd-allocation-round-7-results" target="_blank" rel="noopener">https://www.gov.uk/government/publications/contracts-for-difference-cfd-allocation-round-7-results</a></td></tr><tr><td>IRENA · Renewable Power Generation Costs 2025</td><td>全球/中国/美国海上 LCOE、安装成本、容量系数</td><td>A</td><td><a href="https://www.irena.org/Publications" target="_blank" rel="noopener">https://www.irena.org/Publications</a></td></tr><tr><td>NEA · 2026 年前三季度新闻发布会</td><td>中国海上新增 2.45 GW、累计 49.84 GW</td><td>B/C</td><td><a href="https://www.nea.gov.cn/" target="_blank" rel="noopener">https://www.nea.gov.cn/</a></td></tr><tr><td>NDRC/NEA · 可再生能源“十五五”规划</td><td>2030 年海上 ≥100 GW</td><td>A/B</td><td>待核实稳定链接</td></tr><tr><td>BSH · 场址规划/WindSeeG</td><td>德国场址、零补贴、2027 拍卖</td><td>B</td><td><a href="https://www.bsh.de/" target="_blank" rel="noopener">https://www.bsh.de/</a></td></tr><tr><td>RVO · Gamma 招标</td><td>荷兰 Gamma-A/B、补贴上限、投标窗口</td><td>B/C</td><td><a href="https://www.rvo.nl/" target="_blank" rel="noopener">https://www.rvo.nl/</a></td></tr><tr><td>TenneT · 海上电网</td><td>荷兰/德国送出资产与并网</td><td>B</td><td><a href="https://www.tennet.eu/" target="_blank" rel="noopener">https://www.tennet.eu/</a></td></tr><tr><td>Ofgem · OFTO</td><td>英国送出资产转让与监管</td><td>B</td><td><a href="https://www.ofgem.gov.uk/" target="_blank" rel="noopener">https://www.ofgem.gov.uk/</a></td></tr><tr><td>发改价格〔2025〕136号</td><td>中国机制电价框架</td><td>A</td><td><a href="https://www.ndrc.gov.cn/" target="_blank" rel="noopener">https://www.ndrc.gov.cn/</a></td></tr></tbody></table></div>
+<h3 id="s57">口径提醒</h3>
+<ul><li><strong>容量</strong>：MW 是装机，MWh 是电量；交流侧/直流侧、铭牌/可用容量要写清。</li><li><strong>价格</strong>：£/MWh 是每 MWh；2024 价与 2012 价不能混；CfD strike 不是项目全部收入。</li><li><strong>送出</strong>：自建、TSO、OFTO、集群的 CAPEX/OPEX 与风险不同；比较要同边界。</li><li><strong>资源</strong>：P50/P90、尾流、电气损失、可用率、限电要分项；不能用综合折减。</li><li><strong>成本</strong>：CAPEX 要含送出、登陆点、陆上加固、建设期利息、退役准备金。</li><li><strong>政策</strong>：中国省级机制电价细则、德国 WindSeeG 修订、荷兰招标结果均在演进；引用时标“现行/待核实”。</li></ul>
+<h3 id="s58">更新记录</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>2026-12-02</td><td>首版：新增海上风电模块；覆盖资源、许可、送出四模式、CfD/机制电价、LCOE、施工运维、风险保险，附 D 级合成算例与 10 条常见错误</td></tr></tbody></table></div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="新能源项目开发与并网-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>新能源项目开发与并网</b>
+          <span>136 号机制电价、省级竞价、P50/P90、LCOE、并网标准、海上风电与省别画像。</span>
+        </a>
+        <a class="related-card" href="并网测试与涉网验收实务清单-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>并网测试与涉网验收实务清单：AGC/AVC/一次调频投运试验与考核点闭环</b>
+          <span>从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与判据，故障穿越/电能质量/模型验证，验收清单与整改闭环，把两个细则考核点倒推为试验验证项。</span>
+        </a>
+        <a class="related-card" href="直流输电与柔性直流-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>直流输电与柔性直流：LCC、VSC 与故障边界</b>
+          <span>直流不是一条线，而是一套换流器、控制保护与交流系统强耦合的电力电子系统。本页按五层展开：LCC 的换相物理与换相失败、VSC/MMC 的子模块与直流故障、直流保护与黑启动、SCR/ESCR 与宽频振荡、以及输电能力/可用率/损耗/辅助服务如何进入交易与投资。含 LCC 与 VSC 两份 D 级合成算例和一张故障—市场后果对照表。</span>
+        </a>
+        <a class="related-card" href="容量机制横向对照-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</b>
+          <span>把英国 CM、意大利 CM+MACSE、西班牙 TED/966、法国 PL-1/PL-4、波兰 rynek mocy、比利时 CRM、德国 StromVKG、澳洲 CIS、美国 PJM/CAISO 与日本 CM/LTDA 拉到一张表：先分类型，再统一单位，最后算储能容量收入。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="中国电价现行政策与查证-2026-11.html">中国电价现行政策与查证</a><a href="英国电力市场-2026-11.html">英国电力市场（2026 版）</a><a href="广东电力市场-2026-11.html">广东电力市场（2026 版）</a><a href="江苏电力市场-2026-11.html">江苏电力市场：连续结算试运行、转正评估中、分布式光伏与海上风电第一大省（2026-11）</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>2</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-storage-investment-operations.html">
+          <span class="related-type">收益堆叠、投决、退化与考核（含安徽容量电价、广东现货+调频实例包），并接入选址定容、保护整定、BMS 状态边界、EMS 网络安全、资源充裕性与抽水蓄能</span>
+          <b>储能投资与运营</b>
+          <span>技能 · 储能 · 投决 · LCOS · 选址</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-renewable-project-development.html">
+          <span class="related-type">资源、LCOE、机制电价与并网（含云南风电 2027 投决实例包），并接入保护整定、水电与抽蓄、直流送出</span>
+          <b>新能源开发与并网</b>
+          <span>技能 · 新能源 · LCOE · 并网</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="水电与抽水蓄能-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">水电与抽水蓄能：来水、库容与市场价值</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../海上风电-2026-12.md">knowledge/海上风电-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话记住</a></li>
+            <li class="lv2"><a href="#s6">1. 资源与规划</a></li>
+            <li class="lv3"><a href="#s7">1.1 资源要素</a></li>
+            <li class="lv3"><a href="#s8">1.2 发电量与不确定性</a></li>
+            <li class="lv3"><a href="#s9">1.3 中国资源与规划</a></li>
+            <li class="lv3"><a href="#s10">1.4 欧洲资源与规划</a></li>
+            <li class="lv2"><a href="#s11">2. 开发链与许可</a></li>
+            <li class="lv3"><a href="#s12">2.1 开发链七步</a></li>
+            <li class="lv3"><a href="#s13">2.2 中国：核准/备案与用海</a></li>
+            <li class="lv3"><a href="#s14">2.3 英国：海床租赁 + 许可 + CfD + OFTO</a></li>
+            <li class="lv3"><a href="#s15">2.4 德国：BSH 场址规划 + 联邦许可</a></li>
+            <li class="lv3"><a href="#s16">2.5 荷兰：RVO 招标 + TenneT 送出</a></li>
+            <li class="lv3"><a href="#s17">2.6 许可红线与尽调清单</a></li>
+            <li class="lv2"><a href="#s18">3. 送出与并网</a></li>
+            <li class="lv3"><a href="#s19">3.1 送出四模式</a></li>
+            <li class="lv3"><a href="#s20">3.2 HVAC 与 HVDC</a></li>
+            <li class="lv3"><a href="#s21">3.3 并网技术</a></li>
+            <li class="lv3"><a href="#s22">3.4 中国并网实务</a></li>
+            <li class="lv3"><a href="#s23">3.5 欧洲并网实务</a></li>
+            <li class="lv3"><a href="#s24">3.6 送出成本口径</a></li>
+            <li class="lv2"><a href="#s25">4. 机制电价/CfD</a></li>
+            <li class="lv3"><a href="#s26">4.1 收入机制谱系</a></li>
+            <li class="lv3"><a href="#s27">4.2 英国 CfD：AR7 结果</a></li>
+            <li class="lv3"><a href="#s28">4.3 德国：零补贴与 CfD 改革</a></li>
+            <li class="lv3"><a href="#s29">4.4 荷兰：Gamma-A/B 招标</a></li>
+            <li class="lv3"><a href="#s30">4.5 中国：机制电价与海上风电</a></li>
+            <li class="lv3"><a href="#s31">4.6 CfD/机制电价建模</a></li>
+            <li class="lv2"><a href="#s32">5. LCOE 与投决</a></li>
+            <li class="lv3"><a href="#s33">5.1 LCOE 公式</a></li>
+            <li class="lv3"><a href="#s34">5.2 成本结构</a></li>
+            <li class="lv3"><a href="#s35">5.3 LCOE 参照与敏感性（D 级）</a></li>
+            <li class="lv3"><a href="#s36">5.4 国际基准</a></li>
+            <li class="lv3"><a href="#s37">5.5 中国 CAPEX 区间</a></li>
+            <li class="lv3"><a href="#s38">5.6 投决指标</a></li>
+            <li class="lv2"><a href="#s39">6. 施工与运维</a></li>
+            <li class="lv3"><a href="#s40">6.1 基础型式</a></li>
+            <li class="lv3"><a href="#s41">6.2 安装船与施工窗口</a></li>
+            <li class="lv3"><a href="#s42">6.3 海缆与送出施工</a></li>
+            <li class="lv3"><a href="#s43">6.4 运维</a></li>
+            <li class="lv3"><a href="#s44">6.5 供应链与退役</a></li>
+            <li class="lv2"><a href="#s45">7. 风险与保险</a></li>
+            <li class="lv3"><a href="#s46">7.1 风险矩阵</a></li>
+            <li class="lv3"><a href="#s47">7.2 保险</a></li>
+            <li class="lv3"><a href="#s48">7.3 收入与合同风险</a></li>
+            <li class="lv3"><a href="#s49">7.4 施工、运维与融资风险</a></li>
+            <li class="lv2"><a href="#s50">8. D 级合成算例</a></li>
+            <li class="lv3"><a href="#s51">8.1 200 MW 项目 LCOE 与敏感性</a></li>
+            <li class="lv3"><a href="#s52">8.2 CfD 差额（合成）</a></li>
+            <li class="lv3"><a href="#s53">8.3 延期一年（合成）</a></li>
+            <li class="lv3"><a href="#s54">8.4 送出模式比较（合成）</a></li>
+            <li class="lv2"><a href="#s55">9. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s56">10. 来源与维护</a></li>
+            <li class="lv3"><a href="#s57">口径提醒</a></li>
+            <li class="lv3"><a href="#s58">更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="47" data-more-label="展开 47 个小节" data-less-label="收起小节">展开 47 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.9" data-cutoff="2026-12-02" data-latest="2026-12-02" data-count="109">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.9）" title="查看更新记录（当前 v2.9）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.9</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.9</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.9 · 数据截止 2026-12-02 · 109 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.9 · 2026-12-02 · 109 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

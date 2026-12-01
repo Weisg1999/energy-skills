@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>虚拟电厂聚合商运营手册：从资源盘点、注册接入到结算争议 | energy-skills 知识库</title>
+<meta name="description" content="以 2026-12-01 国家《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号）为骨架，拆解聚合单元分级、客户开发、合同分成、计量基线、注册申报、调度调用、结算考核、数据安全与运营台账。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="vpp" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">11 · VPP</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">虚拟电厂聚合商运营手册：从资源盘点、注册接入到结算争议</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../虚拟电厂聚合商运营手册-2026-12.md">.md 源文件<small>knowledge/虚拟电厂聚合商运营手册-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">11 · VPP</div>
+    <h2 class="nav-cat"><a href="../index.html#vpp">虚拟电厂</a></h2>
+    <ul class="nav-list">
+              <li><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂：聚合、调度与商业模式（2026 版）</a></li>
+              <li><a href="走近虚拟电厂-主题笔记.html">走近虚拟电厂</a></li>
+              <li><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a></li>
+              <li><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：从可行域到聚合</a></li>
+              <li class="on" aria-current="page"><a href="虚拟电厂聚合商运营手册-2026-12.html">虚拟电厂聚合商运营手册：从资源盘点、注册接入到结算争议</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">11 · VPP<i>知识模块</i></div>
+      <h1 class="doc-title">虚拟电厂聚合商运营手册</h1>
+      <p class="lede">以 2026-12-01 国家《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号）为骨架，拆解聚合单元分级、客户开发、合同分成、计量基线、注册申报、调度调用、结算考核、数据安全与运营台账。</p>
+      <p class="hook">VPP 聚合商运营（P1）</p>
+      <div class="tags"><span class="tag">VPP</span><span class="tag">聚合商</span><span class="tag">814号</span><span class="tag">聚合单元</span><span class="tag">基线</span><span class="tag">结算</span><span class="tag">运营</span></div>
+      <div class="doc-meta"><span>约 17.3k 字</span><span>阅读约 32 分钟</span><span>14 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（14）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s4">1. 814 号后的监管框架</a></li>
+            <li class="lv2"><a href="#s9">2. 聚合单元设计与能力分级</a></li>
+            <li class="lv2"><a href="#s15">3. 资源盘点与客户开发</a></li>
+            <li class="lv2"><a href="#s21">4. 商务合同与收益分成</a></li>
+            <li class="lv2"><a href="#s27">5. 接入、计量与基线</a></li>
+            <li class="lv2"><a href="#s34">6. 注册、申报与出清</a></li>
+            <li class="lv2"><a href="#s41">7. 调度调用与执行</a></li>
+            <li class="lv2"><a href="#s47">8. 结算、考核与争议</a></li>
+            <li class="lv2"><a href="#s53">9. 数据、通信与网络安全</a></li>
+            <li class="lv2"><a href="#s57">10. 运营台账与月度复盘</a></li>
+            <li class="lv2"><a href="#s62">11. D 级合成算例：100 MW 组合</a></li>
+            <li class="lv2"><a href="#s71">12. 常见错误</a></li>
+            <li class="lv2"><a href="#s72">13. 来源与维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-02｜定位：知识库模块（运营手册，不替代技能）</p><p>相关技能：<a href="../../skills/virtual-power-plant/SKILL.md">虚拟电厂专家</a>（平台与商业模式）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（现货、辅助服务与结算）、<a href="../../skills/retail-electricity-risk/SKILL.md">售电零售与风险</a>（零售合同与偏差）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营</a>（用户侧储能）、<a href="合同与条款库-2026-11.html">合同与条款库</a>（条款文本）</p><p>用途：回答聚合商日常经营的九个问题——资源怎么盘、单元怎么划、客户怎么签、合同怎么分、计量基线怎么定、注册申报怎么做、调用怎么执行、结算争议怎么处理、台账怎么留痕。</p><p>来源分级：<strong>A</strong> 国家/省级正式文件、国家标准；<strong>B</strong> 交易中心、电网企业、中电联披露；<strong>C</strong> 行业媒体、研报、企业口径；<strong>D</strong> 本文基于公开参数的合成测算。全文算例均为 D 级合成，不对应任何真实项目，不得外推为项目收益。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 十条结论</h3>
+<ol><li><strong>814 号把 VPP 从&quot;试点项目&quot;变成&quot;可注册、可调用、可结算&quot;的市场主体</strong>，但它是工作指引，不是操作细则；单元规模、测试窗口、考核系数仍由省级细则落地，<strong>省级细则待核</strong>。</li><li><strong>三类聚合单元决定技术路线</strong>：直控型拼控制链路与通信时延，小时响应型拼负荷管理与用户配合，日前响应型拼预测精度与客户组织能力。选错单元类型，后面全是补丁。</li><li><strong>1 MW/1 h 是单单元下限，不是经济规模</strong>。单单元只够“能注册”；到 20–50 MW 量级才有议价、分摊与抗考核能力（D 级经验判断，不是政策门槛）。</li><li><strong>分层注册是排他管理的根</strong>：&quot;虚拟电厂—聚合单元—聚合资源&quot;三层一一对应，同一资源同一合同周期只能进一家运营商，签约前必须查重。</li><li><strong>做调节服务与做电能量代理是两套权责</strong>：参与电能量市场要有售电公司资质并提交履约保障凭证；辅助服务/需求响应是否要求售电资质，按省级规则（B/C）。不替客户购售电时，不要套用售电公司的权利义务。</li><li><strong>现货聚合的硬约束是同一出清节点</strong>：跨节点资源要拆单元，否则申报即违规；这条比&quot;聚合容量越大越好&quot;重要得多。</li><li><strong>基线由电力负荷管理中心确定，不是运营商自算</strong>。运营商能做的是把计量、时标、生产状态、历史数据准备到可复核，而不是在结算时&quot;解释&quot;。</li><li><strong>上下网电量分别计量、不可互抵</strong>。储能一充一放、光伏自发自用与反送，必须按两侧分别记账；拿净电量结算，迟早出争议。</li><li><strong>钱由电网企业收付，交易机构只出结算依据</strong>。合同里的付款节点、发票流、坏账责任，要按这条链路设计，不能按&quot;交易中心直接打款&quot;设计。</li><li><strong>运营的本质是每月对得上账</strong>：资源、合同、计量、调用、结算、考核、安全、披露八本台账，任何一本缺口都会在续约或检查时暴露。</li></ol>
+<h3 id="s3">0.2 运营闭环一张图</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>资源盘点 <span class="d-arrow">→</span> 单元设计 <span class="d-arrow">→</span> 客户签约 <span class="d-arrow">→</span> 接入计量 <span class="d-arrow">→</span> 注册申报 <span class="d-arrow">→</span> 调度调用 <span class="d-arrow">→</span> 结算考核 <span class="d-arrow">→</span> 复盘续约
+   <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>          <span class="d-line">│</span>
+ 权属/能力   类型/节点   排他/分成   表计/基线   资质/曲线   指令/执行   差异/争议   台账/改进
+   <span class="d-line">└</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┴</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┘</span>
+                          信息流：资源 <span class="d-arrow">→</span> 平台 <span class="d-arrow">→</span> 交易/调度 <span class="d-arrow">→</span> 结算
+                          资金流：电网企业 <span class="d-arrow">→</span> 运营商 <span class="d-arrow">→</span> 资源方</pre>
+    </div>
+  </figure>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>阶段</th><th>输入</th><th>输出</th><th>主责</th><th>最常见断点</th></tr></thead><tbody><tr><td>资源盘点</td><td>客户清单、设备参数、生产班次</td><td>资源地图、可调初算</td><td>商务+技术</td><td>把额定当可调</td></tr><tr><td>单元设计</td><td>节点、响应特性、合同周期</td><td>单元划分表、能力清单</td><td>技术</td><td>跨节点硬凑</td></tr><tr><td>接入计量</td><td>点表、表计、通信</td><td>接入方案、计量确认单</td><td>工程</td><td>表计不独立</td></tr><tr><td>注册申报</td><td>资质、测试报告、曲线</td><td>注册回执、申报记录</td><td>交易</td><td>资质与品种不匹配</td></tr><tr><td>调度调用</td><td>指令、SOC、生产状态</td><td>执行记录、偏差说明</td><td>运行</td><td>通知不到人</td></tr><tr><td>结算考核</td><td>基线、计量、考核结果</td><td>结算单、分成单</td><td>财务</td><td>基数口径不一致</td></tr><tr><td>复盘续约</td><td>台账、KPI、争议</td><td>改进项、续约方案</td><td>运营负责人</td><td>只复盘收入不复盘失败</td></tr></tbody></table></div>
+<hr>
+<h2 id="s4">1. 814 号后的监管框架</h2>
+<h3 id="s5">1.1 政策位置</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件</th><th>时间</th><th>管什么</th><th>对聚合商的意义</th><th>级别</th></tr></thead><tbody><tr><td>发改能源〔2025〕357号</td><td>2025-04</td><td>VPP 定位、目标、省级管理、接入与安全</td><td>确立&quot;资源聚合类新型经营主体&quot;</td><td>A</td></tr><tr><td>国能发法改〔2024〕93号</td><td>2024-11</td><td>新型经营主体分类、准入、代理与结算</td><td>5 MW 鼓励、豁免电力业务许可证、一家代理</td><td>A</td></tr><tr><td>国办发〔2026〕4号</td><td>2026-02</td><td>全国统一电力市场</td><td>推动 VPP、微网、可调负荷参与</td><td>A</td></tr><tr><td>发改办能源〔2026〕814号</td><td>2026-12-01</td><td>VPP 参与电力市场交易工作指引</td><td>本手册的骨架：单元、注册、调用、结算、安全</td><td>A</td></tr><tr><td>GB/T 47241-2026</td><td>2026-09-01 实施</td><td>VPP 技术导则</td><td>全流程技术底线</td><td>A</td></tr><tr><td>省级实施细则</td><td>持续更新</td><td>单元规模、测试、考核、结算</td><td>决定项目能不能落地</td><td>B，<strong>省级细则待核</strong></td></tr></tbody></table></div>
+<p><strong>一句话</strong>：357 号回答&quot;VPP 是什么&quot;，93 号回答&quot;谁能进来&quot;，814 号回答&quot;进来以后怎么交易、怎么调用、怎么结算&quot;。</p>
+<h3 id="s6">1.2 七部分十六条（运营视角归纳）</h3>
+<p>814 号全文<strong>七部分、十六条</strong>。下表按运营动作归纳，部分标题与条款编号以正式公开文本为准；本表只用于建立工作清单，不作为条文引用。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>部分</th><th>主题（归纳）</th><th>对聚合商的硬约束</th><th>落地动作</th></tr></thead><tbody><tr><td>一</td><td>总体要求与适用范围</td><td>明确 VPP 及聚合单元参与市场的基本条件</td><td>对照自身业务，判断属于调节服务、电能量代理还是两者兼有</td></tr><tr><td>二</td><td>聚合单元与能力分级</td><td>直控型、小时响应型、日前响应型；单单元原则上 ≥1 MW、连续响应 ≥1 h</td><td>按响应特性重划单元，补能力测试</td></tr><tr><td>三</td><td>注册与准入</td><td>分层注册；电能量市场需售电资质与履约保障凭证；一资源一运营商</td><td>建立资源查重与资质台账</td></tr><tr><td>四</td><td>市场参与与交易组织</td><td>参与现货的单元原则上同一出清节点；按品种申报</td><td>按节点拆分报价单元，重做报价策略</td></tr><tr><td>五</td><td>调度调用与应急保供</td><td>指令执行、应急调用优先、保供责任</td><td>建指令链路、演练与保供预案</td></tr><tr><td>六</td><td>计量、结算与考核</td><td>负荷管理中心定基线与效果，交易机构出依据，电网企业收付；上下网分别计量、不可互抵</td><td>改计量方案、对账流程与合同结算条款</td></tr><tr><td>七</td><td>数据通信、网络安全与监管</td><td>通信与网络安全标准；披露聚合容量、分布、调节能力</td><td>等保、分区、披露模板与审计留痕</td></tr></tbody></table></div>
+<aside class="note"><p>读法：七部分是一条链，不是七张皮。第二部分决定技术投入，第三、四部分决定市场资格，第五、六部分决定能不能收到钱，第七部分决定能不能长期经营。</p></aside>
+<h3 id="s7">1.3 相对 357 号的四个变化</h3>
+<ul><li><strong>身份</strong>：从鼓励试点、示范，变为可按单元注册、按品种交易；平台要能出&quot;单元级&quot;档案，不再只报项目总数。</li><li><strong>分层</strong>：从项目/平台口径，变为虚拟电厂—聚合单元—聚合资源三层；合同、计量、结算都要落到单元。</li><li><strong>计量</strong>：从原则要求，变为上下网分别计量、不可互抵；储能与光伏必须独立表计。</li><li><strong>责任</strong>：从安全接入，扩展到应急调用、保供、通信与网络安全；运维从&quot;在线&quot;升级为&quot;可被调度&quot;。</li></ul>
+<h3 id="s8">1.4 关键数字与口径</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>数字</th><th>含义</th><th>来源与级别</th></tr></thead><tbody><tr><td>592 个 / 2,042.8 万 kW</td><td>截至 2026-06 底全国 VPP 项目数量与最大调节能力</td><td>国家能源局答记者问，A</td></tr><tr><td>470 个 / 1,685 万 kW</td><td>2025 年底全国 VPP 项目与实测最大调节能力</td><td>国家能源局，A</td></tr><tr><td>≥2,000 万 kW</td><td>2027 年调节能力目标</td><td>357 号，A</td></tr><tr><td>≥5,000 万 kW</td><td>2030 年调节能力目标</td><td>357 号及&quot;十五五&quot;规划，A</td></tr><tr><td>≥1 MW / ≥1 h</td><td>单个聚合单元调节能力与连续响应下限</td><td>814 号，A</td></tr><tr><td>2 小时</td><td>小时响应型从指令到响应的上限</td><td>814 号，A</td></tr></tbody></table></div>
+<p>三个口径提醒：</p>
+<ul><li>2,042.8 万 kW 是国家能源局口径的<strong>最大调节能力</strong>，不是接入/聚合容量，也不是实时可调；引用时必须带“截至 2026-06 底”。</li><li>项目数量与聚合容量不能跨口径相加；2025 年底的 470 个/1,685 万 kW 与 2026 年中的 592 个/2,042.8 万 kW 是同一序列的两个时点。</li><li>&quot;接入容量&quot;&quot;申报可调&quot;&quot;实测能力&quot;&quot;实时可调&quot;四类口径继续有效。行业经验是接入到实时可调只剩三成左右（D 级经验值），宣传口径与结算口径必须分开。</li></ul>
+<hr>
+<h2 id="s9">2. 聚合单元设计与能力分级</h2>
+<h3 id="s10">2.1 三类单元对照</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>直控型</th><th>小时响应型</th><th>日前响应型</th></tr></thead><tbody><tr><td>响应时间</td><td>秒级至分钟级</td><td>2 小时内</td><td>日前或按约定通知</td></tr><tr><td>指令通道</td><td>调度自动化系统</td><td>调度或新型电力负荷管理系统</td><td>日前计划、约定通知</td></tr><tr><td>控制方式</td><td>自动功率控制，闭环</td><td>自动或半自动，可人工确认</td><td>计划曲线、人工组织</td></tr><tr><td>典型资源</td><td>储能、可调负荷、分布式电源</td><td>工业可中断、楼宇空调、充电聚合</td><td>可转移负荷、检修错峰、光伏限发</td></tr><tr><td>计量要求</td><td>秒/分钟级，双向</td><td>15 min，分表</td><td>15 min 或小时级，基线</td></tr><tr><td>适用品种</td><td>调频、备用、快速爬坡</td><td>削峰填谷、需求响应、日内</td><td>日前现货、中长期、削峰填谷、错避峰</td></tr><tr><td>达标难点</td><td>通信时延、控制精度</td><td>用户配合、恢复时间</td><td>预测精度、基线认定</td></tr><tr><td>常见误判</td><td>&quot;云平台能下发&quot;就算直控</td><td>&quot;签了合同&quot;就算可调</td><td>&quot;有负荷&quot;就算能削</td></tr></tbody></table></div>
+<h3 id="s11">2.2 单元划分五原则</h3>
+<ol><li><strong>同出清节点</strong>：参与现货的资源原则上放在同一节点单元；跨节点必须拆分，不能为了凑容量硬并。</li><li><strong>同响应特性</strong>：秒级与日前资源不放在同一单元，否则测试与考核无法同时达标。</li><li><strong>同合同周期</strong>：合同到期日接近的资源放一起，避免单元内一半续签、一半退出。</li><li><strong>同计量界面</strong>：共用关口表或同一产权分界点，减少分摊争议。</li><li><strong>同安全责任</strong>：同一控制链路、同一安全分区、同一运维主体。</li></ol>
+<aside class="note"><p>五条是&quot;原则上&quot;，省级细则可能另有单元规模、测试窗口与资源数量限制，<strong>省级细则待核</strong>；不能用甲省规则套乙省项目。</p></aside>
+<h3 id="s12">2.3 能力测算：四个折扣</h3>
+<pre tabindex="0"><code>单资源可调能力 = min(额定功率 − 保留负荷, 响应时间内可爬坡量, 持续时间内的能量约束)
+单元可调能力   = Σ 单资源可调能力 × 同时率 × 可用率</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>折扣</th><th>含义</th><th>经验区间（D 级）</th><th>失控后果</th></tr></thead><tbody><tr><td>可调系数</td><td>单资源可调占额定的比例</td><td>工业 15%–30%；楼宇 25%–40%；储能 90%–95%；充电 25%–35%</td><td>把额定当可调，申报虚高</td></tr><tr><td>同时率</td><td>多资源同一时刻可同时调用的比例</td><td>0.75–0.90</td><td>调用时互相抵消</td></tr><tr><td>可用率</td><td>设备、通信、生产状态可用比例</td><td>0.90–0.98</td><td>测试或考核不达标</td></tr><tr><td>响应率</td><td>实际响应与指令的比值</td><td>0.85–0.95</td><td>结算打折、考核扣款</td></tr></tbody></table></div>
+<p>四个折扣连乘，100 MW 接入常见只剩 25–40 MW 可申报（D 级经验值）。能力测算是&quot;乘法题&quot;，不是&quot;加法题&quot;。</p>
+<h3 id="s13">2.4 单元规模与时长设计</h3>
+<ul><li><strong>1–5 MW</strong>：单园区、单楼宇、首测试点；接入快，但议价弱、考核容错低。</li><li><strong>5–20 MW</strong>：区域级聚合、单一品种；能覆盖测试与人工成本，但依赖少数大客户。</li><li><strong>20–50 MW</strong>：多品种、多节点组合；有分摊与组合能力，管理复杂度上升。</li><li><strong>&gt;50 MW</strong>：省级平台、跨区组合；规模效应明显，但单元拆分、节点约束、安全责任重。</li><li>下限是 1 MW/1 h，但<strong>经济规模通常要 5 MW 以上</strong>；单单元长期低于 3 MW，测试、通信、人工成本很难摊平。</li><li><strong>持续时间按能量约束倒算</strong>：储能 20 MW/40 MWh 在 90% 可用、SOC 窗口内约能撑 1.8 h，不能按 2 h 申报。</li><li>一个 VPP 主体可以下辖多个单元，但每个单元要有独立编号、独立计量、独立测试报告。</li></ul>
+<h3 id="s14">2.5 能力认定测试</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>测试项</th><th>方法</th><th>要留的记录</th><th>常见不合格</th></tr></thead><tbody><tr><td>响应时间</td><td>下阶跃指令，测达到 90% 目标值的时间</td><td>指令时标、功率曲线</td><td>通信排队、平台转发慢</td></tr><tr><td>调节精度</td><td>指令值与实测值逐点比较</td><td>采样周期、误差分布</td><td>指令分解粒度过粗</td></tr><tr><td>持续时间</td><td>维持申报功率至能量边界</td><td>SOC、温度、末段功率</td><td>后半小时掉功率</td></tr><tr><td>通信在线率</td><td>测试窗口内在线时长/总时长</td><td>心跳、断链、重连日志</td><td>单链路、无离线缓存</td></tr></tbody></table></div>
+<p>测试报告要能回答三个问题：<strong>测了什么、怎么测、不合格项怎么改</strong>。只有一张&quot;合格&quot;结论页，省级复核时通常不认。</p>
+<hr>
+<h2 id="s15">3. 资源盘点与客户开发</h2>
+<h3 id="s16">3.1 资源地图</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th>可调方式</th><th>响应时间</th><th>持续时长</th><th>机会成本</th><th>决策人</th></tr></thead><tbody><tr><td>工业非连续负荷</td><td>削减/平移</td><td>分钟级</td><td>1–4 h</td><td>产量、良率、交期</td><td>生产负责人</td></tr><tr><td>楼宇空调</td><td>降功率/轮停</td><td>秒–分钟级</td><td>0.5–2 h</td><td>舒适度、投诉</td><td>物业/业主</td></tr><tr><td>用户侧储能</td><td>充放电</td><td>毫秒–秒级</td><td>1–4 h</td><td>电价差、退化</td><td>业主/投资方</td></tr><tr><td>充电聚合</td><td>有序充电/暂停</td><td>秒–分钟级</td><td>0.5–2 h</td><td>服务费、用户流失</td><td>运营商</td></tr><tr><td>分布式光伏</td><td>限功率</td><td>秒–分钟级</td><td>白天</td><td>绿电收益、补贴</td><td>业主</td></tr><tr><td>自备电厂</td><td>出力调整</td><td>分钟级</td><td>数小时</td><td>燃料、调度关系</td><td>厂务</td></tr></tbody></table></div>
+<h3 id="s17">3.2 客户优先级评分</h3>
+<p>按六项打分：<strong>可调能力 25%、价格敏感度 20%、生产影响 20%、计量通信 15%、信用合同 10%、排他状态 10%</strong>。高分特征是单户 ≥1 MW、持续 ≥2 h、可中断/可转移、独立表计、未签其他聚合商；低分特征是小微、连续生产、共用表、已被代理。</p>
+<p>评分不是给客户&quot;打分&quot;，是给资源排序：<strong>先做 60 分以上的 20% 客户，贡献 80% 的可调能力</strong>。</p>
+<h3 id="s18">3.3 客户开发七步</h3>
+<ol><li><strong>线索</strong>：园区、物业、EPC、设备商、售电公司转介。</li><li><strong>初勘</strong>：看配电房、表计、生产班次、历史电费单。</li><li><strong>能力初算</strong>：按 §2.3 四折扣给区间，不给承诺值。</li><li><strong>商务意向</strong>：分成模式、排他期限、调用频次、保供义务。</li><li><strong>技术方案</strong>：计量点、通信方式、控制接口、测试计划。</li><li><strong>合同签署</strong>：框架协议+聚合服务合同+数据授权。</li><li><strong>接入注册</strong>：单元编号、资源清单、测试、注册。</li></ol>
+<h3 id="s19">3.4 尽调清单</h3>
+<ul><li><strong>权属</strong>：资源是业主自有、租赁还是合同能源管理？谁有权签聚合服务？</li><li><strong>排他</strong>：是否已被其他 VPP、负荷聚合商、售电公司代理？合同何时到期？</li><li><strong>计量</strong>：是否有独立表计？关口表与分表关系？能否远程抄读？</li><li><strong>通信</strong>：是否有专线/4G/5G？能否加装网关？停电时是否在线？</li><li><strong>生产</strong>：最小保留负荷、最短通知时间、最长持续时间、恢复时间。</li><li><strong>信用</strong>：付款记录、涉诉、股权与关联交易。</li><li><strong>安全</strong>：负荷控制是否影响消防、电梯、安防、工艺联锁。</li></ul>
+<h3 id="s20">3.5 客户常见异议</h3>
+<ul><li>&quot;会不会影响生产&quot;：实质是怕停线、怕良率；先小功率、短时长试点，设保留负荷，给同行业测试记录。</li><li>&quot;能分多少钱&quot;：实质是不信测算；给保守/中性/乐观三档，按到账分成，出示结算单样例。</li><li>&quot;数据会不会外泄&quot;&quot;已经被别家签了&quot;&quot;电网会不会直接调&quot;：分别用最小必要采集与保密条款、查合同周期、控制架构图回应。排他资源到期前 3 个月再谈。</li></ul>
+<hr>
+<h2 id="s21">4. 商务合同与收益分成</h2>
+<h3 id="s22">4.1 合同族</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>合同</th><th>作用</th><th>关键点</th></tr></thead><tbody><tr><td>框架合作协议</td><td>确立合作意向与排他</td><td>期限、区域、资源范围</td></tr><tr><td>聚合服务合同</td><td>约定调用、计量、结算、考核</td><td>本手册 §4.2 条款清单</td></tr><tr><td>委托代理合同</td><td>代理参与电能量市场</td><td>售电资质、履约凭证、偏差责任</td></tr><tr><td>计量/结算确认单</td><td>锁定表计、倍率、时标与每期电量、价格、扣减</td><td>双方签字、附照片、异议期</td></tr><tr><td>数据授权书</td><td>采集、使用、共享、留存</td><td>范围、目的、期限、脱敏</td></tr></tbody></table></div>
+<h3 id="s23">4.2 必须写清的条款</h3>
+<ul><li><strong>排他/唯一代理、合同周期、调用优先级与通知</strong>：不写会导致一资源多签、注册失效、客户说&quot;没收到通知&quot;。</li><li><strong>应急/保供义务、基线确认、计量点与表计</strong>：不写会导致应急拒绝、结算扯皮、电量无法归属。</li><li><strong>分成基数与扣减顺序、结算周期与发票</strong>：不写会按&quot;申报收入&quot;分成，实际到账不足。</li><li><strong>考核与罚款分担、违约赔偿、退出交接</strong>：不写会罚款全由运营商承担、资源方随意退出、客户被锁死。</li><li><strong>数据授权与安全</strong>：不写会采集超范围，触发合规风险。</li></ul>
+<h3 id="s24">4.3 五种分成模式</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>算法</th><th>适用</th><th>风险</th></tr></thead><tbody><tr><td>固定服务费</td><td>元/月 或 元/kW·月</td><td>小客户、试点</td><td>收益与调用脱钩</td></tr><tr><td>节约分享</td><td>节省电费 × 比例</td><td>峰谷套利、需量管理</td><td>基线争议</td></tr><tr><td>收益分成</td><td>到账调节收入 × 比例</td><td>调节服务、DR</td><td>回款慢、考核扣减</td></tr><tr><td>容量租赁</td><td>元/kW·年</td><td>储能、备用</td><td>利用率不足</td></tr><tr><td>保底+分成</td><td>保底费+超额分成</td><td>大客户、长期</td><td>保底资金来源</td></tr></tbody></table></div>
+<h3 id="s25">4.4 分成基数与扣减顺序</h3>
+<pre tabindex="0"><code>可分配额 = 到账结算收入 − 考核罚款 − 履约成本 − 代垫费用 − 税费
+客户分成 = 可分配额 × 客户分成比例
+运营商分成 = 可分配额 ×（1 − 客户分成比例）</code></pre>
+<p>三条纪律：</p>
+<ol><li><strong>基数必须是到账收入</strong>，不是申报收入、不是中标收入、不是理论收益。</li><li><strong>先扣考核与履约成本，再分成</strong>；否则考核一来，运营商倒贴。</li><li><strong>代垫费用要单独列</strong>，包括通信费、表计改造、测试费、人工差旅。</li></ol>
+<h3 id="s26">4.5 分成比例的经验区间（D 级）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源类型</th><th>客户分成</th><th>运营商分成</th><th>说明</th></tr></thead><tbody><tr><td>工业可中断</td><td>70%–85%</td><td>15%–30%</td><td>客户承担生产影响</td></tr><tr><td>楼宇空调</td><td>60%–75%</td><td>25%–40%</td><td>运营商承担控制与投诉</td></tr><tr><td>用户侧储能</td><td>50%–70%</td><td>30%–50%</td><td>取决于投资方是谁</td></tr><tr><td>充电聚合</td><td>60%–80%</td><td>20%–40%</td><td>取决于桩端让利</td></tr><tr><td>分布式光伏限发</td><td>50%–70%</td><td>30%–50%</td><td>机会成本低但收益薄</td></tr></tbody></table></div>
+<p>比例没有全国标准，取决于投资、运维、客户关系与考核分担；上表只用于谈判起点，不能写成&quot;行业惯例&quot;。</p>
+<hr>
+<h2 id="s27">5. 接入、计量与基线</h2>
+<h3 id="s28">5.1 两套系统</h3>
+<ul><li><strong>新型电力负荷管理系统</strong>：面向负荷侧，做 DR、有序用电、可调负荷监测；能做邀约型 DR，不能直接做实时辅助服务。</li><li><strong>调度自动化系统</strong>：面向调度侧，做实时调度、AGC/AVC、指令闭环；能做直控型、现货实时与辅助服务。</li></ul>
+<p>两套系统不要混：只接负荷管理系统却申报直控型，测试时就会暴露；只接调度系统却做不了用户侧 DR 的组织。</p>
+<h3 id="s29">5.2 接入五步</h3>
+<ol><li><strong>点表确认</strong>：遥测、遥信、遥调、遥控点号与量纲。</li><li><strong>通信调试</strong>：专线/APN/5G，双链路、心跳、离线缓存。</li><li><strong>时钟同步</strong>：北斗/GPS、NTP/PTP，全链路时标一致。</li><li><strong>安全防护</strong>：分区、纵向加密、访问控制、日志审计。</li><li><strong>联调测试</strong>：指令下发、执行反馈、异常回滚、断链降级。</li></ol>
+<h3 id="s30">5.3 计量点设置</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>计量点</th><th>位置</th><th>用途</th><th>注意</th></tr></thead><tbody><tr><td>关口表</td><td>产权分界点</td><td>上下网电量、结算</td><td>双向计量、独立封印</td></tr><tr><td>发电表</td><td>新能源并网点</td><td>发电量、自用电量</td><td>与关口表时标一致</td></tr><tr><td>储能表</td><td>储能并网点</td><td>充电/放电分别计量</td><td>不能与负荷表混用</td></tr><tr><td>用户分表</td><td>各用户进线</td><td>分摊、基线</td><td>倍率、CT 变比要核</td></tr><tr><td>考核表</td><td>单元出口</td><td>响应效果</td><td>与结算表关系写明</td></tr></tbody></table></div>
+<p><strong>上下网电量分别计量、不可互抵</strong>。储能充电算下网、放电算上网；光伏自发自用与反送要分开。净电量结算看似简单，实则是争议源头。</p>
+<h3 id="s31">5.4 基线四法</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>算法</th><th>适用</th><th>风险</th></tr></thead><tbody><tr><td>前 N 日平均</td><td>取调用前 5/10 个同类型日平均</td><td>负荷平稳</td><td>天气突变、生产异常</td></tr><tr><td>同类型日</td><td>工作日/周末/节假日分别取</td><td>周期性强</td><td>节假日错位</td></tr><tr><td>回归法</td><td>负荷对温度、产量、时间回归</td><td>工业、楼宇</td><td>模型过拟合</td></tr><tr><td>约定基线</td><td>合同固定曲线</td><td>小客户、简单场景</td><td>与实际脱节</td></tr></tbody></table></div>
+<p>基线由电力负荷管理中心确定，运营商能做的是：表计准、时标对、生产状态可证明、历史数据完整。DL/T 2162-2020、GB/T 32127 可作为方法参考，具体算法以省级规则为准。</p>
+<h3 id="s32">5.5 基线操纵与防作弊</h3>
+<ul><li>调用前异常抬高基线（如提前满负荷运行），会被识别为操纵。</li><li>调用期间把负荷转移到未计量支路，属于计量规避。</li><li>用发电抵消负荷，制造&quot;响应&quot;假象，上下网分开计量后可识别。</li><li>防作弊靠三件事：独立表计、全量曲线、生产记录交叉核验。</li></ul>
+<h3 id="s33">5.6 数据质量</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>表现</th><th>处理</th></tr></thead><tbody><tr><td>缺失</td><td>15 min 点空缺</td><td>补采、插值、标记</td></tr><tr><td>时标漂移</td><td>与调度差几分钟</td><td>对时、校准、重采</td></tr><tr><td>倍率错误</td><td>电量差 10 倍</td><td>核对 CT/PT 变比</td></tr><tr><td>计量混用</td><td>储能与负荷同一表</td><td>改造分表</td></tr><tr><td>通信中断</td><td>曲线断段</td><td>离线缓存、断链告警</td></tr></tbody></table></div>
+<hr>
+<h2 id="s34">6. 注册、申报与出清</h2>
+<h3 id="s35">6.1 分层注册</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>注册内容</th><th>关键材料</th><th>审核/确认</th></tr></thead><tbody><tr><td>虚拟电厂</td><td>运营主体、资质、平台、安全</td><td>营业执照、售电资质（如参与电能量）、履约保障凭证、人员与等保材料</td><td>交易中心/省级主管部门</td></tr><tr><td>聚合单元</td><td>单元编号、节点、类型、能力、计量方案</td><td>单元划分表、测试报告、计量确认单、通信拓扑</td><td>交易中心/调度/负荷中心</td></tr><tr><td>聚合资源</td><td>资源清单、权属、计量点、合同周期</td><td>授权书、合同、排他承诺、设备参数</td><td>运营商初审、平台核验</td></tr></tbody></table></div>
+<p>三层要能对上：<strong>一个资源只能挂在一个单元下，一个单元只能属于一个 VPP 主体</strong>。同一聚合资源、同一合同周期，只能与一家 VPP 运营商确立调节服务或电能量代理关系；资源变更要在省级规定周期内申报，不能&quot;先调后报&quot;。</p>
+<h3 id="s36">6.2 资质与凭证</h3>
+<ul><li><strong>调节服务</strong>：一般不需要售电资质，但要有技术能力、人员、安全与平台接入证明。</li><li><strong>电能量市场</strong>：应具备售电公司资质，并提交履约保障凭证；代理关系要在合同中写明。</li><li><strong>现货</strong>：除资质外，还要满足单元同一出清节点、计量与通信要求。</li><li><strong>辅助服务</strong>：按品种另行开通，调频、备用、爬坡的技术测试标准不同。</li></ul>
+<h3 id="s37">6.3 申报</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元类型</th><th>申报内容</th><th>申报节奏</th><th>关键约束</th></tr></thead><tbody><tr><td>直控型</td><td>功率、爬坡、持续时间、可用率</td><td>日前/日内/实时</td><td>控制精度、通信时延</td></tr><tr><td>小时响应型</td><td>可削/可填功率、响应时间、持续时长</td><td>日前/日内</td><td>2 小时内响应、用户确认</td></tr><tr><td>日前响应型</td><td>次日曲线、可转移电量、基线</td><td>日前</td><td>预测精度、基线可认定</td></tr></tbody></table></div>
+<p>申报量不是越大越好：申报虚高会在考核时被扣，申报过低会丢失中标机会。<strong>申报量 = 可调能力 × 中标概率目标</strong>，通常留 5%–15% 裕度。</p>
+<h3 id="s38">6.4 出清</h3>
+<ul><li>现货：参与现货的单个聚合单元资源原则上位于同一出清节点，跨节点拆单元；节点电价不同，报价要分节点。</li><li>辅助服务：按品种出清，调频容量、里程、备用容量分别结算。</li><li>DR：按邀约或市场化出清，价格上限不等于结算价。</li><li>出清结果要回写到单元与资源，形成&quot;中标—指令—执行&quot;的对照表。</li></ul>
+<h3 id="s39">6.5 变更与退出</h3>
+<ul><li><strong>资源新增</strong>：资料审核、测试、注册，<strong>省级细则待核</strong>；风险是未测试先调用。</li><li><strong>资源减少</strong>：变更申报、能力重算；风险是申报能力虚高。</li><li><strong>单元拆分/合并</strong>：重新编号、重新测试；风险是节点与计量错配。</li><li><strong>合同到期</strong>：续签或退出，建议到期前 30–90 天启动；风险是客户被锁死。</li><li><strong>强制退出</strong>：结算清算、资源释放，按处罚决定；风险是客户流失与坏账。</li></ul>
+<h3 id="s40">6.6 披露义务</h3>
+<p>814 号要求披露<strong>聚合容量、分布、调节能力</strong>。披露不是宣传，要满足三个一致：</p>
+<ul><li>与注册信息一致；</li><li>与计量、测试报告一致；</li><li>与结算数据可勾稽。</li></ul>
+<p>披露口径建议固定为&quot;接入容量/申报可调/实测能力/实时可调&quot;四列，避免媒体口径与结算口径混用。</p>
+<hr>
+<h2 id="s41">7. 调度调用与执行</h2>
+<h3 id="s42">7.1 指令链路与时延预算</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>直控型</th><th>小时响应型</th><th>日前响应型</th></tr></thead><tbody><tr><td>调度/负荷中心 → 平台</td><td>≤1 s</td><td>≤5 min</td><td>日前</td></tr><tr><td>平台 → 边缘网关</td><td>≤1 s</td><td>≤1 min</td><td>—</td></tr><tr><td>边缘 → 设备</td><td>≤100 ms</td><td>≤1 min</td><td>人工组织</td></tr><tr><td>设备响应</td><td>秒级</td><td>≤2 h</td><td>按约定</td></tr><tr><td>全链路</td><td>秒–分钟</td><td>≤2 h</td><td>日前</td></tr></tbody></table></div>
+<p>直控型的瓶颈通常在&quot;平台到边缘&quot;和&quot;边缘到设备&quot;；小时响应型的瓶颈在&quot;通知到人&quot;和&quot;用户确认&quot;；日前型的瓶颈在预测与组织。</p>
+<h3 id="s43">7.2 三类单元的执行策略</h3>
+<ul><li><strong>直控型</strong>：AGC/AVC 闭环，SOC 与功率联合约束，通信中断时本地降级到预置曲线。</li><li><strong>小时响应型</strong>：先通知、再确认、后执行；设置保留负荷与最短恢复时间，避免连续调用。</li><li><strong>日前响应型</strong>：按日前计划分解到户，调用前一日复核生产计划，调用日按小时跟踪。</li></ul>
+<h3 id="s44">7.3 调用优先级</h3>
+<ol><li><strong>应急调用、保供</strong>：无条件优先，按预案执行（814 号应急与保供责任）。</li><li><strong>辅助服务/现货实时</strong>：按调度指令闭环（市场规则）。</li><li><strong>需求响应</strong>：按邀约/出清执行（DR 规则）。</li><li><strong>日前计划/中长期</strong>：按曲线执行（合同）。</li></ol>
+<p>应急调用优先于市场履约，由此产生的市场偏差如何处理，<strong>省级细则待核</strong>；合同里要提前写清&quot;应急调用不算违约&quot;。</p>
+<h3 id="s45">7.4 执行监控与偏差</h3>
+<ul><li>监测量：实际功率、基线、偏差、SOC、在线率、指令确认时延。</li><li>采样：直控型 5 s–1 min，小时型 1–5 min，日前型 15 min。</li><li>偏差分级：&lt;5% 正常；5%–15% 预警；&gt;15% 启动原因分析。</li><li>失败重试：指令未确认 3 次后转人工，同时记录&quot;未执行原因&quot;。</li><li>降级：通信断链时按本地预置曲线运行，恢复后补报。</li></ul>
+<h3 id="s46">7.5 用户侧执行与演练</h3>
+<ul><li>调用前确认生产状态、通知到人、留出准备时间；调用中按保留负荷执行，避免&quot;一刀切&quot;停线。</li><li>调用后确认恢复、记录影响、回访投诉；连续调用设置最短间隔与月度频次上限，写进合同。</li><li>迎峰度夏、迎峰度冬前各做一次全链路演练，覆盖断链、指令异常、用户拒绝。</li><li><strong>演练要出报告</strong>：指令条数、响应时间、成功率、问题清单、整改责任人；保供预案明确资源优先级、可中断用户、应急联系人与恢复顺序。</li></ul>
+<hr>
+<h2 id="s47">8. 结算、考核与争议</h2>
+<h3 id="s48">8.1 结算链</h3>
+<figure class="flow-diagram" aria-label="流程示意">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">流程 · FLOW</span>
+        <span class="diagram-meta">6 个步骤</span>
+      </span>
+
+    </figcaption>
+    <ol class="flow-steps"><li>
+      <span class="flow-index" aria-hidden="true">01</span>
+      <span class="flow-text">调用</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">02</span>
+      <span class="flow-text">负荷管理中心取数/定基线</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">03</span>
+      <span class="flow-text">确认调节效果</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">04</span>
+      <span class="flow-text">交易机构出结算依据</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">05</span>
+      <span class="flow-text">电网企业收付</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">06</span>
+      <span class="flow-text">运营商与客户分成</span>
+
+    </li></ol>
+
+  </figure>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>时间（示例）</th><th>责任方</th><th>输出</th></tr></thead><tbody><tr><td>调用日</td><td>D</td><td>调度/负荷中心</td><td>指令记录</td></tr><tr><td>数据采集</td><td>D+1</td><td>负荷中心/电网</td><td>计量曲线</td></tr><tr><td>基线/效果确认</td><td>D+3</td><td>负荷管理中心</td><td>有效响应量</td></tr><tr><td>结算依据</td><td>D+5</td><td>交易机构</td><td>结算单</td></tr><tr><td>账单/收付</td><td>D+7 至 D+10</td><td>电网企业</td><td>到账</td></tr><tr><td>客户分成</td><td>到账后 5 个工作日</td><td>运营商</td><td>分成单</td></tr></tbody></table></div>
+<p>时间是示例，<strong>省级细则待核</strong>；合同里的付款节点要按&quot;电网到账&quot;起算，不能按&quot;调用完成&quot;起算。</p>
+<h3 id="s49">8.2 结算公式</h3>
+<pre tabindex="0"><code>削峰有效功率  ΔP_t = max(0, P_base,t − P_actual,t)
+填谷有效功率  ΔP_t = max(0, P_actual,t − P_base,t)
+有效电量      E = Σ ΔP_t × Δt
+补偿          C = E × p × α_rate × α_speed
+考核          Penalty = max(0, θ × E_bid − E_actual) × p × β
+净分成基数    R = C − Penalty − C_cost</code></pre>
+<ul><li><code>p</code> 是出清价或补偿标准，不是价格上限。</li><li><code>α_rate</code> 是响应率系数，<code>α_speed</code> 是速度系数，按省级规则取值。</li><li><code>θ</code> 是考核门槛，<code>β</code> 是罚款系数；两者都可能在省级细则中调整。</li></ul>
+<h3 id="s50">8.3 考核指标</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>常见阈值（示例）</th><th>后果</th></tr></thead><tbody><tr><td>响应率</td><td>实际响应/中标或指令</td><td>80%–90%</td><td>打折或罚款</td></tr><tr><td>可用率</td><td>可用时长/应可用时长</td><td>90%–95%</td><td>容量扣减</td></tr><tr><td>在线率</td><td>在线时长/考核时长</td><td>95%</td><td>测试不合格</td></tr><tr><td>调节精度</td><td>实际与指令偏差</td><td>±5%–±10%</td><td>考核扣分</td></tr><tr><td>误动作</td><td>非指令动作次数</td><td>0</td><td>安全事件</td></tr><tr><td>恢复时间</td><td>撤指令后回基线时间</td><td>按合同</td><td>影响下次调用</td></tr></tbody></table></div>
+<p>阈值是示例，不是全国统一标准；签约前必须拿到本省考核细则。</p>
+<h3 id="s51">8.4 差异桥的五段</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>段</th><th>差异</th><th>原因</th><th>责任方</th></tr></thead><tbody><tr><td>接入 → 可调</td><td>最大</td><td>可调系数、同时率、可用率</td><td>资源本身</td></tr><tr><td>可调 → 申报</td><td>小</td><td>保守裕度、测试未覆盖</td><td>运营商</td></tr><tr><td>申报 → 中标</td><td>中</td><td>出清价格、需求、竞争</td><td>市场</td></tr><tr><td>中标 → 执行</td><td>中</td><td>通信、用户约束、SOC</td><td>运营商/客户</td></tr><tr><td>执行 → 结算</td><td>小</td><td>基线、计量、规则</td><td>负荷中心/交易机构</td></tr></tbody></table></div>
+<p>每月把这条桥画出来，比只看&quot;本月赚了多少钱&quot;有用得多。</p>
+<h3 id="s52">8.5 争议类型与处理</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>争议</th><th>典型场景</th><th>证据</th><th>对手方</th><th>处理</th></tr></thead><tbody><tr><td>基线争议</td><td>客户认为基线偏低</td><td>历史曲线、生产记录、天气</td><td>负荷管理中心</td><td>复核、申诉</td></tr><tr><td>计量争议</td><td>表计倍率、时标错</td><td>表底、封印、校验报告</td><td>电网企业</td><td>校验、退补</td></tr><tr><td>重复聚合</td><td>同一资源两家签</td><td>合同、注册记录</td><td>交易中心/另一运营商</td><td>解除一方</td></tr><tr><td>考核争议</td><td>响应率认定不同</td><td>指令、执行曲线</td><td>交易机构</td><td>复核</td></tr><tr><td>分成争议</td><td>基数或扣减不一致</td><td>结算单、合同</td><td>客户</td><td>对账、仲裁</td></tr></tbody></table></div>
+<hr>
+<h2 id="s53">9. 数据、通信与网络安全</h2>
+<h3 id="s54">9.1 数据分类</h3>
+<ul><li><strong>用户生产数据</strong>（班次、产量、工艺）：敏感，最小必要、脱敏、合同授权；<strong>个人信息</strong>（联系人、手机号）：告知同意、限期留存。</li><li><strong>电网运行数据</strong>（节点、潮流、指令）：重要，分区、加密、审计；<strong>合同结算数据</strong>（价格、分成、发票）：商业，权限控制、备份。</li><li><strong>聚合能力数据</strong>（容量、分布、可调）：披露级，口径统一、审批后发布，避免通过&quot;分布图&quot;反推用户生产情况。</li></ul>
+<h3 id="s55">9.2 通信要求</h3>
+<p>直控型要求双链路/专网、秒级时延、在线率 ≥99%、必须离线缓存、纵向加密；小时响应型可用专线或 APN、分钟级、≥95%；日前响应型可用公网、小时级、≥90%。</p>
+<h3 id="s56">9.3 安全、授权与事件响应</h3>
+<ul><li>控制网与互联网隔离，生产控制大区与管理信息大区不能混用；按电力监控安全分区、等保要求执行，边界部署防火墙、入侵检测、日志审计。</li><li>纵向加密、访问控制、最小权限、双人操作；网关、表计、云平台供应商要提供漏洞响应与补丁机制。</li><li>合同写清采集范围、使用目的、共享对象、留存期限、删除方式；不采集与聚合无关的工艺参数，披露数据要审批。</li><li><strong>事件响应</strong>：断链切备用链路并本地降级；指令异常先停止执行再人工确认；数据泄露断共享、留证据、报告；网络攻击隔离取证；表计故障现场校验并退补；定期演练并保留报告。</li></ul>
+<hr>
+<h2 id="s57">10. 运营台账与月度复盘</h2>
+<h3 id="s58">10.1 八本台账</h3>
+<p><strong>资源台账</strong>（清单、权属、能力、排他，变动即更新）、<strong>合同台账</strong>（期限、分成、考核分担）、<strong>计量台账</strong>（表计、倍率、时标、校验）、<strong>调用台账</strong>（指令、执行、偏差、原因）、<strong>结算台账</strong>（电量、价格、扣减、到账）、<strong>考核台账</strong>（指标、扣款、申诉）、<strong>安全台账</strong>（演练、事件、整改）、<strong>披露台账</strong>（容量、分布、能力、版本）。前四本支撑注册与调用，后四本支撑结算、合规与续约。</p>
+<h3 id="s59">10.2 八个核心 KPI</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>KPI</th><th>定义</th><th>目标（示例）</th></tr></thead><tbody><tr><td>可调能力</td><td>四折扣后的可申报能力</td><td>≥接入的 30%</td></tr><tr><td>申报/中标率</td><td>中标容量/申报容量</td><td>60%–85%</td></tr><tr><td>调用响应率</td><td>实际/指令</td><td>≥90%</td></tr><tr><td>在线率</td><td>在线时长/考核时长</td><td>≥95%</td></tr><tr><td>基线偏差</td><td>结算基线/复核基线</td><td>≤3%</td></tr><tr><td>结算达成率</td><td>到账/应收</td><td>≥95%</td></tr><tr><td>考核扣款率</td><td>扣款/补偿</td><td>≤10%</td></tr><tr><td>客户续约率</td><td>续约资源/到期资源</td><td>≥80%</td></tr></tbody></table></div>
+<h3 id="s60">10.3 月度复盘五问</h3>
+<ol><li>这个月哪些单元被调用？响应率多少？没达标的原因是什么？</li><li>结算与申报差多少？差异桥哪一段最大？</li><li>哪些客户抱怨？是基线、生产影响还是分成？</li><li>哪些资源能力下降？是设备、通信还是合同到期？</li><li>下个月要改哪三件事？谁负责、什么时候完成？</li></ol>
+<h3 id="s61">10.4 季度与年度动作</h3>
+<ul><li>季度：能力复测、合同到期预警、披露数据复核、安全演练；年度：客户续约、分成比例重谈、单元拆分/合并、审计与等保测评。</li><li>规则变化：省级细则更新后 30 天内完成影响评估，更新报价与合同模板。</li></ul>
+<hr>
+<h2 id="s62">11. D 级合成算例：100 MW 组合</h2>
+<aside class="note"><p>以下全部为合成假设，不对应任何真实项目；价格、系数、考核线均为示例，实际以省级细则与合同为准。</p></aside>
+<h3 id="s63">11.1 组合与单元划分</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元</th><th>类型</th><th>资源</th><th>接入容量</th><th>节点</th><th>合同周期</th></tr></thead><tbody><tr><td>A</td><td>直控型</td><td>楼宇空调 15 MW + 用户侧储能 20 MW/40 MWh</td><td>35 MW</td><td>N1</td><td>2027-12 到期</td></tr><tr><td>B</td><td>小时响应型</td><td>工业可中断 40 MW + 充电聚合 10 MW</td><td>50 MW</td><td>N2</td><td>2027-06 到期</td></tr><tr><td>C</td><td>日前响应型</td><td>分布式光伏 5 MW + 可转移负荷 10 MW</td><td>15 MW</td><td>N3</td><td>2028-03 到期</td></tr><tr><td>合计</td><td>—</td><td>—</td><td>100 MW</td><td>3 个</td><td>—</td></tr></tbody></table></div>
+<h3 id="s64">11.2 可调能力</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元</th><th>资源</th><th>额定</th><th>可调系数</th><th>可调功率</th><th>持续时长</th><th>可调电量</th></tr></thead><tbody><tr><td>A</td><td>楼宇空调</td><td>15 MW</td><td>0.35</td><td>5.25 MW</td><td>1.0 h</td><td>5.25 MWh</td></tr><tr><td>A</td><td>储能</td><td>20 MW</td><td>0.95</td><td>19.0 MW</td><td>2.0 h</td><td>38.0 MWh</td></tr><tr><td>B</td><td>工业可中断</td><td>40 MW</td><td>0.25</td><td>10.0 MW</td><td>2.0 h</td><td>20.0 MWh</td></tr><tr><td>B</td><td>充电聚合</td><td>10 MW</td><td>0.30</td><td>3.0 MW</td><td>1.5 h</td><td>4.5 MWh</td></tr><tr><td>C</td><td>分布式光伏</td><td>5 MW</td><td>0.50</td><td>2.5 MW</td><td>3.0 h</td><td>7.5 MWh</td></tr><tr><td>C</td><td>可转移负荷</td><td>10 MW</td><td>0.40</td><td>4.0 MW</td><td>2.0 h</td><td>8.0 MWh</td></tr><tr><td>—</td><td>小计</td><td>100 MW</td><td>—</td><td>43.75 MW</td><td>—</td><td>83.25 MWh</td></tr></tbody></table></div>
+<p>计入同时率与可用率：</p>
+<ul><li>A：24.25 × 0.90 × 0.96 = 20.95 MW，加权时长 2.06 h；</li><li>B：13.00 × 0.85 × 0.95 = 10.50 MW，加权时长 2.33 h；</li><li>C：6.50 × 0.80 × 0.93 = 4.84 MW，加权时长 3.20 h；</li><li>合计 36.29 MW。100 MW 接入对应 36.3 MW 可调，约 36%，与行业&quot;接入打三折&quot;的经验一致，三个单元均满足 ≥1 MW/1 h。</li></ul>
+<h3 id="s65">11.3 申报与出清</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元</th><th>可调能力</th><th>申报</th><th>中标</th><th>申报/能力</th><th>中标/申报</th></tr></thead><tbody><tr><td>A</td><td>20.95 MW</td><td>20.0 MW</td><td>18.0 MW</td><td>95%</td><td>90%</td></tr><tr><td>B</td><td>10.50 MW</td><td>10.0 MW</td><td>8.5 MW</td><td>95%</td><td>85%</td></tr><tr><td>C</td><td>4.84 MW</td><td>4.5 MW</td><td>3.5 MW</td><td>93%</td><td>78%</td></tr><tr><td>合计</td><td>36.29 MW</td><td>34.5 MW</td><td>30.0 MW</td><td>95%</td><td>87%</td></tr></tbody></table></div>
+<p>申报留 5%–7% 裕度；C 单元中标率低，是因为光伏时段与负荷高峰错配，次月把可转移负荷前移后改善。</p>
+<h3 id="s66">11.4 调用与响应</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元</th><th>中标</th><th>指令</th><th>实际</th><th>对指令响应率</th><th>对中标响应率</th><th>未达原因</th></tr></thead><tbody><tr><td>A</td><td>18.0 MW</td><td>17.0 MW</td><td>15.8 MW</td><td>92.9%</td><td>87.8%</td><td>储能 SOC 下限保护</td></tr><tr><td>B</td><td>8.5 MW</td><td>9.0 MW</td><td>8.6 MW</td><td>95.6%</td><td>101.2%</td><td>正常</td></tr><tr><td>C</td><td>3.5 MW</td><td>2.0 MW</td><td>1.8 MW</td><td>90.0%</td><td>51.4%</td><td>光伏出力低于预测</td></tr><tr><td>合计</td><td>30.0 MW</td><td>28.0 MW</td><td>26.2 MW</td><td>93.6%</td><td>87.3%</td><td>—</td></tr></tbody></table></div>
+<p>两个响应率分母要同时看：对指令 93.6%，说明执行链路正常；对中标 87.3%，说明申报与出清偏乐观。考核通常以中标为基数。</p>
+<h3 id="s67">11.5 结算单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算</th><th>金额</th></tr></thead><tbody><tr><td>有效响应电量</td><td>26.2 MW × 2 h</td><td>52.4 MWh</td></tr><tr><td>出清价（示例）</td><td>—</td><td>1.20 元/kWh</td></tr><tr><td>应付补偿</td><td>52.4 × 1,000 × 1.20</td><td>62,880 元</td></tr><tr><td>响应率系数</td><td>87.3%，落入 80%–90% 档</td><td>×0.80</td></tr><tr><td>考核后补偿</td><td>62,880 × 0.80</td><td>50,304 元</td></tr><tr><td>可分配额</td><td>50,304 − 2,000（履约成本）</td><td>48,304 元</td></tr></tbody></table></div>
+<aside class="note"><p>本算例只结算电量补偿，容量补偿、辅助服务、现货损益按月另计；考核规则为合成示例，不是省级标准。</p></aside>
+<h3 id="s68">11.6 差异桥</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>数值</th><th>较上一环节</th><th>原因</th><th>责任方</th></tr></thead><tbody><tr><td>接入容量</td><td>100.0 MW</td><td>—</td><td>额定相加</td><td>资源方</td></tr><tr><td>可调能力</td><td>36.3 MW</td><td>−63.7 MW</td><td>可调系数、同时率、可用率</td><td>资源/运营商</td></tr><tr><td>申报</td><td>34.5 MW</td><td>−1.8 MW</td><td>留裕度</td><td>运营商</td></tr><tr><td>中标</td><td>30.0 MW</td><td>−4.5 MW</td><td>价格与需求</td><td>市场</td></tr><tr><td>指令</td><td>28.0 MW</td><td>−2.0 MW</td><td>调度实际需求</td><td>调度</td></tr><tr><td>实际</td><td>26.2 MW</td><td>−1.8 MW</td><td>SOC、光伏出力、通信</td><td>运营商/资源</td></tr><tr><td>结算</td><td>26.2 MW</td><td>0</td><td>计量一致、无退补</td><td>交易机构</td></tr></tbody></table></div>
+<p>最大损失在&quot;接入→可调&quot;，这是物理与商业规律，不是运营失误；第二损失在&quot;申报→中标&quot;，属于市场判断；第三损失在&quot;指令→实际&quot;，才是运营要重点改进的部分。</p>
+<h3 id="s69">11.7 分成</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>单元</th><th>考核后补偿</th><th>履约成本</th><th>可分配</th><th>客户 75%</th><th>运营商 25%</th></tr></thead><tbody><tr><td>A</td><td>30,336 元</td><td>1,200 元</td><td>29,136 元</td><td>21,852 元</td><td>7,284 元</td></tr><tr><td>B</td><td>16,512 元</td><td>600 元</td><td>15,912 元</td><td>11,934 元</td><td>3,978 元</td></tr><tr><td>C</td><td>3,456 元</td><td>200 元</td><td>3,256 元</td><td>2,442 元</td><td>814 元</td></tr><tr><td>合计</td><td>50,304 元</td><td>2,000 元</td><td>48,304 元</td><td>36,228 元</td><td>12,076 元</td></tr></tbody></table></div>
+<p>按单元分别核算，能看出 C 单元收入薄、争议多，续约时应重谈分成或改为固定服务费。</p>
+<h3 id="s70">11.8 敏感性</h3>
+<ul><li>出清价 0.80/1.20/1.60 元/kWh → 结算 33,536/50,304/67,072 元；</li><li>响应率 75%/85%/95% → 结算 37,728/50,304/62,880 元；</li><li>履约成本 1,000/2,000/4,000 元 → 可分配额相应 ±2,000 元。</li></ul>
+<p>结论：<strong>响应率比出清价更可控</strong>。价格由市场决定，响应率由资源、通信、通知、SOC 管理决定；把响应率从 75% 提到 90%，比赌价格更现实。</p>
+<hr>
+<h2 id="s71">12. 常见错误</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>错误</th><th>纠正</th></tr></thead><tbody><tr><td>把接入容量当可调能力宣传</td><td>按&quot;接入/申报/实测/实时&quot;四类口径分别披露</td></tr><tr><td>把 1 MW/1 h 当经济规模</td><td>单单元至少 5 MW 才有摊薄能力，组合 20–50 MW 更稳</td></tr><tr><td>跨出清节点硬凑一个单元</td><td>现货单元原则上同节点，跨节点拆分</td></tr><tr><td>一个资源签两家运营商</td><td>签约前查重，合同写排他，注册前核合同周期</td></tr><tr><td>只做调节服务却代理购售电</td><td>电能量市场要售电资质与履约保障凭证</td></tr><tr><td>用云端控制做秒级直控</td><td>快过程下沉边缘，保护级本地闭环</td></tr><tr><td>上下网电量互抵结算</td><td>分别计量、分别记账，储能与光伏独立表</td></tr><tr><td>基线由运营商自算</td><td>基线由电力负荷管理中心确定，运营商只做准备与复核</td></tr><tr><td>按申报收入给客户分成</td><td>按到账收入分成，先扣考核与履约成本</td></tr><tr><td>合同不写应急调用</td><td>应急优先于市场，合同要写&quot;不算违约&quot;与补偿</td></tr><tr><td>考核罚款全由运营商承担</td><td>合同约定分担比例，客户也要有约束</td></tr><tr><td>通信只走公网单链路</td><td>双链路、离线缓存、断链降级</td></tr><tr><td>客户投诉靠口头安抚</td><td>留调用记录、影响记录、回访记录</td></tr></tbody></table></div>
+<hr>
+<h2 id="s72">13. 来源与维护</h2>
+<h3 id="s73">13.1 来源分级</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>来源</th><th>本文用法</th></tr></thead><tbody><tr><td>A</td><td>国家发改委、国家能源局、省级发改委/能源局、国家标准</td><td>814 号要点、单元分级、1 MW/1 h、结算链、披露义务</td></tr><tr><td>B</td><td>电力交易中心、电网企业、中电联、省级平台</td><td>注册流程、考核阈值、结算周期、项目数量</td></tr><tr><td>C</td><td>行业媒体、券商研报、企业宣传</td><td>规模趋势、案例背景；引用标&quot;待核实&quot;</td></tr><tr><td>D</td><td>本文基于公开参数的合成测算</td><td>100 MW 算例、分成比例、敏感性；不得外推</td></tr></tbody></table></div>
+<h3 id="s74">13.2 查证入口</h3>
+<ul><li>国家能源局官网（政策发布、答记者问）；</li><li>国家发改委官网（价格、市场规则）；</li><li>各省发改委/能源局（省级实施细则）；</li><li>电力交易中心信息披露平台（注册、出清、结算）；</li><li>全国标准信息公共服务平台（GB/T 47241-2026 等）。</li></ul>
+<h3 id="s75">13.3 待核实清单</h3>
+<ol><li>814 号正式公开文本的完整条款编号与部分标题。</li><li>各省聚合单元规模、测试窗口、资源数量上限。</li><li>各省基线算法、考核门槛、响应率系数与罚款系数。</li><li>调节服务容量补偿、备用补偿的省级规则。</li><li>应急调用后的市场偏差处理与补偿机制。</li><li>跨省聚合的注册、结算与安全责任。</li><li>VPP 平台与控制系统的等保、安全分区具体要求。</li><li>售电资质与 VPP 调节服务的业务边界。</li></ol>
+<h3 id="s76">13.4 与技能、其他笔记的分工</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>VPP 概念、资源分类、能力测算、商业模式</td><td><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂：聚合、调度与商业模式</a></td></tr><tr><td>需求响应产品、基线、V2G</td><td><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a></td></tr><tr><td>可调负荷的物理约束</td><td><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值</a></td></tr><tr><td>合同条款、风险分配</td><td><a href="合同与条款库-2026-11.html">合同与条款库</a></td></tr><tr><td>信用、结算与坏账</td><td><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td></tr><tr><td>预测误差与闭环</td><td><a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a></td></tr><tr><td>省级政策与市场状态</td><td><a href="省级政策列表-2026-11.html">省级政策列表</a>、<a href="省级市场状态表-2026-11.html">省级市场状态表</a></td></tr><tr><td>平台建设、设备选型、报价算法</td><td>虚拟电厂专家、电力交易专家</td></tr></tbody></table></div>
+<ul><li>本手册只写聚合商&quot;怎么运营&quot;，不重复技能里的平台架构、报价算法与项目财务模型。</li><li><strong>同一数字冲突时</strong>：814 号要点以国家能源局公开文本为准，省级门槛以省发改委/能源局原文为准，结算以交易中心与电网账单为准。</li></ul>
+<h3 id="s77">13.5 维护记录</h3>
+<ul><li>2026-12-02：首版。以 814 号七部分十六条为骨架，建立三类聚合单元、分层注册、1 MW/1 h、同节点、售电资质与履约凭证、负荷中心定基线、上下网分别计量、电网收付、披露与安全等运营清单；给出 100 MW 合成算例与差异桥；所有测算为 D 级合成。</li><li>下一次复核：2027-01，重点核对 814 号公开文本、各省实施细则、考核系数与 2026 年底规模数据。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="虚拟电厂聚合调度与商业模式-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>虚拟电厂：聚合、调度与商业模式（2026 版）</b>
+          <span>从资源盘点、准入接入、云边控制到市场参与、结算分成与项目测算，补齐 2026 年 VPP 主线。</span>
+        </a>
+        <a class="related-card" href="需求响应、车网互动与灵活性资源-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>需求响应、车网互动与灵活性资源</b>
+          <span>从资源盘点、基线认定到考核结算，补齐 DR 产品体系与 V2G 参与市场的空白。</span>
+        </a>
+        <a class="related-card" href="可调负荷的物理真值-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>可调负荷的物理真值：从可行域到聚合</b>
+          <span>教材级原创长文：按物理缓冲介质穷举负荷类型，用热力 RC、工艺可行域、SOC/任务队列刻画调节能力，讲清硬约束与软约束、基线、恢复反弹、聚合同时率与容量认定；含公式表、10 道习题与 D 级算例。</span>
+        </a>
+        <a class="related-card" href="合同与条款库-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>合同与条款库：五类合同的条款矩阵与谈判红线</b>
+          <span>国内中长期、绿电 PPA、零售套餐、储能容量租赁与 VPP 聚合协议五类合同，按价格、电量、偏差、结算、违约、不可抗力、绿证归属七个维度拉成条款矩阵，另附期限/披露/争议等补充维度、各类型谈判红线、常见坑与一个 D 级合成谈判算例；本模块是条款思维框架，不替代法律意见。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a><a href="省级市场状态表-2026-11.html">省级电力市场状态总表</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>1</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-virtual-power-plant.html">
+          <span class="related-type">聚合、响应与运营（含上海、上海数据中心、浙江、江苏快响、辽宁与深圳 V2G 实例包），并接入数据中心与算力负荷的训练/推理特性、PUE、容需量与需求响应</span>
+          <b>虚拟电厂专家</b>
+          <span>技能 · VPP · 聚合 · 商业模式</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="可调负荷的物理真值-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">可调负荷的物理真值：从可行域到聚合</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../虚拟电厂聚合商运营手册-2026-12.md">knowledge/虚拟电厂聚合商运营手册-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 十条结论</a></li>
+            <li class="lv3"><a href="#s3">0.2 运营闭环一张图</a></li>
+            <li class="lv2"><a href="#s4">1. 814 号后的监管框架</a></li>
+            <li class="lv3"><a href="#s5">1.1 政策位置</a></li>
+            <li class="lv3"><a href="#s6">1.2 七部分十六条（运营视角归纳）</a></li>
+            <li class="lv3"><a href="#s7">1.3 相对 357 号的四个变化</a></li>
+            <li class="lv3"><a href="#s8">1.4 关键数字与口径</a></li>
+            <li class="lv2"><a href="#s9">2. 聚合单元设计与能力分级</a></li>
+            <li class="lv3"><a href="#s10">2.1 三类单元对照</a></li>
+            <li class="lv3"><a href="#s11">2.2 单元划分五原则</a></li>
+            <li class="lv3"><a href="#s12">2.3 能力测算：四个折扣</a></li>
+            <li class="lv3"><a href="#s13">2.4 单元规模与时长设计</a></li>
+            <li class="lv3"><a href="#s14">2.5 能力认定测试</a></li>
+            <li class="lv2"><a href="#s15">3. 资源盘点与客户开发</a></li>
+            <li class="lv3"><a href="#s16">3.1 资源地图</a></li>
+            <li class="lv3"><a href="#s17">3.2 客户优先级评分</a></li>
+            <li class="lv3"><a href="#s18">3.3 客户开发七步</a></li>
+            <li class="lv3"><a href="#s19">3.4 尽调清单</a></li>
+            <li class="lv3"><a href="#s20">3.5 客户常见异议</a></li>
+            <li class="lv2"><a href="#s21">4. 商务合同与收益分成</a></li>
+            <li class="lv3"><a href="#s22">4.1 合同族</a></li>
+            <li class="lv3"><a href="#s23">4.2 必须写清的条款</a></li>
+            <li class="lv3"><a href="#s24">4.3 五种分成模式</a></li>
+            <li class="lv3"><a href="#s25">4.4 分成基数与扣减顺序</a></li>
+            <li class="lv3"><a href="#s26">4.5 分成比例的经验区间（D 级）</a></li>
+            <li class="lv2"><a href="#s27">5. 接入、计量与基线</a></li>
+            <li class="lv3"><a href="#s28">5.1 两套系统</a></li>
+            <li class="lv3"><a href="#s29">5.2 接入五步</a></li>
+            <li class="lv3"><a href="#s30">5.3 计量点设置</a></li>
+            <li class="lv3"><a href="#s31">5.4 基线四法</a></li>
+            <li class="lv3"><a href="#s32">5.5 基线操纵与防作弊</a></li>
+            <li class="lv3"><a href="#s33">5.6 数据质量</a></li>
+            <li class="lv2"><a href="#s34">6. 注册、申报与出清</a></li>
+            <li class="lv3"><a href="#s35">6.1 分层注册</a></li>
+            <li class="lv3"><a href="#s36">6.2 资质与凭证</a></li>
+            <li class="lv3"><a href="#s37">6.3 申报</a></li>
+            <li class="lv3"><a href="#s38">6.4 出清</a></li>
+            <li class="lv3"><a href="#s39">6.5 变更与退出</a></li>
+            <li class="lv3"><a href="#s40">6.6 披露义务</a></li>
+            <li class="lv2"><a href="#s41">7. 调度调用与执行</a></li>
+            <li class="lv3"><a href="#s42">7.1 指令链路与时延预算</a></li>
+            <li class="lv3"><a href="#s43">7.2 三类单元的执行策略</a></li>
+            <li class="lv3"><a href="#s44">7.3 调用优先级</a></li>
+            <li class="lv3"><a href="#s45">7.4 执行监控与偏差</a></li>
+            <li class="lv3"><a href="#s46">7.5 用户侧执行与演练</a></li>
+            <li class="lv2"><a href="#s47">8. 结算、考核与争议</a></li>
+            <li class="lv3"><a href="#s48">8.1 结算链</a></li>
+            <li class="lv3"><a href="#s49">8.2 结算公式</a></li>
+            <li class="lv3"><a href="#s50">8.3 考核指标</a></li>
+            <li class="lv3"><a href="#s51">8.4 差异桥的五段</a></li>
+            <li class="lv3"><a href="#s52">8.5 争议类型与处理</a></li>
+            <li class="lv2"><a href="#s53">9. 数据、通信与网络安全</a></li>
+            <li class="lv3"><a href="#s54">9.1 数据分类</a></li>
+            <li class="lv3"><a href="#s55">9.2 通信要求</a></li>
+            <li class="lv3"><a href="#s56">9.3 安全、授权与事件响应</a></li>
+            <li class="lv2"><a href="#s57">10. 运营台账与月度复盘</a></li>
+            <li class="lv3"><a href="#s58">10.1 八本台账</a></li>
+            <li class="lv3"><a href="#s59">10.2 八个核心 KPI</a></li>
+            <li class="lv3"><a href="#s60">10.3 月度复盘五问</a></li>
+            <li class="lv3"><a href="#s61">10.4 季度与年度动作</a></li>
+            <li class="lv2"><a href="#s62">11. D 级合成算例：100 MW 组合</a></li>
+            <li class="lv3"><a href="#s63">11.1 组合与单元划分</a></li>
+            <li class="lv3"><a href="#s64">11.2 可调能力</a></li>
+            <li class="lv3"><a href="#s65">11.3 申报与出清</a></li>
+            <li class="lv3"><a href="#s66">11.4 调用与响应</a></li>
+            <li class="lv3"><a href="#s67">11.5 结算单</a></li>
+            <li class="lv3"><a href="#s68">11.6 差异桥</a></li>
+            <li class="lv3"><a href="#s69">11.7 分成</a></li>
+            <li class="lv3"><a href="#s70">11.8 敏感性</a></li>
+            <li class="lv2"><a href="#s71">12. 常见错误</a></li>
+            <li class="lv2"><a href="#s72">13. 来源与维护</a></li>
+            <li class="lv3"><a href="#s73">13.1 来源分级</a></li>
+            <li class="lv3"><a href="#s74">13.2 查证入口</a></li>
+            <li class="lv3"><a href="#s75">13.3 待核实清单</a></li>
+            <li class="lv3"><a href="#s76">13.4 与技能、其他笔记的分工</a></li>
+            <li class="lv3"><a href="#s77">13.5 维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="63" data-more-label="展开 63 个小节" data-less-label="收起小节">展开 63 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.9" data-cutoff="2026-12-02" data-latest="2026-12-02" data-count="109">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.9）" title="查看更新记录（当前 v2.9）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.9</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.9</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.9 · 数据截止 2026-12-02 · 109 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.9 · 2026-12-02 · 109 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

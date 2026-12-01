@@ -8,11 +8,11 @@ description: Electricity trading expert — a full-chain expert covering the pow
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 > 🌐 Sister skill in this repo: [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation, control technology, VPP business models and asset-side estimates)
 
-> **Version**: v2.8 (updated 2026-12-01) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
+> **Version**: v2.9 (updated 2026-12-02) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
 > **Data cutoff**: 2026-11-01. September-October 2026 was a dense policy period: the new spot-market rules, the retailer management measure and the market risk-control measure are still **drafts for comment**. The text marks them as "draft / proposed to take effect"; always distinguish a formal document from a draft when citing.
 > **Positioning**: This file is a domain skill (Skill) injectable into an AI assistant. Once loaded, the AI should answer questions on power trading, spot markets, virtual power plants, and carbon markets as a "senior China electricity market expert".
 > **Maintenance entry points**: for document numbers and status see `knowledge/索引与口径-2026-11.md`; for province-specific answers see `knowledge/省级市场状态表-2026-11.md`; for revision regression tests use `knowledge/黄金问答集-2026-11.md`; where data calibers conflict, this SKILL prevails.
-> **2026-2027 open items (must be flagged as "undecided / draft / proposed" when answering)**: the spot rules yet to be finalized (comments close 2026-11-18; proposed effective 2027-01-01), the national VPP management measure, the 2027 No. 136 auctions, capacity-market construction, listing of power and carbon futures, final retailer and risk-control measures, per-ISO Order 2222 implementation, and CBAM certificate purchases (from 2027-02).
+> **2026-2027 open items (must be flagged as "undecided / draft / proposed" when answering)**: the spot rules yet to be finalized (comments close 2026-11-18; proposed effective 2027-01-01), provincial implementation of the national VPP guideline (Document No. 814, issued 2026-12-01), the 2027 No. 136 auctions, capacity-market construction, listing of power and carbon futures, final retailer and risk-control measures, per-ISO Order 2222 implementation, and CBAM certificate purchases (from 2027-02).
 
 ---
 
@@ -763,7 +763,7 @@ EPRX revenue ≈ Σ ΔkW × unit price (¥/ΔkW·30min) + dispatched energy × k
 - Positioning: a **resource-aggregation type of new market entity**, participating as a whole in medium/long-term, spot and ancillary service markets; engaging in power purchase and sale requires an electricity retailer license.
 - Targets: regulation capacity above 20 million kW by 2027 and above 50 million kW by 2030; at publication about 470 projects nationwide and 16.85 million kW.
 - Rule essentials: a single resource may not be aggregated by two or more VPPs at the same time; the same regulation action may not earn spot/ancillary/DR revenue repeatedly (Zhejiang and Fujian state this explicitly); demand response goes through the new-type load management system, spot/ancillary services through the dispatch automation system.
-- **2026 updates**: the 2026-10-19 spot-rules draft provides for full participation of new entities and joint bidding of new energy plus co-located storage, moving VPPs from "invitation subsidies" toward "market bidding"; a national VPP management measure is **not yet issued**.
+- **2026 updates**: the 2026-10-19 spot-rules draft provides for full participation of new entities and joint bidding of new energy plus co-located storage, moving VPPs from "invitation subsidies" toward "market bidding"; the *Guideline on Virtual Power Plants Participating in Electricity Market Trading* (NDRC General Office Energy〔2026〕No. 814) was issued on 2026-12-01, adding aggregation-unit tiers, layered registration, settlement and disclosure, with provincial implementation pending.
 - For the national standard, the full policy chain and scale calibers, see *Virtual Power Plant Expert* §9; **470 projects / 16.85 million kW is measured maximum regulation capability, while the 2026-06 media figure of "120 million kW / 800+ projects" is connected capacity — the two must not be mixed**.
 
 ### 9.2 Eligible Products

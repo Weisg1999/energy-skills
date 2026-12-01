@@ -2,20 +2,20 @@
   "schema": 1,
   "description": "Machine-readable credibility register. Filter modules by confidence/examples/historical before injecting into a model; gradeC and openItems carry the unverified figures and undecided items.",
   "summary": {
-    "modules": 141,
+    "modules": 151,
     "gradeCItems": 22,
     "openItems": 57,
     "events": 32,
     "draftPolicies": 3,
-    "mixedModules": 120,
+    "mixedModules": 130,
     "historicalModules": 13,
     "unverifiedGradeC": 14,
     "verifiedTickets": 6,
     "bannedTickets": 2,
     "ticketsDueForReview": 14,
     "openGaps": 8,
-    "englishSummaries": 141,
-    "keyFigures": 242,
+    "englishSummaries": 151,
+    "keyFigures": 247,
     "glossaryTerms": 82,
     "controlledAbbreviations": 50,
     "openItemDues": 23
@@ -543,6 +543,31 @@
       "topic": "System operation fee, Q1-Q3 2026",
       "figures": "About **CNY 0.068/kWh**, roughly +93% YoY",
       "grade": "B/D"
+    },
+    {
+      "topic": "Market-traded electricity, Jan-Oct 2026",
+      "figures": "**6.4971 trillion kWh** (+18.3%): intra-provincial **5.0683 trillion** (+21.7%), inter-provincial/cross-regional **1.4288 trillion** (+7.7%)",
+      "grade": "A (NEA 2026-11-26)"
+    },
+    {
+      "topic": "New-type storage, end-June 2026",
+      "figures": "**153 GW / 396 GWh** (+61% YoY); utilisation **573 h** in State Grid and **626 h** in Southern Grid areas",
+      "grade": "A/B"
+    },
+    {
+      "topic": "VPP fleet, end-June 2026",
+      "figures": "**592 projects / 20.428 GW** maximum adjustment capability; end-2025 was 470 projects / 16.85 GW",
+      "grade": "A (NEA Q&A 2026-12-01)"
+    },
+    {
+      "topic": "2027 mechanism-price results (samples)",
+      "figures": "Gansu wind **0.2440**, PV **0.2447**; Liaoning wind **0.3000**, PV **0.2000**; Jiangxi wind **0.377**, PV **0.352**; Guangxi wind **0.359**, PV **0.305**; Xinjiang wind **0.230**, PV **0.259**; Heilongjiang wind **0.2845**",
+      "grade": "A/B; 24 provinces had rules and 11 had published results by 2026-11-29. Guangdong's **0.300** is a separate **2026** distributed-PV batch, not a 2027 result"
+    },
+    {
+      "topic": "Southern regional market",
+      "figures": "Formal operation **2026-10-24**; **290k+** registered entities, **71.2%** of grid sales, **3.3 TWh/day**; 1+N+5X rule set",
+      "grade": "A/B"
     },
     {
       "topic": "PJM capacity price",
@@ -1698,8 +1723,8 @@
   "openItems": [
     {
       "n": 1,
-      "topic": "National VPP management measure",
-      "text": "not issued as of 2026-11-01; do not invent a document number."
+      "topic": "National VPP guideline",
+      "text": "Document No. 814 was issued on 2026-12-01 (seven parts, sixteen articles); provincial implementation, aggregation-unit classification and settlement details are still pending. Do not call it a \"management measure\" or invent another document number."
     },
     {
       "n": 2,
@@ -1724,7 +1749,7 @@
     {
       "n": 6,
       "topic": "2027 No. 136 auctions",
-      "text": "Liaoning clears 2026-11-08; results and other provinces still arriving."
+      "text": "24 provinces had issued 2027 auction rules and 11 had published results by 2026-11-29; Liaoning's provincial result (wind 0.3000, PV 0.2000 CNY/kWh) was published on 2026-11-12. Guangdong's 0.300 CNY/kWh is a **2026** distributed-PV batch, not a 2027 result, and remains a public notice pending the formal provincial result. Other provinces are still arriving."
     },
     {
       "n": 7,
@@ -2945,7 +2970,7 @@
   "policyDrafts": [
     {
       "file": "政策列表-2026-11.md",
-      "line": 102,
+      "line": 103,
       "doc": "《电力现货市场基本规则（公开征求意见稿）》",
       "status": "草案",
       "note": "129→76 条；拟 2027-01-01 施行；反馈截止 2026-11-18",
@@ -2953,7 +2978,7 @@
     },
     {
       "file": "政策列表-2026-11.md",
-      "line": 103,
+      "line": 104,
       "doc": "《电力市场风险防控管理办法（征求意见稿）》",
       "status": "草案",
       "note": "7 章 32 条；内部 5 类 + 外部 3 类风险",
@@ -2961,7 +2986,7 @@
     },
     {
       "file": "政策列表-2026-11.md",
-      "line": 104,
+      "line": 105,
       "doc": "《售电公司管理办法（征求意见稿）》",
       "status": "草案",
       "note": "注册资本 ≥2,000 万元；履约保障最低 200 万元；逐日盯市",
@@ -2969,6 +2994,29 @@
     }
   ],
   "modules": [
+    {
+      "id": "m-year-2026",
+      "file": "2026电力市场年度复盘与2027观察-2026-12.md",
+      "title": "2026 电力市场年度复盘与 2027 观察",
+      "level": "tool",
+      "kind": "年度复盘",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "none",
+      "historical": false,
+      "summaryEn": "A 2026 year-in-review and 2027 watchlist: ten market events, 33-province status, the second 136 mechanism-price auction, capacity payments, the national VPP guideline, Southern regional market formalisation and the 2027 policy calendar.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 14,
+        "draft": 32,
+        "pending": 13,
+        "example": 3
+      },
+      "exampleSections": [
+        "### 5.5 一个 D 级合成示例：1 MW 门槛怎么读"
+      ]
+    },
     {
       "id": "m-agc-avc",
       "file": "AGC-AVC与频率电压闭环-2026-11.md",
@@ -3053,7 +3101,7 @@
       "title": "English Knowledge Index",
       "level": "tool",
       "kind": "索引",
-      "cutoff": "2026-11-11",
+      "cutoff": "2026-12-02",
       "confidence": "mixed",
       "confidenceInferred": false,
       "examples": null,
@@ -3061,9 +3109,9 @@
       "summaryEn": "English entry point: file map, key figures, a provincial quick table, open items and answering discipline.",
       "titleEn": null,
       "marks": {
-        "gradeC": 18,
+        "gradeC": 19,
         "draft": 0,
-        "pending": 3,
+        "pending": 4,
         "example": 8
       },
       "exampleSections": []
@@ -3364,7 +3412,7 @@
       "titleEn": null,
       "marks": {
         "gradeC": 7,
-        "draft": 1,
+        "draft": 2,
         "pending": 4,
         "example": 15
       },
@@ -3443,6 +3491,29 @@
         "example": 0
       },
       "exampleSections": []
+    },
+    {
+      "id": "m-southern-region",
+      "file": "南方区域电力市场-2026-12.md",
+      "title": "南方区域电力市场：1+N+5X、区域现货与五省区衔接",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "The Southern regional electricity market after formal operation on 2026-10-24: the 1+N+5X rule set, regional spot and medium/long-term trading, interprovincial priority generation, settlement and deviation, registration, and differences among the five provinces.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 12,
+        "draft": 12,
+        "pending": 6,
+        "example": 4
+      },
+      "exampleSections": [
+        "## 8. D 级合成算例"
+      ]
     },
     {
       "id": "m-load-physics",
@@ -4250,6 +4321,29 @@
       "exampleSections": []
     },
     {
+      "id": "m-nuclear-market",
+      "file": "核电参与电力市场-2026-12.md",
+      "title": "核电参与电力市场：基荷价值、机制电价与延寿投资",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "Nuclear power in electricity markets: cost and technical characteristics, baseload and ramping, mechanism pricing and contracts for difference, capacity and ancillary services, life extension and retirement, with Liaoning Hongyanhe and Guangdong market entry as cases.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 4,
+        "draft": 0,
+        "pending": 2,
+        "example": 10
+      },
+      "exampleSections": [
+        "## 7. D 级合成算例"
+      ]
+    },
+    {
       "id": "m-intl-benl",
       "file": "比利时与北欧电力市场-2026-11.md",
       "title": "比利时与北欧电力市场（2026 版）",
@@ -4293,6 +4387,30 @@
       },
       "exampleSections": [
         "## 7. D 级合成算例（五组，仅演示方法）"
+      ]
+    },
+    {
+      "id": "m-hydrogen",
+      "file": "氢能与电力系统-2026-12.md",
+      "title": "氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "Hydrogen and the power system: electrolyser load characteristics, green-hydrogen cost and electricity-price sensitivity, hydrogen as long-duration storage and flexibility, Power-to-X, industrial coupling, and a reproducible cost framework.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 24,
+        "draft": 0,
+        "pending": 13,
+        "example": 5
+      },
+      "exampleSections": [
+        "### 4.4 LCOS 公式与算例（D 级合成）",
+        "## 7. D 级合成算例"
       ]
     },
     {
@@ -4491,6 +4609,29 @@
         "example": 0
       },
       "exampleSections": []
+    },
+    {
+      "id": "m-offshore-wind",
+      "file": "海上风电-2026-12.md",
+      "title": "海上风电：资源、送出、机制电价与投决",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "Offshore wind: resource assessment, development chain and permits, transmission and grid connection, mechanism pricing/CfD, LCOE and investment decisions, construction and O&M, and risk/insurance, with China, UK, Germany and Netherlands references.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 10,
+        "draft": 2,
+        "pending": 8,
+        "example": 4
+      },
+      "exampleSections": [
+        "## 8. D 级合成算例"
+      ]
     },
     {
       "id": "m-prov-hn",
@@ -4866,6 +5007,27 @@
       "exampleSections": [
         "### 11.4 储能算例"
       ]
+    },
+    {
+      "id": "m-rule-clauses",
+      "file": "电力市场规则条款库-2026-12.md",
+      "title": "电力市场规则条款库：现货、中长期、辅助服务、结算与新型主体",
+      "level": "tool",
+      "kind": "条款库",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "none",
+      "historical": false,
+      "summaryEn": "A clause-level index of China's national electricity-market rules: document number, clause location, core content, status, scope and verification path, covering spot, medium/long-term, ancillary services, metering and settlement, interprovincial trading, capacity, Document 136, green direct connection and VPPs.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 0,
+        "draft": 13,
+        "pending": 0,
+        "example": 0
+      },
+      "exampleSections": []
     },
     {
       "id": "m-risk-credit",
@@ -5393,6 +5555,31 @@
       ]
     },
     {
+      "id": "m-green-direct",
+      "file": "绿电直连-2026-12.md",
+      "title": "绿电直连：650/688/1192 号文、结算分摊与项目开发",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "Green direct connection in China: the 650/688/1192 policy stack, four project modes, self-use and export limits, network charges and surcharges, the 1192 settlement sheet and multi-user allocation, project development and economics, and boundaries with zero-carbon parks, VPPs, retail and carbon accounting.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 6,
+        "draft": 0,
+        "pending": 6,
+        "example": 11
+      },
+      "exampleSections": [
+        "### 5.4 分摊算例（D 级）",
+        "## 9. D 级合成算例",
+        "### 9.7 算例边界"
+      ]
+    },
+    {
       "id": "m-carbon-link",
       "file": "绿证-CCER-CBAM衔接-2026-11.md",
       "title": "绿证、CCER 与 CBAM 的衔接与重复计算边界",
@@ -5525,6 +5712,29 @@
         "example": 0
       },
       "exampleSections": []
+    },
+    {
+      "id": "m-vpp-ops",
+      "file": "虚拟电厂聚合商运营手册-2026-12.md",
+      "title": "虚拟电厂聚合商运营手册：从资源盘点、注册接入到结算争议",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "A VPP aggregator operating manual built on the December 2026 national VPP guideline (Doc. 814): unit tiers, customer acquisition, contracts and revenue sharing, metering and baselines, registration and bidding, dispatch, settlement and disputes, data security and operating ledgers.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 2,
+        "draft": 0,
+        "pending": 2,
+        "example": 12
+      },
+      "exampleSections": [
+        "## 11. D 级合成算例：100 MW 组合"
+      ]
     },
     {
       "id": "m-vpp-core",
@@ -5676,6 +5886,27 @@
         "gradeC": 2,
         "draft": 10,
         "pending": 2,
+        "example": 0
+      },
+      "exampleSections": []
+    },
+    {
+      "id": "m-res-market-2026-12",
+      "file": "调研-电力市场2026-12增量.md",
+      "title": "调研：电力市场 2026-12 增量",
+      "level": "research",
+      "kind": "调研底稿",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "none",
+      "historical": false,
+      "summaryEn": "December 2026 research log: the national VPP guideline (Doc. 814), spot-rule consultation status, 2027 mechanism-price progress across 24 provinces, Liaoning/Guangdong results, capacity payments and Southern regional data, with source dates and pending items.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 21,
+        "draft": 23,
+        "pending": 22,
         "example": 0
       },
       "exampleSections": []
@@ -5934,7 +6165,7 @@
       "summaryEn": "Liaoning has been in continuous-settlement trial operation since March 2025 and had not converted to formal provincial spot operation as of 2026-11-12: 2025 mid-to-long-term trading reached 177.202 TWh at an intra-provincial average of 386.43 CNY/MWh with 16,065 registered members; the 2026 rule sets bid and clearing bands of −0.1 to 1.1 and −0.1 to 1.5 CNY/kWh with negative prices, the 2027 auction of 5.308 TWh was published on 11-10 at 0.30 for wind and 0.20 CNY/kWh for solar, and the Hongyanhe nuclear average mechanism price is 0.3798 CNY/kWh.",
       "titleEn": null,
       "marks": {
-        "gradeC": 27,
+        "gradeC": 26,
         "draft": 9,
         "pending": 18,
         "example": 0
@@ -6102,6 +6333,29 @@
       "exampleSections": []
     },
     {
+      "id": "m-intl-kr",
+      "file": "韩国电力市场-2026-12.md",
+      "title": "韩国电力市场：KPX、容量市场与 REC",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-12-02",
+      "confidence": "mixed",
+      "confidenceInferred": false,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "The Korean electricity market: KPX structure, day-ahead and real-time markets, capacity market, RPS/REC, storage and VPP, retail tariffs and K-ETS, plus entry paths and risks for Chinese suppliers and investors.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 41,
+        "draft": 0,
+        "pending": 30,
+        "example": 2
+      },
+      "exampleSections": [
+        "## 9. D 级合成算例"
+      ]
+    },
+    {
       "id": "m-forecast-loop",
       "file": "预测误差申报与EMS闭环-2026-11.md",
       "title": "预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪",
@@ -6162,17 +6416,17 @@
       "title": "黄金问答集与回归测试",
       "level": "tool",
       "kind": "问答集",
-      "cutoff": "2026-11",
+      "cutoff": "2026-12",
       "confidence": "mixed",
       "confidenceInferred": true,
       "examples": "synthetic",
       "historical": false,
-      "summaryEn": "86 high-frequency questions with answer points and common errors, covering markets, renewables, carbon, retail, VPP, international tools, price drivers, system physics / EMS engineering, tariffs / investment / contracts, data / case replay, fault protection / distribution connection, microgrid operating-mode transitions, spot clearing / price formation, price attribution / pre-market scenarios, AGC/AVC, state estimation / security analysis, transient stability / emergency control, wideband oscillation / impedance tuning, protection setting, BMS state boundaries, storage siting and sizing, system operations and resource adequacy; also serves as a regression checklist.",
+      "summaryEn": "106 high-frequency questions with answer points and common errors, covering markets, renewables, carbon, retail, VPP, international tools, price drivers, system physics / EMS engineering, tariffs / investment / contracts, data / case replay, fault protection / distribution connection, microgrid operating-mode transitions, spot clearing / price formation, price attribution / pre-market scenarios, AGC/AVC, state estimation / security analysis, transient stability / emergency control, wideband oscillation / impedance tuning, protection setting, BMS state boundaries, storage siting and sizing, system operations and resource adequacy, plus Document No. 814, the 2026 year-in-review, 2027 mechanism prices, the clause library, green direct connection, nuclear, the Southern regional market, hydrogen, offshore wind and Korea; also serves as a regression checklist.",
       "titleEn": null,
       "marks": {
-        "gradeC": 7,
-        "draft": 9,
-        "pending": 3,
+        "gradeC": 9,
+        "draft": 19,
+        "pending": 5,
         "example": 53
       },
       "exampleSections": [
