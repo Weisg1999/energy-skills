@@ -7,7 +7,7 @@ description: Carbon asset management expert — national ETS compliance calendar
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md) (market rules / settlement / carbon overview), [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation / operations), [Spot-Bidding Quant Expert](../spot-bidding-quant/SKILL_EN.md) (price forecasting / bidding). This skill answers only "how to comply, how to model, how to finance and hedge".
 
-> Version v2.7 · data cutoff 2026-11-01
+> Version v2.8 · data cutoff 2026-11-01
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the worked examples still hold), `knowledge/碳资产实务-2026-11.md` (compliance parameters and instrument status), `knowledge/调研-碳管理与碳足迹厂商-2026-11.md` (public information on Carbon Newture and peers, grades B/C), `knowledge/调研-碳市场与CBAM-2026-10增量.md` (2026 fact-update working note).
 > **Open items 2026-2027**: formal inclusion dates for the 2027 expansion, the paid-allocation ratio and timetable, CBAM certificate purchase details, carbon futures listing (still **not listed as of 2026-11**), and the final benchmarks in the annual allocation plan.
@@ -648,10 +648,11 @@ The national grid average factor is 0.5306 tCO2/MWh for 2023 (0.5568 for 2021, 0
 | Transitional period | Started 2023-10-01 |
 | Definitive regime | 2026-01-01 |
 | Certificate purchases | **From 2027-02** |
+| Quarterly holding | From 2027, by each quarter-end: certificates ≥ 50% of cumulative emissions for the year |
 | First annual declaration and surrender | **2027-09-30** |
-| Default-value adder | +10% in 2026, +30% in 2028 |
-| De minimis exemption | Consignments below 50 tonnes |
-| Downstream product expansion | About 180 products from 2028 |
+| Default-value adder | +10% in 2026, +20% in 2027, +30% from 2028 (fertilizer fixed +1%; electricity excluded) |
+| De minimis exemption | Below 50 tonnes (excluding electricity and hydrogen) |
+| Downstream product expansion | Under legislative procedure (proposal: about 180 products from 2028) |
 | Third-party verification | From September-October 2026 |
 | UK CBAM | Starts 2027-01-01 |
 
@@ -665,9 +666,9 @@ Certificate cost = certificates due × EU ETS auction average
 ```
 
 - Embedded emissions follow product rules and include direct and some indirect emissions;
-- Default values are allowed but carry an adder (+10% in 2026, +30% in 2028); actual data is better;
+- Default values are allowed but carry an adder (+10% in 2026, +20% in 2027, +30% from 2028; fertilizer fixed +1%); actual data is better;
 - Carbon price already paid in the country of origin can be deducted, but free allocation generally is not a deductible carbon price and must be evidenced item by item (grade B);
-- Q1/Q2 2026 reference prices were about EUR 75.36/75.28 per tonne (grade A/B).
+- Q1/Q2 2026 reference prices were about EUR 75.36/75.28 per tonne (grade A/B); 2026 imports are priced at the quarterly auction weighted average, weekly averages from 2027 ((EU) 2025/2548).
 
 Order of magnitude: about EUR 44.79 per tonne of blast-furnace steel exported (roughly CNY 375, grade D estimate), against domestic steel margins of about CNY 200/t. Carbon cost can already change an order decision. The number moves with EUA prices, default values and product rules, so **use it for scale, not for quoting**.
 

@@ -4,10 +4,10 @@
   "note": "A number needs a grade, a time point and a caliber. Filter gradeC by usable/banned before using any unverified figure. Full texts of policies are linked from the Chinese policy indexes.",
   "generatedFrom": "knowledge/*.md frontmatter (summary_en) + INDEX_EN structured tables + credibility register",
   "summary": {
-    "modules": 139,
-    "withEnglishSummary": 139,
+    "modules": 141,
+    "withEnglishSummary": 141,
     "keyFigures": 242,
-    "openItems": 55,
+    "openItems": 57,
     "datedOpenItems": 23,
     "gradeCTickets": 22,
     "pendingGradeC": 14
@@ -651,6 +651,19 @@
       "html": "html/故障保护与安全防御-2026-11.html"
     },
     {
+      "id": "m-datacenter",
+      "file": "数据中心与算力负荷-2026-11.md",
+      "section": "cross",
+      "kind": "产业专题",
+      "cutoff": "2026-11-27",
+      "title": "数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）",
+      "titleEn": null,
+      "summaryEn": "An engineering guide to data-centre and compute loads: training versus inference profiles, PUE/WUE, power architecture and demand charges, demand response, green direct-connection matching, 24/7 CFE and Scope 2 boundaries, with a synthetic worked example and twelve pitfalls.",
+      "confidence": "mixed",
+      "historical": false,
+      "html": "html/数据中心与算力负荷-2026-11.html"
+    },
+    {
       "id": "m-prov-xj",
       "file": "新疆电力市场-2026-11.md",
       "section": "province",
@@ -1028,14 +1041,27 @@
       "html": "html/电价归因与盘前推演-2026-11.html"
     },
     {
+      "id": "m-price-forecast",
+      "file": "电价预测方法-2026-11.md",
+      "section": "spot",
+      "kind": "方法教材",
+      "cutoff": "2026-11-27",
+      "title": "电价预测方法：从结构、统计到概率预测（2026-11）",
+      "titleEn": null,
+      "summaryEn": "A textbook-style guide to electricity price forecasting: forecast targets, information sets, structural and statistical methods, machine learning, probabilistic forecasts, backtesting and economic value, with a zero-dependency reproducible synthetic example.",
+      "confidence": "verified",
+      "historical": false,
+      "html": "html/电价预测方法-2026-11.html"
+    },
+    {
       "id": "m-market-sim-lab",
       "file": "电力市场仿真实验室-2026-11.md",
       "section": "spot",
       "kind": "算法底稿",
       "cutoff": "2026-11-27",
-      "title": "电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）",
+      "title": "电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）",
       "titleEn": null,
-      "summaryEn": "A runnable five-bus DC market lab: PTDF, SCED, LMP, congestion rent, N-1, ATC, three-period SCUC and a bidding game, with reproducible outputs and exercises.",
+      "summaryEn": "A runnable five-bus DC market lab: PTDF, SCED, LMP, congestion rent, N-1, ATC, three-period SCUC, multi-period storage arbitrage, day-ahead/real-time two-settlement and an inertia bidding game, with reproducible outputs and exercises.",
       "confidence": "verified",
       "historical": false,
       "html": "html/电力市场仿真实验室-2026-11.html"
@@ -1347,7 +1373,7 @@
       "cutoff": "2026-11-01",
       "title": "综合能源与零碳园区",
       "titleEn": null,
-      "summaryEn": "Docs 910 / 1082 / State Council 22 (zero-carbon parks, 52 first-batch, ~100/~500 targets), Docs 650 / 688 (single- and multi-user green direct connection, 60%/30%/35%/20%), Doc.",
+      "summaryEn": "Zero-carbon parks and green direct connection: evaluation and acceptance, 650/688 thresholds, 1192 capacity-charge settlement, multi-user allocation, source-grid-load-storage sizing, business models and project finance, carbon accounting and CBAM interfaces, with synthetic examples.",
       "confidence": "mixed",
       "historical": false,
       "html": "html/综合能源与零碳园区-2026-11.html"
@@ -3308,6 +3334,16 @@
       "n": 55,
       "topic": "Planning and resource adequacy",
       "text": "LOLE/EENS targets, EFOR data, capacity-credit methods, load forecasts and inter-zonal transfer assumptions are system-specific and revised periodically. The two-portfolio case is a synthetic demonstration; its 203.344 h/yr and 1.560 h/yr results are not planning results for any province or country."
+    },
+    {
+      "n": 56,
+      "topic": "Electricity price forecasting",
+      "text": "how much load, renewable, outage, fuel, network and bid information each province actually publishes, and with what timestamp relative to gate closure; whether historical prices are final, preliminary or backfilled; how negative prices, caps and missing values are handled in backtests; whether forecasting vendors disclose information sets and out-of-sample protocols; and how forecast accuracy maps to deviation assessment and bidding penalties in each province. The module's series is synthetic and its MAE/RMSE/coverage figures are teaching results, not benchmarks for any market."
+    },
+    {
+      "n": 57,
+      "topic": "Data centres and compute loads",
+      "text": "metered PUE/WUE disclosure, boundaries and annual weighting; actual demand-charge contracts, redundancy and contract-capacity practice; which compute loads can join demand response without breaching SLAs and how baselines are set for flat loads; how provinces treat data centres under green direct connection (self-use, green share and export ratios) and Doc. 1192 charges; the Shanghai Doc. 407 sample's scope and replicability; what evidence supports 24/7 CFE and market-based Scope 2 claims; and how East-Data-West-Compute and compute-electricity coordination targets are implemented. All worked examples are synthetic (grade D), not project or tariff data."
     }
   ],
   "datedOpenItems": [

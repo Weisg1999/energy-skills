@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11） | energy-skills 知识库</title>
+<meta name="description" content="把数据中心的训练/推理负荷、PUE/WUE、供电与容需量、需求响应、绿电直连适配、24/7 CFE 与 Scope 2 口径拉成一张工程决策表，附 D 级合成算例与 12 条常见错误。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../数据中心与算力负荷-2026-11.md">.md 源文件<small>knowledge/数据中心与算力负荷-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></li>
+              <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+              <li class="on" aria-current="page"><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · CROSS<i>产业专题</i></div>
+      <h1 class="doc-title">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</h1>
+      <p class="lede">把数据中心的训练/推理负荷、PUE/WUE、供电与容需量、需求响应、绿电直连适配、24/7 CFE 与 Scope 2 口径拉成一张工程决策表，附 D 级合成算例与 12 条常见错误。</p>
+      <p class="hook">数据截止 2026-11-27；除标注级别的政策与统计口径外，本文算例均为 D 级合成假设，不对应任何真实数据中心、合同、电价或运行数据；不构成投资、报价或法律建议。</p>
+      <div class="tags"><span class="tag">数据中心</span><span class="tag">算力负荷</span><span class="tag">PUE</span><span class="tag">WUE</span><span class="tag">容需量</span><span class="tag">绿电直连</span><span class="tag">24/7 CFE</span><span class="tag">需求响应</span><span class="tag">Scope 2</span><span class="tag">训练</span><span class="tag">推理</span><span class="tag">算电协同</span></div>
+      <div class="doc-meta"><span>约 16.5k 字</span><span>阅读约 30 分钟</span><span>16 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（16）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 负荷特性：训练、推理与设施</a></li>
+            <li class="lv2"><a href="#s11">2. PUE 与 WUE</a></li>
+            <li class="lv2"><a href="#s16">3. 供电架构与容需量</a></li>
+            <li class="lv2"><a href="#s21">4. 需求响应与现货参与</a></li>
+            <li class="lv2"><a href="#s27">5. 绿电直连适配</a></li>
+            <li class="lv2"><a href="#s34">6. 24/7 CFE 与碳核算</a></li>
+            <li class="lv2"><a href="#s40">7. 选址：电价、资源、气候、网络、碳</a></li>
+            <li class="lv2"><a href="#s45">8. 经济性算例（D 级）</a></li>
+            <li class="lv2"><a href="#s52">9. 常见错误</a></li>
+            <li class="lv2"><a href="#s53">10. 分工与边界</a></li>
+            <li class="lv2"><a href="#s54">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s55">附录 B：十二道练习</a></li>
+            <li class="lv2"><a href="#s56">附录 C：术语表</a></li>
+            <li class="lv2"><a href="#s57">速查卡</a></li>
+            <li class="lv2"><a href="#s58">维护记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p><strong>这一页解决什么问题</strong>：数据中心已经是电力系统里增长最快的结构性负荷之一，但“数据中心用电”经常被三句话糊弄过去——“PUE 1.2 很先进”“绿电 100% 就是零碳”“负荷平坦所以很好预测”。这三句话都可能对，也都可能错。这一页把数据中心拆成<strong>IT 负荷 → 设施负荷 → 电费 → 市场参与 → 绿电与碳</strong>五层，给出每一层的口径、公式和常见错误。</p><p><strong>读法</strong>：做选址/投决先读第 3、7、8 节；做绿电/直连读第 5、6 节；做需求响应读第 4 节；做运行读第 1、2 节。所有算例都是 D 级合成，只用于演示方法。</p></aside>
+<p><strong>边界</strong>：本文讲数据中心的<strong>负荷特性与电力接口</strong>，不重复零碳园区的评价体系与 1192 号价格公式（见<a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a> §2、§4），不重复绿证/CCER/CBAM 的归属规则（见<a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 衔接</a>），不重复 24/7 匹配的合同条款（见<a href="跨国PPA与绿证-2026-11.html">跨国 PPA 与绿证</a> §6）。数据中心的<strong>电量统计口径与负荷预测</strong>留在<a href="气象与电力交易-2026-11.html">气象与电力交易</a> §2.1，本文只在需要时引用。</p>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 五个数字先分清</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>常见误用</th></tr></thead><tbody><tr><td>IT 负荷</td><td>服务器、存储、网络设备的用电功率</td><td>把 IT 额定功率当实际负荷</td></tr><tr><td>设施负荷</td><td>IT 负荷 + 制冷 + UPS 损耗 + 照明/其他</td><td>用 IT 负荷直接乘电价</td></tr><tr><td>PUE</td><td>设施电量 ÷ IT 电量</td><td>把 PUE 当 IT 效率；用设计值代替实测</td></tr><tr><td>容需量</td><td>按合同容量/最大需量计收的容量电费</td><td>只看电能量价，漏掉需量电费</td></tr><tr><td>自用率</td><td>直连自用新能源电量 ÷ 可用发电量</td><td>把自用率当“绿电占负荷比例”</td></tr></tbody></table></div>
+<h3 id="s3">0.2 三句话的准确版本</h3>
+<ol><li><strong>“PUE 1.2 很先进”</strong> → 要先问是设计值还是全年实测值、在什么负载率和气候下测的。PUE 可以通过把 IT 负载做大而“变好”，不代表总能耗下降。</li><li><strong>“绿电 100% 就是零碳”</strong> → 要问是年度证书匹配还是小时级匹配、证书是否注销、边界是否包含下网电量。年度 100% 不等于 24/7 无碳。</li><li><strong>“负荷平坦所以好预测”</strong> → 训练负荷可以平坦，也可以出现兆瓦级阶跃；推理负荷跟随流量，有明显日周期。平坦的是<strong>总量</strong>，不是<strong>可调能力</strong>。</li></ol>
+<h3 id="s4">0.3 数据中心的电力身份</h3>
+<p>数据中心同时是：</p>
+<ul><li><strong>高可靠负荷</strong>：断电代价高，UPS、备电、双路电源是刚性配置。</li><li><strong>高负荷率负荷</strong>：年负荷率高，容需量电费摊到每度电的比例比低负荷率用户低，但绝对额大。</li><li><strong>可时移负荷</strong>：训练、批处理、部分制冷可以时移；在线推理不能随意停。</li><li><strong>绿电采购方</strong>：绿电交易、绿证、直连、PPA 多条路径，环境权益归属必须唯一。</li><li><strong>潜在灵活性资源</strong>：需求响应、辅助服务、填谷，但受 SLA、电池寿命、制冷惯性约束。</li></ul>
+<p><strong>把这五个身份分开</strong>，才不会把“可时移”当成“可中断”，也不会把“绿证”当成“物理绿电”。</p>
+<hr>
+<h2 id="s5">1. 负荷特性：训练、推理与设施</h2>
+<h3 id="s6">1.1 IT 负荷与设施负荷</h3>
+<p>数据中心的功率链：</p>
+<pre tabindex="0"><code>电网 → 中压开关 → 变压器 → UPS → PDU → 机柜 → IT 设备
+                                      ↘ 制冷（冷机/水泵/风机/冷却塔）
+                                      ↘ 照明、办公、安防、其他</code></pre>
+<ul><li><strong>IT 负荷</strong>：服务器、存储、网络、加速卡。</li><li><strong>设施负荷</strong>：IT + 制冷 + UPS 损耗 + 配电损耗 + 照明/其他。</li><li><strong>PUE</strong>：<code>PUE = 设施电量 / IT 电量</code>，始终 ≥ 1（忽略计量误差）。</li></ul>
+<p><strong>电费按设施负荷计</strong>，不是按 IT 负荷。用 IT 负荷乘电价，会系统性低估 15%—45%（取决于 PUE），也会漏掉制冷和 UPS 的需量贡献。</p>
+<h3 id="s7">1.2 训练负荷：高功率、可时移、阶跃明显</h3>
+<p>训练（含预训练、后训练/微调）的用电特征：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>特征</th><th>表现</th><th>对电力系统的影响</th></tr></thead><tbody><tr><td>功率密度高</td><td>GPU/加速卡集群，单机柜功率高</td><td>需要液冷/高密风冷，局部配网压力大</td></tr><tr><td>持续数小时—数天</td><td>作业周期长，利用率高</td><td>基荷型增量，抬高日最小负荷</td></tr><tr><td>启停阶跃</td><td>作业开始/结束、检查点写入</td><td>兆瓦级爬坡，制冷与 UPS 跟随</td></tr><tr><td>同步通信</td><td>全互联/全归约造成功率振荡</td><td>毫秒—秒级波动，需滤波/储能平滑</td></tr><tr><td>可时移</td><td>可排队、暂停、迁移（有检查点成本）</td><td>可追踪低价/绿电时段，是需求响应资源</td></tr><tr><td>可选址</td><td>训练对时延不敏感（受数据主权约束）</td><td>可布局在绿电富集、电价低的枢纽</td></tr></tbody></table></div>
+<p><strong>关键区别</strong>：训练的“可时移”不等于“可中断”。暂停要写检查点、保留状态、重启有开销；频繁中断会降低有效算力，反而增加单位算力能耗。</p>
+<h3 id="s8">1.3 推理负荷：跟随流量、低时延、难中断</h3>
+<p>推理（在线服务、批推理、边缘推理）的特征：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>特征</th><th>表现</th><th>对电力系统的影响</th></tr></thead><tbody><tr><td>跟随用户流量</td><td>日周期、周周期、事件驱动峰值</td><td>与居民/商业负荷叠加，抬高峰段</td></tr><tr><td>时延敏感</td><td>在线推理要求毫秒—秒级响应</td><td>不能随意停，DR 能力有限</td></tr><tr><td>单机功率较低</td><td>但服务器数量多、基数大</td><td>基荷+峰值并存</td></tr><tr><td>可地理调度</td><td>多地域部署时可把请求导到绿电富集区</td><td>受网络时延、数据合规约束</td></tr><tr><td>批推理可时移</td><td>离线批处理可排队</td><td>是推理侧最现实的灵活性</td></tr></tbody></table></div>
+<p><strong>训练与推理不是互斥的</strong>：同一个智算中心可能白天跑推理、夜间跑训练；负荷曲线是两类作业的叠加。做 DR 或绿电匹配时，要按<strong>作业类型</strong>拆，不要按“数据中心”一个标签拍脑袋。</p>
+<h3 id="s9">1.4 负荷曲线与负荷率</h3>
+<p>数据中心常见曲线形态：</p>
+<ul><li><strong>平坦型</strong>：在线业务为主，7×24 稳定，日峰谷差小。</li><li><strong>双峰型</strong>：白天推理+办公，晚间训练/批处理，出现第二峰。</li><li><strong>阶跃型</strong>：大训练作业启停，出现 MW 级阶跃。</li><li><strong>季节型</strong>：制冷负荷随气温变化，PUE 夏季高、冬季低。</li></ul>
+<p>负荷率：</p>
+<pre tabindex="0"><code>负荷率 = 平均负荷 / 最大负荷</code></pre>
+<ul><li>数据中心负荷率高（常见 70%—90%，按项目而异），容需量电费摊到每度电的比例较低。</li><li>但<strong>合同容量</strong>往往按设计峰值+冗余配置，实际最大需量可能低于合同容量，形成“容量闲置”。</li><li>负荷率低的项目，容需量电费占比高；此时“降需量”比“抢低价电”更重要。</li></ul>
+<h3 id="s10">1.5 与普通工业负荷的差异</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>数据中心</th><th>普通工业</th></tr></thead><tbody><tr><td>连续性</td><td>7×24，停机代价高</td><td>可有班次、检修、季节性</td></tr><tr><td>功率密度</td><td>高，局部配网压力大</td><td>取决于工艺</td></tr><tr><td>可中断性</td><td>在线负荷不可中断；训练可暂停</td><td>部分工艺可中断</td></tr><tr><td>负荷预测</td><td>总量较稳，作业阶跃难预测</td><td>受订单、天气、检修影响</td></tr><tr><td>电费结构</td><td>电能量+容需量，容需量绝对额大</td><td>同样两部制，但负荷率低</td></tr><tr><td>绿电诉求</td><td>客户/出口/品牌驱动强</td><td>取决于产品和客户</td></tr></tbody></table></div>
+<p><strong>不要用“工业负荷”的 DR 经验直接套数据中心</strong>：工业可以停生产线，数据中心不能停在线服务；数据中心的灵活性在<strong>作业调度</strong>和<strong>制冷</strong>，不在“拉闸”。</p>
+<hr>
+<h2 id="s11">2. PUE 与 WUE</h2>
+<h3 id="s12">2.1 PUE 的定义与分解</h3>
+<pre tabindex="0"><code>PUE = E_facility / E_IT
+    = 1 + (E_cooling + E_UPS_loss + E_lighting + E_other) / E_IT</code></pre>
+<ul><li><code>E_facility</code>：园区/机房总用电量（计量边界要写清）。</li><li><code>E_IT</code>：IT 设备用电量（服务器、存储、网络）。</li><li>PUE 的理论下限是 1；实际值取决于气候、制冷方案、负载率、设备效率、运行策略。</li></ul>
+<p><strong>D 级分解示例</strong>（10 MW IT，瞬时）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>分项</th><th style="text-align:right">功率（MW）</th><th>说明</th></tr></thead><tbody><tr><td>IT</td><td style="text-align:right">10.00</td><td>服务器、存储、网络</td></tr><tr><td>制冷</td><td style="text-align:right">1.50</td><td>冷机、水泵、风机、冷却塔</td></tr><tr><td>UPS 损耗</td><td style="text-align:right">0.35</td><td>双变换/UPS 效率损失</td></tr><tr><td>照明/其他</td><td style="text-align:right">0.15</td><td>办公、安防、配电损耗</td></tr><tr><td>设施合计</td><td style="text-align:right">12.00</td><td>—</td></tr><tr><td>PUE</td><td style="text-align:right">1.20</td><td>12.00 ÷ 10.00</td></tr></tbody></table></div>
+<p><strong>读法</strong>：PUE 1.20 意味着每 1 kWh IT 用电，要额外 0.20 kWh 设施用电。PUE 降到 1.10，设施功率从 12.0 MW 降到 11.0 MW；这 1 MW 同时省电量和需量。</p>
+<h3 id="s13">2.2 PUE 的计算陷阱</h3>
+<ol><li><strong>设计 PUE ≠ 实测 PUE</strong>：设计值通常在满负荷、特定气候下给出；全年实测受负载率、气温、运行策略影响。</li><li><strong>边界不一致</strong>：是否含办公、食堂、充电桩、园区路灯？边界不同，PUE 不可比。</li><li><strong>用瞬时值代替全年</strong>：PUE 随季节和负载率变化，年度 PUE 应按电量加权。</li><li><strong>PUE 变好 ≠ 总能耗下降</strong>：把 IT 负载做大，分母变大，PUE 可能下降，但总电量上升。</li><li><strong>忽略部分负载效率</strong>：冷机、UPS 在低负载率下效率下降，轻载时 PUE 反而变差。</li><li><strong>用 PUE 比较不同气候区</strong>：哈尔滨和广州的 PUE 不能直接比，先看冷却度日与制冷方案。</li></ol>
+<p><strong>报告 PUE 时必须同时写</strong>：统计期、边界、IT 电量、设施电量、平均负载率、气候条件、设计值/实测值。</p>
+<h3 id="s14">2.3 WUE 与水冷/风冷权衡</h3>
+<pre tabindex="0"><code>WUE = 用水量（L） / IT 电量（kWh）</code></pre>
+<ul><li>蒸发冷却可以降低制冷电耗（PUE 更好），但消耗水；WUE 上升。</li><li>风冷/闭式冷却耗电更多、耗水更少；在水资源紧张地区可能更合适。</li><li>水价、水资源约束、排水许可、社区影响都要进 TCO。</li></ul>
+<p><strong>D 级示例</strong>：IT 10 MW，设施 12 MW，冷却塔补水 24 m³/h。</p>
+<pre tabindex="0"><code>WUE = 24,000 L/h ÷ 10,000 kWh/h = 2.4 L/kWh
+年用水 = 24 × 8,760 = 210,240 m³
+水费（5 元/m³）= 105.12 万元/年</code></pre>
+<p><strong>读法</strong>：WUE 2.4 L/kWh 是示例假设，不是行业基准；实际值取决于冷却方式、气候、水质和运行策略。水费 105 万元/年，相对于年电费数千万元不是最大项，但在缺水地区可能是<strong>许可约束</strong>而非成本约束。</p>
+<h3 id="s15">2.4 设计值、实测值与报告口径</h3>
+<p>建议至少报告三组：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>用途</th><th>注意</th></tr></thead><tbody><tr><td>设计 PUE</td><td>可研、设备选型</td><td>满负荷、设计工况，不能当运行承诺</td></tr><tr><td>月度实测 PUE</td><td>运行考核、电费分析</td><td>按电量加权，注明边界</td></tr><tr><td>年度实测 PUE</td><td>对外披露、客户审计</td><td>含季节变化，注明负载率</td></tr></tbody></table></div>
+<p><strong>不要用“PUE 1.2”做无条件的营销</strong>：没有边界、统计期和负载率的 PUE，不可比。</p>
+<hr>
+<h2 id="s16">3. 供电架构与容需量</h2>
+<h3 id="s17">3.1 从电网到芯片</h3>
+<p>典型层级：</p>
+<pre tabindex="0"><code>市电（双路/多路） → 中压开关柜 → 变压器 → 低压配电
+→ UPS（双变换/模块化） → PDU → 机柜 PDU → 服务器电源
+→ 备用柴油发电机（并机/ATS）</code></pre>
+<ul><li><strong>双路电源</strong>：来自不同变电站/不同母线，降低同时失电概率。</li><li><strong>UPS</strong>：保障市电切换/瞬时中断时的供电；电池容量通常按分钟级设计。</li><li><strong>备用发电机</strong>：长时停电的后备；启动时间、并机、油储、排放许可都要考虑。</li><li><strong>2N/N+1</strong>：冗余配置提高可靠性，但也提高 CAPEX 和闲置容量。</li></ul>
+<p><strong>电力接口的关键问题</strong>：不是“有没有 UPS”，而是“UPS 能撑多久、切换逻辑是什么、是否允许参与 DR、电池寿命如何”。</p>
+<h3 id="s18">3.2 UPS 与备电：不要当日常储能</h3>
+<ul><li>UPS 电池的设计目标是<strong>短时备电</strong>，不是每天充放电套利。</li><li>频繁深度放电会加速电池老化；铅酸/锂电的循环寿命、放电深度、温度特性不同。</li><li>UPS 参与 DR 通常只在<strong>特定邀请、特定窗口、带保证策略</strong>下进行；不能把全部备电容量当可调能力。</li><li>备用发电机参与 DR 涉及排放许可、燃料储备、并网/孤岛切换，不能默认可用。</li></ul>
+<h3 id="s19">3.3 容需量电费</h3>
+<p>两部制电费：</p>
+<pre tabindex="0"><code>电费 = 电能量电费 + 容（需）量电费 + 力调电费 + 政府性基金及附加</code></pre>
+<ul><li><strong>容需量电费</strong>按合同容量或最大需量计收，通常按月。</li><li>数据中心合同容量大，容需量电费绝对额高；但负荷率高，摊到每度电的比例可能低于低负荷率用户。</li><li>实际最大需量超过合同容量，可能触发超容罚款/需量追补；合同容量过高，则容量闲置。</li></ul>
+<p><strong>摊薄公式</strong>：</p>
+<pre tabindex="0"><code>单位电量容需成本 = 容需单价 × 12 / (8,760 × 负荷率)</code></pre>
+<p><strong>D 级示例</strong>：容需单价 30 元/kVA·月，年容需成本 360 元/kVA。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">负荷率</th><th style="text-align:right">单位电量容需成本（元/kWh）</th></tr></thead><tbody><tr><td style="text-align:right">100%</td><td style="text-align:right">0.0411</td></tr><tr><td style="text-align:right">80%</td><td style="text-align:right">0.0514</td></tr><tr><td style="text-align:right">60%</td><td style="text-align:right">0.0685</td></tr><tr><td style="text-align:right">40%</td><td style="text-align:right">0.1027</td></tr></tbody></table></div>
+<p><strong>读法</strong>：负荷率从 80% 降到 40%，容需成本摊到每度电翻倍。数据中心如果长期轻载，电能量价再低也可能不经济。</p>
+<h3 id="s20">3.4 可靠性、利用率与成本的三角</h3>
+<ul><li>提高冗余（2N）→ 可靠性上升，CAPEX 和合同容量上升，利用率下降。</li><li>降低冗余（N+1）→ 成本下降，但故障场景下的可用性风险上升。</li><li>参与 DR/降需量 → 可能降低容需量电费，但不能牺牲 SLA 和备电保证。</li></ul>
+<p><strong>没有“又便宜又 2N 又高利用率”的免费午餐</strong>；任何降本方案都要写清可靠性边界。</p>
+<hr>
+<h2 id="s21">4. 需求响应与现货参与</h2>
+<h3 id="s22">4.1 可调资源盘点</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th>可调方式</th><th>持续时间</th><th>主要约束</th></tr></thead><tbody><tr><td>训练作业</td><td>暂停/排队/迁移</td><td>分钟—小时</td><td>检查点成本、重启开销、数据位置</td></tr><tr><td>批推理</td><td>排队/延后</td><td>分钟—小时</td><td>业务截止时间</td></tr><tr><td>在线推理</td><td>限流/地理调度</td><td>秒—分钟</td><td>时延 SLA、用户体验</td></tr><tr><td>制冷</td><td>提高送风温度/预冷/蓄冷</td><td>分钟—小时</td><td>机房温度上限、热惯性</td></tr><tr><td>UPS</td><td>短时放电</td><td>分钟级</td><td>电池寿命、备电保证</td></tr><tr><td>备用发电机</td><td>并网/孤岛</td><td>小时级</td><td>排放许可、燃料、切换逻辑</td></tr><tr><td>储能</td><td>充放电</td><td>小时级</td><td>容量、效率、循环寿命</td></tr></tbody></table></div>
+<p><strong>优先顺序</strong>：先做“不影响在线业务”的训练/批处理时移，再做制冷优化，最后才考虑 UPS/发电机。把 UPS 当第一资源，是典型的本末倒置。</p>
+<h3 id="s23">4.2 约束：SLA、热惯性、回弹</h3>
+<ul><li><strong>SLA</strong>：在线推理的时延、可用性、错误率不能因 DR 超标。</li><li><strong>热惯性</strong>：机房温度不会瞬间上升，但也不能无限期靠惯性；需设温度上限和恢复策略。</li><li><strong>回弹</strong>：DR 结束后，积压的训练/批处理会集中恢复，形成反弹峰；要在基线/结算中考虑。</li><li><strong>检查点</strong>：训练暂停要写检查点，频繁暂停会降低有效算力，增加单位算力能耗。</li><li><strong>电池寿命</strong>：UPS 放电次数、深度、温度都影响寿命；不能只看单次 DR 收益。</li></ul>
+<h3 id="s24">4.3 基线：平坦负荷的“假容易”</h3>
+<p>数据中心负荷平坦，看似基线好做，实际有三个坑：</p>
+<ol><li><strong>作业调度改变基线</strong>：DR 前把训练挪走，负荷下降，容易被误判为“响应”。</li><li><strong>预冷/预充</strong>：DR 前预冷或充电，事件期间负荷下降，但总电量没少。</li><li><strong>回弹</strong>：事件后集中恢复，若统计窗口不覆盖回弹，响应量被高估。</li></ol>
+<p><strong>基线方法</strong>要写清：同类日、窗口、修正系数、是否剔除异常日、是否覆盖回弹。通用 CBL 方法见<a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a> §7.2；上海数据中心样板见 <code>skills/virtual-power-plant/instances/shanghai-datacenter-vpp-2026-11/</code>。</p>
+<h3 id="s25">4.4 价值：能量、容量、辅助服务</h3>
+<ul><li><strong>能量补偿</strong>：按响应电量×单价，单次收益有限。</li><li><strong>容量补偿/需量抵扣</strong>：降低合同容量或最大需量，收益可能大于能量补偿。</li><li><strong>辅助服务</strong>：快速频率响应、备用，需要聚合、通信、自动控制，单体数据中心难以直接参与。</li><li><strong>绿电协同</strong>：把可时移负荷挪到新能源大发时段，降低绿电弃电，同时降低自身碳排。</li></ul>
+<p><strong>D 级示例</strong>：10 MW IT，DR 能力 0.5 MW（5%），事件 1 h，补偿 4 元/kWh。</p>
+<pre tabindex="0"><code>单次能量收益 = 0.5 MW × 1 h × 1,000 kWh/MWh × 4 元/kWh = 2,000 元
+20 次/年 = 4.0 万元/年
+若削减月峰值 0.5 MW：500 kVA × 360 元/kVA·年 = 18.0 万元/年</code></pre>
+<p><strong>读法</strong>：对年电费数千万元的数据中心，能量补偿只是零头；<strong>容量/需量价值</strong>才是大头。但能否削减峰值，取决于 DR 事件是否落在月峰值时段，以及合同是否允许。</p>
+<h3 id="s26">4.5 上海样本：407 号与数据中心资源</h3>
+<p>上海把数据中心列为需求响应资源之一（沪经信运〔2025〕407号“1+5”体系，A 级；目标与调用数据见<a href="上海电力市场-2026-11.html">上海电力市场</a> §7.4）。样板实例把数据中心的四类资源（IT 批处理、制冷、UPS 备电、园区空调）拆开建模，演示了：</p>
+<ul><li>可调能力 = 额定 × 可调比例 × 可用率；</li><li>基线用同类日 CBL；</li><li>UPS 的功率能力 ≠ 事件窗口内的平均能力（0.5 h 窗口会把 4 MW 功率能力摊成 2 MW）；</li><li>响应率超过申报值有封顶，低于门槛有让利；</li><li>差异桥要逐项解释“价格差、量差、执行率差、封顶/无效、分成”。</li></ul>
+<p><strong>注意</strong>：样板是 D 级合成，单价、上限、时限多为待核实；不能把样板数字当上海实际结算价。</p>
+<hr>
+<h2 id="s27">5. 绿电直连适配</h2>
+<h3 id="s28">5.1 政策框架：650/688 与 1192</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件</th><th>内容</th><th>与数据中心的关系</th><th>级别</th></tr></thead><tbody><tr><td>发改能源〔2025〕650号</td><td>单用户绿电直连</td><td>新能源通过专线向单一用户供电，物理溯源</td><td>A</td></tr><tr><td>发改能源〔2026〕688号</td><td>多用户绿电直连</td><td>工业园区、零碳园区、增量配电网可整体/部分参与</td><td>A</td></tr><tr><td>发改价格〔2025〕1192号</td><td>就近消纳价格机制</td><td>容需量输配电费、系统运行费、参与市场</td><td>A</td></tr><tr><td>沪经信运〔2025〕407号</td><td>上海需求响应“1+5”</td><td>数据中心是五类资源之一</td><td>A</td></tr></tbody></table></div>
+<p><strong>共同门槛</strong>（以 650/688 原文与省级细则为准）：</p>
+<ul><li>自用电量 / 可用发电量 ≥ 60%；</li><li>自用电量 / 总用电量 ≥ 30%；35% 的适用对象与时点以原文为准（650/688 与 1192 表述不同）；</li><li>上网电量 / 可用发电量 ≤ 20%；</li><li>以荷定源、专线供电、防孤岛、涉网性能合规；</li><li>绿证归属在合同中写明，避免重复计算。</li></ul>
+<p><strong>日期与文号细节</strong>见<a href="政策列表-2026-11.html">政策列表</a>；门槛与省级加码见<a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a> §2.3。</p>
+<h3 id="s29">5.2 平坦负荷 vs 波动电源</h3>
+<p>数据中心的优势是负荷平坦，劣势是<strong>与光伏的日周期不匹配</strong>：</p>
+<ul><li>光伏中午大发，数据中心 24 小时平负荷，中午用不完、夜间没得用。</li><li>风电反调峰/夜间出力，匹配度取决于当地风资源。</li><li>只靠光伏，自用率可能很高（因为负荷把中午发电吃掉了），但<strong>绿电占负荷比例</strong>不一定高。</li><li>只靠风电，夜间覆盖好，白天可能不足。</li><li>风光互补 + 储能 + 电网备电，才能同时提高自用率和绿电占比。</li></ul>
+<h3 id="s30">5.3 自用率、绿电占比、上网率：三个不同分母</h3>
+<pre tabindex="0"><code>自用率       = 自用新能源电量 / 可用发电量
+绿电占比     = 自用新能源电量 / 总用电量
+上网率       = 上网电量 / 可用发电量
+弃电率       = 弃电电量 / 可用发电量</code></pre>
+<p><strong>D 级 24 小时示例</strong>：IT 10 MW 恒定，PUE 1.20，设施负荷 12 MW；光伏分四段（6 h/段）：0、6、18、4 MW。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th style="text-align:right">PUE 1.20</th><th style="text-align:right">PUE 1.45</th></tr></thead><tbody><tr><td>IT 日电量（MWh）</td><td style="text-align:right">240</td><td style="text-align:right">240</td></tr><tr><td>设施日电量（MWh）</td><td style="text-align:right">288</td><td style="text-align:right">348</td></tr><tr><td>光伏可用（MWh）</td><td style="text-align:right">168</td><td style="text-align:right">168</td></tr><tr><td>自用（MWh）</td><td style="text-align:right">132</td><td style="text-align:right">147</td></tr><tr><td>弃电（MWh）</td><td style="text-align:right">36</td><td style="text-align:right">21</td></tr><tr><td>下网（MWh）</td><td style="text-align:right">156</td><td style="text-align:right">201</td></tr><tr><td>自用率</td><td style="text-align:right">78.6%</td><td style="text-align:right">87.5%</td></tr><tr><td>绿电占比</td><td style="text-align:right">45.8%</td><td style="text-align:right">42.2%</td></tr><tr><td>上网率</td><td style="text-align:right">0%</td><td style="text-align:right">0%</td></tr></tbody></table></div>
+<p><strong>三个反直觉结论</strong>：</p>
+<ol><li><strong>PUE 更差，自用率反而更高</strong>：因为负荷更大，中午多吃掉了光伏；但绿电占比更低，总电费和总碳排更高。<strong>自用率不是绿色绩效指标</strong>。</li><li><strong>自用率 78.6% 过 60% 门槛，但绿电只占负荷 45.8%</strong>：门槛是“自用/可用发电”，不是“绿电/总用电”。</li><li><strong>没有弃电不等于没有浪费</strong>：弃电 36 MWh 是经济浪费；若强行上网，上网率 21.4% 又可能超过 20% 上限。</li></ol>
+<h3 id="s31">5.4 光伏超配：什么时候过不了门槛</h3>
+<p>同样负荷 12 MW，光伏规模放大：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>光伏规模</th><th style="text-align:right">可用（MWh）</th><th style="text-align:right">自用（MWh）</th><th style="text-align:right">自用率</th><th style="text-align:right">弃电（MWh）</th><th>结论</th></tr></thead><tbody><tr><td>×1.0</td><td style="text-align:right">168</td><td style="text-align:right">132</td><td style="text-align:right">78.6%</td><td style="text-align:right">36</td><td>过 60% 门槛</td></tr><tr><td>×1.5</td><td style="text-align:right">252</td><td style="text-align:right">162</td><td style="text-align:right">64.3%</td><td style="text-align:right">90</td><td>过门槛，但弃电 35.7%</td></tr><tr><td>×2.0</td><td style="text-align:right">336</td><td style="text-align:right">192</td><td style="text-align:right">57.1%</td><td style="text-align:right">144</td><td>不满足 60%；若上网则 42.9% 超 20%</td></tr></tbody></table></div>
+<p><strong>读法</strong>：超配到 ×2 时，中午光伏远超负荷，自用率跌到 57.1%，既过不了 60% 自用门槛，也可能过不了 20% 上网门槛。<strong>没有储能/柔性负荷，超配不能无限提高绿电占比</strong>。</p>
+<h3 id="s32">5.5 储能与电网备电</h3>
+<ul><li>储能可以把中午弃电搬到夜间，提高自用率和绿电占比；但要注意往返效率、循环寿命、消防与占地。</li><li>数据中心仍需电网作为<strong>备电/补充</strong>；直连不等于离网，也不等于不需要容量。</li><li>1192 号下，项目整体按容需量承担输配电费；储能和负荷管理可以降低接入容量，从而降低容需量电费。</li><li>直连项目的保护、防孤岛、涉网性能要按并网标准执行；离网型项目另有一套边界。</li></ul>
+<h3 id="s33">5.6 结算与绿证归属</h3>
+<ul><li>直连自用电量的绿证核发、划转、核销按绿证规则执行；归属要在合同中写明。</li><li>如果绿证卖给第三方，用电方不能再主张零排放；环境权益只能归属一方。</li><li>上网电量通常不享受新能源机制电价（1192 号），具体按省级细则。</li><li>直连项目的输配电费、系统运行费、基金及附加要按 1192 号与省级文件逐项核对，不能只用“直连电价”一个数。</li></ul>
+<p><strong>完整年成本算例</strong>（含 1192 号容需量、储能、专线）见<a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a> §4.2；本文第 8.4 节只做毛对比，不重复。</p>
+<hr>
+<h2 id="s34">6. 24/7 CFE 与碳核算</h2>
+<h3 id="s35">6.1 年度匹配 vs 小时级匹配</h3>
+<ul><li><strong>年度匹配</strong>：一年内购买的绿电/绿证总量 ≥ 年用电量。常见于年度绿电交易、绿证采购。</li><li><strong>小时级匹配（24/7 CFE）</strong>：每一小时的无碳发电量 ≥ 该小时用电量（或按小时缺口匹配）。需要小时级发电、用电、证书数据。</li><li><strong>两者不是一回事</strong>：年度 100% 可能在某些小时靠化石电，靠证书“补平”；24/7 要求每个小时都匹配。</li></ul>
+<p><strong>小时级 CFE 公式</strong>（无储能、同一电网边界）：</p>
+<pre tabindex="0"><code>CFE_hourly = Σ_t min(负荷_t, 无碳发电_t) / Σ_t 负荷_t</code></pre>
+<p>有储能时，要先把储能放电按时间戳分配到负荷，再计算；不能把全年电量简单相除。</p>
+<h3 id="s36">6.2 用第 5.3 节算例看差距</h3>
+<ul><li>光伏可用 168 MWh/日，负荷 288 MWh/日，自用 132 MWh/日。</li><li>年度证书可以买到 288 MWh/日当量，声称“100% 绿电”。</li><li>但小时级 CFE 只有约 45.8%（132/288），夜间仍靠电网。</li><li>若买的是光伏证书，证书的小时分布与负荷不匹配，24/7 主张更弱。</li></ul>
+<p><strong>结论</strong>：年度 100% 是采购口径，24/7 是小时匹配口径；两者可以同时为真，但不能互相替代。</p>
+<h3 id="s37">6.3 Scope 2：location-based vs market-based</h3>
+<ul><li><strong>location-based</strong>：按所在电网的平均排放因子计算外购电排放。</li><li><strong>market-based</strong>：按合同工具（绿电合同、绿证、直连）计算，需满足 GHG Protocol Scope 2 的质量准则。</li><li>两者要<strong>双报告</strong>；只报 market-based 的“零排放”，不报 location-based，容易误导。</li><li>绿证/绿电合同不能重复计算；证书注销、归属、 vintage 要留痕。</li></ul>
+<p><strong>直连的碳核算</strong>：</p>
+<ul><li>自用新能源电量若环境权益归用电方，且符合核算规则，可按零排放或低排放计算。</li><li>下网电量仍按电网因子计算。</li><li>上网电量的环境权益归谁，要在合同中写明；不能既卖给电网又自己 claim。</li></ul>
+<h3 id="s38">6.4 隐含碳与“绿电≠全生命周期零碳”</h3>
+<ul><li><strong>数据中心的排放不只是 Scope 2</strong>：还有备用发电机燃料（Scope 1）、设备制造与建设（Scope 3）、服务器/GPU 的隐含碳。</li><li>低 PUE + 绿电可以降低运营碳，但设备制造、运输、报废的碳仍在。</li><li>提高设备利用率、延长寿命、共享算力，可以降低单位算力的隐含碳。</li><li>对外宣称“零碳数据中心”时，要写明边界：运营碳还是全生命周期？年度匹配还是 24/7？抵消了哪些残余排放？</li></ul>
+<h3 id="s39">6.5 与 CBAM 的关系</h3>
+<ul><li>CBAM 目前覆盖的是进口商品（水泥、钢铁、铝、化肥、电力、氢等），<strong>数据中心服务本身不是 CBAM 商品</strong>。</li><li>但数据中心的客户（出口制造商）可能要求产品碳足迹（PCF）数据；数据中心的绿电/直连可以作为其供应链减排证据。</li><li>绿电直连的物理溯源有利于 PCF，但 CBAM 认可的是实际排放、默认值与原产国电网因子，绿电合同需符合欧盟规则。</li><li>不要把“给数据中心买了绿证”当成“客户产品在 CBAM 下零碳”；两者边界不同。</li></ul>
+<hr>
+<h2 id="s40">7. 选址：电价、资源、气候、网络、碳</h2>
+<h3 id="s41">7.1 决策矩阵</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th style="text-align:right">权重（示例）</th><th>关键问题</th><th>数据来源</th></tr></thead><tbody><tr><td>电价与容量</td><td style="text-align:right">25%</td><td>全口径电价、容需量、增容排队、可靠性</td><td>电网/交易中心</td></tr><tr><td>绿电资源与直连</td><td style="text-align:right">20%</td><td>风光出力、弃电、直连门槛、土地</td><td>资源测风/政策</td></tr><tr><td>气候与水</td><td style="text-align:right">15%</td><td>冷却度日、水资源、PUE/WUE</td><td>气象/水利</td></tr><tr><td>网络与时延</td><td style="text-align:right">15%</td><td>光纤、时延、数据主权</td><td>运营商/合规</td></tr><tr><td>政策与土地</td><td style="text-align:right">10%</td><td>枢纽/园区/税收/能耗指标</td><td>政府</td></tr><tr><td>碳与客户要求</td><td style="text-align:right">10%</td><td>电网因子、24/7 CFE、PCF</td><td>电网/客户</td></tr><tr><td>可靠性</td><td style="text-align:right">5%</td><td>双电源、N-1、备用</td><td>电网</td></tr></tbody></table></div>
+<ul><li>权重是<strong>示例</strong>，训练型与推理型项目要调整：训练更看重电价/绿电/土地，推理更看重时延/网络/可靠性。</li><li>选址不是“找最便宜的电”，而是<strong>全生命周期 TCO + 合规 + 客户要求</strong>的平衡。</li></ul>
+<h3 id="s42">7.2 选址的五个硬约束</h3>
+<ol><li><strong>电力容量</strong>：是否有可用的变电站间隔、增容排队多久、是否要求自建线路。</li><li><strong>可靠性</strong>：双电源、N-1、备用发电机许可、燃油储存。</li><li><strong>水</strong>：水资源可取量、排水许可、社区影响；缺水地区优先风冷/闭式。</li><li><strong>网络</strong>：到骨干网时延、冗余路由、数据跨境/主权要求。</li><li><strong>碳</strong>：电网因子、绿电资源、直连可行性、客户 24/7 要求。</li></ol>
+<h3 id="s43">7.3 东数西算与算电协同</h3>
+<ul><li>国家算力枢纽节点引导算力向可再生能源富集、气候适宜地区布局；具体枢纽名单与政策以官方文件为准。</li><li>“算电协同”强调算力负荷与电力系统互动：训练负荷追踪绿电/低价时段，推理负荷保障时延。</li><li>贵州贵安等枢纽有大型数据中心集群，地方对新建数据中心绿电占比有要求（B 级，见<a href="贵州电力市场-2026-11.html">贵州电力市场</a>）；具体比例以当地最新文件为准。</li><li><strong>不要用“东数西算”代替项目可行性</strong>：枢纽身份不等于电价低、绿电够、网络好；仍要逐项测算。</li></ul>
+<h3 id="s44">7.4 一个简单的选址评分示例（D 级）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>候选</th><th style="text-align:right">电价</th><th style="text-align:right">绿电</th><th style="text-align:right">气候</th><th style="text-align:right">网络</th><th style="text-align:right">政策</th><th style="text-align:right">碳</th><th style="text-align:right">可靠</th><th style="text-align:right">加权分</th></tr></thead><tbody><tr><td>A</td><td style="text-align:right">4</td><td style="text-align:right">5</td><td style="text-align:right">4</td><td style="text-align:right">3</td><td style="text-align:right">4</td><td style="text-align:right">4</td><td style="text-align:right">4</td><td style="text-align:right">4.05</td></tr><tr><td>B</td><td style="text-align:right">5</td><td style="text-align:right">3</td><td style="text-align:right">3</td><td style="text-align:right">4</td><td style="text-align:right">3</td><td style="text-align:right">3</td><td style="text-align:right">4</td><td style="text-align:right">3.70</td></tr><tr><td>C</td><td style="text-align:right">3</td><td style="text-align:right">4</td><td style="text-align:right">5</td><td style="text-align:right">2</td><td style="text-align:right">5</td><td style="text-align:right">4</td><td style="text-align:right">4</td><td style="text-align:right">3.70</td></tr></tbody></table></div>
+<p>评分 1—5，权重用 7.1 节示例（25/20/15/15/10/10/5）；加权分只是排序工具，不能代替财务模型。<strong>读法</strong>：A 胜在绿电与气候，B 胜在电价，C 胜在气候与政策但网络弱；B 与 C 加权同分，最终要看 TCO 和客户时延要求。</p>
+<hr>
+<h2 id="s45">8. 经济性算例（D 级）</h2>
+<aside class="note"><p><strong>口径声明</strong>：以下全部是合成假设，电价 650 元/MWh 为简化全口径（含电能量与输配电量费，不含容需量），容需量 30 元/kVA·月；不代表任何省份、任何项目。IT 负荷按 10 MW 恒定做教学简化，实际应按 8,760 小时曲线。</p></aside>
+<h3 id="s46">8.1 PUE 与年电费</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">PUE</th><th style="text-align:right">设施功率（MW）</th><th style="text-align:right">年设施电量（MWh）</th><th style="text-align:right">电能量费（万元/年）</th><th style="text-align:right">容需量费（万元/年）</th><th style="text-align:right">合计（万元/年）</th><th style="text-align:right">单位 IT 电量成本（元/kWh）</th></tr></thead><tbody><tr><td style="text-align:right">1.10</td><td style="text-align:right">11.0</td><td style="text-align:right">96,360</td><td style="text-align:right">6,263.4</td><td style="text-align:right">396.0</td><td style="text-align:right">6,659.4</td><td style="text-align:right">0.7602</td></tr><tr><td style="text-align:right">1.20</td><td style="text-align:right">12.0</td><td style="text-align:right">105,120</td><td style="text-align:right">6,832.8</td><td style="text-align:right">432.0</td><td style="text-align:right">7,264.8</td><td style="text-align:right">0.8293</td></tr><tr><td style="text-align:right">1.45</td><td style="text-align:right">14.5</td><td style="text-align:right">127,020</td><td style="text-align:right">8,256.3</td><td style="text-align:right">522.0</td><td style="text-align:right">8,778.3</td><td style="text-align:right">1.0021</td></tr></tbody></table></div>
+<ul><li><strong>PUE 从 1.20 降到 1.10</strong>：年省 605.4 万元（电能量 569.4 + 容需量 36.0）。</li><li><strong>PUE 从 1.20 升到 1.45</strong>：年增 1,513.5 万元（电能量 1,423.5 + 容需量 90.0）。</li><li><strong>每 0.1 PUE ≈ 1 MW 设施负荷</strong>（在 10 MW IT 下），年电费约 605 万元；这是把 PUE 目标翻译成钱的快速口径。</li></ul>
+<p><strong>注意</strong>：容需量费按合同容量=设施峰值、功率因数=1 简化；实际合同容量可能因冗余更高，容需量费也更高。</p>
+<h3 id="s47">8.2 容需量摊薄</h3>
+<p>用 3.3 节公式，30 元/kVA·月：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">负荷率</th><th style="text-align:right">单位电量容需成本（元/kWh）</th></tr></thead><tbody><tr><td style="text-align:right">100%</td><td style="text-align:right">0.0411</td></tr><tr><td style="text-align:right">80%</td><td style="text-align:right">0.0514</td></tr><tr><td style="text-align:right">60%</td><td style="text-align:right">0.0685</td></tr><tr><td style="text-align:right">40%</td><td style="text-align:right">0.1027</td></tr></tbody></table></div>
+<p><strong>读法</strong>：数据中心如果长期 40% 轻载，容需成本相当于每度电多 0.10 元；这时“降合同容量/提负荷率”比“谈电能量价”更有效。</p>
+<h3 id="s48">8.3 绿电匹配（第 5.3 节复述）</h3>
+<ul><li>PUE 1.20：自用率 78.6%，绿电占比 45.8%，下网 156 MWh/日。</li><li>PUE 1.45：自用率 87.5%，绿电占比 42.2%，下网 201 MWh/日。</li><li>结论：<strong>PUE 变差会让自用率“好看”，但绿电占比和总成本都变差</strong>。</li></ul>
+<h3 id="s49">8.4 直连毛对比</h3>
+<p>假设光伏 LCOE 250 元/MWh（按可用发电量计，弃电也摊成本），电网 650 元/MWh；不计 1192 号容需量、专线、储能、融资、税。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">PUE</th><th style="text-align:right">全电网日电费（元）</th><th style="text-align:right">直连日电费（元）</th><th style="text-align:right">日节省（元）</th><th style="text-align:right">年节省（万元）</th><th style="text-align:right">临界 LCOE（元/MWh）</th></tr></thead><tbody><tr><td style="text-align:right">1.20</td><td style="text-align:right">187,200</td><td style="text-align:right">143,400</td><td style="text-align:right">43,800</td><td style="text-align:right">1,598.7</td><td style="text-align:right">510.7</td></tr><tr><td style="text-align:right">1.45</td><td style="text-align:right">226,200</td><td style="text-align:right">172,650</td><td style="text-align:right">53,550</td><td style="text-align:right">1,954.6</td><td style="text-align:right">568.8</td></tr></tbody></table></div>
+<p>计算：</p>
+<pre tabindex="0"><code>PUE 1.20: 全电网 288 × 650 = 187,200
+          直连 168 × 250 + 156 × 650 = 143,400
+PUE 1.45: 全电网 348 × 650 = 226,200
+          直连 168 × 250 + 201 × 650 = 172,650
+临界 LCOE = 自用电量 × 电网价 / 可用发电量
+          = 132 × 650 / 168 = 510.7  （PUE 1.20）
+          = 147 × 650 / 168 = 568.8  （PUE 1.45）</code></pre>
+<p><strong>三个读法</strong>：</p>
+<ol><li>临界 LCOE 510.7 元/MWh 意味着：光伏 LCOE 低于此值，直连在<strong>毛电费</strong>上划算；高于此值，不如直接买电。</li><li>PUE 1.45 的直连节省更大，是因为更高的负荷吃掉了原本弃掉的光伏，<strong>不是“PUE 越高越好”</strong>；它的总电费仍然更高。</li><li>加上 1192 号容需量、专线、储能、备用、融资后，节省会缩小；完整年成本见零碳园区模块 §4.2。</li></ol>
+<h3 id="s50">8.5 需求响应价值</h3>
+<ul><li>能量补偿：0.5 MW × 1 h × 4 元/kWh = 2,000 元/次；20 次/年 = 4.0 万元。</li><li>需量削减：0.5 MW × 360 元/kVA·年 = 18.0 万元/年（若落在月峰值且合同允许）。</li><li>结论：<strong>数据中心做 DR，先算需量/容量价值，再算能量补偿</strong>；只盯能量补偿会低估或高估。</li></ul>
+<h3 id="s51">8.6 算例的局限</h3>
+<ul><li>恒定 10 MW IT 负荷是教学简化；真实负荷有日周期、作业阶跃、季节 PUE 变化。</li><li>650 元/MWh、30 元/kVA·月、250 元/MWh 都是 D 级假设，不代表任何省份。</li><li>未计 1192 号容需量、专线建设、储能、备用发电机、土地、融资、税、保险。</li><li>未计需求响应的基线误差、回弹、SLA 风险。</li><li>绿电匹配只做了 4 段简化，不是 96 点/8,760 点时序。</li></ul>
+<hr>
+<h2 id="s52">9. 常见错误</h2>
+<ol><li><strong>把 PUE 当 IT 效率</strong>：PUE 只说明设施开销，不说明服务器/算法效率；PUE 变好可能是 IT 负载变大。</li><li><strong>用设计 PUE 代替全年实测</strong>：设计工况≠运行工况；必须写统计期、边界、负载率。</li><li><strong>用 IT 额定功率乘 8,760 算电量</strong>：忽略负载率、PUE、UPS 损耗、制冷季节变化。</li><li><strong>把 UPS 当日常储能/DR 主力</strong>：备电窗口短、电池寿命有限；UPS 不是套利资产。</li><li><strong>只看电能量价，漏掉容需量</strong>：数据中心容需量绝对额大；轻载时更致命。</li><li><strong>把自用率当绿电占比</strong>：自用率分母是可用发电量，绿电占比分母是总用电量。</li><li><strong>认为过 60% 门槛就绿色</strong>：还要看 30% 总用电、20% 上网、弃电率、绿证归属。</li><li><strong>年度绿证 100% 冒充 24/7 CFE</strong>：年度匹配和小时匹配是两个口径。</li><li><strong>绿证重复计算</strong>：卖给第三方后，用电方不能再主张零排放。</li><li><strong>训练/推理混为一谈</strong>：训练可时移，在线推理不能随意停；DR 能力要按作业拆。</li><li><strong>DR 不设基线/不管回弹</strong>：预冷、迁移、事件后恢复都会让响应量虚高。</li><li><strong>选址只看电价</strong>：容量、可靠性、水、网络、碳、客户要求任何一项短板都能否决项目。</li></ol>
+<hr>
+<h2 id="s53">10. 分工与边界</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>内容</th><th>本页</th><th>零碳园区</th><th>绿证/CCER/CBAM</th><th>跨国 PPA</th><th>VPP/DR</th><th>气象与交易</th></tr></thead><tbody><tr><td>训练/推理负荷特性</td><td>主讲</td><td>—</td><td>—</td><td>—</td><td>补充</td><td>补充</td></tr><tr><td>PUE/WUE</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>容需量与供电架构</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>需求响应/基线</td><td>补充</td><td>—</td><td>—</td><td>—</td><td>主讲</td><td>—</td></tr><tr><td>绿电直连门槛</td><td>补充</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>—</td></tr><tr><td>直连年成本/1192</td><td>指针</td><td>主讲</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>24/7 CFE</td><td>主讲</td><td>补充</td><td>补充</td><td>主讲</td><td>—</td><td>—</td></tr><tr><td>Scope 2/绿证归属</td><td>补充</td><td>补充</td><td>主讲</td><td>补充</td><td>—</td><td>—</td></tr><tr><td>电量统计/负荷预测</td><td>指针</td><td>—</td><td>—</td><td>—</td><td>—</td><td>主讲</td></tr></tbody></table></div>
+<p><strong>一句话</strong>：本页讲“数据中心这个负荷怎么用电、怎么买电、怎么参与市场、怎么算绿”；零碳园区讲“园区怎么评、直连怎么算账”；绿证/CCER/CBAM 讲“环境权益归谁”；VPP/DR 讲“怎么聚合调用”；气象与交易讲“电量统计和负荷预测”。</p>
+<hr>
+<h2 id="s54">附录 A：公式表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>公式</th><th>含义</th></tr></thead><tbody><tr><td><code>PUE = E_facility / E_IT</code></td><td>设施电量 ÷ IT 电量</td></tr><tr><td><code>WUE = 用水 L / IT kWh</code></td><td>单位算力水耗</td></tr><tr><td><code>P_facility = P_IT × PUE</code></td><td>设施功率</td></tr><tr><td><code>E_year = P_avg × 8,760</code></td><td>年电量（恒定负荷）</td></tr><tr><td><code>容需量费 = 合同 kVA × 单价 × 12</code></td><td>年容需量电费</td></tr><tr><td><code>单位容需成本 = 单价 × 12 / (8,760 × 负荷率)</code></td><td>摊到每 kWh</td></tr><tr><td><code>自用率 = 自用 / 可用发电量</code></td><td>直连门槛指标</td></tr><tr><td><code>绿电占比 = 自用 / 总用电量</code></td><td>绿电占负荷比例</td></tr><tr><td><code>上网率 = 上网 / 可用发电量</code></td><td>直连门槛指标</td></tr><tr><td><code>CFE_hourly = Σ min(负荷, 无碳发电) / Σ 负荷</code></td><td>小时级匹配</td></tr><tr><td><code>临界 LCOE = 自用 × 电网价 / 可用发电量</code></td><td>直连毛对比盈亏平衡</td></tr><tr><td><code>DR 收益 = 容量 × 时长 × 单价</code></td><td>能量补偿</td></tr><tr><td><code>Scope 2 = 外购电量 × 排放因子</code></td><td>范围二排放</td></tr></tbody></table></div>
+<hr>
+<h2 id="s55">附录 B：十二道练习</h2>
+<p><strong>题 1</strong>：IT 负荷 8 MW，PUE 1.25，年运行 8,760 h，年设施电量是多少？</p>
+<p><strong>题 2</strong>：上题若 PUE 降到 1.15，年省多少电量？电价 600 元/MWh 时年省多少电费？</p>
+<p><strong>题 3</strong>：为什么 PUE 变好不一定代表总能耗下降？</p>
+<p><strong>题 4</strong>：WUE 的分母为什么是 IT 电量而不是设施电量？</p>
+<p><strong>题 5</strong>：数据中心负荷平坦，为什么 DR 基线还可能被高估？</p>
+<p><strong>题 6</strong>：自用率 70%、绿电占比 40%，是否可能同时成立？举例说明。</p>
+<p><strong>题 7</strong>：650/688 号的 60%、30%、20% 三个门槛，分母分别是什么？</p>
+<p><strong>题 8</strong>：年度绿证 100% 与 24/7 CFE 100% 差在哪？</p>
+<p><strong>题 9</strong>：UPS 为什么不能当日常储能？列出三个约束。</p>
+<p><strong>题 10</strong>：直连临界 LCOE 怎么算？自用 100 MWh、可用发电 150 MWh、电网价 600 元/MWh 时是多少？</p>
+<p><strong>题 11</strong>：PUE 1.2、IT 10 MW、容需量 30 元/kVA·月，年容需量费是多少？</p>
+<p><strong>题 12</strong>：数据中心做 DR，为什么能量补偿可能不是主要收益？</p>
+<p><strong>参考答案要点</strong>：</p>
+<ol><li>8 × 1.25 × 8,760 = 87,600 MWh。</li><li>8 × 0.10 × 8,760 = 7,008 MWh；× 600 元/MWh = 420.48 万元。</li><li>PUE 分母是 IT 电量；把 IT 负载做大，分母变大，PUE 可能下降，但设施总电量上升。</li><li>WUE 衡量“单位 IT 算力耗水”；用设施电量会把制冷耗电重复算进分母，失去比较意义。</li><li>预冷、训练迁移、事件后回弹；若基线窗口不覆盖这些，响应量虚高。</li><li>可能。自用 70 MWh、可用发电 100 MWh、总用电 175 MWh：自用率 70%，绿电占比 40%。</li><li>60%：自用/可用发电量；30%：自用/总用电量；20%：上网/可用发电量。</li><li>年度是全年总量匹配；24/7 是逐小时匹配，需要小时级数据与证书，年度 100% 可能某些小时仍用化石电。</li><li>备电窗口短、循环寿命/深度限制、SLA 与消防/并网约束；不能每天充放电套利。</li><li>100 × 600 / 150 = 400 元/MWh。</li><li>12,000 kVA × 30 × 12 = 43.2 万元/年。</li><li>数据中心年电费大，单次能量补偿占比小；需量/容量抵扣和辅助服务可能更大，但受事件时段与合同约束。</li></ol>
+<hr>
+<h2 id="s56">附录 C：术语表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody><tr><td>IT 负荷</td><td>服务器、存储、网络设备的用电功率</td></tr><tr><td>设施负荷</td><td>IT + 制冷 + UPS 损耗 + 照明/其他</td></tr><tr><td>PUE</td><td>设施电量 ÷ IT 电量</td></tr><tr><td>WUE</td><td>单位 IT 电量耗水量（L/kWh）</td></tr><tr><td>容需量</td><td>按合同容量/最大需量计收的容量电费</td></tr><tr><td>负荷率</td><td>平均负荷 ÷ 最大负荷</td></tr><tr><td>训练</td><td>预训练/后训练等长时间高功率计算</td></tr><tr><td>推理</td><td>在线/离线模型推断，时延敏感度不同</td></tr><tr><td>绿电直连</td><td>新能源通过专线向用户供电，物理溯源</td></tr><tr><td>自用率</td><td>自用新能源电量 ÷ 可用发电量</td></tr><tr><td>绿电占比</td><td>自用新能源电量 ÷ 总用电量</td></tr><tr><td>24/7 CFE</td><td>小时级无碳能源匹配</td></tr><tr><td>Scope 2</td><td>外购电力/热力的间接排放</td></tr><tr><td>location-based</td><td>按电网平均排放因子核算</td></tr><tr><td>market-based</td><td>按合同工具核算</td></tr><tr><td>CBL</td><td>用户基线负荷</td></tr><tr><td>SLA</td><td>服务等级协议</td></tr><tr><td>TCO</td><td>全生命周期总拥有成本</td></tr></tbody></table></div>
+<hr>
+<h2 id="s57">速查卡</h2>
+<pre tabindex="0"><code>负荷：IT × PUE = 设施；训练可时移，推理难中断
+电费：电能量 + 容需量；轻载时容需量摊薄翻倍
+PUE：看边界、统计期、负载率；设计值≠实测值
+WUE：水冷省电费水；缺水地区先看许可
+直连：60% 自用/可用、30% 自用/总用电、20% 上网/可用
+绿电：自用率 ≠ 绿电占比；年度匹配 ≠ 24/7
+碳：location-based 与 market-based 双报告；绿证归属唯一
+DR：先算需量/容量，再算能量；基线要覆盖回弹</code></pre>
+<p><strong>三个不要</strong>：</p>
+<ul><li>不要用 IT 额定功率直接算电费。</li><li>不要把年度绿证 100% 当 24/7 零碳。</li><li>不要把 UPS 当日常储能。</li></ul>
+<p><strong>三个必须</strong>：</p>
+<ul><li>必须写清 PUE 的边界、统计期、负载率。</li><li>必须把容需量电费纳入经济性。</li><li>必须把绿证/环境权益归属写进合同。</li></ul>
+<hr>
+<h2 id="s58">维护记录</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>变更</th><th>说明</th></tr></thead><tbody><tr><td>2026-12-01</td><td>新建</td><td>数据中心与算力负荷专题：训练/推理负荷、PUE/WUE、供电与容需量、需求响应、绿电直连适配、24/7 CFE 与 Scope 2、选址与 D 级经济性算例。</td></tr></tbody></table></div>
+<p><strong>与相邻模块的分工</strong>：</p>
+<ul><li>零碳园区评价与 1192 号年成本：<a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a>。</li><li><strong>绿证/CCER/CBAM 归属</strong>：<a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 衔接</a>。</li><li>24/7 匹配合同条款：<a href="跨国PPA与绿证-2026-11.html">跨国 PPA 与绿证</a> §6。</li><li><strong>需求响应与 VPP</strong>：<a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a>、<a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a>。</li><li>电量统计与负荷预测：<a href="气象与电力交易-2026-11.html">气象与电力交易</a> §2.1。</li><li><strong>上海数据中心 DR 样板</strong>：<code>skills/virtual-power-plant/instances/shanghai-datacenter-vpp-2026-11/</code>。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="需求响应、车网互动与灵活性资源-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>需求响应、车网互动与灵活性资源</b>
+          <span>从资源盘点、基线认定到考核结算，补齐 DR 产品体系与 V2G 参与市场的空白。</span>
+        </a>
+        <a class="related-card" href="虚拟电厂聚合调度与商业模式-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>虚拟电厂：聚合、调度与商业模式（2026 版）</b>
+          <span>从资源盘点、准入接入、云边控制到市场参与、结算分成与项目测算，补齐 2026 年 VPP 主线。</span>
+        </a>
+        <a class="related-card" href="综合能源与零碳园区-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>综合能源与零碳园区</b>
+          <span>910/1082/国发 22/650/688/1192 号，园区评价与验收、绿电直连结算与多用户分摊、源网荷储配置、商业模式与融资、碳核算与 CBAM 接口，附 D 级算例。</span>
+        </a>
+        <a class="related-card" href="跨国PPA与绿证-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</b>
+          <span>把 GO/REGO/REC/LGC/GEC、AIB EECS 跨境承认、十一市场支持工具与储能资格、法国 CRE CfD、CfD 与 CIS 叠加、merchant tail、tolling 条款和 24/7 小时级匹配拉成一张合同表；新增合同估值（远期曲线、捕获率分布、floor/cap/collar payoff、P10/P50/P90 与 P90 DSCR）；附 D 级合成算例与尽调清单。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 的衔接与重复计算边界</a><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>1</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-virtual-power-plant.html">
+          <span class="related-type">聚合、响应与运营（含上海、上海数据中心、浙江、江苏快响、辽宁与深圳 V2G 实例包），并接入数据中心与算力负荷的训练/推理特性、PUE、容需量与需求响应</span>
+          <b>虚拟电厂专家</b>
+          <span>技能 · VPP · 聚合 · 商业模式</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="合同与条款库-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">合同与条款库：五类合同的条款矩阵与谈判红线</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../数据中心与算力负荷-2026-11.md">knowledge/数据中心与算力负荷-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 五个数字先分清</a></li>
+            <li class="lv3"><a href="#s3">0.2 三句话的准确版本</a></li>
+            <li class="lv3"><a href="#s4">0.3 数据中心的电力身份</a></li>
+            <li class="lv2"><a href="#s5">1. 负荷特性：训练、推理与设施</a></li>
+            <li class="lv3"><a href="#s6">1.1 IT 负荷与设施负荷</a></li>
+            <li class="lv3"><a href="#s7">1.2 训练负荷：高功率、可时移、阶跃明显</a></li>
+            <li class="lv3"><a href="#s8">1.3 推理负荷：跟随流量、低时延、难中断</a></li>
+            <li class="lv3"><a href="#s9">1.4 负荷曲线与负荷率</a></li>
+            <li class="lv3"><a href="#s10">1.5 与普通工业负荷的差异</a></li>
+            <li class="lv2"><a href="#s11">2. PUE 与 WUE</a></li>
+            <li class="lv3"><a href="#s12">2.1 PUE 的定义与分解</a></li>
+            <li class="lv3"><a href="#s13">2.2 PUE 的计算陷阱</a></li>
+            <li class="lv3"><a href="#s14">2.3 WUE 与水冷/风冷权衡</a></li>
+            <li class="lv3"><a href="#s15">2.4 设计值、实测值与报告口径</a></li>
+            <li class="lv2"><a href="#s16">3. 供电架构与容需量</a></li>
+            <li class="lv3"><a href="#s17">3.1 从电网到芯片</a></li>
+            <li class="lv3"><a href="#s18">3.2 UPS 与备电：不要当日常储能</a></li>
+            <li class="lv3"><a href="#s19">3.3 容需量电费</a></li>
+            <li class="lv3"><a href="#s20">3.4 可靠性、利用率与成本的三角</a></li>
+            <li class="lv2"><a href="#s21">4. 需求响应与现货参与</a></li>
+            <li class="lv3"><a href="#s22">4.1 可调资源盘点</a></li>
+            <li class="lv3"><a href="#s23">4.2 约束：SLA、热惯性、回弹</a></li>
+            <li class="lv3"><a href="#s24">4.3 基线：平坦负荷的“假容易”</a></li>
+            <li class="lv3"><a href="#s25">4.4 价值：能量、容量、辅助服务</a></li>
+            <li class="lv3"><a href="#s26">4.5 上海样本：407 号与数据中心资源</a></li>
+            <li class="lv2"><a href="#s27">5. 绿电直连适配</a></li>
+            <li class="lv3"><a href="#s28">5.1 政策框架：650/688 与 1192</a></li>
+            <li class="lv3"><a href="#s29">5.2 平坦负荷 vs 波动电源</a></li>
+            <li class="lv3"><a href="#s30">5.3 自用率、绿电占比、上网率：三个不同分母</a></li>
+            <li class="lv3"><a href="#s31">5.4 光伏超配：什么时候过不了门槛</a></li>
+            <li class="lv3"><a href="#s32">5.5 储能与电网备电</a></li>
+            <li class="lv3"><a href="#s33">5.6 结算与绿证归属</a></li>
+            <li class="lv2"><a href="#s34">6. 24/7 CFE 与碳核算</a></li>
+            <li class="lv3"><a href="#s35">6.1 年度匹配 vs 小时级匹配</a></li>
+            <li class="lv3"><a href="#s36">6.2 用第 5.3 节算例看差距</a></li>
+            <li class="lv3"><a href="#s37">6.3 Scope 2：location-based vs market-based</a></li>
+            <li class="lv3"><a href="#s38">6.4 隐含碳与“绿电≠全生命周期零碳”</a></li>
+            <li class="lv3"><a href="#s39">6.5 与 CBAM 的关系</a></li>
+            <li class="lv2"><a href="#s40">7. 选址：电价、资源、气候、网络、碳</a></li>
+            <li class="lv3"><a href="#s41">7.1 决策矩阵</a></li>
+            <li class="lv3"><a href="#s42">7.2 选址的五个硬约束</a></li>
+            <li class="lv3"><a href="#s43">7.3 东数西算与算电协同</a></li>
+            <li class="lv3"><a href="#s44">7.4 一个简单的选址评分示例（D 级）</a></li>
+            <li class="lv2"><a href="#s45">8. 经济性算例（D 级）</a></li>
+            <li class="lv3"><a href="#s46">8.1 PUE 与年电费</a></li>
+            <li class="lv3"><a href="#s47">8.2 容需量摊薄</a></li>
+            <li class="lv3"><a href="#s48">8.3 绿电匹配（第 5.3 节复述）</a></li>
+            <li class="lv3"><a href="#s49">8.4 直连毛对比</a></li>
+            <li class="lv3"><a href="#s50">8.5 需求响应价值</a></li>
+            <li class="lv3"><a href="#s51">8.6 算例的局限</a></li>
+            <li class="lv2"><a href="#s52">9. 常见错误</a></li>
+            <li class="lv2"><a href="#s53">10. 分工与边界</a></li>
+            <li class="lv2"><a href="#s54">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s55">附录 B：十二道练习</a></li>
+            <li class="lv2"><a href="#s56">附录 C：术语表</a></li>
+            <li class="lv2"><a href="#s57">速查卡</a></li>
+            <li class="lv2"><a href="#s58">维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="42" data-more-label="展开 42 个小节" data-less-label="收起小节">展开 42 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.8" data-cutoff="2026-11-27" data-latest="2026-12-01" data-count="108">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.8）" title="查看更新记录（当前 v2.8）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.8</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.8</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.8 · 数据截止 2026-11-27 · 108 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.8 · 2026-11-27 · 108 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

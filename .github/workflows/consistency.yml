@@ -16,6 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install simulation lab dependencies
+        run: python -m pip install numpy scipy
+      - name: Run the five-bus market simulation lab self-test
+        run: python scripts/market_sim_lab.py --selftest
+      - name: Run the electricity price forecasting lab self-test
+        run: python scripts/price_forecast_lab.py --selftest
       - name: Check Markdown structure, content discipline and CN/EN numbers
         run: node scripts/check-consistency.mjs
       - name: Check maintenance ledger structure

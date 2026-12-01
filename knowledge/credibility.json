@@ -2,19 +2,19 @@
   "schema": 1,
   "description": "Machine-readable credibility register. Filter modules by confidence/examples/historical before injecting into a model; gradeC and openItems carry the unverified figures and undecided items.",
   "summary": {
-    "modules": 139,
+    "modules": 141,
     "gradeCItems": 22,
-    "openItems": 55,
+    "openItems": 57,
     "events": 32,
     "draftPolicies": 3,
-    "mixedModules": 119,
+    "mixedModules": 120,
     "historicalModules": 13,
     "unverifiedGradeC": 14,
     "verifiedTickets": 6,
     "bannedTickets": 2,
     "ticketsDueForReview": 14,
     "openGaps": 8,
-    "englishSummaries": 139,
+    "englishSummaries": 141,
     "keyFigures": 242,
     "glossaryTerms": 82,
     "controlledAbbreviations": 50,
@@ -1970,6 +1970,16 @@
       "n": 55,
       "topic": "Planning and resource adequacy",
       "text": "LOLE/EENS targets, EFOR data, capacity-credit methods, load forecasts and inter-zonal transfer assumptions are system-specific and revised periodically. The two-portfolio case is a synthetic demonstration; its 203.344 h/yr and 1.560 h/yr results are not planning results for any province or country."
+    },
+    {
+      "n": 56,
+      "topic": "Electricity price forecasting",
+      "text": "how much load, renewable, outage, fuel, network and bid information each province actually publishes, and with what timestamp relative to gate closure; whether historical prices are final, preliminary or backfilled; how negative prices, caps and missing values are handled in backtests; whether forecasting vendors disclose information sets and out-of-sample protocols; and how forecast accuracy maps to deviation assessment and bidding penalties in each province. The module's series is synthetic and its MAE/RMSE/coverage figures are teaching results, not benchmarks for any market."
+    },
+    {
+      "n": 57,
+      "topic": "Data centres and compute loads",
+      "text": "metered PUE/WUE disclosure, boundaries and annual weighting; actual demand-charge contracts, redundancy and contract-capacity practice; which compute loads can join demand response without breaching SLAs and how baselines are set for flat loads; how provinces treat data centres under green direct connection (self-use, green share and export ratios) and Doc. 1192 charges; the Shanghai Doc. 407 sample's scope and replicability; what evidence supports 24/7 CFE and market-based Scope 2 claims; and how East-Data-West-Compute and compute-electricity coordination targets are implemented. All worked examples are synthetic (grade D), not project or tariff data."
     }
   ],
   "openItemDues": [
@@ -2468,7 +2478,7 @@
       },
       {
         "term": "CBAM",
-        "definition": "正式期自 2026-01-01；证书 2027-02 起售、2027-09-30 首次清缴（A）；不认绿证",
+        "definition": "正式期自 2026-01-01；证书 2027-02 起售、2027 年起季度末持有 ≥50%、2027-09-30 首次清缴（A）；50 吨豁免不含电力/氢；不认绿证",
         "confusion": "PCF、EU ETS",
         "columns": 6
       },
@@ -3054,7 +3064,7 @@
         "gradeC": 18,
         "draft": 0,
         "pending": 3,
-        "example": 7
+        "example": 8
       },
       "exampleSections": []
     },
@@ -3192,10 +3202,11 @@
         "gradeC": 2,
         "draft": 1,
         "pending": 1,
-        "example": 5
+        "example": 10
       },
       "exampleSections": [
-        "### 7.2 履约成本算例"
+        "### 7.2 履约成本算例",
+        "### D.6 D 级算例：一家水泥厂出口 10,000 吨"
       ]
     },
     {
@@ -4097,6 +4108,32 @@
       ]
     },
     {
+      "id": "m-datacenter",
+      "file": "数据中心与算力负荷-2026-11.md",
+      "title": "数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）",
+      "level": "core",
+      "kind": "产业专题",
+      "cutoff": "2026-11-27",
+      "confidence": "mixed",
+      "confidenceInferred": true,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "An engineering guide to data-centre and compute loads: training versus inference profiles, PUE/WUE, power architecture and demand charges, demand response, green direct-connection matching, 24/7 CFE and Scope 2 boundaries, with a synthetic worked example and twelve pitfalls.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 1,
+        "draft": 0,
+        "pending": 1,
+        "example": 16
+      },
+      "exampleSections": [
+        "### 6.2 用第 5.3 节算例看差距",
+        "### 7.4 一个简单的选址评分示例（D 级）",
+        "## 8. 经济性算例（D 级）",
+        "### 8.6 算例的局限"
+      ]
+    },
+    {
       "id": "m-prov-xj",
       "file": "新疆电力市场-2026-11.md",
       "title": "新疆电力市场：疆电外送、风光大基地与现货连续结算试运行（2026 版）",
@@ -4760,9 +4797,34 @@
       ]
     },
     {
+      "id": "m-price-forecast",
+      "file": "电价预测方法-2026-11.md",
+      "title": "电价预测方法：从结构、统计到概率预测（2026-11）",
+      "level": "core",
+      "kind": "方法教材",
+      "cutoff": "2026-11-27",
+      "confidence": "verified",
+      "confidenceInferred": true,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "A textbook-style guide to electricity price forecasting: forecast targets, information sets, structural and statistical methods, machine learning, probabilistic forecasts, backtesting and economic value, with a zero-dependency reproducible synthetic example.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 0,
+        "draft": 0,
+        "pending": 0,
+        "example": 9
+      },
+      "exampleSections": [
+        "### 0.4 本文算例的定位",
+        "## 11. 一个可运行的 D 级算例",
+        "### 11.6 算例的局限"
+      ]
+    },
+    {
       "id": "m-market-sim-lab",
       "file": "电力市场仿真实验室-2026-11.md",
-      "title": "电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）",
+      "title": "电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）",
       "level": "tool",
       "kind": "算法底稿",
       "cutoff": "2026-11-27",
@@ -4770,15 +4832,17 @@
       "confidenceInferred": true,
       "examples": "synthetic",
       "historical": false,
-      "summaryEn": "A runnable five-bus DC market lab: PTDF, SCED, LMP, congestion rent, N-1, ATC, three-period SCUC and a bidding game, with reproducible outputs and exercises.",
+      "summaryEn": "A runnable five-bus DC market lab: PTDF, SCED, LMP, congestion rent, N-1, ATC, three-period SCUC, multi-period storage arbitrage, day-ahead/real-time two-settlement and an inertia bidding game, with reproducible outputs and exercises.",
       "titleEn": null,
       "marks": {
         "gradeC": 0,
         "draft": 0,
         "pending": 0,
-        "example": 4
+        "example": 9
       },
-      "exampleSections": []
+      "exampleSections": [
+        "### 7.2 储能算例：同样开机，成本降 2,448.53 元"
+      ]
     },
     {
       "id": "m-monthly-review",
@@ -5298,7 +5362,7 @@
         "gradeC": 10,
         "draft": 17,
         "pending": 5,
-        "example": 24
+        "example": 29
       },
       "exampleSections": []
     },
@@ -5311,19 +5375,21 @@
       "cutoff": "2026-11-01",
       "confidence": "mixed",
       "confidenceInferred": true,
-      "examples": null,
+      "examples": "synthetic",
       "historical": false,
-      "summaryEn": "Docs 910 / 1082 / State Council 22 (zero-carbon parks, 52 first-batch, ~100/~500 targets), Docs 650 / 688 (single- and multi-user green direct connection, 60%/30%/35%/20%), Doc.",
+      "summaryEn": "Zero-carbon parks and green direct connection: evaluation and acceptance, 650/688 thresholds, 1192 capacity-charge settlement, multi-user allocation, source-grid-load-storage sizing, business models and project finance, carbon accounting and CBAM interfaces, with synthetic examples.",
       "titleEn": null,
       "marks": {
-        "gradeC": 10,
-        "draft": 1,
-        "pending": 8,
-        "example": 10
+        "gradeC": 11,
+        "draft": 2,
+        "pending": 9,
+        "example": 19
       },
       "exampleSections": [
         "### 3.3 单位能耗碳排放算例（D 级）",
-        "### 4.2 合成算例（D 级）"
+        "### 4.2 合成算例（D 级）",
+        "### 5.4 源网荷储完整配置算例（D 级，典型日）",
+        "### 8.4 碳核算算例：强度、绿电与双口径（D 级）"
       ]
     },
     {

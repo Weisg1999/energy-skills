@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电价预测方法：从结构、统计到概率预测（2026-11） | energy-skills 知识库</title>
+<meta name="description" content="把电价预测拆成对象、信息集、结构法、统计法、机器学习、概率预测与经济价值六层，讲清数据泄漏、滚动验证、分位数报价与 MAE/MAPE 陷阱，并附一个零依赖可复现的 D 级合成算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="spot" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">02 · SPOT</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">电价预测方法：从结构、统计到概率预测（2026-11）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../电价预测方法-2026-11.md">.md 源文件<small>knowledge/电价预测方法-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">02 · SPOT</div>
+    <h2 class="nav-cat"><a href="../index.html#spot">电力现货与省间交易</a></h2>
+    <ul class="nav-list">
+              <li><a href="电力现货市场101问-A-基础与价格机制.html">101 问 A · 基础与价格机制</a></li>
+              <li><a href="电力现货市场101问-B-出清结算与省域实践.html">101 问 B · 出清结算与省域实践</a></li>
+              <li><a href="电力现货市场101问-C-结算TTS与政策演进.html">101 问 C · 结算、TTS 与政策演进</a></li>
+              <li><a href="电力现货市场实务-精读笔记.html">电力现货市场实务</a></li>
+              <li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a></li>
+              <li><a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价：阻塞、断面与网损的价格传导</a></li>
+              <li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+              <li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></li>
+              <li><a href="省间与跨区交易-2026-11.html">省间与跨区交易（2026 版）</a></li>
+              <li><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a></li>
+              <li><a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核：从年度到月内</a></li>
+              <li><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></li>
+              <li><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a></li>
+              <li><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a></li>
+              <li><a href="电力市场月度监测与复盘-2026-11.html">电力市场月度监测与复盘：从燃料、来水到捕获率</a></li>
+              <li><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a></li>
+              <li><a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规：从 HHI 到行为筛查</a></li>
+              <li><a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</a></li>
+              <li class="on" aria-current="page"><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">02 · SPOT<i>方法教材</i></div>
+      <h1 class="doc-title">电价预测方法：从结构、统计到概率预测（2026-11）</h1>
+      <p class="lede">把电价预测拆成对象、信息集、结构法、统计法、机器学习、概率预测与经济价值六层，讲清数据泄漏、滚动验证、分位数报价与 MAE/MAPE 陷阱，并附一个零依赖可复现的 D 级合成算例。</p>
+      <p class="hook">数据截止 2026-11-27；正文与算例均为方法演示，价格序列由 scripts/price_forecast_lab.py 以 D 级合成数据生成，不对应任何真实市场；不构成交易建议。</p>
+      <div class="tags"><span class="tag">电价预测</span><span class="tag">日前价格</span><span class="tag">实时价格</span><span class="tag">分位数预测</span><span class="tag">pinball</span><span class="tag">滚动验证</span><span class="tag">数据泄漏</span><span class="tag">报价</span><span class="tag">时间序列</span><span class="tag">机器学习</span></div>
+      <div class="doc-meta"><span>约 14.9k 字</span><span>阅读约 26 分钟</span><span>19 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（19）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s6">1. 价格的可预测性：先看价格怎么形成</a></li>
+            <li class="lv2"><a href="#s11">2. 数据与特征工程</a></li>
+            <li class="lv2"><a href="#s16">3. 结构法：从供需栈到边际成本</a></li>
+            <li class="lv2"><a href="#s21">4. 统计法</a></li>
+            <li class="lv2"><a href="#s27">5. 机器学习法</a></li>
+            <li class="lv2"><a href="#s33">6. 概率预测</a></li>
+            <li class="lv2"><a href="#s39">7. 评价：点预测与概率预测</a></li>
+            <li class="lv2"><a href="#s44">8. 从预测到报价/申报</a></li>
+            <li class="lv2"><a href="#s49">9. 中国实践与数据</a></li>
+            <li class="lv2"><a href="#s54">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s55">11. 一个可运行的 D 级算例</a></li>
+            <li class="lv2"><a href="#s62">12. 工具与复现</a></li>
+            <li class="lv2"><a href="#s67">13. 分工与边界</a></li>
+            <li class="lv2"><a href="#s68">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s69">附录 B：十二道练习</a></li>
+            <li class="lv2"><a href="#s70">附录 C：术语表</a></li>
+            <li class="lv2"><a href="#s71">速查卡</a></li>
+            <li class="lv2"><a href="#s72">维护记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p><strong>这一页解决什么问题</strong>：你已经会调用现成的预测接口，但说不清“预测对象到底是什么”“为什么回测很好、上线就崩”“MAPE 很低为什么报价还是亏”。这一页把电价预测拆成六层：<strong>预测对象 → 信息集 → 结构/统计/机器学习 → 概率预测 → 回测 → 经济价值</strong>，每一层给出可检查的口径和常见错误。最后附一个零依赖、可复现的合成算例，所有数字都能自己跑出来。</p></aside>
+<p><strong>读法建议</strong>：</p>
+<ul><li>做交易/报价：先读第 1、7、8 节，明确“预测要为哪个决策服务”。</li><li>做模型：读第 2—6 节，重点是信息集、滚动验证和概率校准。</li><li>做系统：读第 9、12 节，了解数据口径与工程复现。</li><li>第一次读：先看第 0 节和算例（第 11 节），再回头补方法。</li></ul>
+<p><strong>边界</strong>：本文讲<strong>方法</strong>，不讲具体省份的规则参数，也不提供真实价格数据。节点价形成机制见<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>与<a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>；预测误差如何进入申报与 EMS 见<a href="预测误差申报与EMS闭环-2026-11.html">预测误差到申报的闭环</a>；报价与风险见<a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>。</p>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 电价预测不是“猜一个数”</h3>
+<p>电价预测至少包含四个决策变量：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>预测对象</th><th>典型用途</th><th>常见误差</th></tr></thead><tbody><tr><td>次日 96 点/24 点曲线</td><td>日前申报、储能排班</td><td>只看日均值，忽略峰谷形状</td></tr><tr><td>实时价格/偏差价格</td><td>实时偏差结算、滚动调度</td><td>用日前价格代替实时价格</td></tr><tr><td>节点/分区价差</td><td>跨区交易、基差风险</td><td>用系统价代替节点价</td></tr><tr><td>价格分布/分位数</td><td>报价、风险限额、备用</td><td>只给点预测，不给尾部</td></tr></tbody></table></div>
+<p><strong>同一个模型不能同时服务所有对象</strong>：日前曲线要求“形状准”，实时价格要求“尾部不漏”，节点价差要求“阻塞方向对”。先定对象，再定损失函数。</p>
+<h3 id="s3">0.2 预测精度的三个层次</h3>
+<ol><li><strong>水平（level）</strong>：日均价、周均价是否对。</li><li><strong>形状（shape）</strong>：峰谷时段、周末效应是否对。</li><li><strong>尾部（tail）</strong>：尖峰、负价、极端天气是否覆盖。</li></ol>
+<p>很多“MAPE 很低”的模型，水平很准但形状平；报价时按形状排班，亏在峰谷错位。<strong>评价必须分层，不能只看一个总指标</strong>。</p>
+<h3 id="s4">0.3 一条铁律：信息集决定上限</h3>
+<p>预测只能用<strong>决策时点已知</strong>的信息。日前申报在 D−1 的某个截止时点前完成，就不能使用 D 日实际负荷、D 日实时价格、D 日新能源出力。回测时把未来信息混进特征，叫<strong>数据泄漏</strong>；泄漏会让回测漂亮、上线崩溃。第 5.4 节列出七种常见泄漏。</p>
+<h3 id="s5">0.4 本文算例的定位</h3>
+<p>第 11 节的算例使用 <code>scripts/price_forecast_lab.py</code> 生成的 <strong>D 级合成价格序列</strong>（60 天、1440 小时），只用于演示方法链条和指标口径。它不代表任何真实市场，也不能外推为真实预测精度。</p>
+<hr>
+<h2 id="s6">1. 价格的可预测性：先看价格怎么形成</h2>
+<h3 id="s7">1.1 电价由四层因素叠加</h3>
+<pre tabindex="0"><code>价格 = 系统供需平衡（能量价值）
+     + 网络约束（阻塞/网损）
+     + 市场规则（报价、限价、结算、考核）
+     + 随机扰动（天气、故障、行为）</code></pre>
+<ul><li><strong>系统供需</strong>决定“整体贵不贵”：负荷高、新能源少、机组检修多，价格高。</li><li><strong>网络约束</strong>决定“哪里贵”：阻塞让便宜电送不出去，节点价分离。</li><li><strong>市场规则</strong>决定“价格怎么表达”：报价上限/下限、必须运行、容量补偿、偏差考核。</li><li><strong>随机扰动</strong>决定“尾部长什么样”：极端天气、机组跳机、联络线故障。</li></ul>
+<p><strong>结构法</strong>主要抓前三层，<strong>统计/机器学习</strong>主要抓历史规律和第四层，<strong>概率预测</strong>负责把第四层的不确定性显式表达出来。</p>
+<h3 id="s8">1.2 可预测性的时间尺度</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>尺度</th><th>主要驱动</th><th>可预测性</th><th>常用方法</th></tr></thead><tbody><tr><td>中长期（月—年）</td><td>燃料、装机、政策、检修计划</td><td>趋势可判，尖峰难</td><td>情景分析、结构模型</td></tr><tr><td>日前（D−1）</td><td>负荷预测、新能源预测、机组报价</td><td>较高，形状可学</td><td>统计/机器学习、结构法</td></tr><tr><td>实时（分钟—小时）</td><td>实际负荷、新能源、故障、行为</td><td>较低，尾部重要</td><td>滚动更新、概率预测</td></tr><tr><td>节点/分区</td><td>潮流、阻塞、断面</td><td>方向可判，幅度难</td><td>结构法 + 残差模型</td></tr></tbody></table></div>
+<p><strong>时间尺度越短，统计规律越强；尺度越长，结构和政策越重要</strong>。用日前的机器学习模型直接预测年度价格，通常不可靠。</p>
+<h3 id="s9">1.3 预测对象分解</h3>
+<p>一个完整的电价预测体系，通常把目标拆成：</p>
+<pre tabindex="0"><code>P_{t,j} = 系统价格水平_t + 节点价差_{t,j}
+        = 基准曲线_t + 峰谷修正_t + 阻塞修正_{t,j} + 残差_{t,j}</code></pre>
+<ul><li><strong>基准曲线</strong>：系统能量价，可用供需栈或统计模型。</li><li><strong>峰谷修正</strong>：日内形状，用时序/相似日/机器学习。</li><li><strong>阻塞修正</strong>：节点价差，用潮流/PTDF/结构模型或价差统计模型。</li><li><strong>残差</strong>：无法解释的部分，用概率预测描述。</li></ul>
+<p><strong>分解的好处</strong>：每一层可以单独验证。系统价错了，查供需；形状错了，查特征；价差错了，查网络。</p>
+<h3 id="s10">1.4 信息集与时间戳</h3>
+<p>对每个预测样本，明确三件事：</p>
+<ol><li><strong>决策时点</strong> <code>T_dec</code>：什么时候必须提交申报/报价。</li><li><strong>可用信息</strong> <code>I(T_dec)</code>：当时能拿到的数据，含发布时间戳。</li><li><strong>预测目标</strong> <code>y</code>：哪个时段、哪个节点、什么口径（日前/实时/结算价）。</li></ol>
+<p>回测时严格按 <code>T_dec</code> 截断数据；任何在 <code>T_dec</code> 之后才发布的数据都不能进特征。<strong>信息集是预测问题的定义，不是模型细节</strong>。</p>
+<hr>
+<h2 id="s11">2. 数据与特征工程</h2>
+<h3 id="s12">2.1 价格序列的典型形态</h3>
+<p>电价序列常见五类形态：</p>
+<ol><li><strong>双峰/晚峰</strong>：早晚负荷高峰，午间可能回落（光伏渗透高的市场会出现“鸭子曲线”）。</li><li><strong>周末效应</strong>：工业负荷下降，价格整体下移，但峰谷差可能变大。</li><li><strong>节假日效应</strong>：春节、国庆等长假，负荷和价格形态与普通周末不同。</li><li><strong>尖峰与负价</strong>：供需极端紧张或新能源大发+最小出力约束，出现价格尖峰或负价。</li><li><strong>限价截断</strong>：报价上限/下限把极端值截断，分布出现“堆积”。</li></ol>
+<p><strong>这些形态是市场相关的，不是普适规律</strong>；建模前先画至少一年的时序图、分布图和按小时箱线图。</p>
+<h3 id="s13">2.2 外生特征</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>特征</th><th>注意</th></tr></thead><tbody><tr><td>负荷</td><td>系统负荷预测、分区负荷、最大负荷</td><td>用决策时点可得的预测值，不用实际值</td></tr><tr><td>新能源</td><td>风电/光伏出力预测、装机、弃电</td><td>预测误差本身是价格驱动</td></tr><tr><td>天气</td><td>温度、湿度、辐照、风速</td><td>用气象预报，不用观测</td></tr><tr><td>供给</td><td>检修容量、机组可用性、燃料价格</td><td>检修计划可能滞后发布</td></tr><tr><td>网络</td><td>断面限额、检修、联络线计划</td><td>阻塞是节点价差的核心</td></tr><tr><td>规则</td><td>限价、容量补偿、偏差考核</td><td>规则变化会造成结构性断点</td></tr><tr><td>日历</td><td>星期、节假日、季节、结算日</td><td>节假日要用官方日历，不用简单周末</td></tr></tbody></table></div>
+<h3 id="s14">2.3 特征构造</h3>
+<ul><li><strong>滞后特征</strong>：<code>p_{t-24}</code>、<code>p_{t-48}</code>、<code>p_{t-168}</code>（日、两日、周）。</li><li><strong>滑窗统计</strong>：过去 24/72 小时均值、最大值、标准差。</li><li><strong>周期编码</strong>：<code>sin(2πh/24)</code>、<code>cos(2πh/24)</code>，避免“23 点与 0 点距离很远”的假象。</li><li><strong>节假日标记</strong>：节前、节中、节后分开；调休工作日单独标记。</li><li><strong>交互项</strong>：<code>负荷 × 周末</code>、<code>新能源渗透率 × 峰时段</code>。</li><li><strong>价差特征</strong>：节点价减系统价、日前-实时价差的历史值（注意发布时间）。</li></ul>
+<p><strong>特征不是越多越好</strong>：电价样本常有强共线性（负荷、温度、季节高度相关），线性模型要做正则化或特征选择；树模型也要防止把噪声当信号。</p>
+<h3 id="s15">2.4 数据质量清单</h3>
+<ol><li><strong>时区</strong>：交易时区、结算时区、数据时区是否一致；夏令时是否处理。</li><li><strong>缺失</strong>：停机、通信中断、市场未出清；缺失不能简单填 0。</li><li><strong>口径</strong>：日前价、实时价、结算价、节点价、分区价，不能混用。</li><li><strong>负价与零价</strong>：MAPE 和除法类指标会爆炸；需要专门处理。</li><li><strong>限价截断</strong>：价格触顶/触底时，分布不是连续值，回归会被截断偏误影响。</li><li><strong>规则变更</strong>：报价上限、结算规则、市场范围变化，会造成断点，回测要分段。</li></ol>
+<hr>
+<h2 id="s16">3. 结构法：从供需栈到边际成本</h2>
+<h3 id="s17">3.1 供需平衡与边际机组</h3>
+<p>单时段、忽略网络时，出清价格等于“满足负荷的最后一台机组报价”（边际机组）：</p>
+<pre tabindex="0"><code>P* = c_(k),  其中 Σ_{i≤k} pmax_i ≥ D 且 Σ_{i&lt;k} pmax_i &lt; D</code></pre>
+<ul><li>机组按报价从低到高排序，形成<strong>供需栈</strong>。</li><li>负荷 <code>D</code> 增加，边际机组向右移动，价格上升。</li><li>新能源优先出清（报价低或必须消纳），会把边际机组向左推，压低价格。</li></ul>
+<p><strong>结构法的第一步</strong>：用负荷预测、新能源预测、检修计划，重建每个时段的供需栈，找边际机组。</p>
+<h3 id="s18">3.2 机组成本与报价</h3>
+<p>边际机组的报价不是只有燃料成本：</p>
+<pre tabindex="0"><code>报价 ≈ 燃料成本 + 碳成本 + 启停/空载分摊 + 机会成本 + 风险溢价</code></pre>
+<ul><li><strong>燃料成本</strong>：煤耗/气耗 × 燃料价格。</li><li><strong>碳成本</strong>：排放因子 × 碳价（若纳入）。</li><li><strong>启停/空载</strong>：频繁启停的机组会把成本摊到报价里。</li><li><strong>机会成本</strong>：有中长期合同、容量补偿、辅助服务收益时，现货报价可能低于或高于纯燃料成本。</li><li><strong>风险溢价</strong>：报价者对未来价格、偏差考核的预期。</li></ul>
+<p><strong>结构法不能只用“燃料成本”当报价</strong>：市场报价包含策略行为，结构模型给出的是“成本下限/参考价”，不是实际报价。</p>
+<h3 id="s19">3.3 网络约束与节点价</h3>
+<p>有网络约束时，价格不是单一边际机组，而是节点价：</p>
+<pre tabindex="0"><code>LMP_j = λ + Σ_l μ_l × PTDF_{l,j}</code></pre>
+<ul><li><code>λ</code>：系统能量价（参考节点）。</li><li><code>μ_l</code>：线路/断面约束的影子价格。</li><li><code>PTDF_{l,j}</code>：节点 j 对线路 l 的转移因子。</li></ul>
+<p><strong>结构法的第二步</strong>：用直流潮流/PTDF 或生产模拟，判断阻塞方向；节点价差 ≈ 阻塞影子价格 × PTDF。详细推导见<a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>。</p>
+<h3 id="s20">3.4 结构法的适用边界</h3>
+<ul><li>适用于：机组报价相对透明、燃料/检修数据可得、网络结构稳定的市场。</li><li>不适用于：报价策略强、行政干预多、限价频繁触发、规则刚变化的市场。</li><li>结构法输出的是<strong>参考价/区间</strong>，不是精确点预测；常与统计模型组合，用结构法给基准，用统计法修残差。</li></ul>
+<hr>
+<h2 id="s21">4. 统计法</h2>
+<h3 id="s22">4.1 季节朴素与相似日</h3>
+<p><strong>季节朴素（seasonal naive）</strong>：</p>
+<pre tabindex="0"><code>P_hat_{t} = P_{t-24}      （日前，同一小时前一天）
+P_hat_{t} = P_{t-168}     （周季节）</code></pre>
+<p>优点：简单、稳健、可解释；缺点：遇到天气/检修/规则变化时滞后。</p>
+<p><strong>相似日（similar-day）</strong>：找历史上“星期几相同、季节相近、天气/负荷相似”的若干天，对同一小时取平均或加权平均。</p>
+<pre tabindex="0"><code>P_hat_t = Σ_k w_k × P_{t-24×7×k},  Σ w_k = 1</code></pre>
+<p>权重可以按相似度（负荷、温度、新能源）或时间远近分配。相似日比朴素多用了“同类日”的信息，但需要定义相似度，且历史样本不足时退化。</p>
+<h3 id="s23">4.2 线性回归</h3>
+<p>最常用的基线：</p>
+<pre tabindex="0"><code>y_t = β_0 + Σ_m β_m x_{m,t} + ε_t</code></pre>
+<p>特征可选：滞后价格、负荷、新能源、温度、星期、节假日、小时谐波。参数用最小二乘：</p>
+<pre tabindex="0"><code>β_hat = (X^T X)^{-1} X^T y</code></pre>
+<p>实际问题：</p>
+<ul><li><strong>共线性</strong>：负荷、温度、季节高度相关，<code>X^T X</code> 接近奇异；用岭回归/主成分/特征选择。</li><li><strong>异方差</strong>：峰谷误差方差不同；可对残差做加权或分位数回归。</li><li><strong>非线性</strong>：供需栈在接近容量上限时价格陡升；线性模型抓不住，需要分段/交互/树模型。</li><li><strong>截断</strong>：限价导致的触顶/触底，普通最小二乘有偏；可用 Tobit 或分位数回归。</li></ul>
+<h3 id="s24">4.3 ARIMA 与状态空间</h3>
+<p>ARIMA（自回归积分滑动平均）把价格写成：</p>
+<pre tabindex="0"><code>(1 - Σ φ_i L^i)(1 - L)^d y_t = (1 + Σ θ_j L^j) ε_t</code></pre>
+<ul><li><code>d</code>：差分阶数，处理非平稳。</li><li><code>φ</code>：自回归项，抓 persistence。</li><li><code>θ</code>：滑动平均项，抓冲击衰减。</li><li>季节 ARIMA 加 <code>(P,D,Q)_s</code>，<code>s=24</code> 或 <code>168</code>。</li></ul>
+<p>电价序列的难点：尖峰、负价、限价截断、结构断点，违背 ARIMA 的正态/线性假设。实践中常做<strong>变换</strong>（对数、Box-Cox）或<strong>稳健化</strong>（截尾、Winsorize），但变换会影响尾部，需在概率预测层校正。</p>
+<h3 id="s25">4.4 分位数回归与残差分位</h3>
+<p>分位数回归直接建模条件分位数：</p>
+<pre tabindex="0"><code>min_β  Σ_t ρ_τ(y_t - x_t^T β),  ρ_τ(u) = u(τ - 1{u&lt;0})</code></pre>
+<ul><li><code>τ=0.5</code> 是中位数回归（对尖峰更稳健）。</li><li><code>τ=0.1/0.9</code> 给出 80% 区间。</li><li>不需要假设正态分布，适合尖峰/负价。</li></ul>
+<p><strong>残差分位法</strong>（本文算例采用）：先做点预测 <code>f_t</code>，再用训练残差 <code>e_t = y_t - f_t</code> 的经验分位数，构造 <code>f_t + q_τ(e)</code>。简单，但假设残差分布随时间稳定；结构变化时要滚动更新。</p>
+<h3 id="s26">4.5 组合预测</h3>
+<pre tabindex="0"><code>f_comb = Σ_k w_k f_k</code></pre>
+<ul><li>简单平均常难被击败（“forecast combination puzzle”）。</li><li>权重可按历史误差倒数、约束最小二乘、贝叶斯模型平均。</li><li>组合前检查误差相关性：高度相关的模型组合收益有限。</li><li>组合要在<strong>样本外</strong>评估，不能在训练集上调权重。</li></ul>
+<hr>
+<h2 id="s27">5. 机器学习法</h2>
+<h3 id="s28">5.1 监督学习框架</h3>
+<p>把预测写成监督学习：</p>
+<pre tabindex="0"><code>样本：x_t = 特征向量（决策时点可得）
+标签：y_t = 目标价格（日前/实时/节点）
+损失：L(y, f(x))</code></pre>
+<ul><li>回归损失：MSE、MAE、Huber、分位数损失。</li><li>时间序列不能随机打乱：训练/验证/测试按时间切分。</li><li>多步预测：直接多步（每个时段一个模型）或递归多步（用预测值做滞后特征，误差累积）。</li></ul>
+<h3 id="s29">5.2 树模型与梯度提升</h3>
+<ul><li>树模型自动处理非线性、交互、缺失值，对特征缩放不敏感。</li><li>梯度提升（GBDT）在表格数据上通常强于神经网络。</li><li>重要的是<strong>特征</strong>：滞后价格、负荷、新能源、天气、检修、日历。</li><li>风险：过拟合历史尖峰；极端样本少，树模型会“平滑掉”尾部。</li></ul>
+<h3 id="s30">5.3 神经网络与序列模型</h3>
+<ul><li>MLP：适合固定长度特征；需要标准化、正则化。</li><li>RNN/LSTM/TCN/Transformer：适合长序列；数据量小容易过拟合。</li><li>输出层可直接输出分位数（pinball loss），得到概率预测。</li><li><strong>不要用随机划分验证</strong>：时间序列必须按时间滚动验证。</li></ul>
+<h3 id="s31">5.4 数据泄漏的七个来源</h3>
+<ol><li><strong>未来信息</strong>：用 D 日实际负荷/价格预测 D 日价格。</li><li><strong>发布滞后</strong>：特征在决策时点还没发布（如滞后一日的检修公告）。</li><li><strong>特征穿越</strong>：用全样本均值/标准化/编码，把测试期信息带入训练。</li><li><strong>样本重叠</strong>：滑窗样本的标签区间重叠，导致训练/测试不独立。</li><li><strong>目标泄漏</strong>：特征中包含目标价格的直接派生（如结算价、事后偏差）。</li><li><strong>预处理泄漏</strong>：先对全样本做异常值处理/插值，再切分。</li><li><strong>调参泄漏</strong>：用测试集选模型/超参数，再报告测试集精度。</li></ol>
+<p><strong>检查方法</strong>：为每个特征记录“发布时间戳”，回测时按决策时点截断；做“无泄漏基线”对比，若加入某特征后误差骤降，先怀疑泄漏。</p>
+<h3 id="s32">5.5 滚动验证与回测</h3>
+<p>时间序列交叉验证：</p>
+<pre tabindex="0"><code>训练 [0, T1) → 验证 [T1, T2)
+训练 [0, T2) → 验证 [T2, T3)
+...</code></pre>
+<ul><li><strong>扩展窗</strong>：训练集随时间增长，适合稳定市场。</li><li><strong>滚动窗</strong>：固定窗口，适合结构变化。</li><li><strong>Embargo</strong>：训练与验证之间留一段间隔，避免滞后特征重叠。</li><li><strong>多步回测</strong>：按真实决策节奏（D−1 提交、D 日结算）模拟，不能用“事后最优”特征。</li></ul>
+<p><strong>回测报告必须写清</strong>：切分方式、窗口长度、决策时点、评价指标、样本外期间。缺一项，精度不可比。</p>
+<hr>
+<h2 id="s33">6. 概率预测</h2>
+<h3 id="s34">6.1 为什么需要分布</h3>
+<ul><li>报价：不同分位数对应不同利润/风险权衡。</li><li>储能：充放电计划要考虑价格尾部。</li><li>风险：VaR/CVaR 需要价格分布。</li><li>备用/偏差：极端价格决定偏差成本。</li></ul>
+<p><strong>点预测只给“最可能”，概率预测给“可能的范围”</strong>。</p>
+<h3 id="s35">6.2 分位数预测与 pinball loss</h3>
+<p>分位数 <code>q_τ</code> 的 pinball loss：</p>
+<pre tabindex="0"><code>ρ_τ(y - q) = max(τ(y - q), (τ - 1)(y - q))</code></pre>
+<ul><li>低估（<code>y &gt; q</code>）罚 <code>τ(y-q)</code>；高估（<code>y &lt; q</code>）罚 <code>(1-τ)(q-y)</code>。</li><li><code>τ=0.5</code> 退化为 MAE 的一半。</li><li>对每个分位数分别优化，得到 <code>q_0.1, q_0.5, q_0.9</code>。</li></ul>
+<p><strong>分位数不能交叉</strong>：<code>q_0.1 ≤ q_0.5 ≤ q_0.9</code>；交叉说明模型/数据有问题。</p>
+<h3 id="s36">6.3 区间评价</h3>
+<ul><li><strong>PICP</strong>（预测区间覆盖率）：实际值落在区间内的比例，应接近名义覆盖率（如 80%）。</li><li><strong>PINAW</strong>（归一化平均宽度）：区间越窄越好，但要与覆盖率一起看。</li><li><strong>Winkler score</strong>：同时惩罚宽区间和未覆盖，适合排序。</li></ul>
+<pre tabindex="0"><code>PICP = (1/N) Σ 1{L_t ≤ y_t ≤ U_t}
+PINAW = (1/(N·R)) Σ (U_t - L_t)</code></pre>
+<p><strong>覆盖率高于名义值不一定是好事</strong>：可能是区间过宽（不 sharp）。要同时报告覆盖率和宽度。</p>
+<h3 id="s37">6.4 校准</h3>
+<ul><li><strong>可靠性图</strong>：把预测分位数分箱，比较实际频率与名义分位数。</li><li><strong>锐度</strong>：在覆盖率达标的前提下，区间越窄越好。</li><li><strong>滚动校准</strong>：市场结构变化后，残差分布会漂移，需要滚动更新分位数。</li></ul>
+<h3 id="s38">6.5 尖峰与尾部</h3>
+<p>电价尾部比正态分布厚得多。处理方法：</p>
+<ul><li>极值理论（POT/GPD）建模超过阈值的尾部。</li><li>情景法：构造“极端天气/机组故障/阻塞”情景，单独给概率。</li><li>分位数回归 + 尾部校正：先估中低分位，再对高分位做保守加宽。</li><li><strong>不要用历史最大值当上限</strong>：极端事件可能超过历史样本。</li></ul>
+<hr>
+<h2 id="s39">7. 评价：点预测与概率预测</h2>
+<h3 id="s40">7.1 MAE、RMSE、MAPE 的陷阱</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>陷阱</th></tr></thead><tbody><tr><td>MAE</td><td><code>mean(abs(y - f))</code></td><td>对尖峰不敏感，可能掩盖尾部误差</td></tr><tr><td>RMSE</td><td><code>sqrt(mean((y - f)^2))</code></td><td>对大误差敏感，单位与价格相同</td></tr><tr><td>MAPE</td><td><code>mean(abs(y - f) / abs(y))</code></td><td>负价/近零价会爆炸；口径不统一不可比</td></tr><tr><td>偏差</td><td><code>mean(y - f)</code></td><td>正负抵消，需与 MAE 一起看</td></tr></tbody></table></div>
+<p><strong>负价市场不要用 MAPE</strong>：分母接近 0 或为负，指标失去意义。可用 MAE/RMSE，或定义“价格下限口径”的 MAPE（如分母取 <code>max(|y|, 1)</code>），并在报告中写明。</p>
+<h3 id="s41">7.2 分层评价</h3>
+<p>至少按以下维度分层：</p>
+<ul><li>峰/谷/平段。</li><li>工作日/周末/节假日。</li><li>新能源大发/小发时段。</li><li>节点/分区。</li><li>价格区间（正常/尖峰/负价）。</li></ul>
+<p><strong>总 MAE 相同，峰谷误差分布可能完全不同</strong>；报价决策关心的是峰段和尾部的误差。</p>
+<h3 id="s42">7.3 经济价值评价</h3>
+<p>预测精度不等于经济价值。用决策问题评价：</p>
+<pre tabindex="0"><code>经济价值 = 采用预测的决策收益 - 采用基准（如朴素预测）的决策收益</code></pre>
+<p>例如：</p>
+<ul><li>售电公司：预测偏差 → 偏差考核/现货敞口成本。</li><li>储能：价格预测 → 充放电计划 → 套利收益。</li><li>发电：价格预测 → 报价曲线 → 中标电量与利润。</li></ul>
+<p><strong>回测要模拟真实决策约束</strong>（申报截止、机组爬坡、SOC、考核规则），否则经济价值会被高估。</p>
+<h3 id="s43">7.4 统计显著性</h3>
+<p>比较两个模型时，不能只看平均误差小一点：</p>
+<ul><li>用<strong>Diebold-Mariano</strong>类检验比较预测误差序列的均值差。</li><li>报告<strong>样本外</strong>期间、样本量、置信区间。</li><li>多模型比较要做多重检验校正，避免“挑最好的”偏差。</li></ul>
+<hr>
+<h2 id="s44">8. 从预测到报价/申报</h2>
+<h3 id="s45">8.1 分位数报价（newsvendor 思想）</h3>
+<p>报量/报价可以看作“库存—需求”问题：报高了可能不中标，报低了可能亏机会。临界分位数：</p>
+<pre tabindex="0"><code>τ* = (p - c) / (p - s)   或   τ* = 单位缺货成本 / (缺货成本 + 过剩成本)</code></pre>
+<ul><li><code>p</code>：成交价/收益；<code>c</code>：成本；<code>s</code>：残值/惩罚。</li><li>若缺货成本高（怕少卖），报高分位数；若过剩成本高（怕多卖），报低分位数。</li></ul>
+<p><strong>报价不是报“预测均值”</strong>：均值对应风险中性，实际报价要按利润函数和风险偏好选分位数。</p>
+<h3 id="s46">8.2 预测误差与偏差考核</h3>
+<ul><li>日前申报与实时偏差，按规则结算；预测误差直接变成偏差成本。</li><li>偏差考核可能非线性（超过阈值加罚），此时优化目标不是 MAE，而是<strong>偏差成本函数</strong>。</li><li>回测时把考核规则写进损失函数，才能比较“哪个模型更省钱”。</li></ul>
+<h3 id="s47">8.3 储能/负荷的滚动更新</h3>
+<ul><li>储能：日前计划 + 实时滚动修正；价格预测更新频率要匹配调度周期。</li><li>可调负荷：基线预测误差影响需求响应收益；基线口径要事先约定。</li><li>滚动更新时，保持“信息集一致”：每次更新只能用当时可得的数据。</li></ul>
+<h3 id="s48">8.4 多尺度拼接</h3>
+<pre tabindex="0"><code>年度/月度情景 → 日前曲线 → 实时修正</code></pre>
+<ul><li>上层给“价格水平/区间”，下层给“形状/偏差”。</li><li>拼接时避免重复计算同一信息（如日前模型已经用了负荷预测，实时模型不要再用同一版本的负荷预测当新信息）。</li><li>各层误差相关，区间不能简单相加；用场景法或联合分布。</li></ul>
+<hr>
+<h2 id="s49">9. 中国实践与数据</h2>
+<h3 id="s50">9.1 公开信息</h3>
+<ul><li>各电力交易中心的交易公告、出清结果、规则文件。</li><li>电网/调度机构的负荷、新能源、检修、断面信息（公开程度因地区而异）。</li><li>气象部门的预报数据。</li><li>燃料价格、碳价等公开市场信息。</li></ul>
+<p><strong>引用规则时以原文为准</strong>：本文不复制具体省份的参数，避免把时点性规则写成普适结论。</p>
+<h3 id="s51">9.2 口径差异</h3>
+<ul><li><strong>节点价 vs 分区价 vs 系统价</strong>：出清结果的口径不同，不能混用。</li><li><strong>日前 vs 实时 vs 结算</strong>：日前价格用于日前结算，实时偏差按实时价格；结算价可能还含考核/分摊。</li><li><strong>限价</strong>：报价上限/下限会截断分布，影响模型和评价。</li><li><strong>负价</strong>：部分市场允许负价，MAPE 等指标要特殊处理。</li></ul>
+<h3 id="s52">9.3 省间/省内、现货/中长期</h3>
+<ul><li>省间现货与省内现货的边界、耦合方式、结算规则不同。</li><li>中长期合同（年度/月度/月内）会影响现货报价和偏差处理。</li><li>预测节点价时，要先确定“哪个市场、哪个节点、哪个时段”的价格。</li></ul>
+<h3 id="s53">9.4 合规与数据边界</h3>
+<ul><li>不使用未公开的内部数据、商业合同价格、用户隐私数据。</li><li>公开笔记只保留方法与合成算例，不粘贴真实交易记录。</li><li>模型输出不构成交易建议；实际决策需结合规则、合同和风险限额。</li></ul>
+<hr>
+<h2 id="s54">10. 常见错误</h2>
+<ol><li><strong>用未来信息做特征</strong>：回测漂亮、上线崩溃；先查信息集。</li><li><strong>随机划分训练/测试</strong>：时间序列必须按时间切分，并留 embargo。</li><li><strong>只看 MAPE</strong>：负价/近零价会让 MAPE 失真；用 MAE/RMSE + 分层评价。</li><li><strong>用系统价代替节点价</strong>：阻塞市场会系统性错价。</li><li><strong>用日前价代替实时价</strong>：实时偏差结算会亏在价差上。</li><li><strong>忽略限价截断</strong>：触顶/触底时回归有偏，概率区间也不对。</li><li><strong>把预测均值当报价</strong>：报价要按利润函数选分位数。</li><li><strong>概率区间不校准</strong>：覆盖率 60% 却声称 80%，风险被低估。</li><li><strong>用训练集调权重再报测试精度</strong>：组合权重也要样本外。</li><li><strong>忽略结构断点</strong>：规则/装机/燃料变化后，旧模型失效。</li><li><strong>把相关性当因果</strong>：负荷与价格相关，不代表负荷预测误差是价格误差的唯一来源。</li><li><strong>只做点预测</strong>：尖峰/负价尾部没有覆盖，报价和风险决策会失误。</li></ol>
+<hr>
+<h2 id="s55">11. 一个可运行的 D 级算例</h2>
+<h3 id="s56">11.1 数据与切分</h3>
+<p><code>scripts/price_forecast_lab.py</code> 生成 60 天、1440 小时合成价格：</p>
+<ul><li>日周期：双峰 + 晚峰。</li><li>周周期：周末下移，周一略高。</li><li>趋势：缓慢上行。</li><li>噪声：AR(1) + 均匀扰动。</li><li>价格范围：84.08—429.72 元/MWh。</li></ul>
+<p>切分：</p>
+<pre tabindex="0"><code>训练：前 46 天（1104 小时）
+测试：后 14 天（336 小时）
+特征起点：第 7 天（需要 lag-168）</code></pre>
+<p><strong>这是方法演示，不是真实市场数据</strong>；所有结果只说明“在这条合成序列上，方法链条如何工作”。</p>
+<h3 id="s57">11.2 三种方法</h3>
+<ol><li><strong>季节朴素</strong>：<code>P_hat_t = P_{t-24}</code>。</li><li><strong>相似日</strong>：同一星期几、过去 4 周同一小时的平均。</li><li><strong>OLS</strong>：7 个特征——截距、<code>P_{t-24}</code>、<code>P_{t-48}</code>、<code>P_{t-168}</code>、小时正弦、小时余弦、周末哑变量。训练集上用正态方程求解，测试集滚动预测。</li></ol>
+<p><strong>口径</strong>：三种方法在测试期都使用该小时之前<strong>已实现</strong>的价格（lag-24/48/168、过去 4 周同星期），属于<strong>逐小时一步预测</strong>，不是日前 24 小时全曲线预测。真实日前预测要在 D-1 截面上一次给出 24 个点，误差通常更大。</p>
+<p>概率预测：对 OLS 的训练残差取 10%/50%/90% 经验分位数，构造 80% 区间。</p>
+<h3 id="s58">11.3 点预测结果</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th style="text-align:right">MAE</th><th style="text-align:right">RMSE</th><th style="text-align:right">MAPE</th><th style="text-align:right">偏差</th></tr></thead><tbody><tr><td>季节朴素</td><td style="text-align:right">24.20</td><td style="text-align:right">34.06</td><td style="text-align:right">9.86%</td><td style="text-align:right">+0.51</td></tr><tr><td>相似日</td><td style="text-align:right">9.13</td><td style="text-align:right">11.24</td><td style="text-align:right">3.46%</td><td style="text-align:right">+7.21</td></tr><tr><td>OLS</td><td style="text-align:right"><strong>8.63</strong></td><td style="text-align:right"><strong>10.56</strong></td><td style="text-align:right"><strong>3.38%</strong></td><td style="text-align:right">+1.08</td></tr></tbody></table></div>
+<p><strong>读法</strong>：</p>
+<ul><li>季节朴素明显最差：它只用昨天同一小时，遇到趋势和噪声就滞后。</li><li>相似日大幅改善：4 周平均平滑了噪声，但偏差 +7.21，说明它系统性高估（趋势/水平变化）。</li><li>OLS 略优于相似日：滞后特征 + 周期编码 + 周末哑变量同时抓水平和形状；偏差 +1.08，最小。</li></ul>
+<p><strong>不要据此认为“OLS 一定最好”</strong>：这只是一条合成序列、14 天测试；真实数据要重新做滚动回测。</p>
+<h3 id="s59">11.4 概率预测结果</h3>
+<p>训练残差分位数：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>分位数</th><th style="text-align:right">残差（元/MWh）</th></tr></thead><tbody><tr><td>10%</td><td style="text-align:right">-15.19</td></tr><tr><td>50%</td><td style="text-align:right">+0.20</td></tr><tr><td>90%</td><td style="text-align:right">+15.21</td></tr></tbody></table></div>
+<p>80% 区间：</p>
+<ul><li>覆盖率 <strong>86.01%</strong>（名义 80%），平均宽度 <strong>30.41 元/MWh</strong>。</li><li>覆盖率高于名义值，说明区间偏保守（偏宽）；如果追求更窄区间，需要更好的残差模型或条件分位数。</li></ul>
+<p>Pinball loss：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>分位数</th><th style="text-align:right">Pinball</th></tr></thead><tbody><tr><td>10%</td><td style="text-align:right">1.86</td></tr><tr><td>50%</td><td style="text-align:right">4.31</td></tr><tr><td>90%</td><td style="text-align:right">1.86</td></tr></tbody></table></div>
+<p><strong>读法</strong>：q10/q90 的 pinball 相近，说明高低估的惩罚对称；q50 的 pinball 约等于 MAE 的一半（8.63/2 ≈ 4.32），与理论一致。</p>
+<h3 id="s60">11.5 样本外前 8 小时对照</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">小时</th><th style="text-align:right">实际</th><th style="text-align:right">OLS</th><th style="text-align:right">相似日</th></tr></thead><tbody><tr><td style="text-align:right">1104</td><td style="text-align:right">233.45</td><td style="text-align:right">244.27</td><td style="text-align:right">237.75</td></tr><tr><td style="text-align:right">1105</td><td style="text-align:right">217.01</td><td style="text-align:right">212.39</td><td style="text-align:right">206.86</td></tr><tr><td style="text-align:right">1106</td><td style="text-align:right">179.61</td><td style="text-align:right">194.34</td><td style="text-align:right">179.83</td></tr><tr><td style="text-align:right">1107</td><td style="text-align:right">162.15</td><td style="text-align:right">166.70</td><td style="text-align:right">157.46</td></tr><tr><td style="text-align:right">1108</td><td style="text-align:right">162.69</td><td style="text-align:right">170.16</td><td style="text-align:right">152.89</td></tr><tr><td style="text-align:right">1109</td><td style="text-align:right">171.34</td><td style="text-align:right">177.36</td><td style="text-align:right">169.45</td></tr><tr><td style="text-align:right">1110</td><td style="text-align:right">189.44</td><td style="text-align:right">198.96</td><td style="text-align:right">192.76</td></tr><tr><td style="text-align:right">1111</td><td style="text-align:right">236.85</td><td style="text-align:right">244.08</td><td style="text-align:right">235.44</td></tr></tbody></table></div>
+<p><strong>观察</strong>：低谷时段（1106—1108）OLS 高估，说明 AR 噪声/趋势在该时段有偏移；相似日在低谷偏低。<strong>没有哪个模型在所有时段都赢</strong>，分层评价比总 MAE 更有信息。</p>
+<h3 id="s61">11.6 算例的局限</h3>
+<ul><li>合成序列没有真实市场的尖峰、负价、限价、检修、阻塞。</li><li>测试期只有 14 天，统计功效有限。</li><li>OLS 是线性模型，抓不住供需栈的非线性。</li><li>残差分位假设残差分布稳定，结构变化时会失效。</li><li><strong>测试是一步预测</strong>：每个测试小时都用了此前已实现的价格；日前 24 小时曲线预测不能直接套用 8.63 元/MWh 的 MAE，需要按 D-1 信息集重新回测。</li></ul>
+<hr>
+<h2 id="s62">12. 工具与复现</h2>
+<h3 id="s63">12.1 文件与依赖</h3>
+<p><code>scripts/price_forecast_lab.py</code>：纯 Python 标准库，无第三方依赖。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>组件</th><th>作用</th></tr></thead><tbody><tr><td><code>Lcg</code></td><td>确定性伪随机数，保证可复现</td></tr><tr><td><code>synthetic_prices()</code></td><td>合成 60 天小时价格</td></tr><tr><td><code>seasonal_naive()</code></td><td>季节朴素</td></tr><tr><td><code>similar_day()</code></td><td>相似日平均</td></tr><tr><td><code>ols_forecast()</code></td><td>7 特征 OLS</td></tr><tr><td><code>residual_quantiles()</code></td><td>残差分位数</td></tr><tr><td><code>metrics()</code></td><td>MAE/RMSE/MAPE/偏差</td></tr><tr><td><code>pinball()</code></td><td>分位数损失</td></tr><tr><td><code>interval_metrics()</code></td><td>覆盖率/宽度</td></tr><tr><td><code>selftest()</code></td><td>断言与数字锁定</td></tr></tbody></table></div>
+<h3 id="s64">12.2 命令</h3>
+<pre tabindex="0"><code># 自测（CI 也跑这一条）
+PYTHONIOENCODING=utf-8 python scripts/price_forecast_lab.py --selftest
+
+# 文本报告
+PYTHONIOENCODING=utf-8 python scripts/price_forecast_lab.py
+
+# JSON
+PYTHONIOENCODING=utf-8 python scripts/price_forecast_lab.py --json</code></pre>
+<h3 id="s65">12.3 自测断言</h3>
+<ol><li>数据长度 1440 小时，测试 336 小时。</li><li>三种方法的 MAE/RMSE/MAPE/偏差均为有限值。</li><li>OLS 和相似日的 MAE 均低于季节朴素。</li><li>残差分位数单调：q10 ≤ q50 ≤ q90。</li><li>80% 区间覆盖率在 70%—90%。</li><li>Pinball loss 为正。</li><li>样本外前 24 小时长度正确。</li><li>OLS MAE 与覆盖率锁定在容差内，防止模型漂移。</li><li>输出可 JSON 序列化。</li></ol>
+<p><strong>自测通过只说明代码自洽，不说明模型适用于真实市场</strong>。</p>
+<h3 id="s66">12.4 扩展</h3>
+<ul><li>加入负荷/新能源/天气外生特征。</li><li>用分位数回归/GBDT 直接输出分位数。</li><li>加入尖峰/负价情景与极值尾部。</li><li>做滚动窗回测，比较扩展窗 vs 滚动窗。</li><li>把预测接到报价/储能 LP，评估经济价值。</li></ul>
+<hr>
+<h2 id="s67">13. 分工与边界</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>内容</th><th>本页</th><th>出清篇</th><th>节点价篇</th><th>预测闭环篇</th><th>量化风控篇</th></tr></thead><tbody><tr><td>预测对象与信息集</td><td>主讲</td><td>补充</td><td>—</td><td>补充</td><td>—</td></tr><tr><td>结构法/供需栈</td><td>主讲</td><td>主讲</td><td>补充</td><td>—</td><td>—</td></tr><tr><td>统计/机器学习</td><td>主讲</td><td>—</td><td>—</td><td>补充</td><td>—</td></tr><tr><td>概率预测/校准</td><td>主讲</td><td>—</td><td>—</td><td>—</td><td>补充</td></tr><tr><td>回测与经济价值</td><td>主讲</td><td>—</td><td>—</td><td>补充</td><td>补充</td></tr><tr><td>节点价差预测</td><td>补充</td><td>补充</td><td>主讲</td><td>—</td><td>—</td></tr><tr><td>报价与风险</td><td>补充</td><td>补充</td><td>—</td><td>—</td><td>主讲</td></tr></tbody></table></div>
+<p><strong>一句话</strong>：本页讲“怎么预测、怎么验证、怎么用”；出清篇讲“价格怎么形成”，节点价篇讲“网络怎么造成价差”，预测闭环篇讲“误差怎么进入申报与 EMS”，量化风控篇讲“怎么把预测变成报价与风险限额”。</p>
+<hr>
+<h2 id="s68">附录 A：公式表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>公式</th><th>含义</th></tr></thead><tbody><tr><td><code>P* = c_(k)</code></td><td>边际机组定价</td></tr><tr><td><code>LMP_j = λ + Σ μ_l PTDF_{l,j}</code></td><td>节点价分解</td></tr><tr><td><code>β = (X^T X)^{-1} X^T y</code></td><td>最小二乘</td></tr><tr><td><code>ρ_τ(u) = max(τu, (τ-1)u)</code></td><td>Pinball loss</td></tr><tr><td><code>PICP = (1/N) Σ 1{L ≤ y ≤ U}</code></td><td>区间覆盖率</td></tr><tr><td><code>PINAW = (1/(N R)) Σ (U - L)</code></td><td>归一化区间宽度</td></tr><tr><td><code>τ* = 缺货成本 / (缺货成本 + 过剩成本)</code></td><td>报量临界分位数</td></tr><tr><td><code>价值 = 决策收益(模型) - 决策收益(基准)</code></td><td>经济价值</td></tr></tbody></table></div>
+<hr>
+<h2 id="s69">附录 B：十二道练习</h2>
+<p><strong>题 1</strong>：为什么日前预测不能用 D 日的实际负荷？</p>
+<p><strong>题 2</strong>：某模型 MAPE 1%，但峰段 MAE 很大。可能是什么原因？应补什么指标？</p>
+<p><strong>题 3</strong>：写出季节朴素和相似日的预测公式，并说明各自的失效场景。</p>
+<p><strong>题 4</strong>：OLS 特征中同时加入负荷、温度、季节，为什么可能出问题？怎么处理？</p>
+<p><strong>题 5</strong>：ARIMA 的 <code>d</code> 和 <code>s</code> 分别解决什么问题？电价尖峰对 ARIMA 有什么挑战？</p>
+<p><strong>题 6</strong>：什么是数据泄漏？列出三种并给出检查方法。</p>
+<p><strong>题 7</strong>：为什么时间序列不能随机划分训练/测试？滚动验证怎么做？</p>
+<p><strong>题 8</strong>：pinball loss 在 <code>τ=0.5</code> 时与 MAE 是什么关系？证明或说明。</p>
+<p><strong>题 9</strong>：覆盖率 95% 的 80% 区间说明什么？应同时看什么指标？</p>
+<p><strong>题 10</strong>：报量决策中，缺货成本高时应报高分位数还是低分位数？为什么？</p>
+<p><strong>题 11</strong>：用第 11 节数字验证：OLS 的 q50 pinball 是否约等于 MAE 的一半？</p>
+<p><strong>题 12</strong>：如果测试期出现历史未见的负价，点预测和区间预测各会出什么问题？怎么补救？</p>
+<p><strong>参考答案要点</strong>：</p>
+<ol><li>D 日实际负荷在决策时点未知；用了就是未来信息泄漏。</li><li>总 MAPE 被低峰/平稳时段拉低；峰段误差被平均掉。补峰段 MAE、分层误差、尾部覆盖率。</li><li>朴素用 <code>P_{t-24}</code>；相似日对同类日同小时加权平均。朴素在天气/检修/规则变化时失效；相似日在历史样本不足、相似度定义不合理时失效。</li><li>共线性导致 <code>X^T X</code> 近奇异、系数不稳定；用岭回归、主成分、特征选择或树模型。</li><li><code>d</code> 处理非平稳（趋势），<code>s</code> 处理周期（日/周）。尖峰违背线性/正态假设，需稳健化、变换或分位数模型。</li><li>未来信息、发布滞后、预处理泄漏等；检查特征时间戳、按决策时点截断、做无泄漏基线对比。</li><li>随机划分会让未来信息进入训练，且样本不独立；滚动验证按时间切分，训练—验证之间留 embargo。</li><li><code>ρ_0.5(u) = max(0.5u, -0.5u) = 0.5|u|</code>，所以 q50 pinball = 0.5 × MAE。</li><li>区间过宽/过度保守；同时看宽度（PINAW）、锐度、pinball，判断是否以宽度换覆盖。</li><li>报高分位数；缺货成本高意味着少卖损失大，应提高报量/报价分位。</li><li>q50 pinball = 4.31，MAE = 8.63，<code>8.63/2 = 4.315</code>，一致。</li><li>点预测可能被拉向正常区间，低估负价；区间可能不覆盖负值。补救：负价样本、分位数回归、极值/情景法、下限截断处理。</li></ol>
+<hr>
+<h2 id="s70">附录 C：术语表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody><tr><td>MAE</td><td>平均绝对误差</td></tr><tr><td>RMSE</td><td>均方根误差</td></tr><tr><td>MAPE</td><td>平均绝对百分比误差，负价/近零价时失真</td></tr><tr><td>OLS</td><td>普通最小二乘</td></tr><tr><td>ARIMA</td><td>自回归积分滑动平均模型</td></tr><tr><td>LMP</td><td>节点边际电价</td></tr><tr><td>PTDF</td><td>功率转移分布因子</td></tr><tr><td>季节朴素</td><td>用上一周期同一时点的值作预测</td></tr><tr><td>相似日</td><td>用历史同类日的同一小时加权平均</td></tr><tr><td>数据泄漏</td><td>训练/回测使用了决策时点不可得的信息</td></tr><tr><td>Embargo</td><td>训练与验证之间留出的隔离期</td></tr><tr><td>Pinball loss</td><td>分位数预测的损失函数</td></tr><tr><td>PICP</td><td>预测区间覆盖率</td></tr><tr><td>PINAW</td><td>归一化平均区间宽度</td></tr><tr><td>校准</td><td>预测分位数与实际频率的一致性</td></tr><tr><td>锐度</td><td>区间/分布的集中程度</td></tr><tr><td>Newsvendor</td><td>报量/库存的临界分位数决策</td></tr></tbody></table></div>
+<hr>
+<h2 id="s71">速查卡</h2>
+<pre tabindex="0"><code>对象：日前曲线 / 实时偏差 / 节点价差 / 分布
+信息集：决策时点 + 可用数据 + 发布时间戳
+结构：供需栈 → 边际机组 → 节点价差
+统计：朴素 / 相似日 / OLS / ARIMA
+机器学习：滞后 + 外生 + 日历；时间序列滚动验证
+概率：分位数 + pinball + PICP/PINAW
+评价：MAE/RMSE 为主，MAPE 慎用；分层 + 经济价值
+报价：按利润函数选分位数，不报均值</code></pre>
+<p><strong>三个不要</strong>：</p>
+<ul><li>不要用未来信息做特征。</li><li>不要用随机划分验证时间序列。</li><li>不要把 MAPE 当唯一指标。</li></ul>
+<p><strong>三个必须</strong>：</p>
+<ul><li>必须写明预测对象和信息集。</li><li>必须做样本外滚动回测。</li><li>必须同时报告点预测和概率预测。</li></ul>
+<hr>
+<h2 id="s72">维护记录</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>变更</th><th>说明</th></tr></thead><tbody><tr><td>2026-12-01</td><td>新建</td><td>电价预测方法教材：对象分解、信息集、结构/统计/机器学习、概率预测、回测、报价与 D 级合成算例；<code>scripts/price_forecast_lab.py</code> 零依赖可复现，<code>--selftest</code> 通过。</td></tr></tbody></table></div>
+<p><strong>与相邻模块的分工</strong>：</p>
+<ul><li>出清与价格形成：<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>。</li><li>节点价与阻塞：<a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>。</li><li>预测误差到申报：<a href="预测误差申报与EMS闭环-2026-11.html">预测误差到申报的闭环</a>。</li><li>量化报价与风控：<a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>。</li><li>市场仿真：<a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室</a>。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="现货出清与价格形成-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>现货出清与价格形成：从报价到节点价</b>
+          <span>报价曲线如何进入 SCUC/SCED，边际机组与节点价如何形成，最小出力、启停、备用、爬坡、负价与稀缺价如何改写价格，以及出清结果对交易的含义。</span>
+        </a>
+        <a class="related-card" href="电价归因与盘前推演-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</b>
+          <span>把价格变化拆成可核对的因子：负荷、新能源、检修、燃料、阻塞、报价行为与政策；区分盘前单因子敏感性与事后 Shapley 归因，给出数据口径、常见误判与可复现的合成算例。</span>
+        </a>
+        <a class="related-card" href="预测误差申报与EMS闭环-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</b>
+          <span>把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。</span>
+        </a>
+        <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>量化报价与交易风控</b>
+          <span>预测→报价→申报→结算→归因的工程闭环，含风控限额、对账与 2026 规则版本管理。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</a><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>2</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规、直流输电、常规电源资产经济学、电价预测方法与 5 节点仿真实验室</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-spot-bidding-quant.html">
+          <span class="related-type">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入电价预测方法、市场力合规、预测服务采购与 5 节点仿真实验室</span>
+          <b>现货报价量化</b>
+          <span>技能 · 预测 · 报价 · 回测</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="电力市场仿真实验室-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../电价预测方法-2026-11.md">knowledge/电价预测方法-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 电价预测不是“猜一个数”</a></li>
+            <li class="lv3"><a href="#s3">0.2 预测精度的三个层次</a></li>
+            <li class="lv3"><a href="#s4">0.3 一条铁律：信息集决定上限</a></li>
+            <li class="lv3"><a href="#s5">0.4 本文算例的定位</a></li>
+            <li class="lv2"><a href="#s6">1. 价格的可预测性：先看价格怎么形成</a></li>
+            <li class="lv3"><a href="#s7">1.1 电价由四层因素叠加</a></li>
+            <li class="lv3"><a href="#s8">1.2 可预测性的时间尺度</a></li>
+            <li class="lv3"><a href="#s9">1.3 预测对象分解</a></li>
+            <li class="lv3"><a href="#s10">1.4 信息集与时间戳</a></li>
+            <li class="lv2"><a href="#s11">2. 数据与特征工程</a></li>
+            <li class="lv3"><a href="#s12">2.1 价格序列的典型形态</a></li>
+            <li class="lv3"><a href="#s13">2.2 外生特征</a></li>
+            <li class="lv3"><a href="#s14">2.3 特征构造</a></li>
+            <li class="lv3"><a href="#s15">2.4 数据质量清单</a></li>
+            <li class="lv2"><a href="#s16">3. 结构法：从供需栈到边际成本</a></li>
+            <li class="lv3"><a href="#s17">3.1 供需平衡与边际机组</a></li>
+            <li class="lv3"><a href="#s18">3.2 机组成本与报价</a></li>
+            <li class="lv3"><a href="#s19">3.3 网络约束与节点价</a></li>
+            <li class="lv3"><a href="#s20">3.4 结构法的适用边界</a></li>
+            <li class="lv2"><a href="#s21">4. 统计法</a></li>
+            <li class="lv3"><a href="#s22">4.1 季节朴素与相似日</a></li>
+            <li class="lv3"><a href="#s23">4.2 线性回归</a></li>
+            <li class="lv3"><a href="#s24">4.3 ARIMA 与状态空间</a></li>
+            <li class="lv3"><a href="#s25">4.4 分位数回归与残差分位</a></li>
+            <li class="lv3"><a href="#s26">4.5 组合预测</a></li>
+            <li class="lv2"><a href="#s27">5. 机器学习法</a></li>
+            <li class="lv3"><a href="#s28">5.1 监督学习框架</a></li>
+            <li class="lv3"><a href="#s29">5.2 树模型与梯度提升</a></li>
+            <li class="lv3"><a href="#s30">5.3 神经网络与序列模型</a></li>
+            <li class="lv3"><a href="#s31">5.4 数据泄漏的七个来源</a></li>
+            <li class="lv3"><a href="#s32">5.5 滚动验证与回测</a></li>
+            <li class="lv2"><a href="#s33">6. 概率预测</a></li>
+            <li class="lv3"><a href="#s34">6.1 为什么需要分布</a></li>
+            <li class="lv3"><a href="#s35">6.2 分位数预测与 pinball loss</a></li>
+            <li class="lv3"><a href="#s36">6.3 区间评价</a></li>
+            <li class="lv3"><a href="#s37">6.4 校准</a></li>
+            <li class="lv3"><a href="#s38">6.5 尖峰与尾部</a></li>
+            <li class="lv2"><a href="#s39">7. 评价：点预测与概率预测</a></li>
+            <li class="lv3"><a href="#s40">7.1 MAE、RMSE、MAPE 的陷阱</a></li>
+            <li class="lv3"><a href="#s41">7.2 分层评价</a></li>
+            <li class="lv3"><a href="#s42">7.3 经济价值评价</a></li>
+            <li class="lv3"><a href="#s43">7.4 统计显著性</a></li>
+            <li class="lv2"><a href="#s44">8. 从预测到报价/申报</a></li>
+            <li class="lv3"><a href="#s45">8.1 分位数报价（newsvendor 思想）</a></li>
+            <li class="lv3"><a href="#s46">8.2 预测误差与偏差考核</a></li>
+            <li class="lv3"><a href="#s47">8.3 储能/负荷的滚动更新</a></li>
+            <li class="lv3"><a href="#s48">8.4 多尺度拼接</a></li>
+            <li class="lv2"><a href="#s49">9. 中国实践与数据</a></li>
+            <li class="lv3"><a href="#s50">9.1 公开信息</a></li>
+            <li class="lv3"><a href="#s51">9.2 口径差异</a></li>
+            <li class="lv3"><a href="#s52">9.3 省间/省内、现货/中长期</a></li>
+            <li class="lv3"><a href="#s53">9.4 合规与数据边界</a></li>
+            <li class="lv2"><a href="#s54">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s55">11. 一个可运行的 D 级算例</a></li>
+            <li class="lv3"><a href="#s56">11.1 数据与切分</a></li>
+            <li class="lv3"><a href="#s57">11.2 三种方法</a></li>
+            <li class="lv3"><a href="#s58">11.3 点预测结果</a></li>
+            <li class="lv3"><a href="#s59">11.4 概率预测结果</a></li>
+            <li class="lv3"><a href="#s60">11.5 样本外前 8 小时对照</a></li>
+            <li class="lv3"><a href="#s61">11.6 算例的局限</a></li>
+            <li class="lv2"><a href="#s62">12. 工具与复现</a></li>
+            <li class="lv3"><a href="#s63">12.1 文件与依赖</a></li>
+            <li class="lv3"><a href="#s64">12.2 命令</a></li>
+            <li class="lv3"><a href="#s65">12.3 自测断言</a></li>
+            <li class="lv3"><a href="#s66">12.4 扩展</a></li>
+            <li class="lv2"><a href="#s67">13. 分工与边界</a></li>
+            <li class="lv2"><a href="#s68">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s69">附录 B：十二道练习</a></li>
+            <li class="lv2"><a href="#s70">附录 C：术语表</a></li>
+            <li class="lv2"><a href="#s71">速查卡</a></li>
+            <li class="lv2"><a href="#s72">维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="53" data-more-label="展开 53 个小节" data-less-label="收起小节">展开 53 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.8" data-cutoff="2026-11-27" data-latest="2026-12-01" data-count="108">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.8）" title="查看更新记录（当前 v2.8）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.8</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.8</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.8 · 数据截止 2026-11-27 · 108 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.8 · 2026-11-27 · 108 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

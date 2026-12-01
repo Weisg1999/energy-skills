@@ -64,6 +64,7 @@
               <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
               <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
               <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+              <li><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">其他分类</div>
@@ -145,8 +146,8 @@
 <p><strong>它怎样改变负荷曲线</strong></p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变化</th><th>机制</th><th>交易侧后果</th></tr></thead><tbody><tr><td>抬高基数、压平昼夜差</td><td>数据中心 7×24 连续运行</td><td>峰谷价差结构改变；储能与峰谷套利的历史基线失效</td></tr><tr><td>叠加新晚峰／夜间峰</td><td>充电负荷集中在下班后与夜间</td><td>净负荷爬坡位置改变，晚峰稀缺时段可能后移</td></tr><tr><td>与气温二次耦合</td><td>机房制冷散热随气温上升</td><td>β 校准混入算力负荷，出现&quot;气温没变但负荷涨了&quot;的残差</td></tr><tr><td>空间集中</td><td>枢纽节点、园区、绿电直连</td><td>局部并网排队、容量分摊与断面约束先于全省总量收紧</td></tr></tbody></table></div>
 <p><strong>与需求响应／VPP 不是一回事</strong>：可调资源是<strong>能被调度改变</strong>的负荷，结构性负荷是<strong>刚性增量</strong>；把两者混为一谈会高估可调节能力。需求响应口径见 <a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应与灵活性资源</a>，聚合与基线见 <a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a>。</p>
-<p><strong>为什么暂不独立成篇</strong>（本节只做扩节，不新建模块）：</p>
-<ul><li>三套权威口径的绝对值不可比，2030 年预测分歧更大：中电联预测 <strong>8,000 亿 kWh／占全社会 6%</strong>，信通院高/中/低情景为 <strong>4,000–7,000 亿 kWh／3–5%</strong>（B/C，<strong>均为预测不是事实</strong>，上下限差近一倍）。</li><li>2026《政府工作报告》首次将「算电协同」纳入新基建，四部门 2026-04 印发《关于促进人工智能与能源双向赋能的行动方案》（29 项任务，含算力供电保障与绿电直连），十五五规划提「绿色电力与算力协同布局」（A/B）；政策与产业仍在快速变化，独立成篇容易立刻过期。</li><li><strong>更稳妥的做法</strong>：把「口径统一、2030 实际值、算电协同项目落地、24/7 绿电匹配」挂进 <code>更新清单.md</code> §3.2 滚动观察，等两套口径收敛、有稳定年度序列后再升级为横向专题。</li></ul>
+<p><strong>为什么本节只保留“统计与预测”口径</strong>：</p>
+<ul><li>三套权威口径的绝对值不可比，2030 年预测分歧更大：中电联预测 <strong>8,000 亿 kWh／占全社会 6%</strong>，信通院高/中/低情景为 <strong>4,000–7,000 亿 kWh／3–5%</strong>（B/C，<strong>均为预测不是事实</strong>，上下限差近一倍）。</li><li>2026《政府工作报告》首次将「算电协同」纳入新基建，四部门 2026-04 印发《关于促进人工智能与能源双向赋能的行动方案》（29 项任务，含算力供电保障与绿电直连），十五五规划提「绿色电力与算力协同布局」（A/B）；政策与产业仍在快速变化。</li><li>分工：<strong>电量统计、负荷预测与气象耦合留在本节</strong>；数据中心的训练/推理负荷、PUE/WUE、容需量、需求响应、绿电直连适配与 24/7 CFE 已独立成篇，见 <a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷</a>。本节不重复工程口径，只保留“算力负荷怎样进入电力平衡”的宏观数据。</li></ul>
 <h3 id="s11">2.2 风速 → 风电出力</h3>
 <ul><li><strong>分段功率曲线</strong>：<code>v &lt; 切入</code>＝0；<code>切入 ≤ v &lt; 额定</code>按立方近似；<code>额定 ≤ v ≤ 切出</code>＝铭牌；<code>v &gt; 切出</code>＝0（切出停机）。典型切入 3 m/s、额定 12 m/s、切出 25 m/s 为<strong>示意参数（C）</strong>，实际以机型功率曲线为准。</li><li><strong>轮毂高度外推</strong>：幂律 <code>v_hub = v_ref × (h_hub / h_ref)^α</code>，α 是地表粗糙度与稳定度的函数，不是常数；10 m 站风速直接套 100 m 轮毂会系统性偏低。</li><li><strong>空气密度订正</strong>：<code>ρ/ρ0</code> 只作用于未达额定段，且不得把出力抬到铭牌以上；高海拔、高温都会降低可用功率。</li><li><strong>非气象的&quot;类气象&quot;损失</strong>：尾流、结冰、叶片污损、切出后重启、限电与检修。考核时要用<strong>可用功率</strong>而不是实际上网功率作分母（西北补充规则已把偏差基准改为可用值，A）。</li></ul>
 <h3 id="s12">2.3 辐照 → 光伏出力</h3>
@@ -293,10 +294,10 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="107">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.8" data-cutoff="2026-11-27" data-latest="2026-12-01" data-count="108">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.8）" title="查看更新记录（当前 v2.8）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.7</span>
+    <span class="cl-badge-ver">v2.8</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -305,8 +306,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 107 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.8</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.8 · 数据截止 2026-11-27 · 108 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -323,7 +324,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.7 · 2026-11-27 · 107 条记录</span>
+        <span data-changelog-meta>v2.8 · 2026-11-27 · 108 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
