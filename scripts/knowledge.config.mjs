@@ -6,7 +6,7 @@
 export const site = {
   skills: 9,
   repository: 'https://github.com/Weisg1999/energy-skills',
-  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流）、输电权与阻塞对冲、电价、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、术语与口径字典',
+  coverage: '电力系统通识、电力现货与省间交易、中国 33 个省级市场档案、海外十一市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流）、输电权与阻塞对冲、电价机制与管制、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典',
 };
 
 export const sections = [
@@ -17,7 +17,7 @@ export const sections = [
     title: '通识与经济学',
     navLabel: '通识与经济学',
     comment: '03 Foundation',
-    desc: '先建立物理与制度直觉：电从哪里来、谁在管、为什么改革，以及市场为什么需要集中调度兜底。{n}份笔记，适合零基础起步；篇末附 2026 年装机、市场主体与现货省份快照。',
+    desc: '先建立物理与制度直觉：电从哪里来、谁在管、为什么改革，以及市场为什么需要集中调度兜底。{n}份笔记，适合零基础起步；篇末附 2026 年装机、市场主体与现货省份快照。经济学原理、电价机制与常规电源资产三篇按教材级展开，覆盖从边际成本到煤电气核资产估值。',
   },
   {
     id: 'spot',
@@ -26,7 +26,7 @@ export const sections = [
     title: '电力现货与省间交易',
     navLabel: '现货与省间交易',
     comment: '04 Spot',
-    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、输电权与阻塞对冲、出清引擎与价格形成、电价归因与盘前推演、量化报价风控、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规。{n}份笔记覆盖机制、算例、归因方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理与合规筛查。',
+    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、输电权与阻塞对冲、出清引擎与价格形成、电价归因与盘前推演、量化报价风控、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规，并附一个可运行的 5 节点 SCED/SCUC 仿真实验室。{n}份笔记覆盖机制、算例、归因方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理、合规筛查与动手实验。',
   },
   {
     id: 'province',
@@ -62,7 +62,7 @@ export const sections = [
     title: '电价',
     navLabel: '电价',
     comment: '08 Price',
-    desc: '从历史沿革、制度谱系到 2026 年现行文件与用户侧查证，再加一套国际比较方法。回答“电价多少”之前，先把环节与口径定下来。',
+    desc: '从历史沿革、制度谱系到 2026 年现行文件与用户侧查证，再加一套国际比较方法。制度谱系已扩为教材级：外部性与边际成本、峰谷定价、两部制、输配电准许收入与 RPI-X、容量机制、交叉补贴、LCOE 与系统成本。回答“电价多少”之前，先把环节与口径定下来。',
   },
   {
     id: 'renewable',
@@ -98,7 +98,7 @@ export const sections = [
     title: '碳市场与碳管理',
     navLabel: '碳市场与碳管理',
     comment: '12 Carbon',
-    desc: '从碳定价与 EU ETS、三层核算与电力排放因子，到 2026 年履约参数、CCER、碳金融与 CBAM，并附“配额缺口 + CCER 5% + CBAM”履约成本算例。机制、方法与操作层分开读。',
+    desc: '从碳定价与 EU ETS、三层核算与电力排放因子，到 2026 年履约参数、CCER、碳金融与 CBAM，并附“配额缺口 + CCER 5% + CBAM”履约成本算例。主教材已扩为教材级：775 号令与 2026-08-08 修订、基准线法与预分配/调峰修正、结转、MRV、处罚、MACC 与 CBAM 节点。机制、方法与操作层分开读。',
   },
   {
     id: 'vpp',
@@ -138,11 +138,11 @@ export const skillDocs = [
     slug: 'electricity-trading-expert',
     title: '电力交易专家',
     titleEn: 'Electricity Trading Expert',
-    summary: '现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规与直流输电',
-    summaryEn: 'Spot, medium/long-term, settlement and risk (incl. Shandong position and negative-price replay, Sichuan/Yunnan hydro, Liaoning nuclear, Gansu coal capacity plus ancillary, and Gansu-to-Shandong interprovincial instance packs), plus transmission rights and congestion hedging, power derivatives, operations, resource adequacy, market-power compliance and HVDC',
+    summary: '现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规、直流输电、常规电源资产经济学与 5 节点仿真实验室',
+    summaryEn: 'Spot, medium/long-term, settlement and risk (incl. Shandong position and negative-price replay, Sichuan/Yunnan hydro, Liaoning nuclear, Gansu coal capacity plus ancillary, and Gansu-to-Shandong interprovincial instance packs), plus transmission rights and congestion hedging, power derivatives, operations, resource adequacy, market-power compliance, HVDC, thermal asset economics and a five-bus simulation lab',
     tags: ['技能', '现货', '结算', '风控'],
     tagsEn: ['skill', 'spot', 'settlement', 'risk'],
-    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-transmission-rights', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-power-derivatives', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-cross-flex', 'm-dso-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-ts-f', 'm-ts-g'],
+    modules: ['m-spot-a', 'm-spot-b', 'm-spot-c', 'm-spot-interprovincial', 'm-transmission-rights', 'm-quant-risk', 'm-risk-credit', 'm-desk-sop', 'm-cases-replay', 'm-contracts-clauses', 'm-power-derivatives', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-cross-flex', 'm-dso-flex', 'm-mlt-structure', 'm-monthly-review', 'm-retail-procurement', 'm-asset-agency', 'm-market-power', 'm-hvdc', 'm-hydro-storage', 'm-thermal-assets', 'm-market-sim-lab', 'm-ts-f', 'm-ts-g'],
   },
   {
     slug: 'virtual-power-plant',
@@ -188,11 +188,11 @@ export const skillDocs = [
     slug: 'spot-bidding-quant',
     title: '现货报价量化',
     titleEn: 'Spot Bidding Quant',
-    summary: '预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入市场力合规与预测服务采购',
-    summaryEn: 'Forecasting, bidding and backtesting (incl. Shandong thermal/storage/PV-plus-storage, Zhejiang spot storage, Mengxi wind-solar-storage, Shanxi storage, Gansu and Inner Mongolia West renewables instance packs), plus market-power compliance and forecast-service procurement',
+    summary: '预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入市场力合规、预测服务采购与 5 节点仿真实验室',
+    summaryEn: 'Forecasting, bidding and backtesting (incl. Shandong thermal/storage/PV-plus-storage, Zhejiang spot storage, Mengxi wind-solar-storage, Shanxi storage, Gansu and Inner Mongolia West renewables instance packs), plus market-power compliance, forecast-service procurement and a five-bus simulation lab',
     tags: ['技能', '预测', '报价', '回测'],
     tagsEn: ['skill', 'forecast', 'bidding', 'backtest'],
-    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-transmission-rights', 'm-power-derivatives', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation'],
+    modules: ['m-quant-risk', 'm-spot-b', 'm-spot-c', 'm-desk-sop', 'm-flow-node', 'm-clearing-price', 'm-price-attribution', 'm-forecast-loop', 'm-transmission-rights', 'm-power-derivatives', 'm-market-power', 'm-mlt-structure', 'm-monthly-review', 'm-asset-agency', 'm-state-estimation', 'm-market-sim-lab'],
   },
   {
     slug: 'ems-dispatch',

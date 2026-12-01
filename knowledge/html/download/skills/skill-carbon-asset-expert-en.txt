@@ -129,13 +129,13 @@ Every plan must state both the emission year and the compliance year. "2026 comp
 
 | Parameter | Value as of 2026-11 | Note |
 |---|---|---|
-| Covered entities | 3,680 entities | Power 2,087, steel 232, cement 962, aluminium 97 |
+| Covered entities | 3,680 entities in 2026 | 3,378 in 2025 (power 2,087, steel 232, cement 962, aluminium 97); 3,746 in the 2027 annual list |
 | Covered emissions | About 8.3 billion tonnes CO2, over 65% of the national total | Covers CO2, CF4, C2F6 |
-| Allocation | Mainly free, benchmark method | 2025/2026 coal benchmark -0.35%; gas unchanged |
-| Pre-allocation | No more than 50% | Confirm in the annual plan |
-| Peak-shaving correction | Cap 50% | Relevant to heat and peaking units |
+| Allocation | Mainly free, benchmark method | 2026 coal benchmarks 0.7894/0.7985/0.8080; gas 0.3288 unchanged |
+| Pre-allocation | 50% in principle | Cut from 70% in the 2025/2026 plan, can be lowered further for compliance risk |
+| Peak-shaving threshold | Load factor below 50% | Tightened from 65% in the 2025/2026 plan |
 | CCER offset cap | 5% of the surrender obligation | Nationally uniform |
-| Carry-over | 2019-2024 vintages not carryable; 2025/2026 carryable | Direct driver of short-term price moves |
+| Intertemporal rule | 2019-2024 vintages cannot be used for 2025+ compliance; 2025/2026 can roll forward | A key short-term price variable |
 | Under-surrender penalty | 5-10x the market average in the month before the deadline | Order 775, amended 2026-08-08 |
 | Compliance rate (2025) | 99.99% | 2023 was 99.98%, 5.244 billion tonnes surrendered |
 
@@ -530,7 +530,7 @@ Example: a seller sells 100,000 t forward at CNY 88/t. If spot settles at CNY 70
 
 ### 9.4 Accounting and tax
 
-The Ministry of Finance's 2019 interim accounting rules introduced carbon-emission-related accounts: free and purchased allowances are treated differently, and amounts are released on use. Follow current standards, tax rules and the auditor's view. **Book value is not market value**; budgets and KPIs must separate accounting cost from opportunity cost.
+Under the Ministry of Finance's interim rules (Caihui〔2019〕No. 22): **free allowances get no accounting entry**; purchased allowances are booked at cost as "carbon emission right assets" (other current assets); on surrender, book value is released to non-operating expense; on sale, the difference goes to non-operating income/expense (free allowances have zero book value, so proceeds are entirely non-operating income). **Free allowances stay off the balance sheet**, so financial statements hide their opportunity cost — add an imputed carbon cost in valuation and KPIs, and separate accounting cost from opportunity cost.
 
 ### 9.5 Compliance boundaries
 
@@ -639,7 +639,7 @@ Quick sensitivity: carbon price ±CNY 10/t × gap. A 300,000 t gap means CNY 3 m
 | Location-based | Consumption × regional grid average factor | Default disclosure, regional inventories |
 | Market-based | Consumption × contractual / certificate factor | Voluntary disclosure, some customer requests |
 
-The national grid average factor is about 0.6101 tCO2/MWh, with a draft value of 0.5810; regional factors still often cite 2012 values (0.527-0.881). **Never mix factors from different years or methods.** Green power and certificates can support scope 2 claims but **cannot be double-claimed with CCER for the same MWh**.
+The national grid average factor is 0.5306 tCO2/MWh for 2023 (0.5568 for 2021, 0.5366 for 2022, declining year by year); 2023 regional factors range 0.2472-0.6361. **Never mix factors from different years or methods.** Green power and certificates can support scope 2 claims but **cannot be double-claimed with CCER for the same MWh**.
 
 ### 11.2 CBAM timeline
 

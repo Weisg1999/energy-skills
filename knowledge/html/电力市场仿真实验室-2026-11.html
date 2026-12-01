@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11） | energy-skills 知识库</title>
+<meta name="description" content="一个可运行的 5 节点直流潮流市场实验室：从 PTDF、SCED、LMP、阻塞租金，到 N-1、ATC、三时段 SCUC 与报价博弈；所有结果由 scripts/market_sim_lab.py 复现，附公式、代码结构、十个实验与十道练习。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="spot" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">02 · SPOT</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../电力市场仿真实验室-2026-11.md">.md 源文件<small>knowledge/电力市场仿真实验室-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">02 · SPOT</div>
+    <h2 class="nav-cat"><a href="../index.html#spot">电力现货与省间交易</a></h2>
+    <ul class="nav-list">
+              <li><a href="电力现货市场101问-A-基础与价格机制.html">101 问 A · 基础与价格机制</a></li>
+              <li><a href="电力现货市场101问-B-出清结算与省域实践.html">101 问 B · 出清结算与省域实践</a></li>
+              <li><a href="电力现货市场101问-C-结算TTS与政策演进.html">101 问 C · 结算、TTS 与政策演进</a></li>
+              <li><a href="电力现货市场实务-精读笔记.html">电力现货市场实务</a></li>
+              <li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a></li>
+              <li><a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价：阻塞、断面与网损的价格传导</a></li>
+              <li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+              <li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></li>
+              <li><a href="省间与跨区交易-2026-11.html">省间与跨区交易（2026 版）</a></li>
+              <li><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a></li>
+              <li><a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核：从年度到月内</a></li>
+              <li><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></li>
+              <li><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a></li>
+              <li><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a></li>
+              <li><a href="电力市场月度监测与复盘-2026-11.html">电力市场月度监测与复盘：从燃料、来水到捕获率</a></li>
+              <li><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a></li>
+              <li><a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规：从 HHI 到行为筛查</a></li>
+              <li class="on" aria-current="page"><a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">02 · SPOT<i>算法底稿</i></div>
+      <h1 class="doc-title">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）</h1>
+      <p class="lede">一个可运行的 5 节点直流潮流市场实验室：从 PTDF、SCED、LMP、阻塞租金，到 N-1、ATC、三时段 SCUC 与报价博弈；所有结果由 scripts/market_sim_lab.py 复现，附公式、代码结构、十个实验与十道练习。</p>
+      <p class="hook">数据截止 2026-11-27；全部网络、负荷、报价为 D 级合成数据，不对应任何真实电网、机组或市场；结果只用于教学，不构成交易或调度建议。</p>
+      <div class="tags"><span class="tag">SCED</span><span class="tag">SCUC</span><span class="tag">LMP</span><span class="tag">PTDF</span><span class="tag">阻塞</span><span class="tag">N-1</span><span class="tag">ATC</span><span class="tag">报价博弈</span><span class="tag">直流潮流</span><span class="tag">仿真</span></div>
+      <div class="doc-meta"><span>约 16.9k 字</span><span>阅读约 27 分钟</span><span>18 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（18）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂：实验室能做什么、不能做什么</a></li>
+            <li class="lv2"><a href="#s6">1. 模型边界与数据</a></li>
+            <li class="lv2"><a href="#s13">2. SCED：单时段经济调度</a></li>
+            <li class="lv2"><a href="#s19">3. LMP：节点边际电价</a></li>
+            <li class="lv2"><a href="#s25">4. N-1 安全扫描</a></li>
+            <li class="lv2"><a href="#s31">5. ATC：可用输电能力</a></li>
+            <li class="lv2"><a href="#s37">6. SCUC：三时段机组组合</a></li>
+            <li class="lv2"><a href="#s44">7. 报价博弈：纯策略均衡何时不存在</a></li>
+            <li class="lv2"><a href="#s50">8. 代码结构</a></li>
+            <li class="lv2"><a href="#s55">9. 五个实验</a></li>
+            <li class="lv2"><a href="#s61">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s62">11. 局限与扩展</a></li>
+            <li class="lv2"><a href="#s65">12. 分工与边界</a></li>
+            <li class="lv2"><a href="#s66">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s67">附录 B：十道练习题</a></li>
+            <li class="lv2"><a href="#s68">附录 C：符号表</a></li>
+            <li class="lv2"><a href="#s69">速查卡</a></li>
+            <li class="lv2"><a href="#s70">维护记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p><strong>这一页解决什么问题</strong>：看懂了节点电价公式，仍然不知道一条线路阻塞会让哪个节点涨价、涨多少；看懂了 SCUC，仍然不知道启停成本如何影响机组组合。这一页给你一个<strong>可以跑、可以改、可以验证</strong>的 5 节点实验室：所有数字由 <code>scripts/market_sim_lab.py</code> 生成，你可以改一条线路的限值，立刻看到 LMP、阻塞租金、N-1 和 SCUC 的变化。</p></aside>
+<p><strong>读法建议</strong>：</p>
+<ul><li>第一次读：先读第 0—3 节，跑一遍基准算例，理解 PTDF、SCED、LMP 三个核心。</li><li>做安全分析：读第 5—6 节，N-1 与 ATC。</li><li>做机组组合：读第 7 节，SCUC 的枚举、最小开停机、启停成本。</li><li>做报价/市场力：读第 8 节，报价博弈与古诺对照。</li><li>做扩展：读第 9—10 节，代码结构、五个实验。</li></ul>
+<p><strong>边界</strong>：节点价理论见<a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>；出清算法与价格形成见<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>；电力市场一般理论见<a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>。本页是“动手实验室”，不重复理论推导，只保留跑通所需的最小公式和全部实际输出。</p>
+<hr>
+<h2 id="s1">0. 一页看懂：实验室能做什么、不能做什么</h2>
+<h3 id="s2">0.1 能做什么</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>能力</th><th>对应函数</th><th>输出</th></tr></thead><tbody><tr><td>直流潮流</td><td><code>Network.ptdf()</code></td><td>线路潮流、PTDF 矩阵</td></tr><tr><td>单时段经济调度</td><td><code>solve_sced()</code></td><td>机组出力、切负荷、潮流、成本</td></tr><tr><td>节点边际电价</td><td><code>lmp_by_perturbation()</code></td><td>各节点 LMP</td></tr><tr><td>阻塞租金与结算恒等式</td><td><code>settlement()</code></td><td>负荷支付、发电收入、阻塞租金</td></tr><tr><td>N-1 安全扫描</td><td><code>n1_scan()</code></td><td>逐线路停运后的成本、切负荷</td></tr><tr><td>可用输电能力</td><td><code>atc()</code></td><td>指定送受端的 ATC</td></tr><tr><td>三时段机组组合</td><td><code>scuc()</code></td><td>启停方案、分时出力、总成本</td></tr><tr><td>报价博弈</td><td><code>bid_game()</code></td><td>纯策略均衡或最优反应环</td></tr><tr><td>古诺对照</td><td><code>cournot()</code></td><td>均衡产量、价格、利润</td></tr></tbody></table></div>
+<h3 id="s3">0.2 不能做什么</h3>
+<ol><li><strong>不是生产级出清引擎</strong>：没有交流潮流、无功、电压、网损、AGC、备用联合优化。</li><li><strong>不是真实市场</strong>：5 节点、4 机、6 线，规模极小；报价、负荷都是合成数据。</li><li><strong>不是预测工具</strong>：所有结果只说明“在这个模型里，机制如何运作”，不能外推为价格预测。</li><li><strong>不是调度建议</strong>：不能用于实际机组启停、报价、结算。</li><li><strong>不含政策参数</strong>：容量电价、辅助服务、碳成本、中长期合同都不在模型内；需要时作为外生成本加入。</li></ol>
+<h3 id="s4">0.3 为什么是 5 节点</h3>
+<ul><li>3 个节点太少，无法同时展示“阻塞 + 环流 + 多机边际”。</li><li>30 个节点太多，手算和课堂演示不现实。</li><li>5 节点、6 线路、4 机，刚好能展示：<ul><li>一条线路阻塞（L1-3、L2-3）；</li><li>不同节点 LMP 分离（0、25、120 元/MWh）；</li><li>阻塞租金（28,500 元/h）；</li><li>N-1 停运导致切负荷（L1-3 停运，50 MW）；</li><li>ATC 受网络限制（North→Center 150 MW）；</li><li>SCUC 启停与最小开停机；</li><li>报价博弈无纯策略均衡。</li></ul></li></ul>
+<h3 id="s5">0.4 复现命令</h3>
+<pre tabindex="0"><code># 自测：断言 PTDF、SCED、LMP、结算恒等式、N-1、ATC、SCUC、博弈，以及 --json 可序列化
+PYTHONIOENCODING=utf-8 python scripts/market_sim_lab.py --selftest
+
+# 文本报告
+PYTHONIOENCODING=utf-8 python scripts/market_sim_lab.py
+
+# JSON（便于二次处理）
+PYTHONIOENCODING=utf-8 python scripts/market_sim_lab.py --json</code></pre>
+<p>依赖：Python 3.10+、<code>numpy</code>、<code>scipy</code>。本仓库其他工具多为零依赖；这个实验室用 <code>scipy.optimize.linprog</code>，因为线性规划比手写单纯形更可靠、更易读。</p>
+<hr>
+<h2 id="s6">1. 模型边界与数据</h2>
+<h3 id="s7">1.1 直流潮流假设</h3>
+<p>本实验室采用直流潮流（DC power flow）：</p>
+<ol><li>只考虑有功功率，忽略无功与电压幅值。</li><li>线路电阻忽略，电抗 <code>x</code> 为主。</li><li>电压相角差很小，<code>sin θ ≈ θ</code>。</li><li>网损忽略。</li><li>系统平衡由 slack 节点吸收。</li></ol>
+<p>直流潮流方程：</p>
+<pre tabindex="0"><code>f_l = (θ_i - θ_j) / x_l</code></pre>
+<p>节点功率平衡：</p>
+<pre tabindex="0"><code>B θ = P_inj</code></pre>
+<p>其中 <code>B</code> 是节点电纳矩阵，<code>P_inj</code> 是节点净注入（发电 - 负荷）。</p>
+<p><strong>这些假设在高压输电网、阻塞分析、LMP 教学中足够；但不能用于配电网、电压稳定、无功分析</strong>。</p>
+<h3 id="s8">1.2 网络数据</h3>
+<p>5 个节点：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>名称</th><th style="text-align:right">负荷（MW）</th><th>发电机</th></tr></thead><tbody><tr><td>1</td><td>North</td><td style="text-align:right">0</td><td>coal</td></tr><tr><td>2</td><td>West</td><td style="text-align:right">100</td><td>wind</td></tr><tr><td>3</td><td>Center</td><td style="text-align:right">300</td><td>—</td></tr><tr><td>4</td><td>South</td><td style="text-align:right">200</td><td>gas</td></tr><tr><td>5</td><td>East</td><td style="text-align:right">150</td><td>peaker</td></tr></tbody></table></div>
+<p>6 条线路：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>线路</th><th>起止</th><th style="text-align:right">电抗 x</th><th style="text-align:right">限值（MW）</th></tr></thead><tbody><tr><td>L1-2</td><td>North—West</td><td style="text-align:right">0.10</td><td style="text-align:right">150</td></tr><tr><td>L1-3</td><td>North—Center</td><td style="text-align:right">0.15</td><td style="text-align:right">200</td></tr><tr><td>L2-3</td><td>West—Center</td><td style="text-align:right">0.20</td><td style="text-align:right">100</td></tr><tr><td>L3-4</td><td>Center—South</td><td style="text-align:right">0.10</td><td style="text-align:right">150</td></tr><tr><td>L3-5</td><td>Center—East</td><td style="text-align:right">0.15</td><td style="text-align:right">150</td></tr><tr><td>L4-5</td><td>South—East</td><td style="text-align:right">0.15</td><td style="text-align:right">150</td></tr></tbody></table></div>
+<p>发电机：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机组</th><th>节点</th><th style="text-align:right">最小出力</th><th style="text-align:right">最大出力</th><th style="text-align:right">报价（元/MWh）</th></tr></thead><tbody><tr><td>coal</td><td>North</td><td style="text-align:right">100</td><td style="text-align:right">500</td><td style="text-align:right">25</td></tr><tr><td>wind</td><td>West</td><td style="text-align:right">0</td><td style="text-align:right">150</td><td style="text-align:right">0</td></tr><tr><td>gas</td><td>South</td><td style="text-align:right">50</td><td style="text-align:right">300</td><td style="text-align:right">60</td></tr><tr><td>peaker</td><td>East</td><td style="text-align:right">0</td><td style="text-align:right">200</td><td style="text-align:right">120</td></tr></tbody></table></div>
+<p>总负荷 750 MW，总装机 1,150 MW。<strong>注意：总装机充足，但网络阻塞会让便宜电送不出去，逼出高价机组</strong>。</p>
+<h3 id="s9">1.3 数据分级</h3>
+<p>全部数据为 <strong>D 级合成数据</strong>：</p>
+<ul><li>节点名称、线路参数、机组报价均为教学设定。</li><li>不对应任何真实电网、机组、市场。</li><li>结果只用于说明机制，不作报价、调度、结算依据。</li></ul>
+<h3 id="s10">1.4 PTDF 的构造</h3>
+<p>PTDF（Power Transfer Distribution Factor）表示：在节点 k 注入 1 MW、由 slack 吸收 1 MW 时，线路 l 的潮流变化。</p>
+<p>构造步骤：</p>
+<ol><li>建立节点电纳矩阵 <code>B</code>。</li><li>去掉 slack 行/列，得到 <code>B_red</code>。</li><li>求逆 <code>B_red^{-1}</code>。</li><li>对每条线路 l（起于 i、止于 j）：</li></ol>
+<pre tabindex="0"><code>PTDF[l, k] = (1/x_l) × (e_i - e_j)^T × B_red^{-1} × e_k</code></pre>
+<ol><li>slack 列置 0。</li></ol>
+<p>代码：</p>
+<pre tabindex="0"><code>b_red = b[1:, 1:]
+inv = np.linalg.inv(b_red)
+for row, line in enumerate(self.lines):
+    a = np.zeros(n)
+    a[line.from_bus] = 1.0
+    a[line.to_bus] = -1.0
+    ptdf[row, 1:] = (1.0 / line.x) * (a[1:] @ inv)</code></pre>
+<p><strong>PTDF 的用途</strong>：</p>
+<ul><li>线路潮流 = <code>PTDF × 净注入</code>。</li><li>线路约束 = <code>-limit ≤ PTDF × 净注入 ≤ limit</code>。</li><li>LMP 的阻塞分量 = 线路约束影子价格 × PTDF。</li></ul>
+<h3 id="s11">1.5 基准潮流</h3>
+<p>基准 SCED 结果：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机组</th><th style="text-align:right">出力（MW）</th></tr></thead><tbody><tr><td>coal</td><td style="text-align:right">300.00</td></tr><tr><td>wind</td><td style="text-align:right">100.00</td></tr><tr><td>gas</td><td style="text-align:right">300.00</td></tr><tr><td>peaker</td><td style="text-align:right">50.00</td></tr><tr><td>切负荷</td><td style="text-align:right">0.00</td></tr></tbody></table></div>
+<p>线路潮流：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>线路</th><th style="text-align:right">潮流（MW）</th><th style="text-align:right">限值（MW）</th><th>状态</th></tr></thead><tbody><tr><td>L1-2</td><td style="text-align:right">100.00</td><td style="text-align:right">150</td><td>未阻塞</td></tr><tr><td>L1-3</td><td style="text-align:right">200.00</td><td style="text-align:right">200</td><td><strong>阻塞</strong></td></tr><tr><td>L2-3</td><td style="text-align:right">100.00</td><td style="text-align:right">100</td><td><strong>阻塞</strong></td></tr><tr><td>L3-4</td><td style="text-align:right">-37.50</td><td style="text-align:right">150</td><td>未阻塞</td></tr><tr><td>L3-5</td><td style="text-align:right">37.50</td><td style="text-align:right">150</td><td>未阻塞</td></tr><tr><td>L4-5</td><td style="text-align:right">62.50</td><td style="text-align:right">150</td><td>未阻塞</td></tr></tbody></table></div>
+<p><strong>读法</strong>：</p>
+<ul><li>L1-3、L2-3 同时达到限值，说明 North/West 的便宜电（煤、风）送不到 Center 及以东。</li><li>系统被迫在 South 开 gas、在 East 开 peaker，满足 Center/South/East 的负荷。</li><li>wind 只发 100 MW，不是 150 MW：West 本地负荷 100 MW，剩余 50 MW 想送出，但 L2-3 已阻塞，只能弃风。</li><li>coal 只发 300 MW，不是 500 MW：North 没有本地负荷，L1-3 已阻塞，L1-2 还有 50 MW 余量，但 L2-3 阻塞，送不到 Center。</li></ul>
+<h3 id="s12">1.6 为什么不是“总装机足够就便宜”</h3>
+<p>总装机 1,150 MW &gt; 负荷 750 MW，但便宜电在 North/West，负荷在 Center/South/East，线路限值把便宜电“卡”在送端。<strong>电力市场的价格，不是总供需的单一交点，而是“网络约束下的节点供需”</strong>。</p>
+<hr>
+<h2 id="s13">2. SCED：单时段经济调度</h2>
+<h3 id="s14">2.1 优化模型</h3>
+<p>目标：最小化总运行成本（含切负荷惩罚）。</p>
+<pre tabindex="0"><code>min  Σ_i c_i × p_i + VOLL × Σ_j s_j
+s.t. Σ_i p_i + Σ_j s_j = Σ_j d_j
+     pmin_i ≤ p_i ≤ pmax_i
+     0 ≤ s_j ≤ d_j
+     -limit_l ≤ PTDF_l × (p - d + s) ≤ limit_l</code></pre>
+<p>其中：</p>
+<ul><li><code>p_i</code>：机组 i 出力。</li><li><code>s_j</code>：节点 j 切负荷。</li><li><code>d_j</code>：节点 j 负荷。</li><li><code>c_i</code>：机组 i 报价。</li><li><code>VOLL</code>：失负荷价值，本模型取 5,000 元/MWh。</li></ul>
+<p><strong>切负荷变量不是“允许随便切”</strong>：它让模型在无可行解时仍能返回结果，并报告“缺多少”，而不是直接崩溃。VOLL 取高值，保证正常情况下不会切负荷。</p>
+<h3 id="s15">2.2 矩阵形式</h3>
+<p>变量向量：</p>
+<pre tabindex="0"><code>x = [p_1, ..., p_n, s_1, ..., s_m]</code></pre>
+<p>等式约束：</p>
+<pre tabindex="0"><code>[1 ... 1, 1 ... 1] x = Σ d_j</code></pre>
+<p>线路约束：</p>
+<pre tabindex="0"><code>PTDF × G × p + PTDF × s ≤ limit + PTDF × d
+-PTDF × G × p - PTDF × s ≤ limit - PTDF × d</code></pre>
+<p>其中 <code>G</code> 是“机组—节点”关联矩阵。</p>
+<h3 id="s16">2.3 代码核心</h3>
+<pre tabindex="0"><code>c = np.concatenate([costs, np.full(nbus, shed_cost)])
+a_eq = np.ones((1, ngen + nbus))
+b_eq = np.array([loads.sum()])
+a_line = np.hstack([ptdf @ gen_bus, ptdf])
+b_line = limits + ptdf @ loads
+a_ub = np.vstack([a_line, -a_line])
+b_ub = np.concatenate([b_line, limits - ptdf @ loads])
+result = linprog(c, A_ub=a_ub, b_ub=b_ub, A_eq=a_eq, b_eq=b_eq, bounds=bounds, method=&quot;highs&quot;)</code></pre>
+<h3 id="s17">2.4 基准结果解释</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机组</th><th style="text-align:right">报价</th><th style="text-align:right">出力</th><th>是否边际</th></tr></thead><tbody><tr><td>coal</td><td style="text-align:right">25</td><td style="text-align:right">300</td><td>North 边际</td></tr><tr><td>wind</td><td style="text-align:right">0</td><td style="text-align:right">100</td><td>West 边际</td></tr><tr><td>gas</td><td style="text-align:right">60</td><td style="text-align:right">300</td><td>未边际（被网络限制）</td></tr><tr><td>peaker</td><td style="text-align:right">120</td><td style="text-align:right">50</td><td>Center/South/East 边际</td></tr></tbody></table></div>
+<p>为什么 gas 报价 60，却不是 Center 的边际？因为 gas 在 South，L3-4 还有余量，但 L2-3/L1-3 阻塞，Center 需要的是“本地或东侧”的电；peaker 在 East，通过 L3-5/L4-5 送入 Center，成为边际机组。</p>
+<p><strong>边际机组不一定是“报价次高”的机组，而是“最后一个被调度、且能缓解约束”的机组</strong>。</p>
+<h3 id="s18">2.5 结算恒等式</h3>
+<p>节点价结算：</p>
+<pre tabindex="0"><code>负荷支付 = Σ_j LMP_j × d_j
+发电收入 = Σ_i LMP_{bus(i)} × p_i
+阻塞租金 = Σ_l f_l × (LMP_to - LMP_from)</code></pre>
+<p>基准结果：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">金额（元/h）</th></tr></thead><tbody><tr><td>负荷支付</td><td style="text-align:right">78,000.00</td></tr><tr><td>发电收入</td><td style="text-align:right">49,500.00</td></tr><tr><td>商品剩余（负荷支付 - 发电收入）</td><td style="text-align:right">28,500.00</td></tr><tr><td>阻塞租金</td><td style="text-align:right">28,500.00</td></tr><tr><td>残差</td><td style="text-align:right">0.00</td></tr></tbody></table></div>
+<p><strong>这个恒等式是节点价市场的“会计底线”</strong>：负荷支付与发电收入的差额，正好等于阻塞租金（忽略网损）。如果算不平，说明 LMP 或潮流符号错了。</p>
+<hr>
+<h2 id="s19">3. LMP：节点边际电价</h2>
+<h3 id="s20">3.1 扰动法</h3>
+<p>LMP 的定义：</p>
+<pre tabindex="0"><code>LMP_j = ∂总成本 / ∂d_j</code></pre>
+<p>代码用“+1 MW 负荷、重新出清、成本差”计算：</p>
+<pre tabindex="0"><code>base_cost = solve_sced(net, loads)[&quot;cost&quot;]
+for bus in range(nbus):
+    perturbed = loads.copy()
+    perturbed[bus] += 1.0
+    lmp[bus] = solve_sced(net, perturbed)[&quot;cost&quot;] - base_cost</code></pre>
+<p><strong>为什么不用 LP 对偶</strong>：对偶符号容易搞错，尤其是 <code>linprog</code> 的 <code>marginals</code> 约定；5 个节点，扰动法便宜且直观。生产级引擎会用对偶，速度更快。</p>
+<h3 id="s21">3.2 基准 LMP</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th style="text-align:right">LMP（元/MWh）</th><th>解释</th></tr></thead><tbody><tr><td>North</td><td style="text-align:right">25.00</td><td>coal 边际</td></tr><tr><td>West</td><td style="text-align:right">0.00</td><td>wind 边际，送出受阻</td></tr><tr><td>Center</td><td style="text-align:right">120.00</td><td>peaker 边际</td></tr><tr><td>South</td><td style="text-align:right">120.00</td><td>peaker 边际（经 L4-5/L3-5 送入）</td></tr><tr><td>East</td><td style="text-align:right">120.00</td><td>peaker 本地边际</td></tr></tbody></table></div>
+<p><strong>West 的 0 元 LMP 不是“电不要钱”</strong>：West 本地负荷 100 MW 由 wind 供，wind 的边际成本为 0；想多供 1 MW，wind 还有 50 MW 可用，但 L2-3 阻塞，送不出去，所以 West 的边际机组是 wind，LMP = 0。<strong>0 元 LMP 是“本地富余、外送受阻”的信号</strong>。</p>
+<h3 id="s22">3.3 LMP 的分解</h3>
+<p>LMP 可以分解为：</p>
+<pre tabindex="0"><code>LMP_j = 系统能量价 + 阻塞分量 + 网损分量</code></pre>
+<p>本模型忽略网损，所以：</p>
+<pre tabindex="0"><code>LMP_j = λ + Σ_l μ_l × PTDF[l, j]</code></pre>
+<ul><li><code>λ</code>：系统能量价（参考节点价）。</li><li><code>μ_l</code>：线路 l 的阻塞影子价格。</li><li><code>PTDF[l, j]</code>：节点 j 对线路 l 的注入转移因子。</li></ul>
+<p><strong>North 25、West 0、Center 120</strong> 的差异，全部来自阻塞分量。若线路限值放宽，LMP 会趋于一致。</p>
+<h3 id="s23">3.4 阻塞租金</h3>
+<p>阻塞租金 = 28,500 元/h。它来自：</p>
+<ul><li>Center/South/East 的用户支付 120 元/MWh；</li><li>North 的 coal 只拿到 25 元/MWh，West 的 wind 拿到 0 元/MWh；</li><li>差额留在“阻塞租金”里，由电网/监管机构按规则分配（中国目前多用于输配电价或平衡账户，具体按规则）。</li></ul>
+<p><strong>阻塞租金不是“电网利润”</strong>：它是节点价机制的内生结果，分配规则由监管决定；可以返还用户、支持电网投资、或纳入平衡账户。</p>
+<h3 id="s24">3.5 与节点价模块的分工</h3>
+<ul><li>本页：给出可运行的最小算例，展示 LMP 如何从 SCED 中“长出来”。</li><li><a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>：给出更完整的交流潮流、断面、网损、输电权与省间价差。</li><li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>：给出市场出清流程、报价规则、结算机制。</li></ul>
+<hr>
+<h2 id="s25">4. N-1 安全扫描</h2>
+<h3 id="s26">4.1 方法</h3>
+<p>对每条线路：</p>
+<ol><li>从网络中移除该线路。</li><li>重新建立 PTDF。</li><li>重新 SCED。</li><li>记录成本增量、切负荷、最大潮流/限值比。</li></ol>
+<p><strong>N-1 不是“再算一次潮流”</strong>：它要求系统在单一元件停运后仍能满足负荷与安全约束；如果不满足，需要提前采购备用、调整开机方式、或限制断面。</p>
+<h3 id="s27">4.2 基准 N-1 结果</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>停运线路</th><th>状态</th><th style="text-align:right">成本增量（元/h）</th><th style="text-align:right">切负荷（MW）</th></tr></thead><tbody><tr><td>L1-2</td><td>可行</td><td style="text-align:right">+3,500</td><td style="text-align:right">0</td></tr><tr><td>L1-3</td><td>可行</td><td style="text-align:right">+263,000</td><td style="text-align:right">50</td></tr><tr><td>L2-3</td><td>可行</td><td style="text-align:right">+8,250</td><td style="text-align:right">0</td></tr><tr><td>L3-4</td><td>可行</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>L3-5</td><td>可行</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>L4-5</td><td>可行</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr></tbody></table></div>
+<h3 id="s28">4.3 L1-3 停运：最严重</h3>
+<p>L1-3 是 North—Center 的主通道，限值 200 MW。停运后：</p>
+<ul><li>North 的 coal 只能经 L1-2—L2-3 送出，L2-3 限值 100 MW。</li><li>Center 及以东失去部分便宜电，只能靠 gas/peaker。</li><li>系统仍有 50 MW 负荷无法满足，切负荷 50 MW。</li><li>成本增加 263,000 元/h。</li></ul>
+<p><strong>这就是“单一元件停运导致负荷损失”的典型场景</strong>：不是总装机不足，而是网络传输能力不足。解决方法：</p>
+<ul><li>提高 L2-3 限值（扩容）。</li><li>在 Center 附近建本地电源/储能。</li><li>提前保留 gas/peaker 备用。</li><li>用需求响应削减 Center 负荷。</li></ul>
+<h3 id="s29">4.4 N-1 与安全校核</h3>
+<p>生产级安全校核还包括：</p>
+<ul><li>交流潮流 N-1（电压、无功）。</li><li>暂态稳定 N-1。</li><li>短路电流 N-1。</li><li>断面越限、连锁故障。</li></ul>
+<p>本实验室只做直流 N-1 有功校核，<strong>不能替代生产级安全分析</strong>。</p>
+<h3 id="s30">4.5 代码输出解读</h3>
+<ul><li>L3-4、L3-5、L4-5 停运成本增量为 0：这些线路在基准方式下潮流较小（37.5、37.5、62.5 MW），停运后系统可通过其他路径平衡，没有阻塞加剧。</li><li><strong>L1-2 停运 +3,500 元/h</strong>：North 的 coal 只能走 L1-3，L1-3 已满载，部分 coal 被 gas 替代。</li><li><strong>L2-3 停运 +8,250 元/h</strong>：West 的 wind 无法送出，弃风增加，Center 更多依赖 peaker。</li></ul>
+<p><strong>N-1 的成本增量，是“安全约束的经济价值”</strong>：它告诉你，为了防住这条线路停运，系统愿意付多少钱买备用/扩容。</p>
+<hr>
+<h2 id="s31">5. ATC：可用输电能力</h2>
+<h3 id="s32">5.1 定义</h3>
+<p>ATC（Available Transfer Capability）是在现有调度方式下，指定送受端之间还能增加多少电力交易，而不违反安全约束。</p>
+<p>本实验室的简化定义：</p>
+<ul><li>在送端 bus 增加一台“虚拟机组”，最大出力 <code>t</code>。</li><li>在受端 bus 增加负荷 <code>t</code>。</li><li>重新 SCED，要求不切负荷、不越限。</li><li>二分搜索最大的 <code>t</code>。</li></ul>
+<p><strong>这不是商业 ATC</strong>：商业 ATC 还要考虑发电充裕性、备用、无功、稳定、并行流、交易优先级等。</p>
+<h3 id="s33">5.2 结果</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>送端 → 受端</th><th style="text-align:right">ATC（MW）</th><th>受限原因</th></tr></thead><tbody><tr><td>North → Center</td><td style="text-align:right">150.00</td><td>L1-3、L2-3 阻塞</td></tr><tr><td>South → Center</td><td style="text-align:right">225.00</td><td>L3-4 与 L4-5/L3-5 组合</td></tr><tr><td>East → Center</td><td style="text-align:right">300.00</td><td>达到搜索上限，网络有余量</td></tr></tbody></table></div>
+<h3 id="s34">5.3 解释</h3>
+<ul><li><strong>North→Center 只有 150 MW</strong>：North 的送出通道 L1-3 已满载，L1-2→L2-3 也只有 100 MW 限值，增加交易会立即加剧阻塞。</li><li><strong>South→Center 225 MW</strong>：South 的 gas 有余量，L3-4 还有一定空间，但继续增加会受 L3-4/L4-5 限制。</li><li>East→Center 300 MW 是搜索上限，不代表真实 ATC 就是 300；把 <code>max_transfer</code> 调大，可能得到更高值。</li></ul>
+<h3 id="s35">5.4 代码核心</h3>
+<pre tabindex="0"><code>lo, hi = 0.0, max_transfer
+for _ in range(50):
+    mid = 0.5 * (lo + hi)
+    trial_gens = list(net.generators) + [Generator(&quot;virtual_source&quot;, source_bus, 0.0, mid, 0.0)]
+    trial = Network(net.buses, net.lines, trial_gens)
+    trial_loads = loads.copy()
+    trial_loads[sink_bus] += mid
+    result = solve_sced(trial, trial_loads)
+    if result[&quot;total_shed&quot;] &lt; 1e-6:
+        lo = mid
+    else:
+        hi = mid</code></pre>
+<p><strong>关键点</strong>：必须检查 <code>total_shed &lt; 1e-6</code>。如果只看“LP 是否成功”，切负荷会让任何交易都“可行”，ATC 会被高估。</p>
+<h3 id="s36">5.5 ATC 的用途</h3>
+<ul><li>中长期交易：判断跨区交易能否执行。</li><li>现货市场：判断省间/区域间剩余输电能力。</li><li>规划：识别瓶颈线路。</li><li>报价：判断送端/受端价差是否可持续。</li></ul>
+<hr>
+<h2 id="s37">6. SCUC：三时段机组组合</h2>
+<h3 id="s38">6.1 模型</h3>
+<p>SCUC 在 SCED 基础上增加：</p>
+<ul><li>机组启停状态 <code>u_{i,t} ∈ {0,1}</code>。</li><li>最小开机时间、最小停机时间。</li><li>启动成本、空载成本。</li><li>跨时段爬坡（本实验室未加，留作扩展）。</li></ul>
+<p>目标：</p>
+<pre tabindex="0"><code>min Σ_t [Σ_i (c_i p_{i,t} + no_load_i u_{i,t}) + Σ_i startup_i (u_{i,t} - u_{i,t-1})^+]</code></pre>
+<p>约束：</p>
+<ul><li>每时段功率平衡、线路约束。</li><li><code>pmin_i u_{i,t} ≤ p_{i,t} ≤ pmax_i u_{i,t}</code>。</li><li>最小开停机。</li><li>启动成本。</li></ul>
+<h3 id="s39">6.2 枚举</h3>
+<p>3 台火电、3 个时段，每时段 2^3 = 8 种状态，总组合 8^3 = 512。枚举全部组合，过滤最小开停机，逐时段 SCED，取总成本最小。</p>
+<p><strong>为什么枚举</strong>：3 台机组、3 个时段，枚举足够快；生产级 SCUC 用 MILP/拉格朗日松弛/动态规划。</p>
+<h3 id="s40">6.3 基准结果</h3>
+<p>总成本 <strong>200,829.17 元</strong>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">负荷倍数</th><th style="text-align:right">风电可用</th><th style="text-align:right">coal</th><th style="text-align:right">gas</th><th style="text-align:right">peaker</th><th style="text-align:right">风电</th><th style="text-align:right">切负荷</th><th style="text-align:right">能量成本</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">0.8</td><td style="text-align:right">120</td><td style="text-align:right">233.33</td><td style="text-align:right">246.67</td><td style="text-align:right">0</td><td style="text-align:right">120</td><td style="text-align:right">0</td><td style="text-align:right">20,633.33</td></tr><tr><td>2</td><td style="text-align:right">1.0</td><td style="text-align:right">80</td><td style="text-align:right">313.33</td><td style="text-align:right">300.00</td><td style="text-align:right">56.67</td><td style="text-align:right">80</td><td style="text-align:right">0</td><td style="text-align:right">32,633.33</td></tr><tr><td>3</td><td style="text-align:right">0.9</td><td style="text-align:right">150</td><td style="text-align:right">262.50</td><td style="text-align:right">300.00</td><td style="text-align:right">0</td><td style="text-align:right">112.50</td><td style="text-align:right">0</td><td style="text-align:right">24,562.50</td></tr></tbody></table></div>
+<p>启停方案：coal、gas、peaker 在三期均开机。</p>
+<p>成本构成：</p>
+<pre tabindex="0"><code>能量成本 = 20,633.33 + 32,633.33 + 24,562.50 = 77,829.16 元
+空载成本 = (10,000 + 5,000 + 1,000) × 3 = 48,000 元
+启动成本 = 50,000 + 20,000 + 5,000 = 75,000 元
+总成本 = 77,829.16 + 48,000 + 75,000 = 200,829.17 元</code></pre>
+<h3 id="s41">6.4 为什么 peaker 在时段 1、3 出力为 0 还开机</h3>
+<ul><li>peaker 在 East，本地负荷 150 MW；若停机，East 的负荷要靠 L3-5/L4-5 送入，可能加剧阻塞。</li><li>peaker 的空载成本 1,000 元/时段、启动成本 5,000 元；一旦停开，重新启动成本高，且可能违反最小开机时间。</li><li>在这个合成算例中，三台火电全开是总成本最低的方案；peaker 在低谷时段出力 0，但保留在线，为高峰/安全约束留出容量。</li></ul>
+<p><strong>这说明 SCUC 的目标不是“让每台机组都出力”，而是“让系统总成本最低”</strong>：空载、启动、网络约束都会影响开停机决策。</p>
+<h3 id="s42">6.5 最小开停机检查</h3>
+<p>代码：</p>
+<pre tabindex="0"><code>def _commitment_ok(seq, min_up, min_down):
+    runs = ...
+    for value, length in runs:
+        if value == 1 and length &lt; min_up: return False
+        if value == 0 and length &lt; min_down: return False
+    return True</code></pre>
+<p>对每个机组，检查连续开机/停机段长度。基准方案 <code>111</code> 满足 min_up=2、min_down=2。</p>
+<h3 id="s43">6.6 SCUC 与 SCED 的关系</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>SCED</th><th>SCUC</th></tr></thead><tbody><tr><td>时间尺度</td><td>单时段</td><td>多时段</td></tr><tr><td>决策</td><td>出力</td><td>启停 + 出力</td></tr><tr><td>约束</td><td>功率平衡、线路、机组出力</td><td>加最小开停机、启停成本、爬坡</td></tr><tr><td>算法</td><td>LP</td><td>MILP/枚举/动态规划</td></tr><tr><td>输出</td><td>机组出力、LMP</td><td>启停方案、分时出力、总成本</td></tr></tbody></table></div>
+<p><strong>SCUC 决定“谁开机”，SCED 决定“开着的机组发多少”</strong>。现货市场通常先 SCUC 预出清，再 SCED 实时出清。</p>
+<hr>
+<h2 id="s44">7. 报价博弈：纯策略均衡何时不存在</h2>
+<h3 id="s45">7.1 离散报价博弈</h3>
+<p>两家机组，成本 20、40 元/MWh，容量各 250 MW，需求 300 MW，报价网格 20—100 元/MWh（步长 2）。</p>
+<p>规则：</p>
+<ul><li>报价低者先出清，最多 250 MW；剩余需求给另一家。</li><li>报价相同，平均分配（受容量限制）。</li><li>利润 = <code>(报价 - 成本) × 中标电量</code>。</li></ul>
+<h3 id="s46">7.2 结果：没有纯策略均衡</h3>
+<p>脚本输出：</p>
+<pre tabindex="0"><code>pure equilibria: []
+best-response cycle:
+[[50, 100], [98, 100], [98, 96], [94, 96], [94, 92], [90, 92], [90, 88],
+ [86, 88], [86, 84], [82, 84], [82, 80], [78, 80], [78, 76], [74, 76],
+ [74, 72], [70, 72], [70, 68], [66, 68], [66, 64], [62, 64], [62, 60],
+ [58, 60], [58, 56], [54, 56], [54, 52], [50, 52]]</code></pre>
+<p><strong>解释</strong>：</p>
+<ul><li>从 [50,100] 开始，低成本机组（成本 20）有动力把报价从 50 提到 98，仍能中标 250 MW，利润更高。</li><li>高成本机组（成本 40）随后从 100 降到 96，抢回部分需求。</li><li>低成本机组再降到 94，……如此循环，价格一路下探，直到 [50,52] 又回到起点。</li><li><strong>没有一对报价能同时满足“谁都不想单方面改价”</strong>，所以不存在纯策略纳什均衡。</li></ul>
+<h3 id="s47">7.3 为什么没有纯策略均衡</h3>
+<ul><li>容量紧张：需求 300 MW &gt; 单机容量 250 MW，两家都必须中标。</li><li>成本不对称：低成本机组想提价，高成本机组想保份额。</li><li>离散网格：步长 2 元，导致“降价—提价”循环，而不是连续收敛。</li></ul>
+<p><strong>这是均匀价格拍卖的经典问题</strong>：容量紧张时，纯策略均衡可能不存在；市场力、报价上限、中长期合同、容量补偿都会改变博弈。</p>
+<h3 id="s48">7.4 古诺对照</h3>
+<p>用古诺模型（数量竞争）对照：</p>
+<pre tabindex="0"><code>需求 P = 100 - Q
+边际成本 c = 20
+两家对称
+q_i = (100 - 20) / (3 × 1) = 26.67
+Q = 53.33
+P = 100 - 53.33 = 46.67
+利润 = (46.67 - 20) × 26.67 = 711.11</code></pre>
+<p>脚本输出：</p>
+<pre tabindex="0"><code>{'q_each': 26.67, 'total_q': 53.33, 'price': 46.67, 'profit_each': 711.11}</code></pre>
+<p><strong>古诺有纯策略均衡，报价博弈不一定有</strong>：因为古诺是“选数量”，报价博弈是“选价格”，且价格拍卖的收益函数不连续（中标/不中标跳跃）。</p>
+<h3 id="s49">7.5 现实含义</h3>
+<ul><li>报价博弈没有纯策略均衡，不代表市场“无序”；现实中重复博弈、长期合同、容量机制会稳定行为。</li><li>市场力监测不能只看“报价是否高于成本”，还要看容量、需求弹性、对手行为、合同覆盖。</li><li>报价上限、必须运行、金融输电权等机制，会改变均衡存在性。</li></ul>
+<hr>
+<h2 id="s50">8. 代码结构</h2>
+<h3 id="s51">8.1 文件</h3>
+<p><code>scripts/market_sim_lab.py</code>：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>组件</th><th>作用</th></tr></thead><tbody><tr><td><code>Bus</code>、<code>Line</code>、<code>Generator</code></td><td>数据类</td></tr><tr><td><code>Network</code></td><td>网络、PTDF、N-1 复制</td></tr><tr><td><code>solve_sced</code></td><td>单时段 SCED</td></tr><tr><td><code>lmp_by_perturbation</code></td><td>LMP</td></tr><tr><td><code>settlement</code></td><td>结算恒等式、阻塞租金</td></tr><tr><td><code>n1_scan</code></td><td>N-1</td></tr><tr><td><code>atc</code></td><td>ATC</td></tr><tr><td><code>scuc</code></td><td>三时段 SCUC</td></tr><tr><td><code>bid_game</code></td><td>报价博弈</td></tr><tr><td><code>cournot</code></td><td>古诺</td></tr><tr><td><code>selftest</code></td><td>断言</td></tr><tr><td><code>report</code></td><td>汇总输出</td></tr></tbody></table></div>
+<h3 id="s52">8.2 如何改数据</h3>
+<p><strong>改负荷</strong>：</p>
+<pre tabindex="0"><code>buses[2] = Bus(&quot;Center&quot;, 350.0)  # 原 300</code></pre>
+<p><strong>改线路限值</strong>：</p>
+<pre tabindex="0"><code>lines[1] = Line(&quot;L1-3&quot;, 0, 2, 0.15, 250.0)  # 原 200</code></pre>
+<p><strong>改机组报价</strong>：</p>
+<pre tabindex="0"><code>generators[2] = Generator(&quot;gas&quot;, 3, 50.0, 300.0, 55.0)  # 原 60</code></pre>
+<p><strong>加机组</strong>：</p>
+<pre tabindex="0"><code>generators.append(Generator(&quot;storage&quot;, 2, -50.0, 50.0, 10.0))</code></pre>
+<p>注意：储能作为负出力/正出力需要单独建模（充放电状态、效率、SOC），不能简单用负 pmin；本实验室未内置储能。</p>
+<h3 id="s53">8.3 依赖与运行</h3>
+<pre tabindex="0"><code>python -c &quot;import numpy, scipy; print(numpy.__version__, scipy.__version__)&quot;</code></pre>
+<p>若 <code>scipy</code> 缺失：</p>
+<pre tabindex="0"><code>pip install numpy scipy</code></pre>
+<p><strong>Windows 编码</strong>：输出含中文时，使用 <code>PYTHONIOENCODING=utf-8</code>；JSON 输出用 <code>ensure_ascii=False</code>。</p>
+<h3 id="s54">8.4 自测断言</h3>
+<p><code>selftest()</code> 检查：</p>
+<ol><li>PTDF slack 列为 0，元素绝对值 ≤ 1。</li><li>基准 SCED 不切负荷，线路不越限。</li><li>LMP 空间分离（max - min &gt; 0.1）。</li><li>阻塞租金 &gt; 0，结算残差 ≈ 0。</li><li>N-1 至少一条线路导致成本上升或切负荷。</li><li>ATC 在 (0, 300] 内。</li><li>SCUC 三时段、满足最小开停机。</li><li>报价博弈返回纯均衡或最优反应环。</li><li>古诺产量、价格为正。</li></ol>
+<p><strong>自测通过只说明模型自洽，不说明结果符合现实</strong>。</p>
+<hr>
+<h2 id="s55">9. 五个实验</h2>
+<h3 id="s56">9.1 实验一：放宽 L1-3</h3>
+<p>把 L1-3 限值从 200 改为 250，重新运行：</p>
+<ul><li>预期：L1-3 不再阻塞，Center 的 LMP 下降，阻塞租金下降。</li><li>观察：coal 出力上升、gas/peaker 出力下降。</li><li>思考：扩容 50 MW 的成本，能否被阻塞租金的下降覆盖？</li></ul>
+<h3 id="s57">9.2 实验二：增加 West 风电</h3>
+<p>把 wind pmax 从 150 改为 250，重新运行：</p>
+<ul><li>预期：West 弃风增加（L2-3 仍阻塞），West LMP 仍为 0。</li><li>观察：若 West 本地负荷不变，新增风电无法送出，LMP 不下降。</li><li>思考：为什么“多建风电”不一定降低 Center 的电价？因为瓶颈在输电，不在发电。</li></ul>
+<h3 id="s58">9.3 实验三：加储能</h3>
+<p>在 Center 加 50 MW/200 MWh 储能，峰时放电、谷时充电：</p>
+<ul><li>需要把储能建模为“可充可放、效率 85%、SOC 约束”的变量。</li><li>预期：Center 的峰时 LMP 下降，储能低储高发获利。</li><li>思考：储能的套利收益，来自 LMP 价差还是容量价值？</li></ul>
+<h3 id="s59">9.4 实验四：加碳成本</h3>
+<p>给 coal、gas 加碳成本：</p>
+<pre tabindex="0"><code>coal: 0.82 kgCO2/kWh × 90 元/t = 0.0738 元/kWh = 73.8 元/MWh
+gas:  0.36 kgCO2/kWh × 90 元/t = 0.0324 元/kWh = 32.4 元/MWh</code></pre>
+<ul><li>预期：coal 报价从 25 升到 98.8，gas 从 60 升到 92.4，出清顺序改变。</li><li>观察：碳价越高，煤电越贵，气电/核电/新能源相对受益。</li><li>思考：碳成本如何传导到 LMP？哪些节点涨得最多？</li></ul>
+<h3 id="s60">9.5 实验五：改报价上限</h3>
+<p>把报价网格从 20—100 改为 20—60：</p>
+<ul><li>预期：报价博弈的最优反应环改变，可能收敛或出现新的环。</li><li>观察：价格上限压缩了高成本机组的提价空间。</li><li>思考：报价上限是“反市场力”还是“价格管制”？对投资信号有什么影响？</li></ul>
+<hr>
+<h2 id="s61">10. 常见错误</h2>
+<ol><li><strong>把 PTDF 行和当成 0</strong>：PTDF 的 slack 列为 0，行和不一定为 0；不要用错性质做校验。</li><li><strong>用 LP 对偶算 LMP 但符号搞反</strong>：扰动法更直观；生产级引擎要对偶符号做严格测试。</li><li><strong>ATC 不检查切负荷</strong>：只要 LP 成功就认为可行，会把 ATC 高估。</li><li><strong>N-1 只看线路是否越限</strong>：SCED 会切负荷避免越限，必须看切负荷和成本增量。</li><li><strong>把 LMP=0 当成“免费电”</strong>：0 元 LMP 是本地富余/外送受阻的信号，不是用户不付钱。</li><li><strong>把阻塞租金当成电网利润</strong>：它是节点价机制的内生租金，分配由监管决定。</li><li><strong>SCUC 只看能量成本</strong>：空载、启动、最小开停机都会改变最优方案。</li><li><strong>忽略网络约束做机组组合</strong>：总装机足够，但线路阻塞会让本地机组必须开机。</li><li><strong>把报价博弈的古诺解当成报价均衡</strong>：古诺是数量竞争，报价博弈是价格竞争，收益函数不同。</li><li><strong>把 5 节点结果外推为真实市场</strong>：规模、参数、规则都不同，只能用于机制理解。</li></ol>
+<hr>
+<h2 id="s62">11. 局限与扩展</h2>
+<h3 id="s63">11.1 局限</h3>
+<ul><li>直流潮流，忽略无功、电压、网损。</li><li>单时段 SCED，无爬坡、备用联合优化。</li><li>SCUC 枚举，规模小；无爬坡、储能、需求响应。</li><li>报价博弈离散、两家、完全信息。</li><li>无中长期合同、容量电价、辅助服务、碳成本。</li><li>无输电阻塞的金融对冲（FTR/CRR）。</li></ul>
+<h3 id="s64">11.2 扩展方向</h3>
+<ol><li><strong>交流潮流</strong>：加无功、电压、网损，用 AC OPF。</li><li><strong>备用联合优化</strong>：加旋转备用、非旋转备用约束。</li><li><strong>储能</strong>：加充放电状态、效率、SOC、循环次数。</li><li><strong>需求响应</strong>：加可削减负荷、价格弹性。</li><li><strong>碳成本</strong>：加机组排放因子、碳价。</li><li><strong>中长期合同</strong>：加差价合约、物理执行。</li><li><strong>输电权</strong>：加 FTR/CRR 结算。</li><li><strong>多时段 SCUC</strong>：加爬坡、最小开停机、储能跨期。</li><li><strong>随机/鲁棒</strong>：加新能源、负荷不确定性。</li><li><strong>市场力</strong>：加报价上限、必须运行、市场力监测。</li></ol>
+<p><strong>扩展时先写断言，再改模型</strong>：没有断言，模型会“看起来能跑”，但结果不可信。</p>
+<hr>
+<h2 id="s65">12. 分工与边界</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>内容</th><th>本页</th><th>节点价篇</th><th>出清篇</th><th>经济学篇</th><th>量化风控篇</th></tr></thead><tbody><tr><td>5 节点算例</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>—</td></tr><tr><td>PTDF、直流潮流</td><td>主讲</td><td>主讲</td><td>—</td><td>理论</td><td>—</td></tr><tr><td>SCED、LMP</td><td>主讲</td><td>补充</td><td>主讲</td><td>理论</td><td>—</td></tr><tr><td>N-1、ATC</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>—</td></tr><tr><td>SCUC</td><td>主讲</td><td>—</td><td>补充</td><td>理论</td><td>—</td></tr><tr><td>报价博弈</td><td>主讲</td><td>—</td><td>—</td><td>理论</td><td>补充</td></tr><tr><td>生产级安全校核</td><td>边界</td><td>主讲</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p><strong>一句话</strong>：本页是“可运行的实验室”，节点价篇是“工程级的潮流与价格传导”，出清篇是“市场流程与规则”，经济学篇是“一般理论”。</p>
+<hr>
+<h2 id="s66">附录 A：公式表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>公式</th><th>含义</th></tr></thead><tbody><tr><td><code>f_l = (θ_i - θ_j)/x_l</code></td><td>直流潮流</td></tr><tr><td><code>B θ = P_inj</code></td><td>节点功率平衡</td></tr><tr><td><code>f = PTDF × P_inj</code></td><td>PTDF 潮流</td></tr><tr><td><code>min Σ c_i p_i + VOLL Σ s_j</code></td><td>SCED 目标</td></tr><tr><td><code>Σ p_i + Σ s_j = Σ d_j</code></td><td>功率平衡</td></tr><tr><td><code>-limit ≤ PTDF × (p - d + s) ≤ limit</code></td><td>线路约束</td></tr><tr><td><code>LMP_j = ∂成本/∂d_j</code></td><td>节点价定义</td></tr><tr><td><code>负荷支付 - 发电收入 = 阻塞租金</code></td><td>结算恒等式</td></tr><tr><td><code>ATC = max t</code></td><td>可用输电能力</td></tr><tr><td><code>min Σ_t [Σ_i(c_i p + no_load u) + startup]</code></td><td>SCUC 目标</td></tr><tr><td><code>q_i = (a-c)/(b(n+1))</code></td><td>对称古诺均衡</td></tr></tbody></table></div>
+<hr>
+<h2 id="s67">附录 B：十道练习题</h2>
+<p><strong>题 1</strong>：基准方式下，为什么 wind 只发 100 MW，而不是 150 MW？</p>
+<p><strong>题 2</strong>：基准 LMP 为 North 25、West 0、Center 120。若把 L1-3 限值从 200 提高到 250，预测 LMP 如何变化，并说明理由。</p>
+<p><strong>题 3</strong>：基准阻塞租金 28,500 元/h。若负荷支付 78,000、发电收入 49,500，验证结算恒等式。</p>
+<p><strong>题 4</strong>：L1-3 停运后切负荷 50 MW。若 VOLL 为 5,000 元/MWh，切负荷成本是多少？为什么总成本只增加 263,000 元/h？</p>
+<p><strong>题 5</strong>：North→Center ATC 为 150 MW，East→Center 为 300 MW（搜索上限）。解释为什么两者差异大。</p>
+<p><strong>题 6</strong>：SCUC 总成本 200,829.17 元，其中能量成本 77,829.16 元。求空载 + 启动成本；若 peaker 三期全停，启动/空载成本节省多少？</p>
+<p><strong>题 7</strong>：报价博弈没有纯策略均衡。若把需求从 300 降到 200，是否可能出现纯策略均衡？为什么？</p>
+<p><strong>题 8</strong>：古诺模型 <code>P=100-Q</code>、<code>c=20</code>、两家。求均衡产量、价格、利润；若边际成本升到 30，重新计算。</p>
+<p><strong>题 9</strong>：给 coal 加碳成本 73.8 元/MWh、gas 加 32.4 元/MWh，重新排序机组边际成本，预测哪个节点 LMP 变化最大。</p>
+<p><strong>题 10</strong>：若在 Center 加 100 MW 储能，峰时放电、谷时充电，LMP 价差为 120 元/MWh（峰）和 25 元/MWh（谷），往返效率 85%。求单次循环的度电套利收益（按放电量）和能量套利收益（100 MWh 放电）。</p>
+<p><strong>参考答案要点</strong>：</p>
+<ol><li>West 本地负荷 100 MW，L2-3 限值 100 MW 已阻塞，新增风电无法送出，只能弃风。</li><li>L1-3 扩容后阻塞缓解，Center 的边际机组可能从 peaker 转为 gas 或 coal，Center LMP 下降；North 的 coal 出力上升，North LMP 可能略升或不变；阻塞租金下降。</li><li>78,000 - 49,500 = 28,500 = 阻塞租金；残差 0。</li><li>切负荷成本 = 50 × 5,000 = 250,000 元/h；总成本增加 263,000 元/h = 切负荷成本 250,000 + 再调度成本 13,000。</li><li>North→Center 受 L1-3/L2-3 双重阻塞，送端通道已满载；East→Center 有 L3-5、L4-5 两条路径，且 East 本地 peaker 可调节，网络余量更大；300 是搜索上限，真实值可能更高。</li><li>空载 + 启动 = 200,829.17 - 77,829.16 = 123,000 元；peaker 三期全停可省空载 3,000 元 + 启动 5,000 元 = 8,000 元，但可能因网络约束导致其他成本上升，需重新优化。</li><li>需求 200 MW 小于单机容量 250 MW，两家不必都中标；低成本机组可能报高价，高成本机组报成本，可能出现纯策略均衡；需枚举验证。</li><li><code>q=(100-20)/3=26.67</code>，<code>Q=53.33</code>，<code>P=46.67</code>，利润 711.11；成本 30 时 <code>q=23.33</code>，<code>Q=46.67</code>，<code>P=53.33</code>，利润 544.44。</li><li>coal 边际成本 25+73.8=98.8；gas 60+32.4=92.4；排序变为 gas 先于 coal。Center/South/East 的 LMP 可能从 120 下降（gas 成为边际），North 的 LMP 可能上升（coal 成本上升）。</li><li>有效价差 = 120 - 25/0.85 = 120 - 29.41 = 90.59 元/MWh；100 MWh 放电收益 = 9,059 元；扣除充电成本后即能量套利收益（未计需量、辅助服务、衰减）。</li></ol>
+<hr>
+<h2 id="s68">附录 C：符号表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th></tr></thead><tbody><tr><td><code>p_i</code></td><td>机组出力</td><td>MW</td></tr><tr><td><code>d_j</code></td><td>节点负荷</td><td>MW</td></tr><tr><td><code>s_j</code></td><td>切负荷</td><td>MW</td></tr><tr><td><code>f_l</code></td><td>线路潮流</td><td>MW</td></tr><tr><td><code>x_l</code></td><td>线路电抗</td><td>p.u.</td></tr><tr><td><code>θ_i</code></td><td>节点电压相角</td><td>rad</td></tr><tr><td><code>PTDF</code></td><td>功率转移分布因子</td><td>无量纲</td></tr><tr><td><code>LMP_j</code></td><td>节点边际电价</td><td>元/MWh</td></tr><tr><td><code>VOLL</code></td><td>失负荷价值</td><td>元/MWh</td></tr><tr><td><code>ATC</code></td><td>可用输电能力</td><td>MW</td></tr><tr><td><code>u_{i,t}</code></td><td>机组启停状态</td><td>0/1</td></tr></tbody></table></div>
+<hr>
+<h2 id="s69">速查卡</h2>
+<pre tabindex="0"><code>直流潮流：f_l = (θ_i - θ_j)/x_l
+PTDF：f = PTDF × (p - d)
+SCED：min Σc p + VOLL Σs
+LMP：+1 MW 负荷的成本增量
+结算：负荷支付 - 发电收入 = 阻塞租金
+ATC：不切负荷的最大转移
+SCUC：min 能量 + 空载 + 启动
+古诺：q = (a-c)/(b(n+1))</code></pre>
+<p><strong>三个不要</strong>：</p>
+<ul><li>不要用 PTDF 行和为零做校验。</li><li>不要用 LP 成功判断 ATC 可行。</li><li>不要把 5 节点结果外推为真实市场。</li></ul>
+<p><strong>三个必须</strong>：</p>
+<ul><li>改模型先写断言。</li><li>算 LMP 必须核对结算恒等式。</li><li>算 N-1 必须看切负荷与成本增量。</li></ul>
+<hr>
+<h2 id="s70">维护记录</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>变更</th><th>说明</th></tr></thead><tbody><tr><td>2026-12-01</td><td>复核修正</td><td><code>report()</code> 剔除 ndarray 字段，<code>--json</code> 输出可序列化；selftest 增加 JSON 序列化断言；文档输出与工具逐项对齐。</td></tr><tr><td>2026-11-27</td><td>新建</td><td>5 节点直流潮流实验室：PTDF、SCED、LMP、阻塞租金、N-1、ATC、三时段 SCUC、报价博弈、古诺；<code>scripts/market_sim_lab.py</code> 可复现，<code>--selftest</code> 通过；全部数据为 D 级合成。</td></tr></tbody></table></div>
+<p><strong>与相邻模块的分工</strong>：</p>
+<ul><li>节点价工程篇：<a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价</a>。</li><li>出清与价格形成：<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>。</li><li>电力市场一般理论：<a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>。</li><li>量化报价与风控：<a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>。</li><li>常规电源资产：<a href="常规电源资产经济学-2026-11.html">常规电源资产经济学</a>。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="潮流阻塞与节点电价-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>从潮流到节点电价：阻塞、断面与网损的价格传导</b>
+          <span>工程级原创长文：从 AC/DC 潮流、B 矩阵与 PTDF/LODF 出发，推导 SCED/AC OPF 的节点价、阻塞租金、N-1 开断、边际网损与负价；含三节点手算、N-1 越限、网损与 10 道习题，算例均为 D 级合成。</span>
+        </a>
+        <a class="related-card" href="现货出清与价格形成-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>现货出清与价格形成：从报价到节点价</b>
+          <span>报价曲线如何进入 SCUC/SCED，边际机组与节点价如何形成，最小出力、启停、备用、爬坡、负价与稀缺价如何改写价格，以及出清结果对交易的含义。</span>
+        </a>
+        <a class="related-card" href="电力系统经济学原理-主题笔记.html">
+          <span class="related-type">跨区对照</span>
+          <b>电力系统经济学原理</b>
+          <span>教材级原创改写：从福利最大化、成本与竞争，到 SMP/PAB、SCUC/SCED、LMP 与阻塞、辅助服务联合出清、市场力、投资容量、输电定价与不确定性。含 10 章、公式速查与 12 道习题，数值算例全部为 D 级合成。</span>
+        </a>
+        <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>量化报价与交易风控</b>
+          <span>预测→报价→申报→结算→归因的工程闭环，含风控限额、对账与 2026 规则版本管理。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="中国电价制度谱系-2026-11.html">电价机制与管制：从边际成本到输配电价（2026-11）</a><a href="常规电源资产经济学-2026-11.html">常规电源资产经济学：煤电、气电与核电（2026-11）</a><a href="储能投资与运营-2026-11.html">储能投资与运营</a><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>2</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规、直流输电、常规电源资产经济学与 5 节点仿真实验室</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+        <a class="related-card skill-pair" href="skill-spot-bidding-quant.html">
+          <span class="related-type">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入市场力合规、预测服务采购与 5 节点仿真实验室</span>
+          <b>现货报价量化</b>
+          <span>技能 · 预测 · 报价 · 回测</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="市场力监测与交易合规-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">市场力监测与交易合规：从 HHI 到行为筛查</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../电力市场仿真实验室-2026-11.md">knowledge/电力市场仿真实验室-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂：实验室能做什么、不能做什么</a></li>
+            <li class="lv3"><a href="#s2">0.1 能做什么</a></li>
+            <li class="lv3"><a href="#s3">0.2 不能做什么</a></li>
+            <li class="lv3"><a href="#s4">0.3 为什么是 5 节点</a></li>
+            <li class="lv3"><a href="#s5">0.4 复现命令</a></li>
+            <li class="lv2"><a href="#s6">1. 模型边界与数据</a></li>
+            <li class="lv3"><a href="#s7">1.1 直流潮流假设</a></li>
+            <li class="lv3"><a href="#s8">1.2 网络数据</a></li>
+            <li class="lv3"><a href="#s9">1.3 数据分级</a></li>
+            <li class="lv3"><a href="#s10">1.4 PTDF 的构造</a></li>
+            <li class="lv3"><a href="#s11">1.5 基准潮流</a></li>
+            <li class="lv3"><a href="#s12">1.6 为什么不是“总装机足够就便宜”</a></li>
+            <li class="lv2"><a href="#s13">2. SCED：单时段经济调度</a></li>
+            <li class="lv3"><a href="#s14">2.1 优化模型</a></li>
+            <li class="lv3"><a href="#s15">2.2 矩阵形式</a></li>
+            <li class="lv3"><a href="#s16">2.3 代码核心</a></li>
+            <li class="lv3"><a href="#s17">2.4 基准结果解释</a></li>
+            <li class="lv3"><a href="#s18">2.5 结算恒等式</a></li>
+            <li class="lv2"><a href="#s19">3. LMP：节点边际电价</a></li>
+            <li class="lv3"><a href="#s20">3.1 扰动法</a></li>
+            <li class="lv3"><a href="#s21">3.2 基准 LMP</a></li>
+            <li class="lv3"><a href="#s22">3.3 LMP 的分解</a></li>
+            <li class="lv3"><a href="#s23">3.4 阻塞租金</a></li>
+            <li class="lv3"><a href="#s24">3.5 与节点价模块的分工</a></li>
+            <li class="lv2"><a href="#s25">4. N-1 安全扫描</a></li>
+            <li class="lv3"><a href="#s26">4.1 方法</a></li>
+            <li class="lv3"><a href="#s27">4.2 基准 N-1 结果</a></li>
+            <li class="lv3"><a href="#s28">4.3 L1-3 停运：最严重</a></li>
+            <li class="lv3"><a href="#s29">4.4 N-1 与安全校核</a></li>
+            <li class="lv3"><a href="#s30">4.5 代码输出解读</a></li>
+            <li class="lv2"><a href="#s31">5. ATC：可用输电能力</a></li>
+            <li class="lv3"><a href="#s32">5.1 定义</a></li>
+            <li class="lv3"><a href="#s33">5.2 结果</a></li>
+            <li class="lv3"><a href="#s34">5.3 解释</a></li>
+            <li class="lv3"><a href="#s35">5.4 代码核心</a></li>
+            <li class="lv3"><a href="#s36">5.5 ATC 的用途</a></li>
+            <li class="lv2"><a href="#s37">6. SCUC：三时段机组组合</a></li>
+            <li class="lv3"><a href="#s38">6.1 模型</a></li>
+            <li class="lv3"><a href="#s39">6.2 枚举</a></li>
+            <li class="lv3"><a href="#s40">6.3 基准结果</a></li>
+            <li class="lv3"><a href="#s41">6.4 为什么 peaker 在时段 1、3 出力为 0 还开机</a></li>
+            <li class="lv3"><a href="#s42">6.5 最小开停机检查</a></li>
+            <li class="lv3"><a href="#s43">6.6 SCUC 与 SCED 的关系</a></li>
+            <li class="lv2"><a href="#s44">7. 报价博弈：纯策略均衡何时不存在</a></li>
+            <li class="lv3"><a href="#s45">7.1 离散报价博弈</a></li>
+            <li class="lv3"><a href="#s46">7.2 结果：没有纯策略均衡</a></li>
+            <li class="lv3"><a href="#s47">7.3 为什么没有纯策略均衡</a></li>
+            <li class="lv3"><a href="#s48">7.4 古诺对照</a></li>
+            <li class="lv3"><a href="#s49">7.5 现实含义</a></li>
+            <li class="lv2"><a href="#s50">8. 代码结构</a></li>
+            <li class="lv3"><a href="#s51">8.1 文件</a></li>
+            <li class="lv3"><a href="#s52">8.2 如何改数据</a></li>
+            <li class="lv3"><a href="#s53">8.3 依赖与运行</a></li>
+            <li class="lv3"><a href="#s54">8.4 自测断言</a></li>
+            <li class="lv2"><a href="#s55">9. 五个实验</a></li>
+            <li class="lv3"><a href="#s56">9.1 实验一：放宽 L1-3</a></li>
+            <li class="lv3"><a href="#s57">9.2 实验二：增加 West 风电</a></li>
+            <li class="lv3"><a href="#s58">9.3 实验三：加储能</a></li>
+            <li class="lv3"><a href="#s59">9.4 实验四：加碳成本</a></li>
+            <li class="lv3"><a href="#s60">9.5 实验五：改报价上限</a></li>
+            <li class="lv2"><a href="#s61">10. 常见错误</a></li>
+            <li class="lv2"><a href="#s62">11. 局限与扩展</a></li>
+            <li class="lv3"><a href="#s63">11.1 局限</a></li>
+            <li class="lv3"><a href="#s64">11.2 扩展方向</a></li>
+            <li class="lv2"><a href="#s65">12. 分工与边界</a></li>
+            <li class="lv2"><a href="#s66">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s67">附录 B：十道练习题</a></li>
+            <li class="lv2"><a href="#s68">附录 C：符号表</a></li>
+            <li class="lv2"><a href="#s69">速查卡</a></li>
+            <li class="lv2"><a href="#s70">维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="52" data-more-label="展开 52 个小节" data-less-label="收起小节">展开 52 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="107">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.7</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 107 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.7 · 2026-11-27 · 107 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

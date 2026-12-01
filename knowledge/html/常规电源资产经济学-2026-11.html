@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>常规电源资产经济学：煤电、气电与核电（2026-11） | energy-skills 知识库</title>
+<meta name="description" content="把煤电、气电、核电当成可估值、可调度、可退出的资产：从热耗率、煤耗、气耗、最小出力与启停成本，到 LCOE、DCF、容量电价、辅助服务与退役转型，附公式、算例与十道练习。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="foundation" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">01 · BASE</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">常规电源资产经济学：煤电、气电与核电（2026-11）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../常规电源资产经济学-2026-11.md">.md 源文件<small>knowledge/常规电源资产经济学-2026-11.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">01 · BASE</div>
+    <h2 class="nav-cat"><a href="../index.html#foundation">通识与经济学</a></h2>
+    <ul class="nav-list">
+              <li><a href="电力系统通识-A-格局与主体.html">电力系统通识 A · 格局与主体</a></li>
+              <li><a href="电力系统通识-B-发输配变用.html">电力系统通识 B · 发输配变用</a></li>
+              <li><a href="电力系统通识-C-改革史.html">电力系统通识 C · 改革史</a></li>
+              <li><a href="电力系统通识-D-新角色与现货市场.html">电力系统通识 D · 新角色与现货市场</a></li>
+              <li><a href="故障保护与安全防御-2026-11.html">电力系统通识 E · 故障、保护与安全防御</a></li>
+              <li><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a></li>
+              <li><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a></li>
+              <li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a></li>
+              <li class="on" aria-current="page"><a href="常规电源资产经济学-2026-11.html">常规电源资产经济学：煤电、气电与核电（2026-11）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>09</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>10</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>11</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>12</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>13</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">01 · BASE<i>知识模块</i></div>
+      <h1 class="doc-title">常规电源资产经济学：煤电、气电与核电（2026-11）</h1>
+      <p class="lede">把煤电、气电、核电当成可估值、可调度、可退出的资产：从热耗率、煤耗、气耗、最小出力与启停成本，到 LCOE、DCF、容量电价、辅助服务与退役转型，附公式、算例与十道练习。</p>
+      <p class="hook">数据截止 2026-11-27；全部算例为 D 级合成示例，不对应任何真实机组、煤价、气价或合同；项目测算须按当地参数重算。</p>
+      <div class="tags"><span class="tag">煤电</span><span class="tag">气电</span><span class="tag">核电</span><span class="tag">热耗率</span><span class="tag">供电煤耗</span><span class="tag">LCOE</span><span class="tag">资产估值</span><span class="tag">容量电价</span><span class="tag">退役</span><span class="tag">灵活性改造</span></div>
+      <div class="doc-meta"><span>约 16.4k 字</span><span>阅读约 29 分钟</span><span>18 节</span><span>数据截止 2026-11-27</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（18）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂：电源资产的三张表</a></li>
+            <li class="lv2"><a href="#s5">1. 电源资产的成本结构</a></li>
+            <li class="lv2"><a href="#s10">2. 煤电</a></li>
+            <li class="lv2"><a href="#s20">3. 气电</a></li>
+            <li class="lv2"><a href="#s27">4. 核电</a></li>
+            <li class="lv2"><a href="#s32">5. 水电与抽蓄：简要对照</a></li>
+            <li class="lv2"><a href="#s33">6. 资产估值方法</a></li>
+            <li class="lv2"><a href="#s39">7. 市场收入：三元结构</a></li>
+            <li class="lv2"><a href="#s45">8. 退役、延寿与转型</a></li>
+            <li class="lv2"><a href="#s51">9. 投资决策框架</a></li>
+            <li class="lv2"><a href="#s56">10. 常见错误十二条</a></li>
+            <li class="lv2"><a href="#s57">11. 待核实与查证入口</a></li>
+            <li class="lv2"><a href="#s58">12. 分工与边界</a></li>
+            <li class="lv2"><a href="#s59">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s60">附录 B：十道练习题</a></li>
+            <li class="lv2"><a href="#s61">附录 C：符号表</a></li>
+            <li class="lv2"><a href="#s62">速查卡</a></li>
+            <li class="lv2"><a href="#s63">维护记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p><strong>这一页解决什么问题</strong>：煤电、气电、核电这些“常规电源”，在新能源高比例、现货市场、容量电价、碳约束同时到来的环境里，还值多少钱？什么时候该建、该留、该改、该退？这一页把电源当成资产，用热耗率、燃料成本、最小出力、启停成本、LCOE、DCF 和三元收入（能量 + 容量 + 辅助服务）来算账。</p></aside>
+<p><strong>读法建议</strong>：</p>
+<ul><li>做投资：先读第 1、6、9 节，掌握成本结构、估值方法、决策框架；再按机型读第 2—4 节。</li><li>做运营：重点读第 2—4 节的出力曲线、最小出力、爬坡、启停、供热耦合。</li><li>做交易：读第 7 节，理解能量、容量、辅助服务收入如何叠加。</li><li>做转型：读第 8 节，退役、延寿、灵活性改造、搁浅资产。</li></ul>
+<p><strong>边界</strong>：电力市场定价理论见<a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>；电价机制与容量机制见<a href="中国电价制度谱系-2026-11.html">电价机制与管制</a>；燃料与电力交易的价差见<a href="燃料与电力交易-2026-11.html">燃料与电力交易</a>；储能与抽蓄的资产经济学见<a href="储能投资与运营-2026-11.html">储能投资与运营</a>。本页只讲煤、气、核三类常规电源。</p>
+<hr>
+<h2 id="s1">0. 一页看懂：电源资产的三张表</h2>
+<h3 id="s2">0.1 三张表</h3>
+<p>任何电源资产，最终都要落到三张表：</p>
+<ol><li><strong>成本表</strong>：固定成本、可变成本、燃料成本、碳成本、启停成本、退役成本。</li><li><strong>收入表</strong>：能量市场收入、容量收入、辅助服务收入、供热/工业蒸汽收入、绿证/碳收益。</li><li><strong>现金流表</strong>：建设期、运营期、退役期；净现值（NPV）、内部收益率（IRR）、投资回收期、盈亏平衡点。</li></ol>
+<p><strong>只算 LCOE 不够</strong>：LCOE 是平均度电成本，不能反映高峰/低谷的价值差异，也不能反映容量、辅助服务、供热收入。电源资产的估值，必须用“自下而上的现金流”。</p>
+<h3 id="s3">0.2 三类机型的定位</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机型</th><th>主要定位</th><th style="text-align:right">典型利用小时</th><th>关键成本</th><th>关键风险</th></tr></thead><tbody><tr><td>煤电</td><td>基荷 + 调节 + 供热</td><td style="text-align:right">3,500—5,500 h</td><td>煤价、煤耗、碳价</td><td>碳约束、搁浅、煤价波动</td></tr><tr><td>气电</td><td>调峰 + 热电联产</td><td style="text-align:right">1,500—4,000 h</td><td>气价、气耗、容量补偿</td><td>气价波动、气源保障</td></tr><tr><td>核电</td><td>基荷</td><td style="text-align:right">6,500—8,000 h</td><td>投资、融资、退役</td><td>安全、工期、政策</td></tr></tbody></table></div>
+<p><strong>“定位”决定收入结构</strong>：基荷机组靠电量收入，调峰机组靠容量 + 辅助服务，热电联产靠热价 + 电价。用同一种估值模型套所有机型，会算错。</p>
+<h3 id="s4">0.3 五个关键判断</h3>
+<ol><li><strong>煤电不是“夕阳资产”，而是“转型资产”</strong>：能量收入下降，容量、辅助服务、供热价值上升；能否活下去，取决于位置、供热、灵活性改造。</li><li><strong>气电的价值在“稀缺时段”</strong>：利用小时低，但高峰、尖峰、备用价值高；没有容量机制，气电很难回收固定成本。</li><li><strong>核电的价值在“高利用小时 + 低边际成本”</strong>：投资大、工期长，但对燃料价格不敏感；利用小时下降会显著推高 LCOE。</li><li><strong>退役不是“关掉就完”</strong>：退役成本、职工安置、场地修复、债务处理，都会影响资产净值。</li><li><strong>碳价是“隐形燃料成本”</strong>：煤电、气电的碳成本进入边际成本，改变出清顺序；核电几乎不受碳价影响，相对受益。</li></ol>
+<hr>
+<h2 id="s5">1. 电源资产的成本结构</h2>
+<h3 id="s6">1.1 固定成本与可变成本</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成本项</th><th>固定/可变</th><th>内容</th><th>备注</th></tr></thead><tbody><tr><td>建设投资</td><td>固定</td><td>设备、土建、安装、调试</td><td>形成固定资产，折旧</td></tr><tr><td>固定运维</td><td>固定</td><td>人工、保险、常规检修</td><td>与发电量关系小</td></tr><tr><td>燃料成本</td><td>可变</td><td>煤、气、核燃料</td><td>与发电量近似正比</td></tr><tr><td>可变运维</td><td>可变</td><td>耗材、水、灰渣处理</td><td>与发电量相关</td></tr><tr><td>碳成本</td><td>可变</td><td>配额缺口 × 碳价</td><td>与排放量正比</td></tr><tr><td>启停成本</td><td>半可变</td><td>燃料、磨损、寿命损失</td><td>与启停次数相关</td></tr><tr><td>退役成本</td><td>固定（终期）</td><td>拆除、修复、废物处置</td><td>需预提</td></tr></tbody></table></div>
+<p><strong>固定成本决定“要不要建”，可变成本决定“要不要发”</strong>。在现货市场，机组按可变成本报价；固定成本通过容量机制、长期合同或稀缺时段高价回收。</p>
+<h3 id="s7">1.2 LCOE：平准化度电成本</h3>
+<p>LCOE 是把全生命周期成本折现到每 kWh 的均价：</p>
+<pre tabindex="0"><code>LCOE = [Σ_t (CAPEX_t + O&amp;M_t + Fuel_t + Carbon_t) / (1+r)^t]
+     / [Σ_t Energy_t / (1+r)^t]</code></pre>
+<p>简化形式（等额年金）：</p>
+<pre tabindex="0"><code>LCOE = (CAPEX × CRF + FOM) / 年发电量 + 燃料成本 + 可变运维 + 碳成本</code></pre>
+<p>其中资本回收系数：</p>
+<pre tabindex="0"><code>CRF = r(1+r)^n / [(1+r)^n - 1]</code></pre>
+<p><strong>LCOE 的局限</strong>：</p>
+<ul><li>假设年发电量均匀，忽略峰谷价值。</li><li>不含容量、辅助服务、供热收入。</li><li>折现率选择影响大。</li><li>不含系统成本（备用、调频、网络）。</li></ul>
+<h3 id="s8">1.3 单位换算</h3>
+<p>电源经济学的单位很多，先统一：</p>
+<pre tabindex="0"><code>1 kWh = 3,600 kJ
+1 MWh = 1,000 kWh
+1 元/kWh = 1,000 元/MWh
+1 元/W = 1,000 元/kW
+1 元/kW·月 = 12 元/kW·年
+标准煤热值 = 29,307 kJ/kg = 7,000 kcal/kg</code></pre>
+<h3 id="s9">1.4 资本回收系数速查</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>折现率</th><th style="text-align:right">20 年</th><th style="text-align:right">25 年</th><th style="text-align:right">30 年</th><th style="text-align:right">40 年</th><th style="text-align:right">60 年</th></tr></thead><tbody><tr><td>5%</td><td style="text-align:right">0.0802</td><td style="text-align:right">0.0710</td><td style="text-align:right">0.0651</td><td style="text-align:right">0.0583</td><td style="text-align:right">0.0528</td></tr><tr><td>6%</td><td style="text-align:right">0.0872</td><td style="text-align:right">0.0782</td><td style="text-align:right">0.0726</td><td style="text-align:right">0.0665</td><td style="text-align:right">0.0619</td></tr><tr><td>7%</td><td style="text-align:right">0.0944</td><td style="text-align:right">0.0858</td><td style="text-align:right">0.0806</td><td style="text-align:right">0.0750</td><td style="text-align:right">0.0713</td></tr><tr><td>8%</td><td style="text-align:right">0.1019</td><td style="text-align:right">0.0937</td><td style="text-align:right">0.0888</td><td style="text-align:right">0.0839</td><td style="text-align:right">0.0808</td></tr></tbody></table></div>
+<p><strong>折现率每提高 1 个百分点，资本密集型的核电、煤电 LCOE 上升最明显</strong>。</p>
+<hr>
+<h2 id="s10">2. 煤电</h2>
+<h3 id="s11">2.1 热力学基础：热耗率与效率</h3>
+<p>煤电机组把煤的化学能转化为电能，效率受热力学第二定律限制。</p>
+<pre tabindex="0"><code>效率 η = 3,600 / HR
+HR = 3,600 / η</code></pre>
+<ul><li><code>HR</code>：热耗率，kJ/kWh。</li><li><code>η</code>：发电效率。</li></ul>
+<p>例子：</p>
+<ul><li><code>η = 40%</code> → <code>HR = 9,000 kJ/kWh</code>。</li><li><code>η = 45%</code> → <code>HR = 8,000 kJ/kWh</code>。</li><li><code>η = 35%</code> → <code>HR = 10,286 kJ/kWh</code>。</li></ul>
+<p><strong>超超临界机组效率可达 45%—48%，亚临界机组约 35%—38%</strong>。效率每提高 1 个百分点，煤耗下降约 3—4 g/kWh。</p>
+<h3 id="s12">2.2 煤耗：发电煤耗与供电煤耗</h3>
+<p>发电煤耗：</p>
+<pre tabindex="0"><code>b_发电 = 122.84 / η   （g/kWh，按 29,307 kJ/kg 标煤）</code></pre>
+<p>供电煤耗：</p>
+<pre tabindex="0"><code>b_供电 = b_发电 / (1 - 厂用电率)</code></pre>
+<p>例子：<code>η = 42%</code>，厂用电率 5%：</p>
+<ul><li><code>b_发电 = 122.84 / 0.42 = 292.5 g/kWh</code>。</li><li><code>b_供电 = 292.5 / 0.95 = 307.9 g/kWh</code>。</li></ul>
+<p><strong>供电煤耗是电厂实际卖电的煤耗</strong>，比发电煤耗高，因为厂用电也要烧煤。做燃料成本测算，用供电煤耗。</p>
+<h3 id="s13">2.3 煤质与标煤单价</h3>
+<p>煤质指标：</p>
+<ul><li><strong>收到基低位发热量 <code>Q_net,ar</code></strong>：实际可用热量，kJ/kg。</li><li><strong>灰分、水分、硫分</strong>：影响燃烧、环保、运输。</li><li><strong>挥发分</strong>：影响着火与燃尽。</li></ul>
+<p>标煤单价换算：</p>
+<pre tabindex="0"><code>标煤单价（元/t）= 原煤单价（元/t）× Q_net,ar / 29,307</code></pre>
+<p>例子：原煤 600 元/t，<code>Q_net,ar = 20,000 kJ/kg</code>：</p>
+<pre tabindex="0"><code>标煤单价 = 600 × 20,000 / 29,307 = 409.5 元/t</code></pre>
+<p><strong>煤价便宜不等于燃料成本低</strong>：低热值煤、高灰分煤、高硫煤，会增加运输、磨煤、环保成本。要做“到厂标煤单价”比较，不能只看原煤价格。</p>
+<h3 id="s14">2.4 出力—热耗曲线</h3>
+<p>煤电机组在不同出力下，热耗率不同。低负荷时，锅炉效率下降、厂用电率上升，热耗率升高。</p>
+<p>常用二次曲线：</p>
+<pre tabindex="0"><code>HR(P) = HR_0 × [1 + k × (1 - P/P_max)^2]</code></pre>
+<p>或成本函数：</p>
+<pre tabindex="0"><code>C(P) = aP^2 + bP + c   （元/h）</code></pre>
+<p>其中 <code>C(P)</code> 是每小时燃料成本，<code>a</code>、<code>b</code>、<code>c</code> 为拟合系数；边际成本：</p>
+<pre tabindex="0"><code>MC(P) = 2aP + b   （元/MWh）</code></pre>
+<p>例子：600 MW 煤电，<code>C(P) = 0.0008P^2 + 180P + 20,000</code> 元/h。</p>
+<ul><li>满负荷 <code>P = 600</code>：<code>C = 288 + 108,000 + 20,000 = 128,288 元/h</code>；平均成本 213.8 元/MWh；边际成本 180.96 元/MWh。</li><li>半负荷 <code>P = 300</code>：<code>C = 72 + 54,000 + 20,000 = 74,072 元/h</code>；平均成本 246.9 元/MWh；边际成本 180.48 元/MWh。</li></ul>
+<p><strong>低负荷时平均成本上升，但边际成本变化不大</strong>：这就是为什么机组在低谷时段仍可能按接近燃料成本报价，只要价格高于边际成本就愿意发。</p>
+<h3 id="s15">2.5 最小出力、爬坡与启停</h3>
+<p><strong>最小出力</strong>：机组稳定燃烧的最低负荷。煤电典型 30%—40% 额定容量，灵活性改造后可降到 20%—30%。</p>
+<p><strong>爬坡率</strong>：每分钟可增减的出力。煤电典型 1%—2% 额定容量/分钟，改造后可达 3%—5%。</p>
+<p><strong>启停成本</strong>：</p>
+<ul><li>冷启动：锅炉升温、汽轮机暖机，耗时数小时，燃料与磨损成本高。</li><li>温启动：数小时。</li><li>热启动：1—2 小时。</li></ul>
+<p>合成例子：600 MW 煤电，冷启动成本 80 万元/次，温启动 40 万元，热启动 15 万元；最小出力 180 MW；爬坡 12 MW/min。<strong>启停成本高的机组，不愿频繁启停，更适合基荷；启停成本低的机组，适合调峰</strong>。</p>
+<h3 id="s16">2.6 供热耦合</h3>
+<p>热电联产（CHP）机组同时产电和供热。供热抽汽会减少发电出力，形成“以热定电”约束：</p>
+<pre tabindex="0"><code>电出力 = f(主蒸汽流量, 抽汽量)</code></pre>
+<p>典型关系：</p>
+<ul><li>抽汽量增加 → 发电出力下降。</li><li>供热期机组最小出力上升（因为要保证供热）。</li><li>供热收入可以覆盖部分固定成本。</li></ul>
+<p><strong>供热机组的资产价值，取决于“热价 + 热负荷 + 电价”三者</strong>。在北方，供热机组冬季“以热定电”，调峰能力下降；夏季纯凝运行，调峰能力恢复。</p>
+<h3 id="s17">2.7 灵活性改造</h3>
+<p>煤电灵活性改造包括：</p>
+<ol><li><strong>低负荷稳燃</strong>：改造燃烧器、磨煤机，降低最小出力。</li><li><strong>宽负荷脱硝</strong>：低负荷时烟气温度低，脱硝效率下降，需改造。</li><li><strong>供热抽汽调节</strong>：增加蓄热、旁路，解耦“以热定电”。</li><li><strong>快速爬坡</strong>：优化控制、增加储能辅助。</li><li><strong>启停优化</strong>：缩短启停时间，降低启停成本。</li></ol>
+<p>改造的经济性：</p>
+<pre tabindex="0"><code>改造净收益 = 辅助服务收入 + 容量补偿 + 减少弃电收益 - 改造投资 - 增加运维</code></pre>
+<p><strong>灵活性改造不是“越深越好”</strong>：低负荷运行会增加煤耗、降低效率、增加排放；改造深度要与辅助服务价格匹配。</p>
+<h3 id="s18">2.8 煤电成本算例</h3>
+<p>某合成 1,000 MW 煤电机组：</p>
+<ul><li>建设投资 4,000 元/kW = 40 亿元。</li><li>寿命 30 年，折现率 6%，CRF = 0.0726。</li><li>固定运维 150 元/kW·年。</li><li>供电煤耗 300 g/kWh。</li><li>标煤单价 900 元/t。</li><li>年利用 4,500 h。</li><li>可变运维 0.03 元/kWh。</li><li>碳价 90 元/t，排放因子 2.66 tCO2/t 标煤。</li></ul>
+<p>计算：</p>
+<pre tabindex="0"><code>年发电量 = 1,000 MW × 4,500 h = 4.5 TWh
+年资本成本 = 40 亿元 × 0.0726 = 2.904 亿元
+年固定运维 = 1,000,000 kW × 150 = 1.5 亿元
+燃料成本 = 0.300 kg/kWh × 0.9 元/kg = 0.27 元/kWh
+碳成本 = 0.300 × 2.66 × 90 / 1,000 = 0.0718 元/kWh
+可变成本 = 0.03 元/kWh
+LCOE = (2.904 + 1.5) 亿元 / 4.5 TWh + 0.27 + 0.0718 + 0.03
+     = 0.0979 + 0.3718
+     = 0.4697 元/kWh</code></pre>
+<p>若年利用降到 3,500 h：</p>
+<pre tabindex="0"><code>LCOE = (2.904+1.5)/3.5 + 0.3718 = 0.1258 + 0.3718 = 0.4976 元/kWh</code></pre>
+<p>若煤价涨到 1,200 元/t：</p>
+<pre tabindex="0"><code>燃料成本 = 0.300 × 1.2 = 0.36 元/kWh
+LCOE = 0.0979 + 0.36 + 0.0718 + 0.03 = 0.5597 元/kWh</code></pre>
+<p><strong>煤电 LCOE 对煤价、利用小时、碳价都敏感</strong>；其中煤价影响最大，利用小时次之，碳价第三。</p>
+<h3 id="s19">2.9 煤电收入与利润</h3>
+<p>煤电收入 = 能量收入 + 容量收入 + 辅助服务收入 + 供热收入。</p>
+<p>合成例子：1,000 MW 煤电，年利用 4,500 h，市场均价 0.45 元/kWh，容量电价 165 元/kW·年，辅助服务净收入 0.02 元/kWh，供热净收入 0.5 亿元/年。</p>
+<pre tabindex="0"><code>能量收入 = 4.5 TWh × 0.45 = 20.25 亿元
+容量收入 = 1,000,000 kW × 165 = 1.65 亿元
+辅助服务 = 4.5 TWh × 0.02 = 0.9 亿元
+供热 = 0.5 亿元
+总收入 = 23.3 亿元
+变动成本 = 4.5 TWh × (0.27+0.0718+0.03) 元/kWh = 16.73 亿元
+总成本 = 2.904 + 1.5 + 16.73 = 21.13 亿元
+利润 = 23.3 - 21.13 = 2.17 亿元（未扣税、财务费用）</code></pre>
+<p>能量收入 20.25 亿元，扣除变动成本 16.73 亿元后边际贡献约 3.52 亿元，不足以覆盖固定成本 4.40 亿元——<strong>只靠电量收入，这个例子会亏约 0.88 亿元</strong>；容量（1.65）+ 辅助服务（0.9）+ 供热（0.5）合计 3.05 亿元的非能量收入，把利润拉回约 2.17 亿元。<strong>煤电的利润，越来越依赖“非能量收入”</strong>。</p>
+<hr>
+<h2 id="s20">3. 气电</h2>
+<h3 id="s21">3.1 联合循环原理</h3>
+<p>燃气—蒸汽联合循环（CCGT）：</p>
+<ol><li>燃气轮机燃烧天然气，推动透平发电。</li><li>高温排气进入余热锅炉，产生蒸汽。</li><li>蒸汽轮机发电。</li></ol>
+<p>联合循环效率可达 55%—62%，远高于简单循环（35%—42%）。<strong>气电的核心优势是效率高、启停快、爬坡快</strong>。</p>
+<h3 id="s22">3.2 气耗与气价</h3>
+<p>气耗：</p>
+<pre tabindex="0"><code>气耗（m³/kWh）= 3,600 / (η × 天然气低位热值)</code></pre>
+<p>天然气低位热值约 36 MJ/m³ = 36,000 kJ/m³。</p>
+<p>例子：<code>η = 58%</code>：</p>
+<pre tabindex="0"><code>气耗 = 3,600 / (0.58 × 36,000) = 0.1724 m³/kWh</code></pre>
+<p>若气价 2.8 元/m³，燃料成本 = 0.1724 × 2.8 = 0.4827 元/kWh。</p>
+<p>若 <code>η = 50%</code>，气耗 = 0.2 m³/kWh，燃料成本 = 0.56 元/kWh。<strong>效率每降 1 个百分点，燃料成本上升约 0.008—0.01 元/kWh</strong>。</p>
+<h3 id="s23">3.3 两部制气价</h3>
+<p>工业用气常见两部制：</p>
+<pre tabindex="0"><code>气费 = 容量费（元/月 或 元/年）+ 气量 × 气价</code></pre>
+<p>容量费保障管道、调压、备用能力；气量费反映商品气成本。<strong>气电的容量费，与电力容量电价类似：不管用不用气，都要付</strong>。</p>
+<p>气电的两部制电价：</p>
+<pre tabindex="0"><code>电费 = 容量电价 × 可用容量 + 电量电价 × 上网电量</code></pre>
+<p>容量电价回收固定成本，电量电价回收燃料成本。<strong>气电的“双重两部制”（气价两部制 + 电价两部制）是其经济性的关键</strong>。</p>
+<h3 id="s24">3.4 气电成本算例</h3>
+<p>某合成 500 MW CCGT：</p>
+<ul><li>建设投资 3,000 元/kW = 15 亿元。</li><li>寿命 25 年，折现率 6%，CRF = 0.0782。</li><li>固定运维 120 元/kW·年。</li><li>效率 58%，气耗 0.1724 m³/kWh。</li><li>气价 2.8 元/m³。</li><li>年利用 3,000 h。</li><li>可变运维 0.05 元/kWh。</li><li>碳价 90 元/t，天然气排放因子约 2.16 kgCO2/m³。</li></ul>
+<p>计算：</p>
+<pre tabindex="0"><code>年发电量 = 500 MW × 3,000 h = 1.5 TWh
+年资本成本 = 15 亿元 × 0.0782 = 1.173 亿元
+年固定运维 = 500,000 kW × 120 = 0.6 亿元
+燃料成本 = 0.1724 × 2.8 = 0.4827 元/kWh
+碳成本 = 0.1724 × 2.16 × 90 / 1,000 = 0.0335 元/kWh
+LCOE = (1.173+0.6)/1.5 + 0.4827 + 0.0335 + 0.05
+     = 0.1182 + 0.5662
+     = 0.6844 元/kWh</code></pre>
+<p>利用小时敏感性：固定成本 1.773 亿元按年电量摊薄（换算规则：1 亿元 / 1 TWh = 0.1 元/kWh）。</p>
+<pre tabindex="0"><code>2,000 h：年发电量 1.0 TWh，固定分摊 = 1.773/1.0 × 0.1 = 0.1773 元/kWh
+        LCOE = 0.1773 + 0.5662 = 0.7435 元/kWh
+5,000 h：年发电量 2.5 TWh，固定分摊 = 1.773/2.5 × 0.1 = 0.0709 元/kWh
+        LCOE = 0.0709 + 0.5662 = 0.6371 元/kWh</code></pre>
+<p>利用小时从 3,000 降到 2,000，LCOE 从 0.6844 升到 0.7435（+8.6%）；升到 5,000 h 则降至 0.6371。</p>
+<p><strong>气电 LCOE 对利用小时敏感，但燃料成本占比更高</strong>。</p>
+<h3 id="s25">3.5 气电的调峰价值</h3>
+<p>气电的利用小时低，但高峰时段价值高。其收入：</p>
+<ul><li>能量市场：高峰高价时段发电。</li><li>容量市场/容量电价：回收固定成本。</li><li>辅助服务：调频、备用、爬坡。</li><li>供热：热电联产。</li></ul>
+<p><strong>没有容量补偿，气电在能量-only市场很难回收固定成本</strong>，因为利用小时低、边际成本高，出清价长期由煤电边际成本决定。</p>
+<h3 id="s26">3.6 气电的燃料风险</h3>
+<ul><li><strong>气价波动</strong>：国际 LNG 价格、管道气价格、季节性需求。</li><li><strong>气源保障</strong>：冬季供暖优先民用，工业用气可能被压减。</li><li><strong>照付不议</strong>：长期合同有最低采购量，用不完也要付。</li><li><strong>热值差异</strong>：不同气源热值不同，气耗需按实际热值换算。</li></ul>
+<p><strong>气电估值必须做气价敏感性</strong>：气价上涨 20%，LCOE 上升约 0.10 元/kWh，可能从盈利变亏损。</p>
+<hr>
+<h2 id="s27">4. 核电</h2>
+<h3 id="s28">4.1 基荷特性</h3>
+<p>核电的特点：</p>
+<ul><li>投资大：单位投资 12,000—20,000 元/kW。</li><li>建设周期长：5—8 年，甚至更长。</li><li>燃料成本低：核燃料成本约 0.05—0.08 元/kWh。</li><li>利用小时高：6,500—8,000 h。</li><li>调峰能力有限：典型最小出力 50%—70%，频繁调峰增加成本。</li></ul>
+<p><strong>核电的经济性，核心是“高利用小时 + 低燃料成本 + 低折现率”</strong>。利用小时下降、工期延误、融资成本上升，都会显著推高 LCOE。</p>
+<h3 id="s29">4.2 核电成本结构</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成本项</th><th>占比</th><th>说明</th></tr></thead><tbody><tr><td>建设投资</td><td>60%—70%</td><td>设备、土建、安装、财务费用</td></tr><tr><td>燃料</td><td>10%—15%</td><td>铀、转化、浓缩、元件制造</td></tr><tr><td>运维</td><td>10%—15%</td><td>人工、检修、换料</td></tr><tr><td>退役</td><td>5%—10%</td><td>预提退役基金</td></tr><tr><td>废物处置</td><td>3%—5%</td><td>乏燃料、低放废物</td></tr></tbody></table></div>
+<p><strong>核电是资本密集型资产，折现率对 LCOE 影响极大</strong>：折现率从 5% 升到 8%，LCOE 可能上升 30%—50%。</p>
+<h3 id="s30">4.3 核电 LCOE 算例</h3>
+<p>某合成 1,000 MW 核电：</p>
+<ul><li>建设投资 12,000 元/kW = 120 亿元。</li><li>寿命 60 年，折现率 6%，CRF = 0.0619。</li><li>固定运维 200 元/kW·年。</li><li>燃料成本 0.05 元/kWh。</li><li>年利用 7,000 h。</li></ul>
+<p>计算：</p>
+<pre tabindex="0"><code>年发电量 = 1,000 MW × 7,000 h = 7.0 TWh
+年资本成本 = 120 亿元 × 0.0619 = 7.428 亿元
+年固定运维 = 1,000,000 kW × 200 = 2.0 亿元
+固定成本分摊 = (7.428+2.0) 亿元 / 7.0 TWh = 9.428 亿元 / 7.0 TWh</code></pre>
+<p><strong>单位换算规则</strong>：1 亿元 / 1 TWh = 0.1 元/kWh。所以 9.428 亿元 / 7.0 TWh = 1.347 × 0.1 = 0.1347 元/kWh。</p>
+<pre tabindex="0"><code>LCOE = 0.1347 + 0.05 = 0.1847 元/kWh</code></pre>
+<p>若年利用 5,000 h：</p>
+<pre tabindex="0"><code>固定成本分摊 = 9.428 / 5.0 × 0.1 = 0.1886 元/kWh
+LCOE = 0.1886 + 0.05 = 0.2386 元/kWh</code></pre>
+<p>若建设投资涨到 16,000 元/kW（160 亿元）：</p>
+<pre tabindex="0"><code>年资本成本 = 160 × 0.0619 = 9.904 亿元
+固定成本分摊 = (9.904+2.0)/7.0 × 0.1 = 0.1701 元/kWh
+LCOE = 0.1701 + 0.05 = 0.2201 元/kWh</code></pre>
+<p>若折现率升到 8%，CRF = 0.0808：</p>
+<pre tabindex="0"><code>年资本成本 = 120 × 0.0808 = 9.696 亿元
+固定成本分摊 = (9.696+2.0)/7.0 × 0.1 = 0.1671 元/kWh
+LCOE = 0.1671 + 0.05 = 0.2171 元/kWh</code></pre>
+<p><strong>核电 LCOE 对投资、折现率、利用小时高度敏感</strong>；燃料价格影响相对小。</p>
+<h3 id="s31">4.4 核电调峰</h3>
+<p>核电通常按基荷运行，但新能源高比例系统需要核电参与调峰。调峰方式：</p>
+<ul><li><strong>功率运行</strong>：在 50%—100% 范围内调节，速度较慢。</li><li><strong>启停</strong>：频繁启停成本高，通常不采用。</li><li><strong>抽蓄/储能配套</strong>：用抽蓄或储能吸收核电低谷电量，间接调峰。</li></ul>
+<p>调峰成本：</p>
+<pre tabindex="0"><code>调峰成本 = 负荷跟踪引起的效率损失 + 设备磨损 + 燃料浪费</code></pre>
+<p><strong>核电调峰的经济性，取决于辅助服务价格与替代调峰资源的成本</strong>。若辅助服务价格低，核电不愿调峰；若价格高，调峰可行。</p>
+<hr>
+<h2 id="s32">5. 水电与抽蓄：简要对照</h2>
+<p>水电和抽蓄不是本页重点，但与常规电源资产估值密切相关：</p>
+<ul><li><strong>水电</strong>：单位投资低、寿命长、边际成本接近零，但受来水、移民、生态约束；丰枯年差异大。</li><li><strong>抽蓄</strong>：既是电源又是负荷，收入来自容量电价、峰谷价差、辅助服务；建设周期长、选址受限。</li><li><strong>与煤电/气电/核电的关系</strong>：水电、抽蓄提供灵活性和容量，煤电、气电提供能量和备用，核电提供基荷；四类资产组合决定系统成本。</li></ul>
+<p>详细估值见<a href="储能投资与运营-2026-11.html">储能投资与运营</a>和<a href="水电与抽水蓄能-2026-11.html">水电与抽水蓄能</a>。</p>
+<hr>
+<h2 id="s33">6. 资产估值方法</h2>
+<h3 id="s34">6.1 DCF：现金流折现</h3>
+<pre tabindex="0"><code>NPV = Σ_t FCF_t / (1+r)^t - 初始投资</code></pre>
+<p>其中 <code>FCF_t</code> 是第 t 年自由现金流：</p>
+<pre tabindex="0"><code>FCF = 收入 - 运营成本 - 燃料成本 - 碳成本 - 税 - 资本开支 - 营运资金变化</code></pre>
+<p>例子：1,000 MW 煤电，初始投资 40 亿元，年 FCF 5 亿元，折现率 8%，寿命 20 年，残值 0。</p>
+<pre tabindex="0"><code>年金因子 = [1 - (1+8%)^-20] / 8% = 9.818
+NPV = 5 × 9.818 - 40 = 49.09 - 40 = 9.09 亿元</code></pre>
+<p>若碳价上涨 50 元/t，年排放 0.82 kg/kWh × 4 TWh = 3.28 Mt，年碳成本增加 1.64 亿元，FCF 降到 3.36 亿元：</p>
+<pre tabindex="0"><code>NPV = 3.36 × 9.818 - 40 = 32.99 - 40 = -7.01 亿元</code></pre>
+<p><strong>碳价上升 50 元/t，就能让一个看似盈利的煤电资产变成负 NPV</strong>。这就是“碳约束下的资产搁浅”。</p>
+<h3 id="s35">6.2 重置成本法</h3>
+<pre tabindex="0"><code>资产价值 = 重置成本 × 成新率 - 退役成本</code></pre>
+<p>适用于：</p>
+<ul><li>老旧机组交易。</li><li>资产注入、并购。</li><li>保险估值。</li></ul>
+<p>重置成本不是“原始投资”，而是“现在重新建同样的机组要多少钱”。成新率考虑剩余寿命、设备状态、环保改造。</p>
+<h3 id="s36">6.3 市场比较法</h3>
+<p>参考同类机组的交易价格：</p>
+<pre tabindex="0"><code>估值 = 可比交易单价 × 装机容量 × 调整系数</code></pre>
+<p>调整系数考虑：位置、煤价、供热、利用小时、环保、剩余寿命。</p>
+<p><strong>市场比较法在流动性低、交易少的电源资产市场，只能作为辅助</strong>。</p>
+<h3 id="s37">6.4 期权价值</h3>
+<p>电源资产包含“灵活性期权”：</p>
+<ul><li><strong>启停期权</strong>：高峰发电、低谷停机。</li><li><strong>燃料切换期权</strong>：煤电掺烧、气电双燃料。</li><li><strong>改造期权</strong>：灵活性改造、供热改造、碳捕集改造。</li></ul>
+<p>期权价值：</p>
+<pre tabindex="0"><code>期权价值 = 灵活性带来的额外现金流 - 改造投资</code></pre>
+<p><strong>传统 DCF 忽略期权价值，会低估调峰机组、双燃料机组、可改造机组</strong>。</p>
+<h3 id="s38">6.5 估值算例：煤电 vs 气电 vs 核电</h3>
+<p>某合成系统，三种机型参数：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th style="text-align:right">煤电</th><th style="text-align:right">气电</th><th style="text-align:right">核电</th></tr></thead><tbody><tr><td>装机（MW）</td><td style="text-align:right">1,000</td><td style="text-align:right">500</td><td style="text-align:right">1,000</td></tr><tr><td>单位投资（元/kW）</td><td style="text-align:right">4,000</td><td style="text-align:right">3,000</td><td style="text-align:right">12,000</td></tr><tr><td>寿命（年）</td><td style="text-align:right">30</td><td style="text-align:right">25</td><td style="text-align:right">60</td></tr><tr><td>折现率</td><td style="text-align:right">6%</td><td style="text-align:right">6%</td><td style="text-align:right">6%</td></tr><tr><td>年利用（h）</td><td style="text-align:right">4,500</td><td style="text-align:right">3,000</td><td style="text-align:right">7,000</td></tr><tr><td>燃料成本（元/kWh）</td><td style="text-align:right">0.27</td><td style="text-align:right">0.483</td><td style="text-align:right">0.05</td></tr><tr><td>碳成本（元/kWh）</td><td style="text-align:right">0.072</td><td style="text-align:right">0.034</td><td style="text-align:right">0</td></tr><tr><td>可变运维（元/kWh）</td><td style="text-align:right">0.03</td><td style="text-align:right">0.05</td><td style="text-align:right">0.01</td></tr><tr><td>LCOE（元/kWh）</td><td style="text-align:right">0.470</td><td style="text-align:right">0.684</td><td style="text-align:right">0.185</td></tr></tbody></table></div>
+<p>结论：</p>
+<ul><li>核电 LCOE 最低，但投资大、工期长、风险高。</li><li>煤电 LCOE 中等，但碳成本、煤价风险大。</li><li>气电 LCOE 最高，但调峰价值、容量价值高。</li></ul>
+<p><strong>不能只看 LCOE 排序</strong>：气电的 LCOE 高，但它在高峰时段的价值也高；核电的 LCOE 低，但它不适合调峰。<strong>资产估值要结合收入结构</strong>。</p>
+<hr>
+<h2 id="s39">7. 市场收入：三元结构</h2>
+<h3 id="s40">7.1 能量市场收入</h3>
+<pre tabindex="0"><code>能量收入 = Σ_t 出清价_t × 发电量_t</code></pre>
+<p>能量市场收入取决于：</p>
+<ul><li>机组边际成本（决定报价）。</li><li>市场出清价（由供需、阻塞、机组报价决定）。</li><li>发电量（由调度、利用小时决定）。</li></ul>
+<p><strong>边际成本低的机组，优先出清，但收入不一定高</strong>：如果市场价长期接近边际成本，机组只能回收可变成本，固定成本收不回。</p>
+<h3 id="s41">7.2 容量收入</h3>
+<pre tabindex="0"><code>容量收入 = 容量电价 × 可用容量</code></pre>
+<p>容量电价的功能是回收固定成本。容量收入的高低，取决于：</p>
+<ul><li>容量电价标准。</li><li>机组可用率。</li><li>容量市场规则（如有）。</li></ul>
+<p><strong>容量收入不是“白拿”</strong>：机组不可用时要扣减，甚至罚款。</p>
+<h3 id="s42">7.3 辅助服务收入</h3>
+<p>辅助服务包括：</p>
+<ul><li>调频（AGC）。</li><li>备用（旋转备用、非旋转备用）。</li><li>调峰。</li><li>黑启动。</li><li>无功/电压支撑。</li></ul>
+<p>收入模式：</p>
+<ul><li>按里程/容量补偿。</li><li>按性能考核。</li><li>按市场竞价。</li></ul>
+<p><strong>辅助服务收入，对调峰机组、灵活性改造机组越来越重要</strong>。</p>
+<h3 id="s43">7.4 供热/工业蒸汽收入</h3>
+<p>热电联产、工业供汽：</p>
+<pre tabindex="0"><code>供热收入 = 热价 × 供热量</code></pre>
+<p>供热收入稳定，但受热负荷、热价、管网约束。<strong>供热机组的“以热定电”会限制电力调峰能力</strong>。</p>
+<h3 id="s44">7.5 绿证/碳收益</h3>
+<ul><li><strong>绿证</strong>：只有可再生能源发电可获绿证；煤电、气电、核电不产生绿证。</li><li><strong>碳收益</strong>：碳市场配额盈余可出售；CCER 项目可产生减排量。煤电、气电的碳成本是负项，不是收益。</li><li><strong>核电</strong>：零碳属性，但当前不产生绿证；部分机制可能给予低碳价值，需按政策核实。</li></ul>
+<p><strong>常规电源的“绿色价值”尚未完全市场化</strong>：核电、气电的低碳/灵活价值，主要通过容量、辅助服务体现，而非绿证。</p>
+<hr>
+<h2 id="s45">8. 退役、延寿与转型</h2>
+<h3 id="s46">8.1 退役成本</h3>
+<p>退役成本包括：</p>
+<ul><li>设备拆除、场地修复。</li><li>废物处置（灰渣、石棉、放射性废物）。</li><li>职工安置。</li><li>债务处理。</li></ul>
+<pre tabindex="0"><code>退役净成本 = 退役费用 - 残值收入 - 土地再利用价值</code></pre>
+<p><strong>退役成本应预提</strong>：在运营期每年计提退役基金，避免“关停时没钱处理”。</p>
+<h3 id="s47">8.2 延寿</h3>
+<p>延寿是指延长机组寿命，通常通过：</p>
+<ul><li>设备更新（锅炉、汽轮机、发电机）。</li><li>环保改造（脱硫、脱硝、除尘）。</li><li>安全评估、寿命评估。</li></ul>
+<p>延寿的经济性：</p>
+<pre tabindex="0"><code>延寿净收益 = 延寿期现金流现值 - 延寿投资</code></pre>
+<p><strong>延寿 vs 新建</strong>：延寿投资低、周期短，但效率低、碳成本高；新建投资高、效率高、碳成本低。要综合比较。</p>
+<h3 id="s48">8.3 灵活性改造 vs 退役</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>选项</th><th>适用条件</th><th>收益</th><th>风险</th></tr></thead><tbody><tr><td>灵活性改造</td><td>机组较新、位置好、有供热</td><td>辅助服务、容量、减少弃电</td><td>改造投资、低负荷效率下降</td></tr><tr><td>延寿</td><td>设备状态好、环保达标</td><td>延长现金流</td><td>政策变化、碳成本上升</td></tr><tr><td>退役</td><td>机组老旧、环保不达标、长期亏损</td><td>避免继续亏损、土地再利用</td><td>退役成本、职工安置、搁浅资产</td></tr><tr><td>转型</td><td>有场地、电网、热负荷</td><td>储能、数据中心、产业园</td><td>新业务风险</td></tr></tbody></table></div>
+<h3 id="s49">8.4 碳锁定与搁浅资产</h3>
+<p><strong>碳锁定</strong>：高碳资产在碳约束下，未来现金流下降，但已投入的资本无法收回。</p>
+<p><strong>搁浅资产</strong>：因政策、技术、市场变化，提前退役或价值大幅下降的资产。</p>
+<p>煤电搁浅风险来源：</p>
+<ul><li>碳价上升。</li><li>新能源成本下降。</li><li>利用小时下降。</li><li>环保标准提高。</li><li>政策限制。</li></ul>
+<p><strong>估值时必须做“搁浅情景”</strong>：碳价高、利用小时低、容量电价下降，看 NPV 是否为负。</p>
+<h3 id="s50">8.5 公正转型</h3>
+<p>退役不仅是财务问题，也是社会问题：</p>
+<ul><li>职工再就业。</li><li>地方财政收入。</li><li>社区经济。</li><li>环境修复。</li></ul>
+<p><strong>公正转型</strong>要求：提前规划、职工培训、社会保障、地方产业替代。否则，退役会遭遇阻力。</p>
+<hr>
+<h2 id="s51">9. 投资决策框架</h2>
+<h3 id="s52">9.1 关键假设</h3>
+<p>电源投资决策，至少要明确以下假设：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>假设</th><th>影响</th><th>来源</th></tr></thead><tbody><tr><td>建设投资</td><td>LCOE、NPV</td><td>设备报价、工程概算</td></tr><tr><td>利用小时</td><td>收入、LCOE</td><td>市场模拟、调度计划</td></tr><tr><td>燃料价格</td><td>可变成本</td><td>煤价/气价/核燃料合同</td></tr><tr><td>碳价</td><td>可变成本</td><td>碳市场预测</td></tr><tr><td>电价</td><td>收入</td><td>现货、中长期、代理购电</td></tr><tr><td>容量电价</td><td>收入</td><td>政策</td></tr><tr><td>辅助服务价格</td><td>收入</td><td>市场规则</td></tr><tr><td>折现率</td><td>估值</td><td>资本成本、风险溢价</td></tr><tr><td>寿命/退役成本</td><td>终期现金流</td><td>设备寿命、环保要求</td></tr></tbody></table></div>
+<p><strong>假设要写成区间，不要写成单点</strong>：煤价、气价、碳价、利用小时都有不确定性。</p>
+<h3 id="s53">9.2 敏感性分析</h3>
+<p>常用方法：</p>
+<ol><li><strong>单因素敏感性</strong>：每次改变一个变量，看 NPV/IRR 变化。</li><li><strong>情景分析</strong>：乐观、中性、悲观三种情景。</li><li><strong>蒙特卡洛模拟</strong>：给变量分布，模拟 NPV 分布。</li></ol>
+<p>例子：煤电项目 NPV 对煤价的敏感性：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">标煤单价（元/t）</th><th style="text-align:right">燃料成本（元/kWh）</th><th style="text-align:right">NPV（亿元）</th></tr></thead><tbody><tr><td style="text-align:right">700</td><td style="text-align:right">0.21</td><td style="text-align:right">15.2</td></tr><tr><td style="text-align:right">900</td><td style="text-align:right">0.27</td><td style="text-align:right">9.1</td></tr><tr><td style="text-align:right">1,100</td><td style="text-align:right">0.33</td><td style="text-align:right">3.0</td></tr><tr><td style="text-align:right">1,300</td><td style="text-align:right">0.39</td><td style="text-align:right">-3.1</td></tr></tbody></table></div>
+<p><strong>煤价上涨 200 元/t，NPV 下降约 6 亿元</strong>；煤电项目的生死线，往往在煤价 1,100—1,200 元/t。</p>
+<h3 id="s54">9.3 风险清单</h3>
+<ul><li><strong>政策风险</strong>：碳市场、容量电价、环保标准。</li><li><strong>市场风险</strong>：电价、利用小时、辅助服务价格。</li><li><strong>燃料风险</strong>：煤价、气价、供应中断。</li><li><strong>技术风险</strong>：设备故障、改造失败。</li><li><strong>财务风险</strong>：融资成本、汇率、债务。</li><li><strong>社会风险</strong>：职工安置、地方反对。</li><li><strong>环境风险</strong>：排放、灰渣、水资源。</li></ul>
+<h3 id="s55">9.4 投资决策算例</h3>
+<p>某合成煤电项目：</p>
+<ul><li>装机 1,000 MW，投资 40 亿元。</li><li>年利用 4,500 h，市场均价 0.45 元/kWh。</li><li>容量电价 165 元/kW·年。</li><li>辅助服务 0.02 元/kWh。</li><li>燃料成本 0.27 元/kWh，碳成本 0.072 元/kWh，可变运维 0.03 元/kWh。</li><li>固定运维 1.5 亿元/年。</li><li>折现率 8%，寿命 20 年。</li></ul>
+<p>年收入：</p>
+<pre tabindex="0"><code>能量 = 4.5 TWh × 0.45 = 20.25 亿元
+容量 = 1,000,000 × 165 = 1.65 亿元
+辅助 = 4.5 TWh × 0.02 = 0.9 亿元
+总收入 = 22.8 亿元</code></pre>
+<p>年成本：</p>
+<pre tabindex="0"><code>燃料 = 4.5 TWh × 0.27 = 12.15 亿元
+碳 = 4.5 TWh × 0.072 = 3.24 亿元
+可变运维 = 4.5 TWh × 0.03 = 1.35 亿元
+固定运维 = 1.5 亿元
+总成本 = 18.24 亿元
+EBITDA = 4.56 亿元</code></pre>
+<p>NPV（忽略税、折旧、残值）：</p>
+<pre tabindex="0"><code>NPV = 4.56 × 9.818 - 40 = 44.77 - 40 = 4.77 亿元</code></pre>
+<p>若碳价上涨 50 元/t，单位碳成本从 0.072 元/kWh 升到 0.112 元/kWh（按 90 元/t 对应 0.072 元/kWh 等比），碳成本增加 1.80 亿元，EBITDA 降到 2.76 亿元：</p>
+<pre tabindex="0"><code>NPV = 2.76 × 9.818 - 40 = 27.10 - 40 = -12.90 亿元</code></pre>
+<p><strong>碳价是煤电投资的最大不确定性之一</strong>；做决策时，必须做碳价敏感性。</p>
+<hr>
+<h2 id="s56">10. 常见错误十二条</h2>
+<ol><li><strong>把 LCOE 当成投资决策的唯一指标</strong>：LCOE 不含容量、辅助服务、供热收入，也不反映峰谷价值。</li><li><strong>用发电煤耗代替供电煤耗</strong>：供电煤耗才是实际卖电的煤耗。</li><li><strong>把原煤价格当成标煤价格</strong>：必须按热值换算。</li><li><strong>忽略厂用电率</strong>：厂用电率越高，供电煤耗越高。</li><li><strong>忽略最小出力和启停成本</strong>：机组不是“想发多少就发多少”。</li><li><strong>忽略供热耦合</strong>：供热期“以热定电”，调峰能力下降。</li><li><strong>用同一折现率套所有机型</strong>：核电、煤电、气电的风险不同，折现率应不同。</li><li><strong>忽略碳成本</strong>：碳价进入边际成本，改变出清顺序。</li><li><strong>忽略容量电价和辅助服务</strong>：常规电源的收入是三元结构，不只是电量。</li><li><strong>忽略退役成本</strong>：退役不是“关掉就完”，要预提费用。</li><li><strong>用单点假设做决策</strong>：煤价、气价、碳价、利用小时都是区间。</li><li><strong>忽略搁浅风险</strong>：碳约束、新能源替代，可能让资产提前退役。</li></ol>
+<hr>
+<h2 id="s57">11. 待核实与查证入口</h2>
+<ol><li><strong>煤电容量电价标准</strong>：按省份、机组类型，以国家发展改革委和省级文件为准。</li><li><strong>煤电基准线</strong>：2025/2026 年度煤电基准线较上期下降 0.35%，具体数值以生态环境部文件为准。</li><li><strong>气电容量电价/两部制电价</strong>：各省差异大，需逐省核对。</li><li><strong>核电上网电价</strong>：按机组核定，部分参与市场化交易。</li><li><strong>辅助服务市场规则</strong>：调频、备用、调峰的价格与考核，按省份/区域市场规则。</li><li><strong>煤价、气价</strong>：以到厂价、标煤单价、门站价为准，注意热值、运输、税费。</li><li><strong>退役成本</strong>：按机组类型、环保要求、场地条件估算。</li><li><strong>折现率</strong>：按企业资本成本、项目风险、行业惯例确定。</li></ol>
+<p>查证入口：</p>
+<ul><li>国家发展改革委、国家能源局：容量电价、辅助服务、煤电改造。</li><li>生态环境部：碳市场、基准线、排放因子。</li><li>各省发展改革委：省级电价、气价、供热价。</li><li>电力交易中心：现货、中长期、辅助服务出清价格。</li><li>企业年报、债券募集说明书：机组参数、投资、成本。</li></ul>
+<hr>
+<h2 id="s58">12. 分工与边界</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>内容</th><th>本页</th><th>经济学篇</th><th>电价篇</th><th>燃料篇</th><th>储能篇</th></tr></thead><tbody><tr><td>煤电/气电/核电成本结构</td><td>主讲</td><td>一般理论</td><td>—</td><td>燃料价格</td><td>—</td></tr><tr><td>热耗率、煤耗、气耗</td><td>主讲</td><td>—</td><td>—</td><td>煤质/气价</td><td>—</td></tr><tr><td>最小出力、爬坡、启停</td><td>主讲</td><td>辅助服务</td><td>—</td><td>—</td><td>灵活性</td></tr><tr><td>LCOE、DCF、估值</td><td>主讲</td><td>补充</td><td>—</td><td>—</td><td>储能 LCOE</td></tr><tr><td>容量电价、辅助服务</td><td>收入结构</td><td>理论</td><td>主讲</td><td>—</td><td>储能收入</td></tr><tr><td>煤价/气价传导</td><td>成本</td><td>—</td><td>—</td><td>主讲</td><td>—</td></tr><tr><td>退役、搁浅、公正转型</td><td>主讲</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>现货出清</td><td>报价</td><td>理论</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p><strong>一句话</strong>：本页讲“常规电源怎么算账、怎么估值、怎么退”，经济学篇讲“市场一般理论”，电价篇讲“价格机制”，燃料篇讲“燃料价格与价差”，储能篇讲“储能资产”。</p>
+<hr>
+<h2 id="s59">附录 A：公式表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>公式</th><th>含义</th></tr></thead><tbody><tr><td><code>η = 3,600 / HR</code></td><td>效率与热耗率</td></tr><tr><td><code>b_发电 = 122.84 / η</code></td><td>发电煤耗（g/kWh）</td></tr><tr><td><code>b_供电 = b_发电 / (1 - 厂用电率)</code></td><td>供电煤耗</td></tr><tr><td><code>标煤单价 = 原煤单价 × Q_net,ar / 29,307</code></td><td>煤质换算</td></tr><tr><td><code>燃料成本 = 供电煤耗 × 标煤单价</code></td><td>度电燃料成本</td></tr><tr><td><code>碳成本 = 排放因子 × 碳价</code></td><td>度电碳成本</td></tr><tr><td><code>气耗 = 3,600 / (η × 天然气热值)</code></td><td>气耗（m³/kWh）</td></tr><tr><td><code>LCOE = (CAPEX×CRF + FOM)/年发电量 + 燃料 + 可变运维 + 碳</code></td><td>平准化度电成本</td></tr><tr><td><code>CRF = r(1+r)^n / [(1+r)^n - 1]</code></td><td>资本回收系数</td></tr><tr><td><code>NPV = Σ FCF_t/(1+r)^t - 初始投资</code></td><td>净现值</td></tr><tr><td><code>MC(P) = 2aP + b</code></td><td>边际成本（二次成本函数）</td></tr><tr><td><code>容量收入 = 容量电价 × 可用容量</code></td><td>容量收入</td></tr></tbody></table></div>
+<hr>
+<h2 id="s60">附录 B：十道练习题</h2>
+<p><strong>题 1</strong>：某煤电机组效率 41%，厂用电率 5%。求发电煤耗和供电煤耗。</p>
+<p><strong>题 2</strong>：原煤价格 700 元/t，收到基低位发热量 18,000 kJ/kg。求标煤单价。</p>
+<p><strong>题 3</strong>：某 600 MW 煤电，供电煤耗 305 g/kWh，标煤单价 850 元/t。求度电燃料成本；若碳价 90 元/t、排放因子 2.66 tCO2/t，求度电碳成本。</p>
+<p><strong>题 4</strong>：某 500 MW 气电，效率 57%，天然气低位热值 36,000 kJ/m³，气价 3.0 元/m³。求气耗和度电燃料成本。</p>
+<p><strong>题 5</strong>：某 1,000 MW 核电，投资 13,000 元/kW，寿命 60 年，折现率 6%，固定运维 220 元/kW·年，燃料 0.05 元/kWh，年利用 7,500 h。求 LCOE。</p>
+<p><strong>题 6</strong>：某煤电项目初始投资 35 亿元，年 FCF 4.2 亿元，折现率 8%，寿命 20 年。求 NPV；若碳价上涨使 FCF 降到 2.8 亿元，求 NPV。</p>
+<p><strong>题 7</strong>：某气电 400 MW，容量电价 300 元/kW·年，可用率 95%。求容量收入。</p>
+<p><strong>题 8</strong>：某煤电供热机组，供热期最小出力 70%，纯凝期最小出力 35%。若装机 600 MW，求两种时期的最小出力。</p>
+<p><strong>题 9</strong>：某机组启停成本：冷启动 60 万元，温启动 30 万元，热启动 12 万元。若一年冷启动 5 次、温启动 10 次、热启动 20 次，求年启停成本。</p>
+<p><strong>题 10</strong>：某煤电项目投资 40 亿元，年 EBITDA 5 亿元，寿命 20 年，折现率 8%。若碳价上涨使年 EBITDA 下降 20%，求 NPV 变化。</p>
+<p><strong>参考答案要点</strong>：</p>
+<ol><li>发电煤耗 = 122.84/0.41 = 299.6 g/kWh；供电煤耗 = 299.6/0.95 = 315.4 g/kWh。</li><li>标煤单价 = 700×18,000/29,307 = 430.0 元/t。</li><li>燃料成本 = 0.305×0.85 = 0.2593 元/kWh；碳成本 = 0.305×2.66×90/1,000 = 0.0730 元/kWh。</li><li>气耗 = 3,600/(0.57×36,000) = 0.1754 m³/kWh；燃料成本 = 0.1754×3.0 = 0.5263 元/kWh。</li><li>CRF=0.0619；年资本=13,000×0.0619=804.7 元/kW·年；+220=1,024.7；/7,500=0.1366 元/kWh；+0.05=0.1866 元/kWh。</li><li>年金因子 9.818；NPV=4.2×9.818-35=41.24-35=6.24 亿元；FCF 2.8 时 NPV=27.49-35=-7.51 亿元。</li><li>容量收入=300×400,000×0.95=114,000,000 元=1.14 亿元。</li><li>供热期 420 MW；纯凝期 210 MW。</li><li>年启停成本=5×60+10×30+20×12=300+300+240=840 万元。</li><li>原 NPV=5×9.818-40=9.09 亿元；EBITDA 降 20% 到 4 亿元，NPV=4×9.818-40=-0.73 亿元；下降 9.82 亿元。</li></ol>
+<hr>
+<h2 id="s61">附录 C：符号表</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>符号</th><th>含义</th><th>单位</th></tr></thead><tbody><tr><td><code>η</code></td><td>效率</td><td>%</td></tr><tr><td><code>HR</code></td><td>热耗率</td><td>kJ/kWh</td></tr><tr><td><code>b</code></td><td>煤耗</td><td>g/kWh</td></tr><tr><td><code>Q_net,ar</code></td><td>收到基低位发热量</td><td>kJ/kg</td></tr><tr><td><code>CRF</code></td><td>资本回收系数</td><td>无量纲</td></tr><tr><td><code>r</code></td><td>折现率</td><td>%</td></tr><tr><td><code>n</code></td><td>寿命</td><td>年</td></tr><tr><td><code>FCF</code></td><td>自由现金流</td><td>元/年</td></tr><tr><td><code>NPV</code></td><td>净现值</td><td>元</td></tr><tr><td><code>LCOE</code></td><td>平准化度电成本</td><td>元/kWh</td></tr><tr><td><code>MC</code></td><td>边际成本</td><td>元/MWh</td></tr></tbody></table></div>
+<hr>
+<h2 id="s62">速查卡</h2>
+<pre tabindex="0"><code>发电煤耗 = 122.84 / 效率
+供电煤耗 = 发电煤耗 / (1 - 厂用电率)
+标煤单价 = 原煤单价 × 热值 / 29,307
+燃料成本 = 供电煤耗 × 标煤单价
+气耗 = 3,600 / (效率 × 天然气热值)
+LCOE = (CAPEX×CRF + 固定运维)/年发电量 + 燃料 + 可变运维 + 碳</code></pre>
+<p><strong>三个不要</strong>：</p>
+<ul><li>不要用发电煤耗代替供电煤耗。</li><li>不要用原煤价格代替标煤单价。</li><li>不要用 LCOE 代替完整现金流估值。</li></ul>
+<p><strong>三个必须</strong>：</p>
+<ul><li>必须做煤价/气价/碳价敏感性。</li><li>必须算容量、辅助服务、供热收入。</li><li>必须预提退役成本、评估搁浅风险。</li></ul>
+<hr>
+<h2 id="s63">维护记录</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>变更</th><th>说明</th></tr></thead><tbody><tr><td>2026-12-01</td><td>复核修正</td><td>§2.9 变动成本单位换算错误（1.673→16.73 亿元，利润 17.22→2.17 亿元）；§3.4 清理自我纠错叙述，保留 0.6844/0.7435/0.6371 三档结果；§9.4 碳价敏感性修正为 1.80/2.76/−12.90 亿元。</td></tr><tr><td>2026-11-27</td><td>新建</td><td>常规电源资产经济学：煤电、气电、核电成本结构、LCOE、DCF、三元收入、退役转型；全部算例为 D 级合成示例。</td></tr></tbody></table></div>
+<p><strong>与相邻模块的分工</strong>：</p>
+<ul><li>电力市场一般理论：<a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a>。</li><li>电价机制与容量机制：<a href="中国电价制度谱系-2026-11.html">电价机制与管制</a>。</li><li>燃料价格与价差：<a href="燃料与电力交易-2026-11.html">燃料与电力交易</a>。</li><li>储能与抽蓄：<a href="储能投资与运营-2026-11.html">储能投资与运营</a>。</li><li>现货出清：<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="电力系统经济学原理-主题笔记.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力系统经济学原理</b>
+          <span>教材级原创改写：从福利最大化、成本与竞争，到 SMP/PAB、SCUC/SCED、LMP 与阻塞、辅助服务联合出清、市场力、投资容量、输电定价与不确定性。含 10 章、公式速查与 12 道习题，数值算例全部为 D 级合成。</span>
+        </a>
+        <a class="related-card" href="中国电价制度谱系-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>电价机制与管制：从边际成本到输配电价（2026-11）</b>
+          <span>把电价还原为四组约束下的定价问题——边际成本、容量成本、网络管制与交叉补贴；再落到中国上网、输配、销售三环节与九种价格，附公式、算例与十道练习。</span>
+        </a>
+        <a class="related-card" href="中国电价现行政策与查证-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>中国电价现行政策与查证</b>
+          <span>14 份现行文件总表、2026 年四条主线、电费计算链、两部制/力率算例与省级差异矩阵。</span>
+        </a>
+        <a class="related-card" href="容量机制横向对照-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</b>
+          <span>把英国 CM、意大利 CM+MACSE、西班牙 TED/966、法国 PL-1/PL-4、波兰 rynek mocy、比利时 CRM、德国 StromVKG、澳洲 CIS、美国 PJM/CAISO 与日本 CM/LTDA 拉到一张表：先分类型，再统一单位，最后算储能容量收入。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a><a href="储能投资与运营-2026-11.html">储能投资与运营</a><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a><a href="水电与抽水蓄能-2026-11.html">水电与抽水蓄能：来水、库容与市场价值</a></p>
+    </section>
+
+<section class="related" aria-labelledby="paired-skills-title">
+      <div class="related-head"><h2 id="paired-skills-title">Skills</h2><span>1</span></div>
+      <div class="related-grid">
+        <a class="related-card skill-pair" href="skill-electricity-trading-expert.html">
+          <span class="related-type">现货、中长期、结算与风控（含山东持仓与负价复盘、四川/云南水电、辽宁核电、甘肃煤电容量+辅助服务、甘送鲁省间实例包），并接入输电权与阻塞对冲、电力衍生品、运行调度、规划充裕性、市场力合规、直流输电、常规电源资产经济学与 5 节点仿真实验室</span>
+          <b>电力交易专家</b>
+          <span>技能 · 现货 · 结算 · 风控</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="电力系统经济学原理-主题笔记.html"><span class="dir">← 上一篇</span><span class="ttl">电力系统经济学原理</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../常规电源资产经济学-2026-11.md">knowledge/常规电源资产经济学-2026-11.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂：电源资产的三张表</a></li>
+            <li class="lv3"><a href="#s2">0.1 三张表</a></li>
+            <li class="lv3"><a href="#s3">0.2 三类机型的定位</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个关键判断</a></li>
+            <li class="lv2"><a href="#s5">1. 电源资产的成本结构</a></li>
+            <li class="lv3"><a href="#s6">1.1 固定成本与可变成本</a></li>
+            <li class="lv3"><a href="#s7">1.2 LCOE：平准化度电成本</a></li>
+            <li class="lv3"><a href="#s8">1.3 单位换算</a></li>
+            <li class="lv3"><a href="#s9">1.4 资本回收系数速查</a></li>
+            <li class="lv2"><a href="#s10">2. 煤电</a></li>
+            <li class="lv3"><a href="#s11">2.1 热力学基础：热耗率与效率</a></li>
+            <li class="lv3"><a href="#s12">2.2 煤耗：发电煤耗与供电煤耗</a></li>
+            <li class="lv3"><a href="#s13">2.3 煤质与标煤单价</a></li>
+            <li class="lv3"><a href="#s14">2.4 出力—热耗曲线</a></li>
+            <li class="lv3"><a href="#s15">2.5 最小出力、爬坡与启停</a></li>
+            <li class="lv3"><a href="#s16">2.6 供热耦合</a></li>
+            <li class="lv3"><a href="#s17">2.7 灵活性改造</a></li>
+            <li class="lv3"><a href="#s18">2.8 煤电成本算例</a></li>
+            <li class="lv3"><a href="#s19">2.9 煤电收入与利润</a></li>
+            <li class="lv2"><a href="#s20">3. 气电</a></li>
+            <li class="lv3"><a href="#s21">3.1 联合循环原理</a></li>
+            <li class="lv3"><a href="#s22">3.2 气耗与气价</a></li>
+            <li class="lv3"><a href="#s23">3.3 两部制气价</a></li>
+            <li class="lv3"><a href="#s24">3.4 气电成本算例</a></li>
+            <li class="lv3"><a href="#s25">3.5 气电的调峰价值</a></li>
+            <li class="lv3"><a href="#s26">3.6 气电的燃料风险</a></li>
+            <li class="lv2"><a href="#s27">4. 核电</a></li>
+            <li class="lv3"><a href="#s28">4.1 基荷特性</a></li>
+            <li class="lv3"><a href="#s29">4.2 核电成本结构</a></li>
+            <li class="lv3"><a href="#s30">4.3 核电 LCOE 算例</a></li>
+            <li class="lv3"><a href="#s31">4.4 核电调峰</a></li>
+            <li class="lv2"><a href="#s32">5. 水电与抽蓄：简要对照</a></li>
+            <li class="lv2"><a href="#s33">6. 资产估值方法</a></li>
+            <li class="lv3"><a href="#s34">6.1 DCF：现金流折现</a></li>
+            <li class="lv3"><a href="#s35">6.2 重置成本法</a></li>
+            <li class="lv3"><a href="#s36">6.3 市场比较法</a></li>
+            <li class="lv3"><a href="#s37">6.4 期权价值</a></li>
+            <li class="lv3"><a href="#s38">6.5 估值算例：煤电 vs 气电 vs 核电</a></li>
+            <li class="lv2"><a href="#s39">7. 市场收入：三元结构</a></li>
+            <li class="lv3"><a href="#s40">7.1 能量市场收入</a></li>
+            <li class="lv3"><a href="#s41">7.2 容量收入</a></li>
+            <li class="lv3"><a href="#s42">7.3 辅助服务收入</a></li>
+            <li class="lv3"><a href="#s43">7.4 供热/工业蒸汽收入</a></li>
+            <li class="lv3"><a href="#s44">7.5 绿证/碳收益</a></li>
+            <li class="lv2"><a href="#s45">8. 退役、延寿与转型</a></li>
+            <li class="lv3"><a href="#s46">8.1 退役成本</a></li>
+            <li class="lv3"><a href="#s47">8.2 延寿</a></li>
+            <li class="lv3"><a href="#s48">8.3 灵活性改造 vs 退役</a></li>
+            <li class="lv3"><a href="#s49">8.4 碳锁定与搁浅资产</a></li>
+            <li class="lv3"><a href="#s50">8.5 公正转型</a></li>
+            <li class="lv2"><a href="#s51">9. 投资决策框架</a></li>
+            <li class="lv3"><a href="#s52">9.1 关键假设</a></li>
+            <li class="lv3"><a href="#s53">9.2 敏感性分析</a></li>
+            <li class="lv3"><a href="#s54">9.3 风险清单</a></li>
+            <li class="lv3"><a href="#s55">9.4 投资决策算例</a></li>
+            <li class="lv2"><a href="#s56">10. 常见错误十二条</a></li>
+            <li class="lv2"><a href="#s57">11. 待核实与查证入口</a></li>
+            <li class="lv2"><a href="#s58">12. 分工与边界</a></li>
+            <li class="lv2"><a href="#s59">附录 A：公式表</a></li>
+            <li class="lv2"><a href="#s60">附录 B：十道练习题</a></li>
+            <li class="lv2"><a href="#s61">附录 C：符号表</a></li>
+            <li class="lv2"><a href="#s62">速查卡</a></li>
+            <li class="lv2"><a href="#s63">维护记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="45" data-more-label="展开 45 个小节" data-less-label="收起小节">展开 45 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.7" data-cutoff="2026-11-27" data-latest="2026-11-30" data-count="107">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.7）" title="查看更新记录（当前 v2.7）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.7</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.7</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.7 · 数据截止 2026-11-27 · 107 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.7 · 2026-11-27 · 107 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

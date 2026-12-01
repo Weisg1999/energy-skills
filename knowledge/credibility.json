@@ -2,19 +2,19 @@
   "schema": 1,
   "description": "Machine-readable credibility register. Filter modules by confidence/examples/historical before injecting into a model; gradeC and openItems carry the unverified figures and undecided items.",
   "summary": {
-    "modules": 137,
+    "modules": 139,
     "gradeCItems": 22,
     "openItems": 55,
     "events": 32,
     "draftPolicies": 3,
-    "mixedModules": 117,
-    "historicalModules": 14,
+    "mixedModules": 119,
+    "historicalModules": 13,
     "unverifiedGradeC": 14,
     "verifiedTickets": 6,
     "bannedTickets": 2,
     "ticketsDueForReview": 14,
     "openGaps": 8,
-    "englishSummaries": 137,
+    "englishSummaries": 139,
     "keyFigures": 242,
     "glossaryTerms": 82,
     "controlledAbbreviations": 50,
@@ -3054,7 +3054,7 @@
         "gradeC": 18,
         "draft": 0,
         "pending": 3,
-        "example": 6
+        "example": 7
       },
       "exampleSections": []
     },
@@ -3103,24 +3103,29 @@
     {
       "id": "m-price-system",
       "file": "中国电价制度谱系-2026-11.md",
-      "title": "中国电价制度谱系",
+      "title": "电价机制与管制：从边际成本到输配电价（2026-11）",
       "level": "core",
       "kind": "知识模块",
-      "cutoff": "2026-11-01",
+      "cutoff": "2026-11-27",
       "confidence": "mixed",
       "confidenceInferred": true,
-      "examples": null,
+      "examples": "synthetic",
       "historical": false,
-      "summaryEn": "Three segments (generation / network / retail) and nine price types.",
+      "summaryEn": "Electricity pricing as mechanism design under marginal cost, capacity cost, network regulation and cross-subsidy, mapped onto China's three segments and nine price forms, with formulas, worked examples and exercises.",
       "titleEn": null,
       "marks": {
-        "gradeC": 1,
+        "gradeC": 5,
         "draft": 0,
-        "pending": 0,
-        "example": 2
+        "pending": 1,
+        "example": 10
       },
       "exampleSections": [
-        "## 6. 终端电价算例（合成，D 级）"
+        "### 2.5 算例：峰荷定价与容量分摊",
+        "### 3.5 算例：容量制与需量制的选择",
+        "### 5.7 算例：准许收入与输配电价",
+        "### 7.5 算例：阶梯电价与交叉补贴",
+        "### 8.5 算例：新能源系统成本",
+        "## 11. 综合算例"
       ]
     },
     {
@@ -3173,23 +3178,25 @@
     {
       "id": "m-carbon-trade",
       "file": "中国碳排放权交易实务-主题笔记.md",
-      "title": "中国碳排放权交易实务",
+      "title": "全国碳市场与碳资产：配额、MRV、履约与价格（2026-11）",
       "level": "core",
       "kind": "教材笔记",
-      "cutoff": "",
-      "confidence": "historical",
+      "cutoff": "2026-11-27",
+      "confidence": "mixed",
       "confidenceInferred": false,
-      "examples": null,
-      "historical": true,
-      "summaryEn": "China ETS mechanics (written ~2016.",
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "China's national ETS as a textbook: allowance allocation, MRV, compliance, CCER, carbon finance and CBAM, with the carbon price derived from allowance supply-demand, marginal abatement cost and institutional constraints.",
       "titleEn": null,
       "marks": {
-        "gradeC": 0,
-        "draft": 0,
-        "pending": 0,
-        "example": 2
+        "gradeC": 2,
+        "draft": 1,
+        "pending": 1,
+        "example": 5
       },
-      "exampleSections": []
+      "exampleSections": [
+        "### 7.2 履约成本算例"
+      ]
     },
     {
       "id": "m-mlt-structure",
@@ -3809,6 +3816,33 @@
       "exampleSections": [
         "### 2.3 D 级结构算例",
         "### 3.4 D 级行为算例"
+      ]
+    },
+    {
+      "id": "m-thermal-assets",
+      "file": "常规电源资产经济学-2026-11.md",
+      "title": "常规电源资产经济学：煤电、气电与核电（2026-11）",
+      "level": "core",
+      "kind": "知识模块",
+      "cutoff": "2026-11-27",
+      "confidence": "mixed",
+      "confidenceInferred": true,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "Coal, gas and nuclear assets as investable, dispatchable and retirable assets: heat rate, fuel cost, minimum load, startup, LCOE, DCF, capacity payments, ancillary services and retirement.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 1,
+        "draft": 0,
+        "pending": 1,
+        "example": 6
+      },
+      "exampleSections": [
+        "### 2.8 煤电成本算例",
+        "### 3.4 气电成本算例",
+        "### 4.3 核电 LCOE 算例",
+        "### 6.5 估值算例：煤电 vs 气电 vs 核电",
+        "### 9.4 投资决策算例"
       ]
     },
     {
@@ -4726,6 +4760,27 @@
       ]
     },
     {
+      "id": "m-market-sim-lab",
+      "file": "电力市场仿真实验室-2026-11.md",
+      "title": "电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC 与 SCUC（2026-11）",
+      "level": "tool",
+      "kind": "算法底稿",
+      "cutoff": "2026-11-27",
+      "confidence": "verified",
+      "confidenceInferred": true,
+      "examples": "synthetic",
+      "historical": false,
+      "summaryEn": "A runnable five-bus DC market lab: PTDF, SCED, LMP, congestion rent, N-1, ATC, three-period SCUC and a bidding game, with reproducible outputs and exercises.",
+      "titleEn": null,
+      "marks": {
+        "gradeC": 0,
+        "draft": 0,
+        "pending": 0,
+        "example": 4
+      },
+      "exampleSections": []
+    },
+    {
       "id": "m-monthly-review",
       "file": "电力市场月度监测与复盘-2026-11.md",
       "title": "电力市场月度监测与复盘：从燃料、来水到捕获率",
@@ -5176,7 +5231,7 @@
       "titleEn": null,
       "marks": {
         "gradeC": 0,
-        "draft": 2,
+        "draft": 0,
         "pending": 0,
         "example": 0
       },
@@ -5197,7 +5252,7 @@
       "titleEn": null,
       "marks": {
         "gradeC": 6,
-        "draft": 2,
+        "draft": 1,
         "pending": 1,
         "example": 5
       },
@@ -5595,7 +5650,7 @@
       "titleEn": null,
       "marks": {
         "gradeC": 1,
-        "draft": 2,
+        "draft": 1,
         "pending": 1,
         "example": 0
       },
