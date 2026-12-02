@@ -275,19 +275,21 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .panorama{padding-top:20px}
 .panorama .sec-head{margin-bottom:16px}
 .panorama-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.panorama-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:150px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.panorama-card:hover{transform:translateY(-1px);border-color:var(--teal)}
-.panorama-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 2px 2px 0;background:var(--teal-soft)}
+.panorama-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:150px;padding:16px 16px 14px;border:1px solid color-mix(in srgb,var(--line) 72%, var(--card-line));border-radius:10px;background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb,var(--paper-2) 66%, transparent), transparent 48%),linear-gradient(180deg,color-mix(in srgb,var(--card) 91%,var(--paper-2)) 0%,var(--card) 62%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 62%, transparent),0 2px 4px rgba(22,35,47,.02),0 18px 32px -30px rgba(22,35,47,.24);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.panorama-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--teal) 34%, var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 62%, transparent),0 3px 6px rgba(22,35,47,.03),0 22px 36px -28px rgba(22,35,47,.36)}
+.panorama-card::before{content:"";position:absolute;left:16px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--teal);opacity:.72}
 .panorama-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.panorama-card h3{font-family:var(--serif);font-size:16px;line-height:1.35;margin:0;font-weight:600}
+.panorama-card h3{font-family:var(--serif);font-size:16px;line-height:1.4;margin:0;font-weight:600;letter-spacing:-.01em}
 .panorama-card h3 a{color:var(--ink);text-decoration:none}
 .panorama-card h3 a:hover{color:var(--teal)}
-.panorama-count{flex:none;padding:4px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font:600 var(--fs-2xs)/1 var(--mono)}
+.panorama-count{flex:none;min-width:24px;padding:3px 5px;border:1px solid color-mix(in srgb,var(--line) 85%, var(--card-line));border-radius:3px;background:color-mix(in srgb,var(--paper-2) 68%, transparent);color:var(--muted);font:600 10.5px/1 var(--mono);text-align:center;letter-spacing:.04em}
 .panorama-links{display:flex;flex-direction:column;gap:3px;margin-top:auto}
-.panorama-links a{font-size:var(--fs-2xs);line-height:1.55;color:var(--muted);text-decoration:none}
-.panorama-links a:hover{color:var(--teal)}
-.panorama-enter{margin-top:2px;font-size:var(--fs-2xs);font-weight:600;color:var(--ink);text-decoration:none}
+.panorama-links a{font-size:var(--fs-2xs);line-height:1.6;color:var(--ink-2);text-decoration:none;opacity:.78}
+.panorama-links a:hover{color:var(--teal);opacity:1}
+.panorama-enter{margin-top:3px;font:600 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink);text-decoration:none}
 .panorama-enter:hover{color:var(--teal)}
+:root[data-theme="dark"] .panorama-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 1px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .panorama-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 28px -24px rgba(0,0,0,.65)}
 .panorama-foot{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--fs-xs)}
 .panorama-foot-row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .panorama-foot-row b{flex:none;font:600 var(--fs-2xs)/1.5 var(--mono);letter-spacing:.06em;color:var(--muted)}
@@ -416,28 +418,37 @@ mark.hit{background:var(--amber-soft);color:inherit;border-radius:2px;padding:0 
 /* Cards */
 .module-section{scroll-margin-top:0}
 .module-section.is-empty{display:none}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .card{
-  position:relative;display:flex;flex-direction:column;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px 16px 13px;box-shadow:none;
-  transition:transform .16s,border-color .16s,box-shadow .16s;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:
+    radial-gradient(125% 90% at 0% 0%, color-mix(in srgb,var(--paper-2) 70%, transparent), transparent 46%),
+    linear-gradient(180deg, color-mix(in srgb,var(--card) 90%, var(--paper-2)) 0%, var(--card) 60%);
+  border:1px solid color-mix(in srgb,var(--line) 72%, var(--card-line));
+  border-radius:10px;
+  padding:18px 17px 13px;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 66%, transparent),0 2px 4px rgba(22,35,47,.025),0 18px 34px -30px rgba(22,35,47,.28);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
-.card::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;border-radius:0 2px 2px 0;background:var(--cat)}
-.card:hover{transform:translateY(-1px);border-color:var(--card-line);box-shadow:var(--shadow-card)}
+.card::before{content:"";position:absolute;left:17px;top:0;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--cat);opacity:.82}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--cat) 30%, var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 66%, transparent),0 3px 6px rgba(22,35,47,.03),0 22px 38px -28px rgba(22,35,47,.4)}
 .card:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft),var(--shadow-card)}
 .card.is-hidden{display:none}
-.card-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
-.kind{font:600 var(--fs-2xs)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cat);background:var(--cat-soft);padding:4px 6px;border-radius:4px}
-.card-meta{font:var(--fs-2xs)/1 var(--mono);color:var(--muted);margin-left:auto}
-.card h3{font-family:var(--serif);font-size:17px;line-height:1.4;letter-spacing:-.01em;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kind{display:inline-flex;align-items:center;gap:6px;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--cat);background:none;padding:0}
+.kind::before{content:"";width:5px;height:5px;border-radius:1px;background:var(--cat)}
+.card-meta{margin-left:auto;font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.card h3{font-family:var(--serif);font-size:18px;line-height:1.45;letter-spacing:-.015em;margin:0 0 8px;font-weight:600;text-wrap:balance}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--teal);text-decoration:none}
 .card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
 .card h3 a:focus-visible{outline:0}
-.card p{font-size:var(--fs-sm);line-height:1.65;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:var(--fs-2xs);color:var(--muted)}
-.card-cta{font-weight:600;color:var(--teal);white-space:nowrap}
+.card p{font-size:var(--fs-sm);line-height:1.72;color:var(--muted);margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 78%, transparent);font:500 10.5px/1.4 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.card-cta{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--cat);white-space:nowrap;transition:transform .18s ease}
+.card:hover .card-cta{transform:translateX(2px)}
+:root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 1px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 30px -24px rgba(0,0,0,.7)}
 .module-section[data-cat="foundation"]{--cat:var(--teal);--cat-soft:var(--teal-soft)}
 .module-section[data-cat="spot"]{--cat:var(--blue);--cat-soft:var(--blue-soft)}
 .module-section[data-cat="province"]{--cat:var(--teal);--cat-soft:var(--teal-soft)}
@@ -1109,7 +1120,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="card-top"><span class="kind">教材</span><span class="card-meta">约 40 分钟</span></div>
             <h3><a class="card-link" href="html/电力系统经济学原理-主题笔记.html">电力系统经济学原理</a></h3>
             <p>教材级原创改写：从福利最大化、成本与竞争，到 SMP/PAB、SCUC/SCED、LMP 与阻塞、辅助服务联合出清、市场力、投资容量、输电定价与不确定性。含 10 章、公式速查与 12 道习题，数值算例全部为 D 级合成。</p>
-            <div class="card-foot"><span>约 40 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-thermal-assets" data-type="core" data-search="煤电,气电,核电,热耗率,供电煤耗,标煤,煤质,最小出力,爬坡,启停成本,供热耦合,灵活性改造,LCOE,DCF,容量电价,辅助服务,退役,延寿,资产搁浅 常规电源资产经济学：煤电、气电与核电（2026-11） 把煤电、气电、核电当成可估值、可调度、可退出的资产：从热耗率、煤耗、气耗、最小出力与启停成本，到 LCOE、DCF、容量电价、辅助服务与退役转型，附公式、算例与十道练习。 煤电 气电 核电 热耗率 供电煤耗 LCOE 资产估值 容量电价 退役 灵活性改造">
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 29 分钟</span></div>
@@ -1134,25 +1145,25 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 29 分钟</span></div>
             <h3><a class="card-link" href="html/电力现货市场101问-A-基础与价格机制.html">101 问 A · 基础与价格机制</a></h3>
             <p>第 1–26 问：电力市场定义、现货体系、集中式与分散式、SMP / ZMP / LMP。</p>
-            <div class="card-foot"><span>约 29 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-spot-b" data-type="core" data-search="现货 101问 B 出清 结算 省域 联合出清 独立出清 节点价 市场力 HHI 边际机组 用户侧 需求响应 101 问 B · 出清结算与省域实践 第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与。 联合 / 独立出清 节点价算例 HHI">
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 35 分钟</span></div>
             <h3><a class="card-link" href="html/电力现货市场101问-B-出清结算与省域实践.html">101 问 B · 出清结算与省域实践</a></h3>
             <p>第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与。</p>
-            <div class="card-foot"><span>约 35 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-spot-c" data-type="core" data-search="现货 101问 C 结算 TTS 技术支持系统 政策演进 省间 日内 水电 调峰 安全校核 熔断 免责 101 问 C · 结算、TTS 与政策演进 第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责。 省间日内 调峰 熔断 ≤24 h">
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 25 分钟</span></div>
             <h3><a class="card-link" href="html/电力现货市场101问-C-结算TTS与政策演进.html">101 问 C · 结算、TTS 与政策演进</a></h3>
             <p>第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责。</p>
-            <div class="card-foot"><span>约 25 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-spot-practice" data-type="core" data-search="电力现货市场实务 精读 理论 国外 PJM ERCOT 英国 欧洲 澳大利亚 巴西 浙江 山西 山东 福建 四川 甘肃 技术支持 15 环节 VOLL 电力现货市场实务 五篇 31 章：理论、国外实践、国内八省、技术支持系统与展望，附 15 环节交易流程。 五篇 31 章 15 环节 VOLL">
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 12 分钟</span></div>
             <h3><a class="card-link" href="html/电力现货市场实务-精读笔记.html">电力现货市场实务</a></h3>
             <p>五篇 31 章：理论、国外实践、国内八省、技术支持系统与展望，附 15 环节交易流程。</p>
-            <div class="card-foot"><span>约 12 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-clearing-price" data-type="core" data-search="现货出清 价格形成 SCUC SCED 机组组合 经济调度 报价曲线 分段报价 块报价 启停 最小出力 爬坡 边际机组 系统边际价 节点电价 阻塞 阻塞租金 网损 负价 稀缺定价 价格帽 出清 结算 uplift 补偿 必开 机组组合 对偶 影子价格 现货出清与价格形成：从报价到节点价 报价曲线如何进入 SCUC/SCED，边际机组与节点价如何形成，最小出力、启停、备用、爬坡、负价与稀缺价如何改写价格，以及出清结果对交易的含义。 现货出清 SCUC SCED 边际机组 节点电价 报价曲线 阻塞 负价">
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 33 分钟</span></div>
@@ -1218,7 +1229,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 15 分钟</span></div>
             <h3><a class="card-link" href="html/交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a></h3>
             <p>把交易台一日的五个时钟落成可执行流程：盘前简报、报价复核、盘中触发线、盘后复盘、交接班，配盘前简报、报价复核、异常事件三张模板与升级路径；本模块是流程与模板，规则值以链接模块与省级规则为准。</p>
-            <div class="card-foot"><span>约 15 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-monthly-review" data-type="core" data-search="月度监测 月度复盘 月报 燃料成本 电煤 天然气 来水 水电 需求 负荷 检修 现货均价 分位 异常日 负价 价格帽 峰谷价差 中长期 月度竞价 年度价 覆盖率 分电源结算 售电 零售 捕获价 捕获率 机制电价 储能 套利 调频 容量 充电费 完全预知 省间 绿证 代购 政策变更 指标口径 汇总指标 骗人 样本 加权 电力市场月度监测与复盘：从燃料、来水到捕获率 月度复盘不是把价格贴成一张图，而是用固定口径回答：成本变了多少、供给少了多少、价格涨在哪、合同和现货谁占优、新能源和储能实际拿到多少。本页给出四层问题、12 个指标、10 张表、异常日归类、捕获率/机制电价/储能收益口径与一份 D 级合成月报。 月度监测 复盘 燃料 来水 捕获率 机制电价 储能套利 绿证 代购 异常日 指标口径">
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 25 分钟</span></div>
@@ -1922,7 +1933,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 13 分钟</span></div>
             <h3><a class="card-link" href="html/碳管理-从零通往碳中和-主题笔记.html">碳管理：从零通往碳中和</a></h3>
             <p>区域/组织/产品三层核算、电力排放因子、CCER/VCS/GS、碳金融与企业碳中和。</p>
-            <div class="card-foot"><span>约 13 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-carbon-asset" data-type="core" data-search="碳资产实务 2026 履约 参数 3680 83 亿吨 CCER 5% 履约成本 配额缺口 盈亏平衡 碳金融 配额质押 回购 远期 碳期货 CBAM 证书 2027 绿证 电碳衔接 产品碳足迹 碳中和 DPP 碳资产实务 2026-11 2025/2026 履约参数、履约成本算例、CCER、碳金融工具、CBAM 时点与电碳衔接。 3,680 家 履约算例 CBAM">
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 14 分钟</span></div>
@@ -1959,7 +1970,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="card-top"><span class="kind">教材笔记</span><span class="card-meta">约 20 分钟</span></div>
             <h3><a class="card-link" href="html/走近虚拟电厂-主题笔记.html">走近虚拟电厂</a></h3>
             <p>VPP 与 DR/微网/能效电厂的边界、三类资源、省级样板与三阶段演进。</p>
-            <div class="card-foot"><span>约 20 分钟</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
+            <div class="card-foot"><span>常备参考</span><span class="card-cta" aria-hidden="true">阅读 →</span></div>
           </article>
           <article class="card" id="m-dr-v2g" data-type="core" data-search="需求响应 车网互动 V2G 灵活性资源 基线 削峰 填谷 可中断 响应产品 考核 结算 有序用电 充电桩 虚拟电厂 2026 广东 江苏 浙江 山东 安徽 需求响应、车网互动与灵活性资源 从资源盘点、基线认定到考核结算，补齐 DR 产品体系与 V2G 参与市场的空白。 基线认定 V2G 考核结算">
             <div class="card-top"><span class="kind">知识模块</span><span class="card-meta">约 46 分钟</span></div>

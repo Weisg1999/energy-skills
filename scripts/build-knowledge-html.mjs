@@ -1069,7 +1069,7 @@ function renderCard(doc) {
   const href = `html/${doc.html}`;
   const search = [doc.search, doc.title, doc.summary, ...doc.tags].filter(Boolean).join(' ');
   const minutes = readingTime(doc.raw || doc.body || '');
-  const cutoffLabel = doc.cutoff ? `截止 ${esc(doc.cutoff)}` : `约 ${minutes} 分钟`;
+  const cutoffLabel = doc.cutoff ? `截止 ${esc(doc.cutoff)}` : '常备参考';
   return `          <article class="card" id="${esc(doc.id)}" data-type="${esc(doc.level)}" data-search="${esc(search)}">
             <div class="card-top"><span class="kind">${esc(doc.kind)}</span><span class="card-meta">约 ${minutes} 分钟</span></div>
             <h3><a class="card-link" href="${href}">${esc(doc.title)}</a></h3>
