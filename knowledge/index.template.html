@@ -109,7 +109,9 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .hero-search-go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
 .hero-search-status{min-height:1.6em;margin:9px 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 20px}
+.hero-link{display:inline-flex;align-items:center;min-height:38px;padding:0 3px;font-size:var(--fs-xs);color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--control-line)}
+.hero-link:hover{color:var(--teal);border-bottom-color:var(--teal)}
 .btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:8px;font-size:var(--fs-xs);font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s,background .15s}
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn-ghost{background:var(--paper-2);color:var(--ink-2);border-color:var(--line)}
@@ -125,7 +127,13 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .hub-theme-toggle:hover{color:var(--teal);border-color:var(--teal);transform:translateY(-1px)}
 .hub-theme-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hero-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;border-top:1px solid var(--line);padding-top:15px;max-width:640px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);padding-top:15px;max-width:640px}
+.start-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px;max-width:760px}
+.start-path{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.start-path b{display:block;font-size:var(--fs-xs);margin-bottom:3px;color:var(--ink)}
+.start-path span{font-size:var(--fs-2xs);line-height:1.65;color:var(--muted)}
+.start-path a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--control-line)}
+.start-path a:hover{color:var(--teal);border-bottom-color:var(--teal)}
 .stat b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
 .stat span{display:block;font-size:var(--fs-2xs);color:var(--muted);margin-top:3px;letter-spacing:.02em}
 .hero-note{font-size:var(--fs-xs);color:var(--muted);margin-top:9px;line-height:1.6}
@@ -494,6 +502,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
   .catbar-label{display:none}
   .cat-chips{display:none}
   .cat-select{display:block;width:100%}
+  .start-paths{grid-template-columns:1fr;gap:7px;margin:12px 0 8px}
+  .start-path{display:flex;gap:8px;align-items:baseline;padding:8px 10px}
+  .start-path b{flex:none;margin:0}
   .search-results{padding:13px 14px}
   .search-result{padding:10px 4px;border-bottom:1px solid var(--line)}
   .search-result:last-child{border-bottom:0}
@@ -624,12 +635,26 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
           </form>
           <p class="hero-search-status" id="heroSearchStatus" aria-live="polite">标题、标签与正文都可检索；按 <span class="mono">/</span> 快速聚焦。</p>
           <div class="hero-actions">
-            <a class="btn btn-ghost" href="html/政策列表-2026-11.html">政策原文 <span aria-hidden="true">→</span></a>
             {{instanceAction}}
-            <a class="btn btn-ghost" href="#map">知识地图</a>
-            <a class="btn btn-ghost" href="#skills">Skills</a>
+            <a class="hero-link" href="html/政策列表-2026-11.html">政策原文</a>
+            <a class="hero-link" href="#map">知识地图</a>
+            <a class="hero-link" href="#skills">Skills</a>
           </div>
           <div class="hero-stats">{{heroStats}}</div>
+          <div class="start-paths" aria-label="按角色开始">
+            <div class="start-path">
+              <b>刚入门</b>
+              <span><a href="#m-ts-a">通识 A</a> → <a href="#m-spot-a">101 问 A</a> → <a href="#province">省级市场</a></span>
+            </div>
+            <div class="start-path">
+              <b>做交易</b>
+              <span><a href="#m-clearing-price">出清与价格</a> → <a href="#m-quant-risk">量化风控</a> → <a href="#m-desk-sop">交易台 SOP</a></span>
+            </div>
+            <div class="start-path">
+              <b>做投决</b>
+              <span><a href="#m-storage-invest">储能投资</a> → <a href="#m-renewable">新能源并网</a> → <a href="#m-price-policy">机制电价</a></span>
+            </div>
+          </div>
           <p class="hero-note">全部内容以 <span class="mono">knowledge/*.md</span> 原文为准；阅读页由 <span class="mono">scripts/build-knowledge-html.mjs</span> 自动生成。本页摘要不替代原文，也不构成投资建议。</p>
         </div>
       </header>
@@ -693,7 +718,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
           <div class="sec-num">02 / MAP</div>
           <div>
             <h2>从物理系统到市场，再到碳资产</h2>
-            <p>五层知识栈，外加一层横向专题和一层查证工具。先建立物理与制度直觉，再理解市场如何出清与定价，最后落到资产现金流与合规；省级市场档案把中国 33 个市场口径（11 个正式 + 8 个试运行/区域 + 14 个 P2 薄档案）的省级增量单列；横向专题把海外十一个市场里的同一类问题拉平对照，补齐气象与燃料两类上游输入变量，并把电网阻塞四法拉平对照。每一层都可以直接跳到对应模块。</p>
+            <p>五层知识栈：物理与制度 → 市场机制 → 价格成本 → 资产运行 → 碳合规；横向专题负责跨市场对照，查证层放在右侧。每层只列三个代表入口，完整列表用分类筛选。</p>
           </div>
         </div>
 
@@ -707,9 +732,8 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
                 <div class="chips">
                   <a class="chip" href="#m-ts-a">通识 A · 格局与主体</a>
                   <a class="chip" href="#m-ts-b">通识 B · 发输配变用</a>
-                  <a class="chip" href="#m-ts-c">通识 C · 改革史</a>
-                  <a class="chip" href="#m-ts-d">通识 D · 新角色</a>
-                  <a class="chip" href="#m-econ">电力系统经济学原理</a>
+                  <a class="chip" href="#m-econ">经济学原理</a>
+                  <a class="chip" href="#foundation">查看全部 9 个 →</a>
                 </div>
               </div>
             </article>
@@ -720,25 +744,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
                 <p class="layer-q">现货如何出清、如何结算，国内外市场怎么衔接。</p>
                 <div class="chips">
                   <a class="chip" href="#m-spot-a">101 问 A · 基础</a>
-                  <a class="chip" href="#m-spot-b">101 问 B · 出清结算</a>
-                  <a class="chip" href="#m-spot-c">101 问 C · 结算与治理</a>
                   <a class="chip" href="#m-spot-interprovincial">省间与跨区交易</a>
-                  <a class="chip" href="#m-quant-risk">量化报价与交易风控</a>
-                  <a class="chip" href="#m-risk-credit">风险 · 信用 · 结算</a>
-                  <a class="chip" href="#m-spot-practice">现货市场实务</a>
-                  <a class="chip" href="#m-intl-au">澳大利亚 NEM</a>
-                  <a class="chip" href="#m-intl-de">德国电力市场</a>
-                  <a class="chip" href="#m-intl-uk">英国电力市场</a>
-                  <a class="chip" href="#m-intl-it">意大利电力市场</a>
-                  <a class="chip" href="#m-intl-es">西班牙电力市场</a>
-                  <a class="chip" href="#m-intl-nl">荷兰电力市场</a>
-                  <a class="chip" href="#m-intl-pl">波兰电力市场</a>
-                  <a class="chip" href="#m-intl-benl">比利时与北欧</a>
-                  <a class="chip" href="#m-intl-us">美国电力市场</a>
-                  <a class="chip" href="#m-intl-jp">日本电力市场</a>
-                  <a class="chip" href="#m-intl-storage">海外储能业务</a>
+                  <a class="chip" href="#m-quant-risk">量化报价与风控</a>
                   <a class="chip" href="#m-province">省级市场状态表</a>
-                  <a class="chip" href="#province">省级市场档案 · 33 省</a>
                 </div>
               </div>
             </article>
@@ -762,14 +770,9 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
                 <p class="layer-q">新能源、储能、并网考核、园区与 VPP 的现金流。</p>
                 <div class="chips">
                   <a class="chip" href="#m-renewable">新能源开发与并网</a>
-                  <a class="chip" href="#m-grid">并网运行考核</a>
-                  <a class="chip" href="#m-storage-tech">储能技术路线与构网</a>
                   <a class="chip" href="#m-storage-invest">储能投资与运营</a>
                   <a class="chip" href="#m-storage-ems">储能 EMS</a>
-                  <a class="chip" href="#m-micro-ems">微网 EMS</a>
-                  <a class="chip" href="#m-park">综合能源与零碳园区</a>
                   <a class="chip" href="#m-vpp-book">走近虚拟电厂</a>
-                  <a class="chip" href="#m-dr-v2g">需求响应与车网互动</a>
                 </div>
               </div>
             </article>
@@ -782,7 +785,6 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
                   <a class="chip" href="#m-carbon-trade">碳排放权交易实务</a>
                   <a class="chip" href="#m-carbon-mgmt">碳管理</a>
                   <a class="chip" href="#m-carbon-asset">碳资产实务</a>
-                  <a class="chip" href="#m-res-carbon-cbam">CBAM 增量调研</a>
                 </div>
               </div>
             </article>
@@ -790,16 +792,12 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
               <div class="layer-num">X</div>
               <div>
                 <h3>横向专题</h3>
-                <p class="layer-q">把十一个市场、五个层级里的同一类问题拉平对照。</p>
+                <p class="layer-q">把海外市场的同一类问题拉平对照。</p>
                 <div class="chips">
-                  <a class="chip" href="#m-cross-grid">海外并网与合规</a>
                   <a class="chip" href="#m-cross-capacity">容量机制横向对照</a>
                   <a class="chip" href="#m-cross-ancillary">辅助服务与平衡市场</a>
-                  <a class="chip" href="#m-cross-revenue">储能收益建模与数据源</a>
                   <a class="chip" href="#m-cross-ppa">跨国 PPA 与绿证</a>
                   <a class="chip" href="#m-cross-snapshot">同口径快照与投决日历</a>
-                  <a class="chip" href="#m-cross-weather">气象与电力交易</a>
-                  <a class="chip" href="#m-cross-fuel">燃料与电力交易</a>
                 </div>
               </div>
             </article>
@@ -809,7 +807,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
             <div class="rail-head">查证层 · 回答前先查</div>
             <a class="rail-card" href="#m-index"><b>索引与口径</b><span>文号状态、计算口径、A/B/C/D 来源分级</span></a>
             <a class="rail-card" href="#m-province"><b>省级市场状态表</b><span>33 省 + 南方区域，一行看清五类状态</span></a>
-            <a class="rail-card" href="#m-qa"><b>黄金问答集</b><span>28 个高频问答，兼改版回归测试</span></a>
+            <a class="rail-card" href="#m-qa"><b>黄金问答集</b><span>106 个高频问答，兼改版回归测试</span></a>
             <a class="rail-card" href="#m-index-en"><b>INDEX_EN</b><span>英文文件地图、关键数字与未定事项</span></a>
           </aside>
         </div>
@@ -1076,7 +1074,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
           <figure class="panel wide">
             <div class="panel-head">
               <span class="panel-kicker">专题 08 · 海外</span>
-              <h3>澳 / 德 / 英 / 意 / 西 / 法 / 荷 / 波 / 比·北欧 / 美 / 日市场与储能设计对照</h3>
+              <h3>澳 / 德 / 英 / 意 / 西 / 法 / 荷 / 波 / 比·北欧 / 美 / 日市场与储能设计对照（韩国另见单页）</h3>
               <p>十一种处理波动的方式：区域价与 5 分钟结算、欧盟耦合与平衡市场、单一市场与容量市场、七区出清与 MACSE、伊比利亚双区与容量市场、核电主导与 RTE 单一买方容量机制、单一报价区与拥堵接入、容量市场与储能补贴、CRM 与分区水电、ISO/RTO 三范式、30 分钟现货与 LTDA。</p>
             </div>
             <div class="market-flow eleven">

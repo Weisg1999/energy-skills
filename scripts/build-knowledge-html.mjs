@@ -1137,20 +1137,21 @@ function renderIndex() {
   const template = readFileSync(templatePath, 'utf8')
     .replace(/\r\n?/g, '\n')
     .replace('/* @@TOKENS@@ */', tokensCss);
+  const secCounts = sectionCounts();
+  const intlMarketCount = Math.max(0, (secCounts.get('intl') || 0) - 1);
   const tokens = {
     metaDescription: `energy-skills 知识库总览：${total} 个模块，覆盖${site.coverage}。数据截止 ${cutoff}。`,
     brandLine: `${total} 个模块<br>数据截止 ${cutoff}`,
     sidebarNav: renderSidebarNav(),
     heroEyebrow: `Knowledge Hub · ${cutoff} · ${total} 模块`,
-    heroLede: `把 ${total} 份主题笔记、政策索引与调研底稿，收进一张可检索、可跳转的知识地图。每个模块都有对应的 HTML 阅读页，文字与数字取自 Markdown 原文。`,
+    heroLede: `查事实 → 查规则 → 做测算：${total} 份主题笔记、政策索引与调研底稿，每个模块都有 HTML 阅读页，文字与数字取自 Markdown 原文。`,
     heroStats: `
               <div class="stat"><b>${total}</b><span>知识模块</span></div>
-              <div class="stat"><b>${coreCount}</b><span>核心模块</span></div>
-              <div class="stat"><b>${researchCount}</b><span>调研底稿</span></div>
-              <div class="stat"><b>${site.skills}</b><span>Skills</span></div>
+              <div class="stat"><b>${secCounts.get('province') || 0}</b><span>省级市场</span></div>
+              <div class="stat"><b>${intlMarketCount}</b><span>海外市场</span></div>
               <div class="stat"><b>${instanceData.count}</b><span>实例包</span></div>
             `,
-    instanceAction: `<a class="btn btn-ghost" href="instances.html">实例包 <span aria-hidden="true">→</span></a>`,
+    instanceAction: `<a class="btn btn-ghost" href="instances.html">跑一个实例 <span aria-hidden="true">→</span></a>`,
     instanceEntry: renderInstanceEntry(),
     resultDefault: `${total} / ${total} 个模块`,
     categoryFilters: renderCategoryFilters(),
