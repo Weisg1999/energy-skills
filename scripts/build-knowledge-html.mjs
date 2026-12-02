@@ -1084,6 +1084,64 @@ function sectionCounts() {
   return counts;
 }
 
+function renderContentPanorama() {
+  const counts = sectionCounts();
+  const get = (id) => counts.get(id) || 0;
+  const groups = [
+    {
+      title: '系统与运行', count: get('foundation'), href: '#foundation',
+      links: [['#m-ts-a', '通识 A · 格局与主体'], ['#m-ts-b', '通识 B · 发输配变用'], ['#m-econ', '经济学原理']],
+    },
+    {
+      title: '市场与交易', count: get('spot'), href: '#spot',
+      links: [['#m-spot-a', '101 问 A · 基础'], ['#m-clearing-price', '出清与价格'], ['#m-quant-risk', '量化风控']],
+    },
+    {
+      title: '省级市场', count: get('province'), href: '#province',
+      links: [['#m-province', '省级状态总表'], ['#m-prov-gd', '广东'], ['#m-prov-sd', '山东']],
+    },
+    {
+      title: '海外与跨境', count: get('intl'), href: '#intl',
+      links: [['#m-intl-uk', '英国'], ['#m-intl-jp', '日本'], ['#m-intl-kr', '韩国']],
+    },
+    {
+      title: '新能源与零碳', count: get('renewable') + get('park'), href: '#renewable',
+      links: [['#m-renewable', '开发与并网'], ['#m-offshore-wind', '海上风电'], ['#m-park', '零碳园区']],
+    },
+    {
+      title: '储能与 VPP', count: get('storage') + get('vpp'), href: '#storage',
+      links: [['#m-storage-invest', '储能投资'], ['#m-storage-ems', '储能 EMS'], ['#m-vpp-core', 'VPP 聚合']],
+    },
+    {
+      title: '电价与零售', count: get('price'), href: '#price',
+      links: [['#m-price-system', '制度谱系'], ['#m-price-policy', '现行政策'], ['#m-price-history', '电价史']],
+    },
+    {
+      title: '碳与合规', count: get('carbon'), href: '#carbon',
+      links: [['#m-carbon-trade', '碳交易实务'], ['#m-carbon-mgmt', '碳管理'], ['#m-carbon-asset', '碳资产']],
+    },
+    {
+      title: '专题与查证', count: get('cross') + get('index'), href: '#cross',
+      links: [['#m-cross-capacity', '容量机制'], ['#m-cross-ancillary', '辅助服务'], ['#m-rule-clauses', '规则条款库']],
+    },
+    {
+      title: '调研与案例', count: get('research'), href: '#research',
+      links: [['#m-res-market-2026-12', '2026-12 增量'], ['#m-cases-replay', '合成案例复盘'], ['instances.html', '32 个实例包']],
+    },
+  ];
+  return groups.map((g) => `
+            <article class="panorama-card">
+              <div class="panorama-card-head">
+                <h3><a href="${g.href}">${esc(g.title)}</a></h3>
+                <span class="panorama-count">${g.count}</span>
+              </div>
+              <div class="panorama-links">
+                ${g.links.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('\n                ')}
+              </div>
+              <a class="panorama-enter" href="${g.href}">进入 →</a>
+            </article>`).join('');
+}
+
 function renderCategoryFilters() {
   const counts = sectionCounts();
   return [
@@ -1152,6 +1210,7 @@ function renderIndex() {
               <div class="stat"><b>${instanceData.count}</b><span>实例包</span></div>
             `,
     instanceAction: `<a class="btn btn-ghost" href="instances.html">跑一个实例 <span aria-hidden="true">→</span></a>`,
+    contentPanorama: renderContentPanorama(),
     instanceEntry: renderInstanceEntry(),
     resultDefault: `${total} / ${total} 个模块`,
     categoryFilters: renderCategoryFilters(),
