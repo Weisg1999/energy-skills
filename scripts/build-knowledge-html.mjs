@@ -1054,15 +1054,24 @@ function convert(md, options = {}) {
 function renderSidebarNav() {
   const counts = new Map();
   for (const d of manifest) counts.set(d.section, (counts.get(d.section) || 0) + 1);
-  return nav.map((item) => {
+  const lines = [];
+  for (const item of nav) {
     const count = item.count === 'total' ? total
       : item.count === 'section' ? counts.get(item.section) || 0
         : item.count === 'skills' ? site.skills
           : item.count;
     const active = item.href === '#top' ? ' class="active"' : '';
     const badge = count === undefined ? '' : `<span class="count">${count}</span>`;
-    return `      <a href="${item.href}"${active}><span class="n">${item.n}</span><span>${esc(item.label)}</span>${badge}</a>`;
-  }).join('\n');
+    lines.push(`      <a href="${item.href}"${active}><span class="n">${item.n}</span><span>${esc(item.label)}</span>${badge}</a>`);
+    if (item.sub) {
+      lines.push('      <div class="nav-sub" data-nav-sub aria-label="模块分区分目录">');
+      for (const s of sections) {
+        lines.push(`        <a href="#${s.id}"><span>${esc(s.navLabel)}</span><span class="c">${counts.get(s.id) || 0}</span></a>`);
+      }
+      lines.push('      </div>');
+    }
+  }
+  return lines.join('\n');
 }
 
 function renderCard(doc) {

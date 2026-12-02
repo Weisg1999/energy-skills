@@ -62,6 +62,18 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .nav a.active .n{color:#9fc9c5}
 .nav .count{font:var(--fs-2xs)/1 var(--mono);color:var(--muted);background:var(--paper-2);padding:3px 5px;border-radius:5px}
 .nav a.active .count{background:rgba(255,255,255,.12);color:#dceceb}
+.nav-sub{position:relative;display:none;flex-direction:column;gap:1px;margin:1px 0 7px;padding-left:31px}
+.nav-sub.open{display:flex}
+.nav-sub::before{content:"";position:absolute;left:14px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.nav-sub a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:4px 8px 4px 10px;border-radius:7px;color:var(--muted);
+  font-size:12px;line-height:1.55;text-decoration:none;transition:background .15s,color .15s;
+}
+.nav-sub a:hover{background:var(--paper-2);color:var(--ink);text-decoration:none}
+.nav-sub a.on{color:var(--teal);font-weight:600}
+.nav-sub a.on .c{color:var(--teal);opacity:1}
+.nav-sub .c{font:var(--fs-2xs)/1 var(--mono);color:var(--muted);opacity:.7}
 .nav-scroll{display:flex;flex-direction:column;min-height:0;flex:1}
 .nav-scroll .nav{flex:1}
 .sidebar-foot{
@@ -481,6 +493,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 @media (min-width:961px) and (max-height:820px){
   .nav{gap:1px}
   .nav a{padding-top:5px;padding-bottom:5px}
+  .nav-sub a{padding-top:3px;padding-bottom:3px}
   .sidebar-foot{padding-top:11px}
 }
 @media (max-width:960px){
@@ -501,6 +514,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
   .nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:var(--fs-xs);scroll-snap-align:start}
   .nav .n,.nav .count{display:none}
   .sidebar-foot{display:none}
+  .nav-sub,.nav-sub.open{display:none}
   .main{padding:0 18px 60px}
   .hero{padding-top:30px}
   .hero-actions .btn{min-height:44px}
@@ -739,10 +753,10 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
       <!-- 01 Find -->
       <section class="sec browse" id="all">
         <div class="sec-head">
-          <div class="sec-num">01 / FIND</div>
+          <div class="sec-num">01 / CATALOG</div>
           <div>
             <h2>先找到你要的模块</h2>
-            <p>按主题分组，支持关键词、文号、省份与标签检索。滚动时搜索栏固定在顶部，按 <span class="mono">/</span> 可直接聚焦。</p>
+            <p>按 13 个分区编目，支持关键词、文号、省份与标签检索；也可用左侧“模块目录”的分区子菜单直达。滚动时搜索栏固定在顶部，按 <span class="mono">/</span> 可直接聚焦。</p>
           </div>
         </div>
         <div class="filterbar" role="search" aria-label="检索知识模块">
@@ -1723,10 +1737,15 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 
   var nav = document.querySelector('.nav');
   var navScroll = document.querySelector('.nav-scroll');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav > a'));
   var targets = navLinks.map(function (link) {
     var href = link.getAttribute('href');
     return href && href.charAt(0) === '#' ? document.querySelector(href) : null;
+  });
+  var subWrap = document.querySelector('.nav-sub');
+  var subLinks = subWrap ? Array.prototype.slice.call(subWrap.querySelectorAll('a')) : [];
+  var subTargets = subLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
   });
   var lastIdx = -1;
 
@@ -1762,6 +1781,22 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
       else link.removeAttribute('aria-current');
     });
     revealNav(navLinks[idx]);
+    if (subWrap) {
+      var open = !!(navLinks[idx] && navLinks[idx].getAttribute('href') === '#all');
+      subWrap.classList.toggle('open', open);
+      var sIdx = -1;
+      if (open) {
+        for (var j = 0; j < subTargets.length; j += 1) {
+          if (subTargets[j] && subTargets[j].getBoundingClientRect().top + window.scrollY <= y) sIdx = j;
+        }
+      }
+      subLinks.forEach(function (link, k) {
+        var on = k === sIdx;
+        link.classList.toggle('on', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     if (idx !== lastIdx) {
       lastIdx = idx;
       window.setTimeout(updateNavFade, 220);

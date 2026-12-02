@@ -248,7 +248,7 @@ export const sectionTitlesEn = {
  */
 export const nav = [
   { href: '#top', n: '00', label: '总览', count: 'total' },
-  { href: '#all', n: '01', label: '模块检索', count: 'total' },
+  { href: '#all', n: '01', label: '模块目录', count: 'total', sub: true },
   { href: '#map', n: '02', label: '知识地图', count: 6 },
   { href: '#atlas', n: '03', label: '专题图谱', count: 8 },
   { href: '#skills', n: '04', label: 'Skills', count: 'skills' },
