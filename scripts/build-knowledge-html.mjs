@@ -1099,43 +1099,43 @@ function renderContentPanorama() {
   const groups = [
     {
       title: '系统与运行', count: get('foundation'), href: '#foundation',
-      links: [['#m-ts-a', '通识 A · 格局与主体'], ['#m-ts-b', '通识 B · 发输配变用'], ['#m-econ', '经济学原理']],
+      desc: '电从哪里来、谁在管、为什么改革：零基础通识、教材级经济学原理与常规电源资产经济学，附 2026 年装机与主体快照。',
     },
     {
       title: '市场与交易', count: get('spot'), href: '#spot',
-      links: [['#m-spot-a', '101 问 A · 基础'], ['#m-clearing-price', '出清与价格'], ['#m-quant-risk', '量化风控']],
+      desc: '现货 101 问与实务、省间与跨区交易、出清与价格形成、电价预测与量化风控、交易台日课、中长期合同、购电与托管合规，附 5 节点仿真实验室。',
     },
     {
       title: '省级市场', count: get('province'), href: '#province',
-      links: [['#m-province', '省级状态总表'], ['#m-prov-gd', '广东'], ['#m-prov-sd', '山东']],
+      desc: '33 个市场口径一省一档：11 个正式、8 个连续结算/区域、14 个薄档案，覆盖现货边界、136 与容量、电价零售与官方入口。',
     },
     {
       title: '海外与跨境', count: get('intl'), href: '#intl',
-      links: [['#m-intl-uk', '英国'], ['#m-intl-jp', '日本'], ['#m-intl-kr', '韩国']],
+      desc: '澳、德、英、意、西、法、荷、波、比/北欧、美、日、韩十二套设计取向不同的市场，只讲交易与结算规则。',
     },
     {
       title: '新能源与零碳', count: get('renewable') + get('park'), href: '#renewable',
-      links: [['#m-renewable', '开发与并网'], ['#m-offshore-wind', '海上风电'], ['#m-park', '零碳园区']],
+      desc: '新能源开发与涉网考核、水与抽蓄、海上风电，以及零碳园区与绿电直连的指标、结算与算账。',
     },
     {
       title: '储能与 VPP', count: get('storage') + get('vpp'), href: '#storage',
-      links: [['#m-storage-invest', '储能投资'], ['#m-storage-ems', '储能 EMS'], ['#m-vpp-core', 'VPP 聚合']],
+      desc: '储能技术路线与投资收益、AGC/AVC 控制、EMS 与 SCADA 数据链路及网络安全，到虚拟电厂聚合运营、需求响应与车网互动。',
     },
     {
       title: '电价与零售', count: get('price'), href: '#price',
-      links: [['#m-price-system', '制度谱系'], ['#m-price-policy', '现行政策'], ['#m-price-history', '电价史']],
+      desc: '从电价史、制度谱系（两部制、输配电价、交叉补贴、容量机制）到 2026 年现行文件、用户侧查证与国际比较方法。',
     },
     {
       title: '碳与合规', count: get('carbon'), href: '#carbon',
-      links: [['#m-carbon-trade', '碳交易实务'], ['#m-carbon-mgmt', '碳管理'], ['#m-carbon-asset', '碳资产']],
+      desc: '碳定价与 EU ETS、775 号令与配额、CCER、碳金融与 CBAM 申报实操，附履约成本算例。',
     },
     {
       title: '专题与查证', count: get('cross') + get('index'), href: '#cross',
-      links: [['#m-cross-capacity', '容量机制'], ['#m-cross-ancillary', '辅助服务'], ['#m-rule-clauses', '规则条款库']],
+      desc: '容量机制、辅助服务、PPA 与绿证、衍生品对冲、气象与算力负荷等横向对照，加规则条款库、术语字典与高频问答查证工具。',
     },
     {
       title: '调研与案例', count: get('research'), href: '#research',
-      links: [['#m-res-market-2026-12', '2026-12 增量'], ['#m-cases-replay', '合成案例复盘'], ['instances.html', '32 个实例包']],
+      desc: '按月归档的增量调研底稿，保留信源日期、核实状态与冲突口径，是结论背后的证据链。',
     },
   ];
   return groups.map((g) => `
@@ -1144,9 +1144,7 @@ function renderContentPanorama() {
                 <h3><a href="${g.href}">${esc(g.title)}</a></h3>
                 <span class="panorama-count">${g.count}</span>
               </div>
-              <div class="panorama-links">
-                ${g.links.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('\n                ')}
-              </div>
+              <p class="panorama-desc">${esc(g.desc)}</p>
             </article>`).join('');
 }
 
