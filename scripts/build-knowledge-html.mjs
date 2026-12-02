@@ -1138,7 +1138,6 @@ function renderContentPanorama() {
               <div class="panorama-links">
                 ${g.links.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('\n                ')}
               </div>
-              <a class="panorama-enter" href="${g.href}">进入 →</a>
             </article>`).join('');
 }
 
