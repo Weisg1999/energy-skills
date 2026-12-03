@@ -1,6 +1,13 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.10**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.11**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-03 (v2.11 release: policy sweep, Primers H/I added and deepened, the T1+T2 twelve-module deepening, three overseas additions, 165 modules)
+
+- **Scope and status**: this release consolidates the seven supplement batches of 2026-12-03 — (1) the policy sweep (Doc 1565 added, Doc 1217's validity corrected, draft-progress updates); (2) two new foundation primers, *World Power Systems* (H, later deepened to thirteen sections) and *Phasors/Per-Unit* (I, later deepened to ten sections), plus Primer C/D optimization; (3) the T1+T2 deepening of twelve modules (the full 33-province comparison, the daily SOP, leasing contracts, frequency regulation, the clause library, the GEC/CCER/CBAM boundary, weather, the spot-practice book note, international price comparison, carbon assets); (4) three overseas additions (*Southeast Asia: Vietnam and the Philippines*, *the Middle East: Saudi Arabia and the UAE*, *the EU Battery Regulation and storage carbon footprint*); (5) a `.gitignore` housekeeping addition. Knowledge modules 154 → 165 (sections unchanged at 14); released as v2.11, moving the site version from v2.10 to v2.11 (18 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.
+- **Batch details**: see the individual supplement entries below (reverse-chronological, each with content, counts and checks); this entry is the consolidated release record.
+- **Counts and artifacts** (against the v2.10 release baseline): body 77,466 → 80,064 lines (+2,598); sections 6,756 → 7,009, tables 2,181 → 2,269, code/figures 768 → 776; changelog entries 111 → 121; knowledge modules 154 → 165, P1 56 → 65, P2 57 → 59; README badges and counts 154 → 165, v2.10 → v2.11.
+- **Checks**: build, build `--check`, consistency (303 Markdown files), the maintenance check (P1 65/P2 59) and the policy-link check (78 links, 0 bad) all pass; this release is v2.11.
 
 ### 2026-12-03 (supplement: three overseas additions — Southeast Asia, the Middle East and the EU battery regulation, 165 modules, version stays v2.10)
 

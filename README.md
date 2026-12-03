@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.10" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.11" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="165 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.10**，数据截止 **2026-12-02**，正文 80,064 行。知识中心、165 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.11**，数据截止 **2026-12-02**，正文 80,064 行。知识中心、165 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.10 更新**：新增「储能电力交易」分区——现货报价与 SOC 策略、各省独立储能参与现货规则对照、收益堆叠实操三篇新模块，储能投资与收益建模移入；2026-12-03 到期复核回填（MACSE 第二轮、StromVKG 第二轮、PL-4 参数与三项空缺格补数）；德澳模块深化；新增六份画像阅读指南（guides/）。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.11 更新**：政策盘点收录 1565 号《"十五五"新型储能实施方案》并修正 1217 号效力状态；通识分区新增《世界电力系统速览》与《相量、标幺值与元件参数》两篇；储能电力交易实操层十二模块深化（33 省对照全量、日课 SOP、租赁合同、调频、条款库等）；海外新增东南亚（越/菲）、中东（沙/阿）与欧盟电池法规三模块。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
