@@ -1,14 +1,27 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.12",
+  "version": "v2.13",
   "cutoff": "2026-12-02",
   "latest": "2026-12-04",
-  "count": 125,
+  "count": 126,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "v2.13 发布：技能库扩容——新增三个专家技能与碳技能出口合规章，12 技能 / 165 模块",
+          "items": [
+            "<strong>范围与状态</strong>：新增三个技能（每个中英双语、注册 skillDocs 并生成阅读页与 TXT），并为碳资产专家新增出口合规章；技能 9 → 12（技能页 18 → 24、TXT 18 → 24）；发布为 v2.13，全站版本 v2.12 → v2.13（18→24 个 SKILL、中英 README/CHANGELOG、一致性断言、版本徽章与更新记录弹窗），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>①政策研究与口径查证专家</strong>（policy-research-compliance）：六态状态判定学（现行/即将施行/征求意见稿/草案/已被取代/有效期届满，含 1217 届满、广东公示值、河南 330 征求意见等案例）；五步查证法；查证路由总表（国家级/省级/状态表/条款库/INDEX_EN）；A/B/C/D 数字纪律与换算陷阱；可信度体系三层机制（分级/C 级工单/未定事项）；高频问题标准答法；十二陷阱与三类输出模板（状态卡/对照表/口径段）。",
+            "<strong>②海外市场进入专家</strong>（intl-market-entry）：三范式地图（现货耦合/集中采购/单一买方，覆盖 14 个市场口径）；六步进入路径（筛选→购电方尽调→合同结构→并网认证→融资币种→落地运营）；并网认证速查与欧盟电池法规合规线；三类收益模型（价差分布/合同现金流/专项批复贴现）与八项风险清单；D 级三范式收益对照。",
+            "<strong>③零碳园区与绿电直连开发专家</strong>（park-green-direct-development）：政策门槛地图（650/688/1192/910）；四模式选择（并网单用户/多用户/离网/常规绿电对照）；三本账框架（电能量与输配/环境价值/可靠性责任）；D 级直连算例（演示口径下电价账打平，增量在绿证与 CF 证据）与十二坑。",
+            "<strong>④碳资产专家 §16 出口合规章</strong>（中英）：欧盟电池法规 2023/1542 义务地图（固定式储能 CF delegated act 多数待核）、CF 电力归属规则（中国绿证不满足欧盟质量准则，绿电做在工厂所在地）、与 CBAM 的边界、出口合规八条清单。",
+            "<strong>联动注册</strong>：config <code>site.skills</code> 9 → 12，三条 skillDocs 注册（modules 联动 10/19/9 个模块）；README 中英技能路由表各增三行并修正储能交易模块计数（8 → 11）；guides、首页模板、更新清单 §八/§九 同步；技能页 18 → 24、TXT 18 → 24；Markdown 303 → 309。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（309 个 Markdown）、维护检查全部通过；本版发布为 v2.13。"
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "增补：技能内容与政策口径对齐——1217 表述修正、1565/814 补录、VPP 新口径，版本仍 v2.12",
@@ -1528,6 +1541,19 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "v2.13 release: skill-library expansion — three new expert skills and a carbon export-compliance chapter, 12 skills / 165 modules",
+          "items": [
+            "<strong>Scope and status</strong>: three new skills added (each bilingual, registered in skillDocs with generated reading pages and TXTs), plus a new export-compliance chapter for the carbon skill; skills 9 → 12 (skill pages 18 → 24, TXTs 18 → 24); released as v2.13, moving the site version from v2.12 to v2.13 (24 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>(1) Policy Research &amp; Compliance</strong>: the six-status determination (current/effective-soon/draft-for-comment/draft/superseded/validity-expired, with the Doc 1217 expiry, Guangdong's notice value and Henan's 330-consultation as cases); the five-step verification flow; the routing table (national/provincial/status table/clause library/INDEX_EN); A/B/C/D number discipline and unit traps; the three-layer credibility system; standard answers to high-frequency questions; twelve traps and three output templates (status card/comparison table/caliber paragraph).",
+            "<strong>(2) Overseas Market Entry</strong>: the three-paradigm map (spot-coupled/centralized-procurement/single-buyer across 14 calibers); the six-step entry path (screen → offtaker DD → contract structure → grid/certification → financing/FX → land and operate); a grid-certification quick table and the EU battery-regulation compliance line; three revenue models (spread distribution/contract cash flows/approval-price discounting) and an eight-risk list; a grade-D three-paradigm revenue contrast.",
+            "<strong>(3) Zero-Carbon Park &amp; Green Direct Connection</strong>: the policy-threshold map (Docs 650/688/1192/910); four-mode selection (grid-tied single/multi-user, off-grid, conventional green baseline); the three-ledger frame (energy &amp; use-of-system / environmental value / reliability responsibility); a grade-D direct-connection example (the energy ledger roughly breaks even under demo calibers — the upside is GEC/CF evidence) and twelve pitfalls.",
+            "<strong>(4) Carbon skill §16 export-compliance chapter</strong> (bilingual): the EU battery regulation 2023/1542 obligation map (stationary-storage CF delegated acts mostly pending), the CF power-attribution rule (Chinese GECs fail EU quality criteria — build green power at the factory), the CBAM boundary, and the eight-item export checklist.",
+            "<strong>Registration and linkage</strong>: config <code>site.skills</code> 9 → 12 with three skillDocs entries (module linkages of 10/19/9); both READMEs' skill-routing tables gain three rows and the storage-trading module count is corrected (8 → 11); guides, the hub template and the maintenance ledger §8/§9 updated; skill pages 18 → 24 and TXTs 18 → 24; Markdown 303 → 309.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (309 Markdown files) and the maintenance check all pass; this release is v2.13."
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "supplement: skill content aligned with policy calibers — Doc 1217 wording fixed, Doc 1565/814 added, new VPP scale, version stays v2.12",

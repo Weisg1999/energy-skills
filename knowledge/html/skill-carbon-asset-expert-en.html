@@ -60,6 +60,9 @@
               <li><a href="skill-ems-dispatch-en.html">EMS Dispatch</a></li>
               <li><a href="skill-tariff-bill-optimization-en.html">Tariff &amp; Bill Optimization</a></li>
               <li><a href="skill-retail-electricity-risk-en.html">Retail Electricity Sales &amp; Risk</a></li>
+              <li><a href="skill-policy-research-compliance-en.html">Policy Research &amp; Compliance</a></li>
+              <li><a href="skill-intl-market-entry-en.html">Overseas Market Entry</a></li>
+              <li><a href="skill-park-green-direct-development-en.html">Zero-Carbon Park &amp; Green Direct Connection</a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">Other sections</div>
@@ -89,12 +92,12 @@
       <p class="lede">Compliance, CCER, carbon footprint and carbon finance (incl. the Shandong cement compliance instance pack)</p>
       <p class="hook">Executable workflow and tools; synced with SKILL.md.</p>
       <div class="tags"><span class="tag">skill</span><span class="tag">compliance</span><span class="tag">CCER</span><span class="tag">CBAM</span></div>
-      <div class="doc-meta"><span>approx. 60.3k characters</span><span>52 min read</span><span>16 sections</span></div>
-      <p class="doc-actions"><a class="dl-btn" href="download/skills/skill-carbon-asset-expert-en.txt" download="Carbon Asset Management Expert-SKILL.txt">Download TXT</a><span>Full skill document, about 70 KB, frontmatter included</span></p>
+      <div class="doc-meta"><span>approx. 62.8k characters</span><span>54 min read</span><span>17 sections</span></div>
+      <p class="doc-actions"><a class="dl-btn" href="download/skills/skill-carbon-asset-expert-en.txt" download="Carbon Asset Management Expert-SKILL.txt">Download TXT</a><span>Full skill document, about 73 KB, frontmatter included</span></p>
     </header>
 
     <details class="toc-mobile">
-      <summary>On this page (16)</summary>
+      <summary>On this page (17)</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. Role and Conduct</a></li>
             <li class="lv2"><a href="#s5">1. Boundaries: Four Instruments, Three Markets, Three Years</a></li>
@@ -112,6 +115,7 @@
             <li class="lv2"><a href="#s80">13. Formulas and Code Map</a></li>
             <li class="lv2"><a href="#s81">14. Glossary (selected)</a></li>
             <li class="lv2"><a href="#s82">15. Sources, Maintenance and Division of Labour</a></li>
+            <li class="lv2"><a href="#s88">16. Export Compliance: the EU Battery Regulation CF and Storage Equipment (added 2026-12)</a></li>
       </ol>
     </details>
 
@@ -121,7 +125,7 @@
 <p>description: Carbon asset management expert — national ETS compliance calendars, allowance gap modelling, CCER project development and economics, carbon finance (pledge, repo, forwards, guarantees, carbon-data credit enhancement), carbon price scenarios, product carbon footprints and carbon-neutrality claims (ISO 14067/ISO 14068), supply-chain carbon data, digital product passports (DPP), cross-border carbon data and CBAM response. Use when answering when to comply, how large the gap is, whether a CCER project is worth developing, how to calculate a product footprint, whether a carbon-neutrality claim is defensible, how carbon data may leave China, how to finance or hedge, or what carbon cost an exporter faces. Includes a zero-dependency Python reference implementation.</p>
 <hr>
 <aside class="note"><p>🌐 Chinese version: <a href="skill-carbon-asset-expert.html">SKILL.md</a> ｜ Sister skills: <a href="skill-carbon-asset-expert-en.html">Electricity Trading Expert</a> (market rules / settlement / carbon overview), <a href="skill-carbon-asset-expert-en.html">Virtual Power Plant Expert</a> (aggregation / operations), <a href="skill-carbon-asset-expert-en.html">Spot-Bidding Quant Expert</a> (price forecasting / bidding). This skill answers only &quot;how to comply, how to model, how to finance and hedge&quot;.</p></aside>
-<aside class="note"><p>Version v2.12 · data cutoff 2026-11-01</p></aside>
+<aside class="note"><p>Version v2.13 · data cutoff 2026-11-01</p></aside>
 <aside class="note"><p><strong>Maintenance entry points</strong>: <code>tools/selftest.py</code> (green means the worked examples still hold), <code>knowledge/碳资产实务-2026-11.md</code> (compliance parameters and instrument status), <code>knowledge/调研-碳管理与碳足迹厂商-2026-11.md</code> (public information on Carbon Newture and peers, grades B/C), <code>knowledge/调研-碳市场与CBAM-2026-10增量.md</code> (2026 fact-update working note).</p><p><strong>Open items 2026-2027</strong>: formal inclusion dates for the 2027 expansion, the paid-allocation ratio and timetable, CBAM certificate purchase details, carbon futures listing (still <strong>not listed as of 2026-11</strong>), and the final benchmarks in the annual allocation plan.</p></aside>
 <hr>
 <h2 id="s1">0. Role and Conduct</h2>
@@ -447,6 +451,19 @@ Certificate cost = certificates due × EU ETS auction average</code></pre>
 <ul><li><strong>Market rules, settlement, power prices and the carbon overview</strong> → Electricity Trading Expert Ch. 10; this skill does not repeat power-market rules;</li><li><strong>Aggregation, VPP operations and demand response</strong> → Virtual Power Plant Expert; this skill only touches the electricity-carbon accounting and green-power procurement interface;</li><li><strong>Power-price forecasting, bidding and backtests</strong> → Spot-Bidding Quant Expert; carbon price work here is scenario analysis, not a trading signal;</li><li>This skill owns: <strong>compliance calendar, allowance gap, CCER development economics, carbon finance and carbon-data credit enhancement, product carbon footprint, carbon-neutrality claims, supply-chain carbon data, DPP and cross-border carbon data, and CBAM response</strong>. Where content overlaps, keep a pointer and defer to the owning skill for numbers and definitions.</li></ul>
 <h3 id="s87">15.5 Maintenance cadence and open items</h3>
 <ul><li>Quarterly: allocation plan, CCER methodologies and prices, CBAM implementation details, pilot rules;</li><li>Half-yearly: ISO 14068 version, product-footprint label rules and pilot catalogue, DPP delegated acts, cross-border data rules;</li><li>Run <code>python tools/selftest.py</code> on every release; a failed assertion means a worked example no longer holds;</li><li>Watch: the 2027 expansion, paid allocation, carbon futures listing, the 2028 CBAM downstream expansion, the UK CBAM, enforcement of the battery passport from 2027-02-18, and publication of the national product-footprint factor database.</li><li><strong>Price-driver routing</strong>: quantity (<a href="气象与电力交易-2026-11.html">weather and power trading</a>), price (<a href="燃料与电力交易-2026-11.html">fuel and power trading</a>), deliverability (<a href="省间与跨区交易-2026-11.html">inter-provincial trading</a> §5.5-5.6). For &quot;why is this interval expensive&quot;, check quantity -&gt; price -&gt; constraint -&gt; superposition; see the <a href="黄金问答集-2026-11.html">golden Q&amp;A</a> section F (Q29-Q38) for regression questions.</li></ul>
+<hr>
+<h2 id="s88">16. Export Compliance: the EU Battery Regulation CF and Storage Equipment (added 2026-12)</h2>
+<aside class="note"><p>Basis: EU Battery Regulation (EU) 2023/1542 and this repository's <a href="欧盟电池法规与储能碳足迹-2026-12.html">EU battery regulation and storage CF</a> module. This chapter targets Chinese storage/battery export teams; together with §5 CBAM (imported embedded emissions) it forms two separate systems whose credentials are not interchangeable.</p></aside>
+<h3 id="s89">16.1 Obligation map and status</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>Obligation</th><th>Timing (grade)</th></tr></thead><tbody><tr><td>CE conformity and safety (the battery itself)</td><td>applicable now (A)</td></tr><tr><td>Carbon-footprint declaration</td><td>EV batteries first; <strong>stationary/industrial-storage delegated acts mostly pending</strong></td></tr><tr><td>Battery passport</td><td>from 2027-02-18 (A, regulation text)</td></tr><tr><td>Due diligence (raw-material supply chain)</td><td>framework from 2025-08, details pending (B/C)</td></tr><tr><td>Recycled content (Co/Pb/Li/Ni)</td><td>minimum shares from 2031 (B/C, breakdown pending)</td></tr></tbody></table></div>
+<h3 id="s90">16.2 The power-attribution rule for CF (the key carbon-practitioner crossover)</h3>
+<p>Battery CF is dominated by <strong>cell-manufacturing electricity</strong> (roughly 30-50%, grade C). <strong>Chinese GECs do not satisfy the EU CF power quality criteria</strong> — cross-border EACs/redemption are not recognized; the workable route is to <strong>build the manufacturing green power at the factory site</strong>: self-built/direct connection (physical connection is the EU-recognized evidence direction; see the GEC-boundary module §2.6 and the battery module §2.2) or a local PPA. China's GB/T 24067 and Doc 622 run as a <strong>parallel dual track</strong>: factor libraries and boundaries are not mutually recognized — EU filings use the EU methodology template with separately kept fields.</p>
+<h3 id="s91">16.3 The CBAM boundary (do not conflate)</h3>
+<p>CBAM surrender (§5 timeline) addresses imported embedded emissions; the battery CF declaration addresses market access for batteries placed on the EU market — <strong>one governs surrender, the other access</strong>. A battery-CF declaration cannot offset CBAM, and paid-carbon-price evidence for CBAM cannot serve as CF data.</p>
+<h3 id="s92">16.4 The eight-item export checklist (essentials)</h3>
+<p>(1) applicability split between the battery itself and whole-product directives; (2) three-level CF accounting (cell/module/pack) with a plant-level power ledger; (3) passport data pipelines open before 2027-02-18; (4) precursor/lithium/graphite traceability files; (5) a factory-site green-power coverage roadmap; (6) EU recovery-channel agreements; (7) labels and shipping documents complete; (8) buyer contracts written with &quot;new delegated acts&quot; as dynamic references plus cost-sharing (template per the clause-library §13.1 pattern).</p>
+<h3 id="s93">16.5 Watch items</h3>
+<p>Issuance of the stationary/industrial-storage CF delegated act (flips pending items to current), passport implementing details and data formats, due-diligence details and SME exemptions, EU-China factor mutual recognition, and the final recycled-content breakdown.</p>
     </article>
 
 
@@ -583,17 +600,23 @@ Certificate cost = certificates due × EU ETS auction average</code></pre>
             <li class="lv3"><a href="#s85">15.3 Maintenance files</a></li>
             <li class="lv3"><a href="#s86">15.4 Division of labour</a></li>
             <li class="lv3"><a href="#s87">15.5 Maintenance cadence and open items</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="71" data-more-label="Show 71 subsections" data-less-label="Hide subsections">Show 71 subsections</button>
+            <li class="lv2"><a href="#s88">16. Export Compliance: the EU Battery Regulation CF and Storage Equipment (added 2026-12)</a></li>
+            <li class="lv3"><a href="#s89">16.1 Obligation map and status</a></li>
+            <li class="lv3"><a href="#s90">16.2 The power-attribution rule for CF (the key carbon-practitioner crossover)</a></li>
+            <li class="lv3"><a href="#s91">16.3 The CBAM boundary (do not conflate)</a></li>
+            <li class="lv3"><a href="#s92">16.4 The eight-item export checklist (essentials)</a></li>
+            <li class="lv3"><a href="#s93">16.5 Watch items</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="76" data-more-label="Show 76 subsections" data-less-label="Hide subsections">Show 76 subsections</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="Page utilities">
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.12" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="125">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.12)" title="View changelog (current v2.12)">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.13" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="126">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.13)" title="View changelog (current v2.13)">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.12</span>
+    <span class="cl-badge-ver">v2.13</span>
     <span class="cl-badge-label">Changelog</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -602,8 +625,8 @@ Certificate cost = certificates due × EU ETS auction average</code></pre>
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.12</span></h2>
-          <p class="cl-sub" id="cl-subtitle">Current v2.12 · data cutoff 2026-12-02 · 125 entries</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.13</span></h2>
+          <p class="cl-sub" id="cl-subtitle">Current v2.13 · data cutoff 2026-12-02 · 126 entries</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="Switch language">
@@ -620,7 +643,7 @@ Certificate cost = certificates due × EU ETS auction average</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.12 · 2026-12-02 · 125 entries</span>
+        <span data-changelog-meta>v2.13 · 2026-12-02 · 126 entries</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG_EN.md" target="_blank" rel="noopener">View full changelog on GitHub ↗</a>
       </footer>
     </div>

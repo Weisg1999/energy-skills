@@ -4,7 +4,7 @@
  */
 
 export const site = {
-  skills: 9,
+  skills: 12,
   repository: 'https://github.com/Weisg1999/energy-skills',
   coverage: '电力系统通识、世界电力系统速览（同步电网版图与电源结构对照）、电力现货与省间交易、中国 33 个省级市场档案、海外市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日/韩/东南亚·越菲/中东·沙阿）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流、欧盟电池法规与储能碳足迹）、输电权与阻塞对冲、电价机制与管制、电价预测方法、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、储能电力交易（现货报价、各省规则对照、收益堆叠、配储与 136、负价与极端情景、考核风控）、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典、2026 年度复盘与 2027 观察、规则条款库、VPP 聚合商运营、绿电直连、核电参与市场、南方区域市场、氢能、海上风电与韩国市场',
 };
@@ -232,6 +232,36 @@ export const skillDocs = [
     tags: ['技能', '零售', '偏差', '保函'],
     tagsEn: ['skill', 'retail', 'deviation', 'guarantee'],
     modules: ['m-risk-credit', 'm-province', 'm-vpp-core', 'm-contracts-clauses', 'm-cases-replay', 'm-mlt-structure', 'm-retail-procurement', 'm-power-derivatives', 'm-rule-clauses', 'm-southern-region', 'm-green-direct', 'm-year-2026'],
+  },
+  {
+    slug: 'policy-research-compliance',
+    title: '政策研究与口径查证',
+    titleEn: 'Policy Research & Compliance',
+    summary: '文号查证、状态判定（现行/草案/公示/届满六态）、A/B/C/D 口径分级、33 省状态路由、条款定位与"不确定就挂账"的答题纪律（覆盖政策盘点、1565 号、1217 号效力修正等最新口径）',
+    summaryEn: 'Document-number verification, six-status determination (current/draft/notice/expired), A/B/C/D source grading, routing across the 33 provincial statuses, clause locating and the flag-uncertainty discipline (covering the policy sweep, Doc 1565 and the Doc 1217 validity correction)',
+    tags: ['技能', '政策查证', '口径分级', '状态判定'],
+    tagsEn: ['skill', 'policy verification', 'source grading', 'status determination'],
+    modules: ['m-policies', 'm-policies-prov', 'm-province', 'm-rule-clauses', 'm-index', 'm-year-2026', 'm-glossary', 'm-price-policy', 'm-carbon-link', 'm-intl-storage'],
+  },
+  {
+    slug: 'intl-market-entry',
+    title: '海外市场进入',
+    titleEn: 'Overseas Market Entry',
+    summary: '14 个市场口径的三范式筛选（现货耦合/集中采购/单一买方）、六步进入路径、并网认证与欧盟电池法规合规、PPA/拍卖/采购合同结构与八项风险清单（覆盖澳德英意西法荷波比·北欧美日韩与东南亚、中东）',
+    summaryEn: 'Three-paradigm screening across 14 market calibers (spot-coupled/centralized-procurement/single-buyer), the six-step entry path, grid certification and EU battery-regulation compliance, PPA/auction/procurement contract structures and an eight-risk list (covering AU/DE/UK/IT/ES/FR/NL/PL/BE-Nordics/US/JP/KR plus Southeast Asia and the Middle East)',
+    tags: ['技能', '海外市场', '进入路径', '合规'],
+    tagsEn: ['skill', 'overseas markets', 'market entry', 'compliance'],
+    modules: ['m-intl-au', 'm-intl-de', 'm-intl-uk', 'm-intl-it', 'm-intl-es', 'm-intl-fr', 'm-intl-nl', 'm-intl-pl', 'm-intl-benl', 'm-intl-us', 'm-intl-jp', 'm-intl-kr', 'm-intl-sea', 'm-intl-me', 'm-cross-grid', 'm-cross-snapshot', 'm-cross-ppa', 'm-cross-battery', 'm-intl-storage'],
+  },
+  {
+    slug: 'park-green-direct-development',
+    title: '零碳园区与绿电直连',
+    titleEn: 'Zero-Carbon Park & Green Direct Connection',
+    summary: '零碳园区评价验收、650/688/1192 政策线、绿电直连四模式与门槛判定、三本账算账框架（电能量/输配/环境价值）、多用户分摊与 CBAM/绿证边界（含 D 级直连算例）',
+    summaryEn: 'Zero-carbon park evaluation and acceptance, the Doc 650/688/1192 policy line, four direct-connection modes with threshold tests, a three-ledger accounting frame (energy/use-of-system/environmental value), multi-user allocation and GEC/CBAM boundaries (with a grade-D direct-connection example)',
+    tags: ['技能', '零碳园区', '绿电直连', '开发算账'],
+    tagsEn: ['skill', 'zero-carbon parks', 'green direct connection', 'development economics'],
+    modules: ['m-park', 'm-green-direct', 'm-datacenter', 'm-distribution', 'm-cross-ppa', 'm-carbon-link', 'm-price-policy', 'm-rule-clauses', 'm-ts-d'],
   },
 ].map((item, i) => ({ ...item, order: i + 1 }));
 

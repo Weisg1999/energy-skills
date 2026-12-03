@@ -17,7 +17,7 @@
 ## 三层结构（所有画像通用）
 
 1. **知识库**：165 个知识模块（`knowledge/*.md`），覆盖电力系统、电力市场、省级与海外市场、储能、储能电力交易、电价、碳市场、VPP、横向专题与调研底稿；每个模块都有 HTML 阅读页（`knowledge/html/`）。
-2. **技能（Skills）**：9 份中英双语专家技能（`skills/`），把对应模块的方法论压成可执行的工作流。
+2. **技能（Skills）**：12 份中英双语专家技能（`skills/`），把对应模块的方法论压成可执行的工作流。
 3. **实例包**：32 个可运行实例包（一省一主体），选包 → 改 JSON → 换 CSV → 运行 `run.py`；总览见 [instances.html](../knowledge/instances.html)。
 4. **脚本实验室**：`scripts/market_sim_lab.py`（5 节点 SCED/SCUC 仿真）与 `scripts/price_forecast_lab.py`（电价预测）均带 `--selftest` 自测，可直接练手。
 

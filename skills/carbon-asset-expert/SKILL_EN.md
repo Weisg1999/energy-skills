@@ -7,7 +7,7 @@ description: Carbon asset management expert — national ETS compliance calendar
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md) (market rules / settlement / carbon overview), [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation / operations), [Spot-Bidding Quant Expert](../spot-bidding-quant/SKILL_EN.md) (price forecasting / bidding). This skill answers only "how to comply, how to model, how to finance and hedge".
 
-> Version v2.12 · data cutoff 2026-11-01
+> Version v2.13 · data cutoff 2026-11-01
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the worked examples still hold), `knowledge/碳资产实务-2026-11.md` (compliance parameters and instrument status), `knowledge/调研-碳管理与碳足迹厂商-2026-11.md` (public information on Carbon Newture and peers, grades B/C), `knowledge/调研-碳市场与CBAM-2026-10增量.md` (2026 fact-update working note).
 > **Open items 2026-2027**: formal inclusion dates for the 2027 expansion, the paid-allocation ratio and timetable, CBAM certificate purchase details, carbon futures listing (still **not listed as of 2026-11**), and the final benchmarks in the annual allocation plan.
@@ -1055,3 +1055,35 @@ Run: `python tools/selftest.py` (zero third-party dependencies, Python 3.11+).
 - Watch: the 2027 expansion, paid allocation, carbon futures listing, the 2028 CBAM downstream expansion, the UK CBAM, enforcement of the battery passport from 2027-02-18, and publication of the national product-footprint factor database.
 
 - **Price-driver routing**: quantity ([weather and power trading](../../knowledge/气象与电力交易-2026-11.md)), price ([fuel and power trading](../../knowledge/燃料与电力交易-2026-11.md)), deliverability ([inter-provincial trading](../../knowledge/省间与跨区交易-2026-11.md) §5.5-5.6). For "why is this interval expensive", check quantity -> price -> constraint -> superposition; see the [golden Q&A](../../knowledge/黄金问答集-2026-11.md) section F (Q29-Q38) for regression questions.
+
+---
+
+## 16. Export Compliance: the EU Battery Regulation CF and Storage Equipment (added 2026-12)
+
+> Basis: EU Battery Regulation (EU) 2023/1542 and this repository's [EU battery regulation and storage CF](../../knowledge/欧盟电池法规与储能碳足迹-2026-12.md) module. This chapter targets Chinese storage/battery export teams; together with §5 CBAM (imported embedded emissions) it forms two separate systems whose credentials are not interchangeable.
+
+### 16.1 Obligation map and status
+
+| Obligation | Timing (grade) |
+|---|---|
+| CE conformity and safety (the battery itself) | applicable now (A) |
+| Carbon-footprint declaration | EV batteries first; **stationary/industrial-storage delegated acts mostly pending** |
+| Battery passport | from 2027-02-18 (A, regulation text) |
+| Due diligence (raw-material supply chain) | framework from 2025-08, details pending (B/C) |
+| Recycled content (Co/Pb/Li/Ni) | minimum shares from 2031 (B/C, breakdown pending) |
+
+### 16.2 The power-attribution rule for CF (the key carbon-practitioner crossover)
+
+Battery CF is dominated by **cell-manufacturing electricity** (roughly 30-50%, grade C). **Chinese GECs do not satisfy the EU CF power quality criteria** — cross-border EACs/redemption are not recognized; the workable route is to **build the manufacturing green power at the factory site**: self-built/direct connection (physical connection is the EU-recognized evidence direction; see the GEC-boundary module §2.6 and the battery module §2.2) or a local PPA. China's GB/T 24067 and Doc 622 run as a **parallel dual track**: factor libraries and boundaries are not mutually recognized — EU filings use the EU methodology template with separately kept fields.
+
+### 16.3 The CBAM boundary (do not conflate)
+
+CBAM surrender (§5 timeline) addresses imported embedded emissions; the battery CF declaration addresses market access for batteries placed on the EU market — **one governs surrender, the other access**. A battery-CF declaration cannot offset CBAM, and paid-carbon-price evidence for CBAM cannot serve as CF data.
+
+### 16.4 The eight-item export checklist (essentials)
+
+(1) applicability split between the battery itself and whole-product directives; (2) three-level CF accounting (cell/module/pack) with a plant-level power ledger; (3) passport data pipelines open before 2027-02-18; (4) precursor/lithium/graphite traceability files; (5) a factory-site green-power coverage roadmap; (6) EU recovery-channel agreements; (7) labels and shipping documents complete; (8) buyer contracts written with "new delegated acts" as dynamic references plus cost-sharing (template per the clause-library §13.1 pattern).
+
+### 16.5 Watch items
+
+Issuance of the stationary/industrial-storage CF delegated act (flips pending items to current), passport implementing details and data formats, due-diligence details and SME exemptions, EU-China factor mutual recognition, and the final recycled-content breakdown.

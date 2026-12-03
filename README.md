@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  165 个知识模块 · 9 份领域技能 · 32 个可运行实例包 · 14 个内容分区
+  165 个知识模块 · 12 份领域技能 · 32 个可运行实例包 · 14 个内容分区
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.12" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.13" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="165 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,15 +26,15 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.12**，数据截止 **2026-12-02**，正文 80,064 行。知识中心、165 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.13**，数据截止 **2026-12-02**，正文 80,064 行。知识中心、165 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.12 更新**：分区 order 语义重排——foundation 通识 A–I 连续化并将工具篇前置到技术块之前、spot 电价预测聚入分析四连、storage 按"量测→估计"依赖重排，另补两处缺号；`.gitignore` 仓库卫生。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.13 更新**：技能库扩容 9 → 12——新增《政策研究与口径查证》《海外市场进入》《零碳园区与绿电直连》三个中英双语专家技能，并为碳资产专家新增 §16 欧盟电池法规出口合规章。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
 ## 为什么值得用
 
-- **可注入**：9 份技能都是完整 Markdown 手册，直接作为系统提示或上下文使用，不需要先搭应用。
+- **可注入**：12 份技能都是完整 Markdown 手册，直接作为系统提示或上下文使用，不需要先搭应用。
 - **可运行**：32 个实例包覆盖配置校验、申报、出清、结算与差异桥，演示数据统一标为 D 级合成。
 - **可核查**：关键数字标来源级别与数据时点；草案、公示值、正式结果和“待核实”严格分开。
 - **可维护**：frontmatter、更新台账、构建校验与 Python 自测共同约束内容，不靠人工记忆同步。
@@ -92,7 +92,7 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 | 电价 | 4 | 机制谱系、现行政策、历史与国际比较：[机制与管制](knowledge/中国电价制度谱系-2026-11.md) · [现行政策](knowledge/中国电价现行政策与查证-2026-11.md) · [电价史](knowledge/中国电价史-2026-11.md) · [国际比较](knowledge/国际电价比较-方法与模板-2026-11.md) |
 | 新能源 | 8 | 开发并网、消纳、136 机制电价、预测与海上风电：[新能源开发并网](knowledge/新能源项目开发与并网-2026-11.md) · [电价预测](knowledge/电价预测方法-2026-11.md) · [海上风电](knowledge/海上风电-2026-12.md) |
 | 储能 | 14 | 技术安全、EMS、SCADA、保护、选址与水电/抽蓄：[技术安全](knowledge/储能技术路线安全与构网型并网-2026-11.md) · [储能 EMS](knowledge/储能EMS优化调度-算法与工程-2026-11.md) · [BMS 边界](knowledge/BMS与储能EMS的状态边界-2026-11.md) · [选址定容](knowledge/电网侧储能选址定容与可靠性韧性价值-2026-11.md) |
-| 储能交易 | 8 | 现货报价与 SOC、各省规则对照、收益堆叠、辅助服务交易、运营日课、容量租赁、投资与数据源：[报价与 SOC](knowledge/储能现货报价与SOC策略-2026-12.md) · [各省规则对照](knowledge/各省独立储能参与现货规则对照-2026-12.md) · [收益堆叠](knowledge/储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md) · [辅助服务交易](knowledge/储能辅助服务交易-调频里程与时段分配-2026-12.md) · [运营日课](knowledge/储能运营日课与复盘SOP-2026-12.md) · [容量租赁合同](knowledge/容量租赁与共建合同实务-2026-12.md) · [储能投资](knowledge/储能投资与运营-2026-11.md) · [收益建模与数据源](knowledge/储能收益建模与数据源-2026-11.md) |
+| 储能交易 | 11 | 现货报价与 SOC、各省规则对照（33 省全量）、收益堆叠、辅助服务交易、运营日课、容量租赁、配储与 136、负价手册、考核风控、投资与数据源：[报价与 SOC](knowledge/储能现货报价与SOC策略-2026-12.md) · [各省规则对照](knowledge/各省独立储能参与现货规则对照-2026-12.md) · [收益堆叠](knowledge/储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md) · [辅助服务交易](knowledge/储能辅助服务交易-调频里程与时段分配-2026-12.md) · [运营日课](knowledge/储能运营日课与复盘SOP-2026-12.md) · [容量租赁合同](knowledge/容量租赁与共建合同实务-2026-12.md) · [配储与 136](knowledge/新能源配储与136机制电价-2026-12.md) · [负价手册](knowledge/负价与高波动情景交易手册-2026-12.md) · [考核风控](knowledge/储能考核风控与合规专项-2026-12.md) · [储能投资](knowledge/储能投资与运营-2026-11.md) · [收益建模与数据源](knowledge/储能收益建模与数据源-2026-11.md) |
 | 零碳园区 | 1 | 园区规划、并网、结算、评价与验收：[综合能源与零碳园区](knowledge/综合能源与零碳园区-2026-11.md) |
 | 碳市场 | 4 | 履约、配额、CCER、CBAM、碳足迹：[碳资产实务](knowledge/碳资产实务-2026-11.md) · [中国碳交易](knowledge/中国碳排放权交易实务-主题笔记.md) · [碳管理](knowledge/碳管理-从零通往碳中和-主题笔记.md) |
 | 虚拟电厂 | 5 | 聚合调度、商业模式、需求响应与聚合商运营：[VPP 聚合与商业模式](knowledge/虚拟电厂聚合调度与商业模式-2026-11.md) · [需求响应](knowledge/需求响应、车网互动与灵活性资源-2026-11.md) · [聚合商运营手册](knowledge/虚拟电厂聚合商运营手册-2026-12.md) |
@@ -114,6 +114,9 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 | 做碳履约、CCER、CBAM 与产品碳足迹 | [碳资产管理专家](skills/carbon-asset-expert/SKILL.md) · [EN](skills/carbon-asset-expert/SKILL_EN.md) | 1 |
 | 做 96 点调度、SOC、AGC/AVC 与场站控制 | [EMS 优化调度专家](skills/ems-dispatch/SKILL.md) · [EN](skills/ems-dispatch/SKILL_EN.md) | 2 |
 | 拆电费单、算需量、分时与零售套餐 | [电价与电费优化专家](skills/tariff-bill-optimization/SKILL.md) · [EN](skills/tariff-bill-optimization/SKILL_EN.md) | 1 |
+| 查文号、判政策状态、核对数字口径 | [政策研究与口径查证专家](skills/policy-research-compliance/SKILL.md) · [EN](skills/policy-research-compliance/SKILL_EN.md) | 0 |
+| 选海外市场、准备并网认证与出口合规 | [海外市场进入专家](skills/intl-market-entry/SKILL.md) · [EN](skills/intl-market-entry/SKILL_EN.md) | 0 |
+| 做零碳园区申报、绿电直连模式与算账 | [零碳园区与绿电直连专家](skills/park-green-direct-development/SKILL.md) · [EN](skills/park-green-direct-development/SKILL_EN.md) | 0 |
 
 > 简单选择：规则与结算看交易，报价与回测看现货，聚合与运营看 VPP，项目投决看储能/新能源，逐时段执行看 EMS，账单与套餐看电价/售电。
 
@@ -149,7 +152,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 
 | 目录 | 职责 |
 |---|---|
-| `skills/` | 9 份技能、Python 工具、自测与 32 个实例包 |
+| `skills/` | 12 份技能、Python 工具、自测与 32 个实例包 |
 | `knowledge/` | 165 个知识模块、数据源、模板与生成物 |
 | `scripts/` | 构建、可信度、链接、版本与维护校验 |
 | `.github/workflows/` | 一致性检查、Pages 发布与定期维护 |
