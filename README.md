@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="knowledge/assets/logo-book.svg" alt="Energy Skills 标识" width="88">
 </p>
 
@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  151 个知识模块 · 9 份领域技能 · 32 个可运行实例包 · 13 个内容分区
+  154 个知识模块 · 9 份领域技能 · 32 个可运行实例包 · 14 个内容分区
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.9" src="knowledge/assets/badge-version.svg"></a>&nbsp;
-  <a href="knowledge/index.html"><img alt="151 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.10" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="knowledge/index.html"><img alt="154 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
 </p>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.9**，数据截止 **2026-12-02**，正文 77,442 行。知识中心、151 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.10**，数据截止 **2026-12-02**，正文 77,466 行。知识中心、154 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.9 更新**：新增年度复盘、规则条款库、VPP 聚合商运营、绿电直连、核电、南方区域、氢能、海上风电、韩国市场与 2026-12 增量调研；黄金问答集扩至 **106 问**。回填 814 号 VPP 指引、2027 机制电价与容量电价。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.10 更新**：新增「储能电力交易」分区——现货报价与 SOC 策略、各省独立储能参与现货规则对照、收益堆叠实操三篇新模块，储能投资与收益建模移入；2026-12-03 到期复核回填（MACSE 第二轮、StromVKG 第二轮、PL-4 参数与三项空缺格补数）；德澳模块深化；新增六份画像阅读指南（guides/）。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
@@ -80,7 +80,7 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 
 ## 知识库索引
 
-知识库与技能同等重要：**151 个模块按 13 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
+知识库与技能同等重要：**154 个模块按 14 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
 
 | 分区 | 模块数 | 覆盖领域与代表入口 |
 |---|---:|---|
@@ -88,10 +88,11 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 | 现货 | 20 | 现货 101 问、出清与价格、量化风控、月度复盘：[101 问 A](knowledge/电力现货市场101问-A-基础与价格机制.md) · [现货出清](knowledge/现货出清与价格形成-2026-11.md) · [量化风控](knowledge/量化报价与交易风控-工程化-2026-11.md) |
 | 省级市场 | 33 | 33 个省区市场档案、现货状态与省级规则：[状态总表](knowledge/省级市场状态表-2026-11.md) · [广东](knowledge/广东电力市场-2026-11.md) · [山东](knowledge/山东电力市场-2026-11.md) · [甘肃](knowledge/甘肃电力市场-2026-11.md) |
 | 海外市场 | 13 | 12 个国家/地区市场与海外储能：[海外储能](knowledge/海外储能业务-2026-11.md) · [英国](knowledge/英国电力市场-2026-11.md) · [日本](knowledge/日本电力市场-2026-11.md) · [韩国](knowledge/韩国电力市场-2026-12.md) |
-| 横向专题 | 19 | 容量与辅助服务、合同、复盘、绿电直连、核电、区域与氢能：[辅助服务](knowledge/辅助服务与平衡市场对照-2026-11.md) · [绿电直连](knowledge/绿电直连-2026-12.md) · [核电](knowledge/核电参与电力市场-2026-12.md) · [南方区域](knowledge/南方区域电力市场-2026-12.md) · [氢能](knowledge/氢能与电力系统-2026-12.md) |
+| 横向专题 | 18 | 容量与辅助服务、合同、复盘、绿电直连、核电、区域与氢能：[辅助服务](knowledge/辅助服务与平衡市场对照-2026-11.md) · [绿电直连](knowledge/绿电直连-2026-12.md) · [核电](knowledge/核电参与电力市场-2026-12.md) · [南方区域](knowledge/南方区域电力市场-2026-12.md) · [氢能](knowledge/氢能与电力系统-2026-12.md) |
 | 电价 | 4 | 机制谱系、现行政策、历史与国际比较：[机制与管制](knowledge/中国电价制度谱系-2026-11.md) · [现行政策](knowledge/中国电价现行政策与查证-2026-11.md) · [电价史](knowledge/中国电价史-2026-11.md) · [国际比较](knowledge/国际电价比较-方法与模板-2026-11.md) |
 | 新能源 | 8 | 开发并网、消纳、136 机制电价、预测与海上风电：[新能源开发并网](knowledge/新能源项目开发与并网-2026-11.md) · [电价预测](knowledge/电价预测方法-2026-11.md) · [海上风电](knowledge/海上风电-2026-12.md) |
-| 储能 | 15 | 投决、技术安全、EMS、SCADA、保护、选址与水电/抽蓄：[储能投资](knowledge/储能投资与运营-2026-11.md) · [技术安全](knowledge/储能技术路线安全与构网型并网-2026-11.md) · [储能 EMS](knowledge/储能EMS优化调度-算法与工程-2026-11.md) · [BMS 边界](knowledge/BMS与储能EMS的状态边界-2026-11.md) |
+| 储能 | 14 | 技术安全、EMS、SCADA、保护、选址与水电/抽蓄：[技术安全](knowledge/储能技术路线安全与构网型并网-2026-11.md) · [储能 EMS](knowledge/储能EMS优化调度-算法与工程-2026-11.md) · [BMS 边界](knowledge/BMS与储能EMS的状态边界-2026-11.md) · [选址定容](knowledge/电网侧储能选址定容与可靠性韧性价值-2026-11.md) |
+| 储能交易 | 5 | 现货报价、各省规则对照、收益堆叠、投资与数据源：[报价与 SOC](knowledge/储能现货报价与SOC策略-2026-12.md) · [各省规则对照](knowledge/各省独立储能参与现货规则对照-2026-12.md) · [收益堆叠](knowledge/储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md) · [储能投资](knowledge/储能投资与运营-2026-11.md) · [收益建模与数据源](knowledge/储能收益建模与数据源-2026-11.md) |
 | 零碳园区 | 1 | 园区规划、并网、结算、评价与验收：[综合能源与零碳园区](knowledge/综合能源与零碳园区-2026-11.md) |
 | 碳市场 | 4 | 履约、配额、CCER、CBAM、碳足迹：[碳资产实务](knowledge/碳资产实务-2026-11.md) · [中国碳交易](knowledge/中国碳排放权交易实务-主题笔记.md) · [碳管理](knowledge/碳管理-从零通往碳中和-主题笔记.md) |
 | 虚拟电厂 | 5 | 聚合调度、商业模式、需求响应与聚合商运营：[VPP 聚合与商业模式](knowledge/虚拟电厂聚合调度与商业模式-2026-11.md) · [需求响应](knowledge/需求响应、车网互动与灵活性资源-2026-11.md) · [聚合商运营手册](knowledge/虚拟电厂聚合商运营手册-2026-12.md) |
@@ -149,7 +150,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 | 目录 | 职责 |
 |---|---|
 | `skills/` | 9 份技能、Python 工具、自测与 32 个实例包 |
-| `knowledge/` | 151 个知识模块、数据源、模板与生成物 |
+| `knowledge/` | 154 个知识模块、数据源、模板与生成物 |
 | `scripts/` | 构建、可信度、链接、版本与维护校验 |
 | `.github/workflows/` | 一致性检查、Pages 发布与定期维护 |
 | `更新清单.md` | P0 月度、P1 季度、P2 半年、P3 年度及事件驱动复核 |

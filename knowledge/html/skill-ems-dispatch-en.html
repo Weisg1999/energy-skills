@@ -72,11 +72,12 @@
               <li><a href="../index.html#price"><b>06</b>Electricity tariffs</a></li>
               <li><a href="../index.html#renewable"><b>07</b>Renewables &amp; grid connection</a></li>
               <li><a href="../index.html#storage"><b>08</b>Storage &amp; EMS</a></li>
-              <li><a href="../index.html#park"><b>09</b>Integrated energy &amp; zero-carbon parks</a></li>
-              <li><a href="../index.html#carbon"><b>10</b>Carbon markets &amp; management</a></li>
-              <li><a href="../index.html#vpp"><b>11</b>Virtual power plants</a></li>
-              <li><a href="../index.html#index"><b>12</b>Index &amp; verification</a></li>
-              <li><a href="../index.html#research"><b>13</b>Research records</a></li>
+              <li><a href="../index.html#storage-trading"><b>09</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>10</b>Integrated energy &amp; zero-carbon parks</a></li>
+              <li><a href="../index.html#carbon"><b>11</b>Carbon markets &amp; management</a></li>
+              <li><a href="../index.html#vpp"><b>12</b>Virtual power plants</a></li>
+              <li><a href="../index.html#index"><b>13</b>Index &amp; verification</a></li>
+              <li><a href="../index.html#research"><b>14</b>Research records</a></li>
       </ul>
     </div>
   </aside>
@@ -88,7 +89,7 @@
       <p class="lede">96-interval dispatch, SOC and demand charges, AGC/AVC loops, state estimation, transient stability, wideband oscillation, protection setting, BMS boundaries and operations-dispatch (incl. Jiangsu zero-carbon park microgrid and Shandong storage-station daily operation plus assessment replay instance packs)</p>
       <p class="hook">Executable workflow and tools; synced with SKILL.md.</p>
       <div class="tags"><span class="tag">skill</span><span class="tag">EMS</span><span class="tag">SOC</span><span class="tag">demand charge</span><span class="tag">AGC/AVC</span><span class="tag">state estimation</span><span class="tag">transient stability</span><span class="tag">wideband oscillation</span><span class="tag">protection setting</span><span class="tag">BMS</span></div>
-      <div class="doc-meta"><span>approx. 41.9k characters</span><span>38 min read</span><span>15 sections</span></div>
+      <div class="doc-meta"><span>approx. 42.5k characters</span><span>38 min read</span><span>15 sections</span></div>
       <p class="doc-actions"><a class="dl-btn" href="download/skills/skill-ems-dispatch-en.txt" download="EMS Dispatch-SKILL.txt">Download TXT</a><span>Full skill document, about 49 KB, frontmatter included</span></p>
     </header>
 
@@ -114,7 +115,13 @@
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>🌐 Chinese version: <a href="skill-ems-dispatch.html">SKILL.md</a> ｜ Sister skills: <a href="skill-ems-dispatch-en.html">Storage Investment &amp; Operations</a> (appraisal / revenue stacking / LCOS), <a href="skill-ems-dispatch-en.html">Virtual Power Plant Expert</a> (aggregation / demand response), <a href="skill-ems-dispatch-en.html">Spot-Bidding Quant Expert</a> (price forecasting / bidding), <a href="skill-ems-dispatch-en.html">Electricity Trading Expert</a> (rules / settlement). This skill answers only &quot;given prices, load, equipment and rules, how should tomorrow's power and SOC plan be arranged, and can it be delivered&quot;.</p><p>Version v2.9 · data cutoff 2026-11-19</p><p><strong>Maintenance entry points</strong>: <code>tools/selftest.py</code> (green means the worked examples still hold), <a href="储能EMS优化调度-算法与工程-2026-11.html">storage EMS note</a> (model, constraints, capacity price and frequency-regulation details), <a href="微网EMS优化调度-算法与工程-2026-11.html">microgrid EMS note</a> (PCC, islanding, MPC and capability assessment), <a href="动态安全评估与紧急控制-2026-11.html">dynamic security note</a> (transient stability, emergency control and three defence lines), <a href="宽频振荡与场站阻抗分析-2026-11.html">wideband oscillation note</a> (impedance scanning and tuning).</p><p><strong>Open items 2026-2027</strong>: provincial rules and assessment deductions under Document 114, the denominator duration for the capacity price (4/6/8/10 h), the shape of time-of-use prices under continuous spot operation, revision of ancillary-service products and compensation, and upgrades to grid-forming and grid-connection standards.</p></aside>
+<hr>
+<p>name: ems-dispatch</p>
+<p>description: Microgrid and storage EMS dispatch expert — turns &quot;how should the battery charge and discharge tomorrow&quot; into a deliverable 96-interval plan covering SOC and reserve, point-of-connection limits, demand charges, degradation cost, multi-market products, MPC rolling and uncertainty; also explains the interface boundaries of AGC/AVC plant closed loops and state estimation/security analysis. Answers whether a plan is deliverable, why the battery moves the way it does, whether reserve is sufficient, whether charging will raise demand and what the control and network layers require. Includes a zero-dependency Python reference implementation.</p>
+<hr>
+<aside class="note"><p>🌐 Chinese version: <a href="skill-ems-dispatch.html">SKILL.md</a> ｜ Sister skills: <a href="skill-ems-dispatch-en.html">Storage Investment &amp; Operations</a> (appraisal / revenue stacking / LCOS), <a href="skill-ems-dispatch-en.html">Virtual Power Plant Expert</a> (aggregation / demand response), <a href="skill-ems-dispatch-en.html">Spot-Bidding Quant Expert</a> (price forecasting / bidding), <a href="skill-ems-dispatch-en.html">Electricity Trading Expert</a> (rules / settlement). This skill answers only &quot;given prices, load, equipment and rules, how should tomorrow's power and SOC plan be arranged, and can it be delivered&quot;.</p></aside>
+<aside class="note"><p>Version v2.10 · data cutoff 2026-11-19</p></aside>
+<aside class="note"><p><strong>Maintenance entry points</strong>: <code>tools/selftest.py</code> (green means the worked examples still hold), <a href="储能EMS优化调度-算法与工程-2026-11.html">storage EMS note</a> (model, constraints, capacity price and frequency-regulation details), <a href="微网EMS优化调度-算法与工程-2026-11.html">microgrid EMS note</a> (PCC, islanding, MPC and capability assessment), <a href="动态安全评估与紧急控制-2026-11.html">dynamic security note</a> (transient stability, emergency control and three defence lines), <a href="宽频振荡与场站阻抗分析-2026-11.html">wideband oscillation note</a> (impedance scanning and tuning).</p><p><strong>Open items 2026-2027</strong>: provincial rules and assessment deductions under Document 114, the denominator duration for the capacity price (4/6/8/10 h), the shape of time-of-use prices under continuous spot operation, revision of ancillary-service products and compensation, and upgrades to grid-forming and grid-connection standards.</p></aside>
 <hr>
 <h2 id="s1">0. Role and Conduct</h2>
 <h3 id="s2">0.1 Role</h3>
@@ -441,10 +448,10 @@ print(base[&quot;cost&quot;] - plan[&quot;cost&quot;])                  # 883.59
 <nav class="page-aux" aria-label="Page utilities">
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.9" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="110">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.9)" title="View changelog (current v2.9)">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="111">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.10)" title="View changelog (current v2.10)">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.9</span>
+    <span class="cl-badge-ver">v2.10</span>
     <span class="cl-badge-label">Changelog</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -453,8 +460,8 @@ print(base[&quot;cost&quot;] - plan[&quot;cost&quot;])                  # 883.59
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.9</span></h2>
-          <p class="cl-sub" id="cl-subtitle">Current v2.9 · data cutoff 2026-12-02 · 110 entries</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.10</span></h2>
+          <p class="cl-sub" id="cl-subtitle">Current v2.10 · data cutoff 2026-12-02 · 111 entries</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="Switch language">
@@ -471,7 +478,7 @@ print(base[&quot;cost&quot;] - plan[&quot;cost&quot;])                  # 883.59
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.9 · 2026-12-02 · 110 entries</span>
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 111 entries</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG_EN.md" target="_blank" rel="noopener">View full changelog on GitHub ↗</a>
       </footer>
     </div>

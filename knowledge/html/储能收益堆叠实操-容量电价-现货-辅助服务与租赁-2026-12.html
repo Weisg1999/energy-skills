@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>储能收益堆叠实操：容量电价、现货、辅助服务与租赁 | energy-skills 知识库</title>
+<meta name="description" content="把四类收入的资格、口径与排他冲突拆开：容量电价（114/526）、现货套利、辅助服务、容量租赁；讲叠加的前提、小时数与退化内化、考核扣减，附 100 MW/400 MWh 独立储能三收入堆叠的 D 级算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="storage-trading" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">09 · STOR-TRADE</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">储能收益堆叠实操：容量电价、现货、辅助服务与租赁</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md">.md 源文件<small>knowledge/储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">09 · STOR-TRADE</div>
+    <h2 class="nav-cat"><a href="../index.html#storage-trading">储能电力交易</a></h2>
+    <ul class="nav-list">
+              <li><a href="储能现货报价与SOC策略-2026-12.html">储能现货报价与 SOC 策略：从能量圆柱到申报曲线</a></li>
+              <li><a href="各省独立储能参与现货规则对照-2026-12.html">各省独立储能参与现货规则对照</a></li>
+              <li class="on" aria-current="page"><a href="储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.html">储能收益堆叠实操：容量电价、现货、辅助服务与租赁</a></li>
+              <li><a href="储能投资与运营-2026-11.html">储能投资与运营</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>10</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>11</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>12</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>13</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>14</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">09 · STOR-TRADE<i>知识模块</i></div>
+      <h1 class="doc-title">储能收益堆叠实操：容量电价、现货、辅助服务与租赁（2026-12）</h1>
+      <p class="lede">把四类收入的资格、口径与排他冲突拆开：容量电价（114/526）、现货套利、辅助服务、容量租赁；讲叠加的前提、小时数与退化内化、考核扣减，附 100 MW/400 MWh 独立储能三收入堆叠的 D 级算例。</p>
+      <p class="hook">储能电力交易（P1）</p>
+      <div class="tags"><span class="tag">收益堆叠</span><span class="tag">容量电价</span><span class="tag">现货套利</span><span class="tag">辅助服务</span><span class="tag">容量租赁</span><span class="tag">排他冲突</span></div>
+      <div class="doc-meta"><span>约 3.4k 字</span><span>阅读约 6 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（9）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 四类收入的资格与口径</a></li>
+            <li class="lv2"><a href="#s3">2. 排他冲突矩阵</a></li>
+            <li class="lv2"><a href="#s4">3. 建模口径</a></li>
+            <li class="lv2"><a href="#s8">4. 算例（D 级：方法演示，不是投资建议）</a></li>
+            <li class="lv2"><a href="#s11">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s12">6. 中外对照</a></li>
+            <li class="lv2"><a href="#s13">7. 观察点</a></li>
+            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>收入叠加的口径与冲突</strong>，不复述单市场的出清规则（见 <a href="储能现货报价与SOC策略-2026-12.html">现货报价与 SOC 策略</a>、<a href="各省独立储能参与现货规则对照-2026-12.html">各省规则对照</a>）；数据源与回测见 <a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a>。全部算例 D 级合成。</p><p>用途：回答&quot;这些收入能不能同时拿、哪些时段冲突、模型怎么排他、考核会扣多少&quot;。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>四类收入，两种性质</strong>：容量类（容量电价、租赁）按&quot;可用性&quot;付费；能量类（现货套利、辅助服务能量）按&quot;使用&quot;付费。容量类收入以牺牲部分能量灵活性为代价——这就是排他冲突的根源。</li><li><strong>不是所有收入都能叠加</strong>：租赁出去的容量在租赁期内不能再自营套利；容量电价通常要求&quot;电网可调用&quot;，被调用的时段不能同时满仓套利。</li><li><strong>堆叠的正确建模顺序</strong>：先排资格与排他 → 再排时间轴（哪个小时归谁）→ 最后算净收入（扣考核、退化、站用电）。</li><li><strong>别用均价建模</strong>：现货收入必须用分时价格序列（至少 96 点、近两个完整财年），均价 × 电量的算法会系统性高估。</li></ol>
+<hr>
+<h2 id="s2">1. 四类收入的资格与口径</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收入</th><th>资格依据</th><th>付费口径</th><th>主要约束</th></tr></thead><tbody><tr><td>容量电价</td><td>114 号框架 + 省级落实（如安徽 526 号 165 元/kW·年、6 h 分母，A）</td><td>元/kW·年，按折算/可用容量</td><td>可用率考核、电网调用义务；执行日与逐省状态见 <a href="各省独立储能参与现货规则对照-2026-12.html">对照篇</a></td></tr><tr><td>现货套利</td><td>独立储能身份 + 现货准入</td><td>分时价差 × 电量</td><td>SOC/RTE/退化、偏差考核、限价</td></tr><tr><td>辅助服务</td><td>AGC/调频资格（两个细则口径）</td><td>容量补偿 + 里程/能量（逐省不同）</td><td>占用能量容量、SOC 预留、响应精度考核</td></tr><tr><td>容量租赁</td><td>配储/租赁双方合同</td><td>元/kW·年，合同定价</td><td><strong>使用权排他</strong>：调用优先级、期限、与容量电价是否可兼得需逐省/逐合同确认</td></tr></tbody></table></div>
+<ul><li><strong>容量电价与租赁能否兼得</strong>：多数已落地规则要求享受容量电价的容量&quot;服务于电网&quot;，已租赁容量是否计入需按省级细则与合同确认——这是尽调必问项，本库未见统一答案，逐省核。</li></ul>
+<hr>
+<h2 id="s3">2. 排他冲突矩阵</h2>
+<pre tabindex="0"><code>                容量电价   现货套利   辅助服务   容量租赁
+容量电价          —        部分兼容*   部分兼容*   视省细则（常见不可兼得）
+现货套利         部分兼容*   —        时段互斥   不可兼容（容量已租出）
+辅助服务         部分兼容*  时段互斥    —        不可兼容（容量已租出）
+容量租赁        视省细则   不可兼容   不可兼容    —</code></pre>
+<p>\* &quot;部分兼容&quot;= 同一 MW 在不同时段可切换用途，但调用时段由电网指令决定，套利计划要为调用预留。</p>
+<ul><li><strong>时间轴排他才是实义</strong>：容量类收入&quot;占用&quot;的不是容量本身，而是<strong>特定时段的使用权</strong>；把一年拆成 8,760 个小时、逐时标注使用权归属，排他就一目了然。</li><li><strong>调用的不可预期性</strong>：容量电价/电网调用通常在紧张时段激活——恰好也是现货高价时段；调用补偿与现货机会成本的差值是堆叠模型的关键参数。</li></ul>
+<hr>
+<h2 id="s4">3. 建模口径</h2>
+<h3 id="s5">3.1 从铭牌到可堆叠容量</h3>
+<pre tabindex="0"><code>可堆叠容量 = 铭牌功率 × 可用率修正
+  × 时长折算（容量电价分母口径，如安徽 6 h）
+  − 辅助服务预留（品种 × 持续时间）
+  − 已租出容量
+  − 退化导致的功率/能量衰减（逐年折减）</code></pre>
+<ul><li><strong>时长折算</strong>：安徽 526 号以 6 h 为分母（2 h≈55、4 h≈110、6 h=165 元/kW·年，A）——短时储能的容量收入被分母稀释；这一&quot;折算思维&quot;适用于所有按小时口径付费的机制。</li><li><strong>逐年折减</strong>：退化让第 N 年的可用功率/能量低于第 1 年；容量类收入按年折减，现货收入按退化后曲线重算。</li></ul>
+<h3 id="s6">3.2 净收入公式</h3>
+<pre tabindex="0"><code>年净收入 = Σ[容量类收入（按资格与排他后容量）]
+        + Σ[分时现货价差收入（逐时模拟）]
+        + Σ[辅助服务收入（扣除机会成本）]
+        − 考核扣减（偏差 + 细则 + 容量可用率）
+        − 站用电与损耗成本
+        − 退化成本（内化或按质保外修理计提）</code></pre>
+<h3 id="s7">3.3 敏感性必做项</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>为什么必做</th></tr></thead><tbody><tr><td>价差 ±20%</td><td>现货收入占比最大的变量；用近两年分时序列分档跑</td></tr><tr><td>调用次数/补偿</td><td>容量类收入的核心不确定性</td></tr><tr><td>租赁价与出租比例</td><td>租赁 vs 自营的边际决策</td></tr><tr><td>RTE/退化曲线</td><td>直接改写价差门槛与可用能量</td></tr><tr><td>考核强度</td><td>偏差与可用率罚则逐省不同</td></tr></tbody></table></div>
+<hr>
+<h2 id="s8">4. 算例（D 级：方法演示，不是投资建议）</h2>
+<h3 id="s9">4.1 100 MW / 400 MWh 独立储能，某&quot;容量电价已落地省&quot;</h3>
+<aside class="note"><p>假设全部为合成参数：容量电价 165 元/kW·年（6 h 分母折算后按 4 h 计约 110 元/kW·年口径）、可用率 98%、现货价差 150 元/MWh（分时模拟均值口径，演示）、单次循环 300 MWh 放电、年 330 次循环、RTE 88%、退化已内化为 30 元/MWh、辅助服务预留 10 MW（容量补偿暂计零以保守）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收入项</th><th>口径</th><th>年额（万元，演示）</th></tr></thead><tbody><tr><td>容量电价</td><td>100 MW × 110 元/kW·年 × 98%</td><td>约 108</td></tr><tr><td>现货套利</td><td>300 MWh × 330 循环 × (150 − 30)</td><td>约 1,188</td></tr><tr><td>辅助服务</td><td>保守计零（机会成本已扣 SOC 预留）</td><td>0（演示口径）</td></tr><tr><td>考核扣减</td><td>按现货收入 3% 计提</td><td>约 −36</td></tr><tr><td>合计</td><td>—</td><td>约 1,260</td></tr></tbody></table></div>
+<ul><li><strong>要点</strong>：容量电价只占约 9%——但它是&quot;类固定收益&quot;，对融资模型的价值远超占比；现货是主力也是波动源。把容量电价占比当&quot;压舱石&quot;论证，而不是当主要收入论证。</li></ul>
+<h3 id="s10">4.2 加租赁后的对比（演示）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>容量安排</th><th>年收入结构变化（演示口径）</th></tr></thead><tbody><tr><td>全自营</td><td>100 MW 全部现货+容量电价</td><td>约 1,260 万元，收益随价差波动</td></tr><tr><td>租 50 MW + 自营 50 MW</td><td>租金按 80 元/kW·年（市场口径演示，C）</td><td>租金约 +400 万元；自营收入减半；整体波动下降</td></tr></tbody></table></div>
+<ul><li><strong>决策逻辑</strong>：租赁是把&quot;现货波动风险&quot;换成&quot;固定租金&quot;；租价高于自营期望收益（含风险溢价）就租。<strong>不要既租又偷偷自营</strong>——调用优先级冲突会同时触发租赁违约与电网考核。</li></ul>
+<hr>
+<h2 id="s11">5. 十个常见坑</h2>
+<ol><li>四类收入简单相加，不查排他与调用优先级。</li><li>容量电价按铭牌算，忽略 6 h 分母折算与可用率考核。</li><li>现货收入用均价 × 电量，不用分时序列。</li><li>租赁合同没写调用优先级与例外条款。</li><li>退化不内化，收益模型逐年虚高。</li><li>辅助服务预留不计机会成本。</li><li>用试运行期价格外推全年（价格形态在变）。</li><li>忽略站用电、变压器损耗与空调能耗（通常吃掉几个点的 RTE）。</li><li>考核扣减按零计提。</li><li>把 D 级演示算例直接当项目收益预期引用。</li></ol>
+<hr>
+<h2 id="s12">6. 中外对照</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国省级</th><th>澳大利亚 NEM</th><th>德国</th></tr></thead><tbody><tr><td>容量类收入</td><td>容量电价（省级落地）+ 租赁</td><td>CIS/州 scheme（收入支持）</td><td>StromVKG 容量机制（2031 起，15 年合同）</td></tr><tr><td>能量类收入</td><td>省级现货价差</td><td>5 分钟区域价差</td><td>日前 + 日内连续（关闸至交付前 0 分钟）</td></tr><tr><td>辅助服务</td><td>逐省品种</td><td>8 品种共同出清</td><td>FCR/aFRR/mFRR 容量+能量</td></tr><tr><td>排他要点</td><td>租赁调用优先级、容量电价调用</td><td>能量与 FCAS 共同优化由市场处理</td><td>容量合同可用性义务</td></tr></tbody></table></div>
+<ul><li>海外收益结构与投决口径见 <a href="海外储能业务-2026-11.html">海外储能业务</a>；机制对照见 <a href="容量机制横向对照-2026-11.html">容量机制横向对照</a>。</li></ul>
+<hr>
+<h2 id="s13">7. 观察点</h2>
+<ol><li><strong>容量电价扩围</strong>：继安徽之后各省是否定价；分母口径是否统一。</li><li><strong>现货基本规则正式稿</strong>：对独立储能身份与容量类收入衔接的规定（仍为征求意见稿，截至 2026-12-03）。</li><li><strong>容量租赁市场规范化</strong>：示范合同文本与调用优先级标准是否出台。</li><li><strong>辅助服务与现货耦合</strong>：共同出清扩围后，机会成本的建模方式改变。</li><li><strong>负价时段扩围</strong>（山东等）：充电收益与退化的平衡点变化。</li></ol>
+<hr>
+<h2 id="s14">8. 来源与口径</h2>
+<ul><li><strong>容量电价</strong>：114 号框架、安徽 526 号及各省落实文件，见 <a href="电力市场规则条款库-2026-12.html">规则条款库</a> 与各省档案（A/B）。</li><li>现货与辅助服务规则：本省档案；全国机制见 <a href="政策列表-2026-11.html">政策列表</a>。</li><li>本页算例全部为 D 级合成（参数为演示口径）；真实项目必须按本省现行文件与自有价格序列重算，不得引用本页数字。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="储能现货报价与SOC策略-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>储能现货报价与 SOC 策略：从能量圆柱到申报曲线</b>
+          <span>把独立储能参与现货的申报身份、SOC 约束下的全天优化、报价曲线构建、滚动修正与偏差风险拆开；与 EMS 调度模块的分工是：那边讲执行，这边讲报价。</span>
+        </a>
+        <a class="related-card" href="各省独立储能参与现货规则对照-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>各省独立储能参与现货规则对照</b>
+          <span>把散在省级档案里的储能参与规则横向拉平：全国政策层（114/526/814 与现货基本规则草案）、三类身份、主要省份的准入/报价方式/限价/容量电价对照表、容量租赁与考核差异；省级参数以本省档案为准。</span>
+        </a>
+        <a class="related-card" href="储能投资与运营-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>储能投资与运营</b>
+          <span>114/1656/411/1583 文号、容量电价时长折算、投决算例、收入堆叠、退化质保与敏感性。</span>
+        </a>
+        <a class="related-card" href="储能收益建模与数据源-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</b>
+          <span>把 ENTSO-E、EPEX、RTE、CRE、NESO、Elexon BMRS、GME、OMIE、REE、PSE、Nord Pool、CAISO、ERCOT、PJM、JEPX 的取数入口放进一张表，再按十一市场列国别入口与缺口，并补中国全国/省级数据源（交易中心、136 竞价、容量、辅助服务、代理购电）；讲粒度对齐、RTE/退化、捕获率、降额、收入叠加冲突与回测方法。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="各省独立储能参与现货规则对照-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">各省独立储能参与现货规则对照</span></a>
+          <a class="next" href="储能投资与运营-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">储能投资与运营</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md">knowledge/储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 四类收入的资格与口径</a></li>
+            <li class="lv2"><a href="#s3">2. 排他冲突矩阵</a></li>
+            <li class="lv2"><a href="#s4">3. 建模口径</a></li>
+            <li class="lv3"><a href="#s5">3.1 从铭牌到可堆叠容量</a></li>
+            <li class="lv3"><a href="#s6">3.2 净收入公式</a></li>
+            <li class="lv3"><a href="#s7">3.3 敏感性必做项</a></li>
+            <li class="lv2"><a href="#s8">4. 算例（D 级：方法演示，不是投资建议）</a></li>
+            <li class="lv3"><a href="#s9">4.1 100 MW / 400 MWh 独立储能，某"容量电价已落地省"</a></li>
+            <li class="lv3"><a href="#s10">4.2 加租赁后的对比（演示）</a></li>
+            <li class="lv2"><a href="#s11">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s12">6. 中外对照</a></li>
+            <li class="lv2"><a href="#s13">7. 观察点</a></li>
+            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="5" data-more-label="展开 5 个小节" data-less-label="收起小节">展开 5 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="111">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.10）" title="查看更新记录（当前 v2.10）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.10</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.10</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 111 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 111 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

@@ -1,14 +1,27 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.9",
+  "version": "v2.10",
   "cutoff": "2026-12-02",
   "latest": "2026-12-03",
-  "count": 110,
+  "count": 111,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "v2.10：新增「储能电力交易」分区、到期复核回填、德澳模块深化与画像阅读指南，154 模块",
+          "items": [
+            "<strong>范围与状态</strong>：新增「储能电力交易」分区（14 个分区）——移入《储能投资与运营》《储能收益建模与数据源》，新增《储能现货报价与 SOC 策略》《各省独立储能参与现货规则对照》《储能收益堆叠实操：容量电价、现货、辅助服务与租赁》三篇；知识模块 151 → 154（153 个中文模块 + 1 个英文索引）。发布为 v2.10，全站版本 v2.9 → v2.10（18 个 SKILL、中英 README/CHANGELOG、一致性断言、版本徽章与更新记录弹窗），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>储能电力交易（storage-trading，5 篇）</strong>：报价篇讲三类申报身份（独立/配储/共址）、能量圆柱（SOC 窗口/交流侧 RTE/退化内化）、价差门槛、报价曲线的机会成本定价与余量效应、滚动修正与偏差风险，附 100 MW/200 MWh D 级日计划与敏感性；对照篇横向拉平 15 省准入/申报方式/限价/容量电价（山西 0–1,500、蒙西 −50–1,500、甘肃申报 40–500/出清 40–650、广东区域 −50–1,800、安徽 526 号 165 元/kW·年 6 h 分母等）并给全国政策层（114/526/814 与仍为征求意见稿的现货基本规则）；堆叠篇给资格口径、排他矩阵（租赁锁死自营、电网调用对撞高价时段）、时长折算与净收入公式，附 100 MW/400 MWh 三收入 D 级算例与租赁对比。",
+            "<strong>2026-12-03 到期复核</strong>：意大利 MACSE 第二轮开标（16 GWh 全分配、€11,382/MWh·年，较首轮约 −12%，B，Terna）；德国 StromVKG 第二轮 2026-12-29（BNetzA 2026-11-10 公告，A）与 2027-05-18 约 2 GW 新增容量招标（BGBl. 2026 I 210a，A）；法国 PL-4 需求曲线 2026-10-28 部令、CRE 维持 PPG €72k/PPI €15k；辽宁 2027 竞价销项（省政府 2026-11-12）；空缺格补数——西班牙 142.5 GW（B）、波兰 446.30 PLN/MWh（C）、ERCOT $37.44/MWh（B/自算）；澳负价 Q2 2,101 个 30 分钟段/Q3 18.9% 季度锚点（A）。未核到保留触发项：现货基本规则正式稿、广东 0.300 正式结果、西班牙首拍（续期至 2027-01-04）、日本 LTDA 第 4 回。",
+            "<strong>德澳模块深化</strong>：德国 §2.2 日内连续交易关闸精确为交付开始前 0 分钟（B，EPEX SPOT）并补开闸时间与拍卖并存；澳洲 §5.3 负价补 2025 年 A 级实据（Q2 2,101 个 30 分钟段创纪录、Q3 占 18.9%）与回测警示、§2.4 补 Reliability Panel 2028-32 建议 99.997%（2026-04，B）、§8.2 CIS 补 Tender 8 结果（15 电池 4.2 GW/16.1 GWh）、Tender 10 未核到与 Tender 12 日程（6 GW、2027-02-05 截止，或为最后一轮，C）。",
+            "<strong>画像阅读指南</strong>：新增 guides/ 目录——总索引 + 六份画像指南（电力交易员、售电与能源营销、产品经理与研发、VPP 与聚合商运营、场站投资与资产运营、政策研究与咨询），README 中英新增入口；guides 不占 154 个知识模块计数。",
+            "<strong>计数与生成物</strong>：正文 77,442 → 77,466 行（+24）；章节 6,755 → 6,756、表格 2,180 → 2,181、代码/图块 764 → 768；Markdown 282 → 289（+7 份指南）；更新记录 109 → 111 条；分区 13 → 14，storage 15 → 14、cross 19 → 18、storage-trading 5；README 中英计数与徽章 151 → 154、v2.9 → v2.10。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（289 个 Markdown）、维护检查全部通过；本批发布为 v2.10。"
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "增补：到期复核回填、德澳模块深化与画像阅读指南，151 模块，版本仍 v2.9",
@@ -1357,6 +1370,19 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "v2.10: new storage power trading section, due-date review backfill, Germany/Australia deepening and persona reading guides, 154 modules",
+          "items": [
+            "<strong>Scope and status</strong>: adds a <strong>storage power trading</strong> section (14 sections) — moving in *Storage Investment &amp; Operations* and *Storage Revenue Modelling &amp; Data Sources*, and adding *Spot Bidding &amp; SOC Strategy*, *Cross-Province Standalone-Storage Rule Comparison* and *Revenue Stacking in Practice*; knowledge modules 151 → 154 (153 Chinese modules + 1 English index). Released as v2.10, moving the site version from v2.9 to v2.10 (18 SKILLs, bilingual READMEs/CHANGELOGs, consistency assertion, version badge and changelog dialog); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Storage trading (storage-trading, 5 notes)</strong>: the bidding note covers three identities (standalone / PV-wind-paired / co-located), the usable-energy cylinder (SOC window, AC-side RTE, internalised degradation), spread thresholds, bid-curve construction with opportunity-cost pricing and the leftover-SOC effect, rolling revision and deviation risk, plus a 100 MW/200 MWh grade-D daily plan and sensitivities; the comparison note lines up 15 provinces on access, bidding mode, price bands and capacity payments (Shanxi 0–1,500, Inner Mongolia −50/+1,500, Gansu 40–500/40–650, Guangdong regional −50/+1,800, Anhui 526 at 165 CNY/kW-yr with a 6-hour denominator) over the national layer (Doc 114/526/814 and the still-draft basic rules); the stacking note gives eligibility calibres, an exclusivity matrix (leasing locks out own-use arbitrage; grid dispatch collides with peak hours), duration-denominator conversion and a net-revenue formula, with a 100 MW/400 MWh three-revenue grade-D example and a lease-vs-own comparison.",
+            "<strong>2026-12-03 due-date review</strong>: Italy's second MACSE auction cleared (16 GWh fully allocated at €11,382/MWh-yr, about −12% vs round 1, grade B, Terna); Germany's second StromVKG auction closes 2026-12-29 (BNetzA announcement 2026-11-10, grade A) and the 2027-05-18 ~2 GW new-capacity tender is fixed by BGBl. 2026 I 210a (grade A); France's PL-4 demand curve approved by the 2026-10-28 arrêté with CRE keeping PPG €72k/PPI €15k; Liaoning's 2027 auction ticket closed (provincial publication 2026-11-12); gap cells backfilled — Spain 142.5 GW (B), Poland 446.30 PLN/MWh (C), ERCOT $37.44/MWh (B, own calculation); Australian negative prices gain quarterly anchors (Q2 2,101 negative 30-minute periods, Q3 at 18.9%, grade A). Triggers retained: the final basic rules, Guangdong's formal 0.300, Spain's first auction (extended to 2027-01-04), Japan's round-4 LTDA.",
+            "<strong>Germany/Australia deepening</strong>: Germany §2.2 pins the intraday-continuous order-book closure at 0 minutes before delivery (grade B, EPEX SPOT) with the D-1 15:00 CET opening and auction coexistence; Australia §5.3 adds 2025 grade-A negative-price evidence (Q2 2,101 negative 30-minute periods, Q3 at 18.9%) with a backtesting warning, §2.4 adds the Reliability Panel's recommended 99.997% standard for 2028-32 (2026-04, grade B), and §8.2 adds CIS Tender 8 results (15 batteries, 4.2 GW/16.1 GWh), the unfound Tender 10 outcome and the Tender 12 schedule (6 GW, closes 2027-02-05, possibly the final round, grade C).",
+            "<strong>Persona reading guides</strong>: new guides/ directory — an index plus six persona guides (power traders, retail and energy marketing, product and engineering, VPP and aggregator operations, asset investment and operations, policy research and consulting); both READMEs gain an entry. Guides do not count toward the 154 knowledge modules.",
+            "<strong>Counts and artifacts</strong>: body 77,442 → 77,466 lines (+24); sections 6,755 → 6,756, tables 2,180 → 2,181, code/figures 764 → 768; Markdown 282 → 289 (+7 guides); changelog entries 109 → 111; sections 13 → 14 with storage 15 → 14, cross 19 → 18, storage-trading 5; README badges and counts 151 → 154, v2.9 → v2.10.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (289 Markdown files) and the maintenance check all pass; this release is v2.10."
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "supplement: due-date review backfill, Germany/Australia deepening and persona reading guides, 151 modules, version stays v2.9",
