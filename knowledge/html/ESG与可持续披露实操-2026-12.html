@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ESG 与可持续披露实操：GRI/ISSB 映射与鉴证 | energy-skills 知识库</title>
+<meta name="description" content="可持续披露的实操层：GRI（影响重要性）vs ISSB（财务重要性）vs CSRD/ESRS（双重重要性）三大体系、TCFD 四支柱与气候披露、中国披露规则线（财政部基本准则与交易所指引）、温室气体范围一二三的披露口径、指标映射表与鉴证（有限/合理保证）、常见漂绿风险；D 级披露指标映射算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="carbon" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">12 · CARBON</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">ESG 与可持续披露实操：GRI/ISSB 映射与鉴证</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../ESG与可持续披露实操-2026-12.md">.md 源文件<small>knowledge/ESG与可持续披露实操-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">12 · CARBON</div>
+    <h2 class="nav-cat"><a href="../index.html#carbon">碳市场与碳管理</a></h2>
+    <ul class="nav-list">
+              <li><a href="中国碳排放权交易实务-主题笔记.html">全国碳市场与碳资产：配额、MRV、履约与价格（2026-11）</a></li>
+              <li><a href="碳管理-从零通往碳中和-主题笔记.html">碳管理：从零通往碳中和</a></li>
+              <li><a href="碳资产实务-2026-11.html">碳资产实务 2026-11</a></li>
+              <li><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 的衔接与重复计算边界</a></li>
+              <li><a href="产品碳足迹与EPD-2026-12.html">产品碳足迹与 EPD：LCA 工程、因子库与核查</a></li>
+              <li><a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据与 CBAM 治理：采集、质量与申报链路</a></li>
+              <li><a href="碳资产项目开发全流程-2026-12.html">碳资产项目开发全流程：从方法学到减排量登记</a></li>
+              <li class="on" aria-current="page"><a href="ESG与可持续披露实操-2026-12.html">ESG 与可持续披露实操：GRI/ISSB 映射与鉴证</a></li>
+              <li><a href="碳数据平台产品架构-2026-12.html">碳数据平台产品架构：从需求到验收（PM 视角）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">12 · CARBON<i>知识模块</i></div>
+      <h1 class="doc-title">ESG 与可持续披露实操：GRI/ISSB 映射与鉴证（2026-12）</h1>
+      <p class="lede">可持续披露的实操层：GRI（影响重要性）vs ISSB（财务重要性）vs CSRD/ESRS（双重重要性）三大体系、TCFD 四支柱与气候披露、中国披露规则线（财政部基本准则与交易所指引）、温室气体范围一二三的披露口径、指标映射表与鉴证（有限/合理保证）、常见漂绿风险；D 级披露指标映射算例。</p>
+      <p class="hook">碳市场与碳管理（P2）</p>
+      <div class="tags"><span class="tag">ESG</span><span class="tag">可持续披露</span><span class="tag">GRI</span><span class="tag">ISSB</span><span class="tag">CSRD</span><span class="tag">TCFD</span><span class="tag">鉴证</span><span class="tag">范围三</span><span class="tag">漂绿</span></div>
+      <div class="doc-meta"><span>约 3.3k 字</span><span>阅读约 6 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（9）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s4">1. 体系选择与重要性判断</a></li>
+            <li class="lv2"><a href="#s7">2. 气候披露：TCFD 四支柱与指标</a></li>
+            <li class="lv2"><a href="#s8">3. 指标映射：一份数据、多套报告</a></li>
+            <li class="lv2"><a href="#s9">4. 鉴证：有限保证与合理保证</a></li>
+            <li class="lv2"><a href="#s10">5. 算例（D 级：指标映射与漂移识别）</a></li>
+            <li class="lv2"><a href="#s11">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s12">7. 观察点</a></li>
+            <li class="lv2"><a href="#s13">8. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>披露的操作层</strong>——体系选择、指标映射、鉴证准备与漂绿风险。碳核算方法见 <a href="产品碳足迹与EPD-2026-12.html">产品碳足迹</a> 与 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a>；碳资产履约见 <a href="碳资产实务-2026-11.html">碳资产实务</a>；绿电与碳的归属唯一性见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a>。规则版本以各标准机构与监管部门的现行文本为准，本页不替代准则原文。</p><p>用途：回答&quot;该用哪套披露体系、指标怎么映射、数据从哪来、要不要鉴证、哪里会漂绿&quot;五类问题。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 三大体系与一条主线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>体系</th><th>核心逻辑</th><th>主要使用者</th><th>与另两套的关系</th></tr></thead><tbody><tr><td>GRI</td><td><strong>影响重要性</strong>：对外部经济/环境/人的影响</td><td>全球通用、国内多数报告</td><td>与 ISSB 可并用（GRI 影响 + ISSB 财务）</td></tr><tr><td>ISSB（IFRS S1/S2）</td><td><strong>财务重要性</strong>：对企业价值的影响</td><td>投资者导向、多地采纳</td><td>TCFD 四支柱并入 S2；与 GRI 互补</td></tr><tr><td>CSRD/ESRS（欧盟）</td><td><strong>双重重要性</strong>：影响 + 财务</td><td>欧盟境内/在欧营收达标企业</td><td>要求最严，含价值链数据</td></tr></tbody></table></div>
+<ul><li><strong>主线</strong>：<strong>重要性判断 → 指标体系 → 数据采集 → 报告编制 → 鉴证 → 披露</strong>；体系不同只改&quot;重要性&quot;与&quot;指标集&quot;，数据底座是同一套（见 §4）。</li></ul>
+<h3 id="s3">0.2 五个判断</h3>
+<ol><li><strong>先定&quot;给谁看&quot;</strong>：投资者导向选 ISSB，客户/公众导向选 GRI，欧盟业务看 CSRD——<strong>三套并报时以最严口径为底座向下兼容</strong>；</li><li><strong>气候是必答项</strong>：TCFD 四支柱（治理/战略/风险管理/指标与目标）已成主流骨架，ISSB S2 实质是其标准化；</li><li><strong>范围三是披露的深水区</strong>：数据可得性差、口径分歧大——<strong>先做重要性筛选，再逐年提升实测比例</strong>（供应链方法见 <a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据</a>）；</li><li><strong>鉴证是可信度的门票</strong>：有限保证（limited assurance）为主流，合理保证（reasonable）要求更高——<strong>鉴证前先自检&quot;数据可追溯&quot;</strong>；</li><li><strong>漂绿风险集中在三处</strong>：口径漂移（同比不可比）、选择性披露（只报好指标）、过度声称（把绿电消费说成减排量）。</li></ol>
+<hr>
+<h2 id="s4">1. 体系选择与重要性判断</h2>
+<h3 id="s5">1.1 选择矩阵</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>企业情形</th><th>建议底座</th><th>补充</th></tr></thead><tbody><tr><td>A 股上市公司</td><td>交易所可持续发展报告指引（A，2024 年起施行）</td><td>GRI 指标对照、TCFD 气候</td></tr><tr><td>有欧盟业务/母公司</td><td>CSRD/ESRS（B，适用门槛核对）</td><td>ISSB、GRI</td></tr><tr><td>出口导向、客户问卷多</td><td>GRI + 客户问卷映射（CDP/EcoVadis）</td><td>ISSB 财务重要性部分</td></tr><tr><td>央国企</td><td>国资委相关要求（B，逐份核对）</td><td>与交易所指引对齐</td></tr></tbody></table></div>
+<ul><li><strong>国内规则线</strong>：财政部《企业可持续披露准则——基本准则》（2024，A）确立&quot;治理/战略/影响与风险管理/指标与目标&quot;框架；沪深北交易所《可持续发展报告指引》（2024-05-01 起施行，A/B）对强制披露主体设要求——<strong>具体适用主体与过渡期逐家核对</strong>。</li></ul>
+<h3 id="s6">1.2 双重重要性的操作</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>影响重要性：对经济、环境、人的影响 <span class="d-arrow">→</span> 规模×范围×不可补救性
+财务重要性：对企业现金流/融资/声誉的影响 <span class="d-arrow">→</span> 可能性×影响幅度
+取并集 <span class="d-arrow">→</span> 实质性议题清单 <span class="d-arrow">→</span> 对应指标集</pre>
+    </div>
+  </figure>
+<ul><li><strong>重要性矩阵落地</strong>：利益相关方访谈+行业对标+内部风险清单三源输入，形成议题排序（每年更新，留痕）。</li></ul>
+<hr>
+<h2 id="s7">2. 气候披露：TCFD 四支柱与指标</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>支柱</th><th>披露内容</th><th>数据来源</th></tr></thead><tbody><tr><td>治理</td><td>董事会与管理层职责、监督机制</td><td>治理文件</td></tr><tr><td>战略</td><td>气候风险与机遇、情景分析（如 1.5℃/2℃ 路径）</td><td>情景模型+业务规划</td></tr><tr><td>风险管理</td><td>识别-评估-管理流程、融入全面风险管理</td><td>风控体系</td></tr><tr><td>指标与目标</td><td>范围一二三排放、强度指标、目标与进展</td><td>碳核算台账</td></tr></tbody></table></div>
+<ul><li><strong>范围二双口径</strong>：location-based 与 market-based 并列（方法见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §2.1）；</li><li><strong>目标设定</strong>：绝对减排 vs 强度目标要区分；&quot;碳中和&quot;声明须写明边界、抵消工具与时间表（抵消纪律见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>）；</li><li><strong>情景分析不必自研模型</strong>：可用公开路径（IEA/NGFS 类）做定性+半定量分析，重点是&quot;业务含义&quot;而非模型复杂度。</li></ul>
+<hr>
+<h2 id="s8">3. 指标映射：一份数据、多套报告</h2>
+<ul><li><strong>映射表结构</strong>（示例字段）：<code>指标编号 | 指标名称 | GRI 对应 | ISSB 对应 | 交易所指引对应 | 内部数据源 | 口径与边界 | 责任人 | 数据级别</code>；</li><li><strong>映射三原则</strong>：口径一次定义（同一指标只有一种算法）；边界一致（集团/子公司/设施层级分明）；版本化（标准换版时保留历史映射）；</li><li><strong>高频指标清单</strong>：范围一/二/三排放、能耗与强度、可再生电力占比、用水、废弃物、员工与安全、治理与合规、气候目标进展；</li><li><strong>与碳核算台账的关系</strong>：ESG 报告的碳数据 100% 来自碳核算台账（不得二次录入），报告期口径与清单年度一致。</li></ul>
+<hr>
+<h2 id="s9">4. 鉴证：有限保证与合理保证</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>有限保证（limited）</th><th>合理保证（reasonable）</th></tr></thead><tbody><tr><td>证据量</td><td>询问与分析性程序为主</td><td>充分适当的实质性程序</td></tr><tr><td>结论表述</td><td>&quot;未发现重大错报&quot;</td><td>&quot;在所有重大方面公允&quot;</td></tr><tr><td>成本</td><td>较低（主流）</td><td>显著更高</td></tr><tr><td>适用</td><td>多数强制披露</td><td>高敏感指标/自愿升级</td></tr></tbody></table></div>
+<ul><li><strong>鉴证准备五件套</strong>：数据台账（逐行来源）、计算表（可复算）、凭证包（按指标归档）、口径说明书、上年度差异说明；</li><li><strong>常见鉴证发现</strong>：范围三口径变更未披露、绿证未注销即扣减、强度指标分母（产值/产量）口径漂移、数据缺测处理未说明。</li></ul>
+<hr>
+<h2 id="s10">5. 算例（D 级：指标映射与漂移识别）</h2>
+<aside class="note"><p>某制造企业披露&quot;单位产值碳排放&quot;（tCO₂/万元），三年数据如下（合成）：</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>年度</th><th>排放（tCO₂）</th><th>产值（万元，当年价）</th><th>强度（当年价）</th><th>强度（不变价）</th></tr></thead><tbody><tr><td>2023</td><td>50,000</td><td>200,000</td><td>0.250</td><td>0.250</td></tr><tr><td>2024</td><td>48,000</td><td>210,000</td><td>0.229</td><td>0.236</td></tr><tr><td>2025</td><td>45,000</td><td>190,000</td><td>0.237</td><td>0.232</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：按当年价，强度 2025 反弹（0.229→0.237）；按不变价则持续下降（0.236→0.232）——<strong>分母口径（当年价 vs 不变价）直接改变结论</strong>，披露必须写明并保持一致。这就是&quot;口径漂移&quot;最典型的形态（D 级合成）。</li></ul>
+<hr>
+<h2 id="s11">6. 十二个常见坑</h2>
+<ol><li>三套体系各编一套数，互相对不上；2. 重要性议题年年换，无法同比；3. 范围三口径变更不披露；4. 范围二只报一个口径；5. 绿证未注销就扣减；6. 强度指标分母口径漂移（当年价/不变价混用）；7. 把绿电消费说成&quot;减排量&quot;；8. 碳中和声明不写边界与抵消工具；9. 鉴证前数据不可追溯，被迫重编；10. 选择性披露只报好指标；11. 目标设定无基线年或基线年数据未鉴证；12. 标准换版不保留历史映射。</li></ol>
+<hr>
+<h2 id="s12">7. 观察点</h2>
+<ol><li>财政部基本准则配套的具体准则与应用指南发布节奏；2. 交易所指引强制披露主体扩围与过渡期；3. ISSB 在中国内地与香港的采纳路径；4. CSRD 对在欧中国企业的适用与价值链数据要求；5. 鉴证市场供给（机构资质与成本）。</li></ol>
+<hr>
+<h2 id="s13">8. 来源与口径</h2>
+<ul><li><strong>国内规则</strong>：财政部《企业可持续披露准则——基本准则》（2024，A）与交易所《可持续发展报告指引》（2024-05-01 施行，A/B）——具体条款以原文为准，见 <a href="政策列表-2026-11.html">政策列表</a>；</li><li>GRI/ISSB/CSRD：各标准机构现行文本（A/B），版本逐项核对；</li><li>鉴证要求为行业实践口径（B/C）；本页算例为 D 级合成，不构成披露或鉴证意见。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="绿证-CCER-CBAM衔接-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>绿证、CCER 与 CBAM 的衔接与重复计算边界</b>
+          <span>回答同一度绿电、同一吨减排量能否同时在绿证、CCER、CBAM、Scope 2 里使用：给出归属总表、六组能不能、四种重复计算错法、三条申报留痕清单与 D 级合成算例。只写交叉边界，单体系规则留指针。</span>
+        </a>
+        <a class="related-card" href="碳管理-从零通往碳中和-主题笔记.html">
+          <span class="related-type">同区延伸</span>
+          <b>碳管理：从零通往碳中和</b>
+          <span>区域/组织/产品三层核算、电力排放因子、CCER/VCS/GS、碳金融与企业碳中和。</span>
+        </a>
+        <a class="related-card" href="碳资产实务-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>碳资产实务 2026-11</b>
+          <span>2025/2026 履约参数、履约成本算例、CCER、碳金融工具、CBAM 时点与电碳衔接。</span>
+        </a>
+        <a class="related-card" href="产品碳足迹与EPD-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>产品碳足迹与 EPD：LCA 工程、因子库与核查</b>
+          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；D 级产品碳足迹算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据与 CBAM 治理：采集、质量与申报链路</a><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a><a href="电力市场规则条款库-2026-12.html">电力市场规则条款库：现货、中长期、辅助服务、结算与新型主体</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="碳资产项目开发全流程-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">碳资产项目开发全流程：从方法学到减排量登记</span></a>
+          <a class="next" href="碳数据平台产品架构-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">碳数据平台产品架构：从需求到验收（PM 视角）</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../ESG与可持续披露实操-2026-12.md">knowledge/ESG与可持续披露实操-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 三大体系与一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 五个判断</a></li>
+            <li class="lv2"><a href="#s4">1. 体系选择与重要性判断</a></li>
+            <li class="lv3"><a href="#s5">1.1 选择矩阵</a></li>
+            <li class="lv3"><a href="#s6">1.2 双重重要性的操作</a></li>
+            <li class="lv2"><a href="#s7">2. 气候披露：TCFD 四支柱与指标</a></li>
+            <li class="lv2"><a href="#s8">3. 指标映射：一份数据、多套报告</a></li>
+            <li class="lv2"><a href="#s9">4. 鉴证：有限保证与合理保证</a></li>
+            <li class="lv2"><a href="#s10">5. 算例（D 级：指标映射与漂移识别）</a></li>
+            <li class="lv2"><a href="#s11">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s12">7. 观察点</a></li>
+            <li class="lv2"><a href="#s13">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="4" data-more-label="展开 4 个小节" data-less-label="收起小节">展开 4 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.14" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="130">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.14）" title="查看更新记录（当前 v2.14）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.14</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.14</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.14 · 数据截止 2026-12-02 · 130 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.14 · 2026-12-02 · 130 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
