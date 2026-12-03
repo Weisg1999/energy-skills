@@ -420,7 +420,7 @@ function policyGroupCounts(lines) {
   return counts;
 }
 
-const STATUS_BADGE = { 现行: 'ok', 即将施行: 'soon', 已被取代: 'old', 草案: 'draft', 参考: 'ref' };
+const STATUS_BADGE = { 现行: 'ok', 即将施行: 'soon', 已被取代: 'old', 草案: 'draft', 参考: 'ref', 有效期届满: 'old' };
 
 function renderPolicyCard(row, cols) {
   const link = (row[cols.link] || '').match(/\[([^\]]+)\]\((https?:[^)]+)\)/);
@@ -447,7 +447,7 @@ function renderPolicyCard(row, cols) {
 }
 
 function renderPolicyBar(policy) {
-  const order = ['现行', '即将施行', '草案', '已被取代', '参考'];
+  const order = ['现行', '即将施行', '草案', '已被取代', '有效期届满', '参考'];
   const chips = order.filter((k) => policy.stats[k])
     .map((k) => `<button class="pchip" type="button" data-status="${k}">${k}<b>${policy.stats[k]}</b></button>`)
     .join('');

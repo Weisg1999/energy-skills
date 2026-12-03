@@ -2,6 +2,16 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.10**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-03 (supplement: policy sweep — the 15th FYP energy-storage implementation plan added and Document 1217's validity corrected, version stays v2.10)
+
+- **Scope and status**: no new modules; the national policy index (m-policies) gains one document, one status correction and one draft-progress update; the policy index cutoff moves 2026-11-08 → 2026-12-02 (reviewed 2026-12-03); the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02.
+- **Added**: the *15th Five-Year Plan for New-Type Energy Storage* (发改能源〔2026〕1565号, drafted 2026-10-29, published 2026-11-13, grade A) enters policy-list section 2 — the top-level storage plan shifts the sector from scale-up to market-based development, targeting 300 GW (3 亿 kW) of new-type storage and ~3-hour average duration by 2030 across six task areas and sixteen measures (grade A, NEA press Q&A); the Doc 1144 action-plan note now points to 1565 as its 15th-FYP successor.
+- **Corrected**: Document 1217 (trial *Basic Rules for Electricity Spot Markets*) moves from "current" to "validity expired" — the official text's final clause states validity through 2026-10-15 (grade A, verified on the official page), and no extension or replacement issuance has been found; the notes and the usage-tips section state that until the final rules are issued, spot-operation details rest on provincial rules; the policy-status enum gains "有效期届满" (credibility.mjs POLICY_STATUS plus the builder's badge and filter).
+- **Draft progress**: the spot-market basic rules (consultation draft) note now records comments closed (2026-11-18), the comment-outcome notice published 2026-11-23 (grade A, NDRC), and no final text as of 2026-12-03; the 2026 year-in-review §2.4 adds the 1217 validity-clause caveat.
+- **Watch items re-checked (none landed; retained)**: the final spot-market basic rules, Guangdong's formal 0.300 mechanism price (still a published-notice value), Shandong's price-parameter adjustment (still a consultation), Hebei's storage capacity list (not found), Spain's first capacity-auction convocatoria, and Japan's round-4 LTDA (still at proposal/public-comment stage).
+- **Link health**: check-policy-links passes 78 links with 0 bad (including the new 1565 entry); Hunan 467's earlier transport-layer WARN re-tested at 200 this round.
+- **Checks**: build, build `--check`, consistency, maintenance check and the policy-link check all pass.
+
 ### 2026-12-03 (supplement: storage trading section deepened to 11 notes, 160 modules, version stays v2.10)
 
 - **Scope and status**: no new section — storage-trading grows 8 → 11 notes, adding *Renewable-Paired Storage and the No.136 Mechanism Price*, *A Playbook Manual for Negative-Price and High-Volatility Days* and *Storage Assessment, Risk Control and Compliance*, with the moved notes re-ordered (investment 10th, revenue modelling 11th); knowledge modules 157 → 160; the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.

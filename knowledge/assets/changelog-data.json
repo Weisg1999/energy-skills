@@ -4,11 +4,24 @@
   "version": "v2.10",
   "cutoff": "2026-12-02",
   "latest": "2026-12-03",
-  "count": 113,
+  "count": 114,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "增补：政策盘点——收录 1565 号储能实施方案、修正 1217 号效力状态，版本仍 v2.10",
+          "items": [
+            "<strong>范围与状态</strong>：不新增模块；政策列表（m-policies）收录 1 份新文件、修正 1 处状态、更新 1 条草案进展；政策列表 cutoff 2026-11-08 → 2026-12-02（2026-12-03 复核）；版本仍 v2.10（本批随 v2.10 增补发布，不另增版本号），数据截止仍 2026-12-02。",
+            "<strong>新增</strong>：《&quot;十五五&quot;新型储能实施方案》（发改能源〔2026〕1565号，2026-10-29 成文、2026-11-13 官网发布，A）入政策列表 §二——&quot;十五五&quot;新型储能顶层方案：由规模化进入市场化发展阶段，2030 年全国装机 3 亿 kW、平均储能时长 3 h 左右，六方面十六项任务（A，国家能源局答记者问）；1144 号专项行动要点补&quot;『十五五』顶层安排由 1565 号接续&quot;。",
+            "<strong>修正</strong>：1217 号《电力现货市场基本规则（试行）》状态由&quot;现行&quot;改为&quot;有效期届满&quot;——官网原文附则写明&quot;有效期截至 2026-10-15&quot;（A，官方页实测），未核到延长有效期或替代规则印发的文件；要点与 §六使用提示注明&quot;正式稿印发前过渡期，现货运行细则以省级规则为准&quot;；政策状态枚举新增&quot;有效期届满&quot;（credibility.mjs POLICY_STATUS 与构建器徽章/筛选同步）。",
+            "<strong>草案进展</strong>：现货基本规则（公开征求意见稿）要点更新——反馈已截止（2026-11-18），征求意见情况通告 2026-11-23 发布（A，发改委官网），正式稿未印发（截至 2026-12-03）；2026 年度复盘 §2.4 补 1217 号附则有效期注记。",
+            "<strong>触发项复核结论（均未落地，保留观察）</strong>：现货基本规则正式稿、广东 2027 机制电价 0.300 正式结果（仍为公示值）、山东现货价格参数调整（仍为征求意见公告）、河北储能容量清单制（未核到）、西班牙容量首拍 convocatoria、日本 LTDA 第 4 回（仍处方案与公开意见阶段）。",
+            "<strong>链接体检</strong>：check-policy-links 78 条 0 bad（含新增 1565 号）；上一轮湖南 467 号的传输层 WARN 本轮复测已恢复 200。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性、维护检查、政策链接体检全部通过。"
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "增补：储能电力交易分区深化至 11 篇，160 模块，版本仍 v2.10",
@@ -1394,6 +1407,19 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "supplement: policy sweep — the 15th FYP energy-storage implementation plan added and Document 1217's validity corrected, version stays v2.10",
+          "items": [
+            "<strong>Scope and status</strong>: no new modules; the national policy index (m-policies) gains one document, one status correction and one draft-progress update; the policy index cutoff moves 2026-11-08 → 2026-12-02 (reviewed 2026-12-03); the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02.",
+            "<strong>Added</strong>: the *15th Five-Year Plan for New-Type Energy Storage* (发改能源〔2026〕1565号, drafted 2026-10-29, published 2026-11-13, grade A) enters policy-list section 2 — the top-level storage plan shifts the sector from scale-up to market-based development, targeting 300 GW (3 亿 kW) of new-type storage and ~3-hour average duration by 2030 across six task areas and sixteen measures (grade A, NEA press Q&amp;A); the Doc 1144 action-plan note now points to 1565 as its 15th-FYP successor.",
+            "<strong>Corrected</strong>: Document 1217 (trial *Basic Rules for Electricity Spot Markets*) moves from &quot;current&quot; to &quot;validity expired&quot; — the official text's final clause states validity through 2026-10-15 (grade A, verified on the official page), and no extension or replacement issuance has been found; the notes and the usage-tips section state that until the final rules are issued, spot-operation details rest on provincial rules; the policy-status enum gains &quot;有效期届满&quot; (credibility.mjs POLICY_STATUS plus the builder's badge and filter).",
+            "<strong>Draft progress</strong>: the spot-market basic rules (consultation draft) note now records comments closed (2026-11-18), the comment-outcome notice published 2026-11-23 (grade A, NDRC), and no final text as of 2026-12-03; the 2026 year-in-review §2.4 adds the 1217 validity-clause caveat.",
+            "<strong>Watch items re-checked (none landed; retained)</strong>: the final spot-market basic rules, Guangdong's formal 0.300 mechanism price (still a published-notice value), Shandong's price-parameter adjustment (still a consultation), Hebei's storage capacity list (not found), Spain's first capacity-auction convocatoria, and Japan's round-4 LTDA (still at proposal/public-comment stage).",
+            "<strong>Link health</strong>: check-policy-links passes 78 links with 0 bad (including the new 1565 entry); Hunan 467's earlier transport-layer WARN re-tested at 200 this round.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency, maintenance check and the policy-link check all pass."
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "supplement: storage trading section deepened to 11 notes, 160 modules, version stays v2.10",

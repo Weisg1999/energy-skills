@@ -26,7 +26,7 @@ const norm = (s) => String(s).replace(/\r\n?/g, '\n');
 
 export const CONFIDENCE = ['verified', 'mixed', 'draft', 'historical'];
 export const EXAMPLE_MODES = ['synthetic', 'documented', 'none'];
-export const POLICY_STATUS = ['现行', '即将施行', '草案', '征求意见稿', '已被取代', '参考'];
+export const POLICY_STATUS = ['现行', '即将施行', '草案', '征求意见稿', '已被取代', '有效期届满', '参考'];
 export const PRIORITIES = ['P0', 'P1', 'P2', 'P0（储能）'];
 // 工单销项终态：已复核/已改口径/口径已确认 = 可用；已撤销/禁止引用 = 不可引用；待复核 = 未闭环。
 export const TICKET_STATUS = ['待复核', '已复核', '已改口径', '口径已确认', '已撤销', '禁止引用'];
