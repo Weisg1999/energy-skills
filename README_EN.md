@@ -65,6 +65,19 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 
 The Shanghai VPP instance produces a baseline, aggregated bid, scenario settlement, T+1 response assessment, variance bridge and review sheet under `out/demo/`. All demo data is synthetic; real data is supplied from outside the repository through command-line arguments.
 
+### 4. Read by persona
+
+Not sure where to start? [guides/](guides/README.md) offers six persona-based reading guides (Chinese), each answering "where to start, in what order, which instance packs to run, and which discipline to follow":
+
+| Persona | Guide |
+|---|---|
+| Power traders (spot bidding, risk control, desk operations) | [电力交易员](guides/电力交易员.md) |
+| Retail & energy marketing (tariff design, portfolios, client solutions) | [售电与能源营销](guides/售电与能源营销.md) |
+| Product managers & engineers (energy SaaS/EMS/trading systems) | [产品与研发](guides/产品与研发.md) |
+| VPP & aggregator operations (Doc. 814, thresholds, settlement sharing) | [VPP与聚合商运营](guides/VPP与聚合商运营.md) |
+| Asset investment & operations (investment decisions, revenue stacking) | [场站投资与资产运营](guides/场站投资与资产运营.md) |
+| Policy research & consulting (document lookup, calibres, clauses) | [政策研究与咨询](guides/政策研究与咨询.md) |
+
 ## Knowledge-base index
 
 The knowledge base is as important as the skills: **151 modules across 13 sections**. This table is a domain-level map with representative entry points; use the [knowledge hub](https://weisg1999.github.io/energy-skills/) for the full, searchable index rather than maintaining a second full directory here.
@@ -109,6 +122,7 @@ The README does not duplicate the full index. The generated knowledge hub is the
 
 | You need | Entry point |
 |---|---|
+| Persona-based entry (traders/marketing/engineering/VPP/investment/research) | [Reading guides](guides/README.md) |
 | All knowledge and full-text search | [Knowledge hub](https://weisg1999.github.io/energy-skills/) · [Repository entry](knowledge/index.html) |
 | What happened in 2026 and what to watch in 2027 | [Year-in-review and watchlist](knowledge/2026电力市场年度复盘与2027观察-2026-12.md) |
 | Provincial spot status and rules | [Provincial status table](knowledge/省级市场状态表-2026-11.md) |
