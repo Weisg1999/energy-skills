@@ -6,7 +6,7 @@
 export const site = {
   skills: 12,
   repository: 'https://github.com/Weisg1999/energy-skills',
-  coverage: '电力系统通识、世界电力系统速览（同步电网版图与电源结构对照）、电力现货与省间交易、中国 33 个省级市场档案、海外市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日/韩/东南亚·越菲/中东·沙阿）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流、欧盟电池法规与储能碳足迹）、输电权与阻塞对冲、电价机制与管制、电价预测方法、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、储能电力交易（现货报价、各省规则对照、收益堆叠、配储与 136、负价与极端情景、考核风控）、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典、2026 年度复盘与 2027 观察、规则条款库、VPP 聚合商运营、绿电直连、核电参与市场、南方区域市场、氢能、海上风电与韩国市场',
+  coverage: '电力系统通识、世界电力系统速览（同步电网版图与电源结构对照）、电力现货与省间交易、预测与气象（负荷/功率/电价预测、AI 与概率预测、天气风险）、中国 33 个省级市场档案、海外市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日/韩/东南亚·越菲/中东·沙阿）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流、欧盟电池法规与储能碳足迹）、输电权与阻塞对冲、电价机制与管制、预测与气象、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、储能电力交易（现货报价、各省规则对照、收益堆叠、配储与 136、负价与极端情景、考核风控）、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典、2026 年度复盘与 2027 观察、规则条款库、VPP 聚合商运营、绿电直连、核电参与市场、南方区域市场、氢能、海上风电与韩国市场',
 };
 
 export const sections = [
@@ -26,12 +26,21 @@ export const sections = [
     title: '电力现货与省间交易',
     navLabel: '现货与省间交易',
     comment: '04 Spot',
-    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、输电权与阻塞对冲、出清引擎与价格形成、电价归因与盘前推演、电价预测方法（结构/统计/机器学习/概率预测）、量化报价风控、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规，并附一个可运行的 5 节点 SCED/SCUC 仿真实验室。{n}份笔记覆盖机制、算例、归因与预测方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理、合规筛查与动手实验。',
+    desc: '从《电力现货市场101问》的基础、出清结算与技术支持系统，到《电力现货市场实务》的国内外实践，再到 2026 年省间与跨区交易、输电权与阻塞对冲、出清引擎与价格形成、电价归因与盘前推演、量化报价风控（预测方法与气象已拆分至「预测与气象」分区）、交易台日课与异常处置 SOP、风险信用结算，以及中长期合同结构与签约考核、月度监测与复盘、售电与批发用户购电组合、场站交易托管与代理、市场力监测与交易合规，并附一个可运行的 5 节点 SCED/SCUC 仿真实验室。{n}份笔记覆盖机制、算例、归因与预测方法、治理、日课流程、合同结构、月度口径、购电决策、托管治理、合规筛查与动手实验。',
+  },
+  {
+    id: 'forecast',
+    cat: 'forecast',
+    num: '03 · FORECAST',
+    title: '预测与气象',
+    navLabel: '预测与气象',
+    comment: 'Forecast & Weather',
+    desc: '把"预测"从上游气象到申报落地拉成一条线：气象数据源与四条转换链（含 AI 气象边界）、负荷预测三层结构与驱动分解、AI 与概率预测实务（分位数申报/场景集/漂移管理）、电价预测方法（结构/统计/机器学习/概率预测）、预测误差申报与 EMS 闭环（考核、免责、预测服务采购、CBL 基线）。{n}份笔记覆盖"输入—模型—申报—考核"全链。',
   },
   {
     id: 'province',
     cat: 'province',
-    num: '03 · PROVINCE',
+    num: '04 · PROVINCE',
     title: '中国省级市场',
     navLabel: '省级市场',
     comment: '05 Province',
@@ -40,7 +49,7 @@ export const sections = [
   {
     id: 'intl',
     cat: 'intl',
-    num: '04 · GLOBAL',
+    num: '05 · GLOBAL',
     title: '海外市场',
     navLabel: '海外市场',
     comment: '06 Global',
@@ -49,16 +58,16 @@ export const sections = [
   {
     id: 'cross',
     cat: 'cross',
-    num: '05 · CROSS',
+    num: '06 · CROSS',
     title: '横向专题',
     navLabel: '横向专题',
     comment: '07 Cross',
-    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、电力衍生品与对冲、同口径快照与投决日历、气象与电力交易的数据源/四条转换链/天气风险、数据中心与算力负荷的训练/推理特性、PUE、容需量、绿电直连与 24/7 CFE、燃料与电力交易的长协双轨/边际成本/点火价差、配电网灵活性与 DSO-TSO 协同、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口；新增绿电直连、核电参与市场、南方区域市场、氢能与欧盟电池法规五条纵向专题。',
+    desc: '把散落在十一市场模块里的“同一类问题”横向拉平：海外并网与合规、容量机制、辅助服务与平衡市场、储能收益建模与数据源、跨国 PPA/绿证/tolling、电力衍生品与对冲、同口径快照与投决日历、数据中心与算力负荷（气象与电力交易已拆分至「预测与气象」分区）的训练/推理特性、PUE、容需量、绿电直连与 24/7 CFE、燃料与电力交易的长协双轨/边际成本/点火价差、配电网灵活性与 DSO-TSO 协同、直流与柔性直流的 LCC/VSC/故障边界，以及电网阻塞四法横向对照，并新增交易台合成案例复盘与五类合同条款矩阵两条决策层入口。{n}份笔记不重复单市场规则，只做跨市场对照、投决口径与查证入口；新增绿电直连、核电参与市场、南方区域市场、氢能与欧盟电池法规五条纵向专题。',
   },
   {
     id: 'price',
     cat: 'price',
-    num: '06 · PRICE',
+    num: '07 · PRICE',
     title: '电价',
     navLabel: '电价',
     comment: '08 Price',
@@ -67,7 +76,7 @@ export const sections = [
   {
     id: 'renewable',
     cat: 'renewable',
-    num: '07 · RENEWABLE',
+    num: '08 · RENEWABLE',
     title: '新能源与并网',
     navLabel: '新能源与并网',
     comment: '09 Renewable',
@@ -76,7 +85,7 @@ export const sections = [
   {
     id: 'storage',
     cat: 'storage',
-    num: '08 · STORAGE',
+    num: '09 · STORAGE',
     title: '储能与 EMS',
     navLabel: '储能与 EMS',
     comment: '10 Storage',
@@ -85,7 +94,7 @@ export const sections = [
   {
     id: 'storage-trading',
     cat: 'storage-trading',
-    num: '09 · STOR-TRADE',
+    num: '10 · STOR-TRADE',
     title: '储能电力交易',
     navLabel: '储能交易',
     comment: '09 Storage Trading',
@@ -94,7 +103,7 @@ export const sections = [
   {
     id: 'park',
     cat: 'park',
-    num: '10 · PARK',
+    num: '11 · PARK',
     title: '综合能源与零碳园区',
     navLabel: '零碳园区',
     comment: '11 Park',
@@ -103,7 +112,7 @@ export const sections = [
   {
     id: 'carbon',
     cat: 'carbon',
-    num: '11 · CARBON',
+    num: '12 · CARBON',
     title: '碳市场与碳管理',
     navLabel: '碳市场与碳管理',
     comment: '12 Carbon',
@@ -112,7 +121,7 @@ export const sections = [
   {
     id: 'vpp',
     cat: 'vpp',
-    num: '12 · VPP',
+    num: '13 · VPP',
     title: '虚拟电厂',
     navLabel: '虚拟电厂',
     comment: '13 VPP',
@@ -121,7 +130,7 @@ export const sections = [
   {
     id: 'index',
     cat: 'index',
-    num: '13 · INDEX',
+    num: '14 · INDEX',
     title: '索引、查证与工具',
     navLabel: '索引与查证',
     comment: '14 Index',
@@ -130,7 +139,7 @@ export const sections = [
   {
     id: 'research',
     cat: 'research',
-    num: '14 · RESEARCH',
+    num: '15 · RESEARCH',
     title: '调研底稿',
     navLabel: '调研底稿',
     comment: '15 Research',
@@ -269,6 +278,7 @@ export const skillDocs = [
 export const sectionTitlesEn = {
   foundation: 'Foundations & economics',
   spot: 'Spot & interprovincial trading',
+  forecast: 'Forecasting & weather',
   intl: 'Overseas markets',
   cross: 'Cross-cutting topics',
   price: 'Electricity tariffs',

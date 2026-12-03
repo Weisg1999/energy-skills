@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  165 个知识模块 · 12 份领域技能 · 32 个可运行实例包 · 14 个内容分区
+  167 个知识模块 · 12 份领域技能 · 32 个可运行实例包 · 15 个内容分区
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.13" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.14" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="165 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.13**，数据截止 **2026-12-02**，正文 80,064 行。知识中心、165 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.14**，数据截止 **2026-12-02**，正文 80,325 行。知识中心、167 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.13 更新**：技能库扩容 9 → 12——新增《政策研究与口径查证》《海外市场进入》《零碳园区与绿电直连》三个中英双语专家技能，并为碳资产专家新增 §16 欧盟电池法规出口合规章。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.14 更新**：新增「预测与气象」分区（15 个分区）——迁入气象与电力交易、预测误差闭环、电价预测方法三篇，新增《负荷预测：从母线到系统》与《AI 与概率预测实务》两篇；spot/cross 相应重排。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
@@ -80,14 +80,15 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 
 ## 知识库索引
 
-知识库与技能同等重要：**157 个模块按 14 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
+知识库与技能同等重要：**167 个模块按 15 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
 
 | 分区 | 模块数 | 覆盖领域与代表入口 |
 |---|---:|---|
 | 基础 | 9 | 通识 A–G、系统物理、经济学：[通识 A](knowledge/电力系统通识-A-格局与主体.md) · [通识 B](knowledge/电力系统通识-B-发输配变用.md) · [经济学原理](knowledge/电力系统经济学原理-主题笔记.md) |
-| 现货 | 20 | 现货 101 问、出清与价格、量化风控、月度复盘：[101 问 A](knowledge/电力现货市场101问-A-基础与价格机制.md) · [现货出清](knowledge/现货出清与价格形成-2026-11.md) · [量化风控](knowledge/量化报价与交易风控-工程化-2026-11.md) |
+| 现货 | 18 | 现货 101 问、出清与价格、量化风控、月度复盘：[101 问 A](knowledge/电力现货市场101问-A-基础与价格机制.md) · [现货出清](knowledge/现货出清与价格形成-2026-11.md) · [量化风控](knowledge/量化报价与交易风控-工程化-2026-11.md) |
+| 预测与气象 | 5 | 气象数据源与转换链、负荷预测、AI 与概率预测、电价预测方法、预测误差闭环：[气象与电力交易](knowledge/气象与电力交易-2026-11.md) · [负荷预测](knowledge/负荷预测-从母线到系统-2026-12.md) · [AI 与概率预测](knowledge/AI与概率预测实务-2026-12.md) · [电价预测方法](knowledge/电价预测方法-2026-11.md) · [预测误差闭环](knowledge/预测误差申报与EMS闭环-2026-11.md) |
 | 省级市场 | 33 | 33 个省区市场档案、现货状态与省级规则：[状态总表](knowledge/省级市场状态表-2026-11.md) · [广东](knowledge/广东电力市场-2026-11.md) · [山东](knowledge/山东电力市场-2026-11.md) · [甘肃](knowledge/甘肃电力市场-2026-11.md) |
-| 海外市场 | 13 | 12 个国家/地区市场与海外储能：[海外储能](knowledge/海外储能业务-2026-11.md) · [英国](knowledge/英国电力市场-2026-11.md) · [日本](knowledge/日本电力市场-2026-11.md) · [韩国](knowledge/韩国电力市场-2026-12.md) |
+| 海外市场 | 15 | 14 个国家/地区市场与海外储能：[海外储能](knowledge/海外储能业务-2026-11.md) · [英国](knowledge/英国电力市场-2026-11.md) · [日本](knowledge/日本电力市场-2026-11.md) · [韩国](knowledge/韩国电力市场-2026-12.md) · [东南亚](knowledge/东南亚电力市场-越南与菲律宾-2026-12.md) · [中东](knowledge/中东电力市场-沙特与阿联酋-2026-12.md) |
 | 横向专题 | 18 | 容量与辅助服务、合同、复盘、绿电直连、核电、区域与氢能：[辅助服务](knowledge/辅助服务与平衡市场对照-2026-11.md) · [绿电直连](knowledge/绿电直连-2026-12.md) · [核电](knowledge/核电参与电力市场-2026-12.md) · [南方区域](knowledge/南方区域电力市场-2026-12.md) · [氢能](knowledge/氢能与电力系统-2026-12.md) |
 | 电价 | 4 | 机制谱系、现行政策、历史与国际比较：[机制与管制](knowledge/中国电价制度谱系-2026-11.md) · [现行政策](knowledge/中国电价现行政策与查证-2026-11.md) · [电价史](knowledge/中国电价史-2026-11.md) · [国际比较](knowledge/国际电价比较-方法与模板-2026-11.md) |
 | 新能源 | 8 | 开发并网、消纳、136 机制电价、预测与海上风电：[新能源开发并网](knowledge/新能源项目开发与并网-2026-11.md) · [电价预测](knowledge/电价预测方法-2026-11.md) · [海上风电](knowledge/海上风电-2026-12.md) |

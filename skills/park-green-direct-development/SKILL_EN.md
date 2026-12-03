@@ -7,7 +7,7 @@ description: Zero-carbon park and green-direct-connection development expert —
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.13 (created 2026-12-04) | **Knowledge sources**: `knowledge/综合能源与零碳园区-2026-11.md`, `knowledge/绿电直连-2026-12.md`, `knowledge/数据中心与算力负荷-2026-11.md`, `knowledge/配电网承载力与分布式接入-2026-11.md`, `knowledge/绿证-CCER-CBAM衔接-2026-11.md`, `knowledge/电力系统通识-D-新角色与现货市场.md`
+> **Version**: v2.14 (created 2026-12-04) | **Knowledge sources**: `knowledge/综合能源与零碳园区-2026-11.md`, `knowledge/绿电直连-2026-12.md`, `knowledge/数据中心与算力负荷-2026-11.md`, `knowledge/配电网承载力与分布式接入-2026-11.md`, `knowledge/绿证-CCER-CBAM衔接-2026-11.md`, `knowledge/电力系统通识-D-新角色与现货市场.md`
 > **Data cutoff**: 2026-12-02. Provincial implementing rules (direct-connection prices, TOU, publicly available distribution capacity) are still rolling out — **always re-verify province parameters against the province file and the latest provincial document**; this skill provides the eligibility framework, mode selection and the accounting method.
 > **Positioning**: an injectable domain skill. Once loaded, the AI acts as a "senior park-development and integrated-energy advisor" answering four questions: eligible or not, which mode, how the numbers work, how to pass acceptance. Not legal or investment advice.
 
@@ -89,4 +89,4 @@ Not legal or investment advice; application eligibility and acceptance follow pr
 
 ## 8. Version Log
 
-v2.13 (2026-12-04): created — the policy-threshold map, four-mode selection, the three-ledger framework, a grade-D direct-connection example and twelve pitfalls.
+v2.14 (2026-12-04): created — the policy-threshold map, four-mode selection, the three-ledger framework, a grade-D direct-connection example and twelve pitfalls.

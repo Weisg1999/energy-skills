@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 与概率预测实务：从点预测到分位数申报 | energy-skills 知识库</title>
+<meta name="description" content="预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="forecast" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">03 · FORECAST</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">AI 与概率预测实务：从点预测到分位数申报</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../AI与概率预测实务-2026-12.md">.md 源文件<small>knowledge/AI与概率预测实务-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">03 · FORECAST</div>
+    <h2 class="nav-cat"><a href="../index.html#forecast">预测与气象</a></h2>
+    <ul class="nav-list">
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li class="on" aria-current="page"><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
+              <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">03 · FORECAST<i>知识模块</i></div>
+      <h1 class="doc-title">AI 与概率预测实务：从点预测到分位数申报（2026-12）</h1>
+      <p class="lede">预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。</p>
+      <p class="hook">预测与气象（P2）</p>
+      <div class="tags"><span class="tag">AI 预测</span><span class="tag">机器学习</span><span class="tag">深度学习</span><span class="tag">概率预测</span><span class="tag">分位数申报</span><span class="tag">场景集</span><span class="tag">泄漏</span><span class="tag">滚动验证</span></div>
+      <div class="doc-meta"><span>约 3.0k 字</span><span>阅读约 6 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（9）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. ML/深度学习落地要点</a></li>
+            <li class="lv2"><a href="#s6">2. 概率预测与分位数申报</a></li>
+            <li class="lv2"><a href="#s9">3. 场景集生成：预测到风险管理的接口</a></li>
+            <li class="lv2"><a href="#s10">4. 漂移管理：模型会变旧</a></li>
+            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s12">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s13">7. 观察点</a></li>
+            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>预测的现代操作层</strong>——ML/深度学习的落地纪律、概率预测与分位数申报、场景集与风险管理接口；方法学的数学推导见 <a href="电价预测方法-2026-11.html">电价预测方法</a>（七类泄漏与滚动验证、pinball/CRPS），气象输入见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a>，报价接口见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> §4。</p><p>用途：回答&quot;上 ML/深度学习值不值、怎么防泄漏、AI 气象能不能用、为什么要报分位数而不是均值、场景集怎么生成&quot;五类问题。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>点预测是给&quot;看&quot;的，分位数是给&quot;用&quot;的</strong>：申报与对冲面对不对称罚则或风险约束，最优申报量是损失分布的某个<strong>分位数</strong>，不是均值（§3）。</li><li><strong>ML 的价值在特征与样本，不在模型名</strong>：树模型/神经网络在小样本母线场景常不如&quot;相似日+回归&quot;；系统级大样本才是 ML 的主场。</li><li><strong>泄漏是 ML 预测的第一死因</strong>：用了未来信息（目标时段的实况气象、含目标日的统计、滚动修正后的历史）模型会&quot;假准&quot;，上线即崩（§2）。</li><li><strong>AI 气象是第二意见</strong>：盘古/GraphCast 类模型在部分中期指标可比传统 NWP，但强对流与局地极端仍是弱项，业务准入以传统链路为主（B/C，边界见 <a href="气象与电力交易-2026-11.html">气象模块</a> §1.4）。</li><li><strong>模型会漂</strong>：电源结构、 policy、设备老化、模式升级都让&quot;昨天准&quot;变&quot;今天不准&quot;——滚动验证与漂移报警是运营标配（§4）。</li></ol>
+<hr>
+<h2 id="s2">1. ML/深度学习落地要点</h2>
+<h3 id="s3">1.1 什么时候用 ML</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>建议</th></tr></thead><tbody><tr><td>单母线小样本</td><td>相似日+修正优先；ML 易过拟合</td></tr><tr><td>系统级 96 点、多年数据</td><td>回归基线 + ML（GBDT/神经网络）混合</td></tr><tr><td>净负荷（含分布式）</td><td>ML 主场：协变量多、非线性强</td></tr><tr><td>电价预测</td><td>结构法打底 + ML 残差（纯 ML 易在机制切换年崩）</td></tr></tbody></table></div>
+<h3 id="s4">1.2 七类泄漏（速查，详见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §4）</h3>
+<p>目标时段实况气象、含目标日的统计特征、目标日的申报结果、滚动修正后的&quot;历史&quot;、随机拆分替代时序拆分、因子在预测时点不可得、超短期模型回填日前任务。</p>
+<h3 id="s5">1.3 滚动验证纪律</h3>
+<ul><li><strong>滚动起点（rolling origin）</strong>：训练窗滚动前移，逐期外推验证；不看单点、看全期分布；</li><li><strong>分层评价</strong>：分季节、分天气类型（晴/云/雨）、分时段（午间光伏/晚峰）分别看误差——平均精度掩盖尾部；</li><li><strong>基准必须保留</strong>：任何 ML 模型与&quot;相似日/持续性&quot;基准同表对比，跑不赢基准不上线。</li></ul>
+<hr>
+<h2 id="s6">2. 概率预测与分位数申报</h2>
+<h3 id="s7">2.1 为什么报分位数</h3>
+<p>申报错误损失通常<strong>不对称</strong>：功率预测少报（备用不足）与多报（弃电）罚则不同；售电少购（高价补购）与多购（低价抛售）也不同。设少报单位罚 p_over、多报罚 p_under，则最优申报分位数：</p>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>q* = p_over / (p_over + p_under)
+p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-arrow">→</span> 申报量高于中位数（保守侧）</pre>
+    </div>
+  </figure>
+<ul><li>示例（D 级，与 <a href="气象与电力交易-2026-11.html">气象模块</a> 算例 4 同口径）：9 场景 80–120 MW、少报罚 0.6/多报罚 0.4 → q* = 0.60 → 申报 P60 = 104 MW，而非均值 100；</li><li><strong>分位数来自概率预测</strong>：集合预报成员、分位回归或历史残差加扰动；成员不独立，不能当独立抽样。</li></ul>
+<h3 id="s8">2.2 区间评价：覆盖率与宽度</h3>
+<ul><li><strong>PICP</strong>（区间覆盖率）应接近名义水平（如 80% 区间实际覆盖 ~80%）；覆盖过高 = 区间太宽（无用），过低 = 过度自信；</li><li><strong>pinball loss</strong> 逐分位数评价；<strong>CRPS</strong> 评价整条分布——报告至少给 MAE + pinball 两行（点 + 概率）；</li><li><strong>校准检验</strong>：分位数带实测落入率 vs 名义值画图（reliability diagram），偏了就做分位数校准（如等分位回归修正）。</li></ul>
+<hr>
+<h2 id="s9">3. 场景集生成：预测到风险管理的接口</h2>
+<ul><li><strong>场景三来源</strong>：集合预报成员（气象不确定性）、历史残差自助抽样（模型不确定性）、情景手工构造（极端日、检修、故障）；</li><li><strong>用场</strong>：储能充放电计划的 CVaR、售电采购的组合优化、报价的风险前沿（期望-CVaR 前沿方法见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> §13.2）；</li><li><strong>纪律</strong>：场景集要保留时空相关性（全场站联合抽样），独立抽样会低估联合尾部；场景数量与置信度声明进报告四要素。</li></ul>
+<hr>
+<h2 id="s10">4. 漂移管理：模型会变旧</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>漂移源</th><th>信号</th><th>对策</th></tr></thead><tbody><tr><td>结构性负荷增量</td><td>残差趋势项持续同号</td><td>结构项单独建模/分段基数</td></tr><tr><td>电源与 policy 变化</td><td>机制切换年误差跳升</td><td>特征加政策虚拟项，切换期降权旧样本</td></tr><tr><td>气象模式升级</td><td>同输入不同输出</td><td>锁版本训练，回测同版本 hindcast</td></tr><tr><td>设备老化/污损</td><td>单场站残差渐变</td><td>场站级修正系数滚动重估</td></tr></tbody></table></div>
+<ul><li><strong>运营三件套</strong>：逐日残差监控 + 漂移报警阈值 + 定期重训窗口；重训不是天天做——与 <a href="交易台日课与异常处置-SOP-2026-11.html">日课</a> 的参数迭代纪律一致（一次一改、留版本、两周验证）。</li></ul>
+<hr>
+<h2 id="s11">5. 算例（D 级：方法演示）</h2>
+<aside class="note"><p>负荷 96 点预测的分层评价（合成）：模型 A 平均 MAE 2.1%，模型 B 平均 MAE 2.3%；分时段看晚峰（18–21 时）误差：A 4.8%、B 3.1%。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>模型 A</th><th>模型 B</th><th>选谁</th></tr></thead><tbody><tr><td>全日平均 MAE</td><td>2.1%</td><td>2.3%</td><td>A</td></tr><tr><td>晚峰误差（申报敏感段）</td><td>4.8%</td><td>3.1%</td><td><strong>B</strong></td></tr><tr><td>80% 区间覆盖率</td><td>68%（过自信）</td><td>79%</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：平均指标选 A，按用途（晚峰申报 + 区间可用性）选 B——<strong>评价口径必须对齐用途</strong>；报价用 B 的分位数区间比用 A 的点值更有价值。</li></ul>
+<hr>
+<h2 id="s12">6. 十二个常见坑</h2>
+<ol><li>随机拆分替代时序拆分，泄漏出&quot;假准&quot;模型；</li><li>用目标时段实况气象做特征；</li><li>集合成员当独立样本抽样；</li><li>报均值不报分位数，忽略罚则不对称；</li><li>只看平均精度不看尖峰时段；</li><li>区间覆盖率不校准，过度自信直接进申报；</li><li>ML 跑赢基准才算数——基准都懒得留；</li><li>AI 气象当唯一输入，弱对流日裸奔；</li><li>模型不锁版本，回测不可复现；</li><li>重训天天做，把噪声当漂移；</li><li>场景集独立抽样，联合尾部被低估；</li><li>把电价预测的评价口径（分布）套到负荷预测（电量/曲线）上。</li></ol>
+<hr>
+<h2 id="s13">7. 观察点</h2>
+<ol><li>AI 气象的业务准入与评测基准（年度重验，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §1.4）；2. 各省功率预测考核是否引入分位数/区间口径；3. GHG/电力之外的概率预测标准化（如调度侧概率预报产品）；4. 数据中心等结构性增量的预测方法学收敛。</li></ol>
+<hr>
+<h2 id="s14">8. 来源与口径</h2>
+<ul><li><strong>方法框架</strong>：预测方法学与概率预测教材通用内容（B 级），与 <a href="电价预测方法-2026-11.html">电价预测方法</a>、<a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> 分工——本页讲操作纪律，不重复数学推导；</li><li>AI 气象：文献级常识口径（B/C），采购前按当年官方评测重验；</li><li>本页算例为 D 级合成，与 <code>weather.py</code>/量化工具口径衔接，不得作为精度承诺。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="负荷预测-从母线到系统-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>负荷预测：从母线到系统</b>
+          <span>负荷预测的三层结构（母线/供电区/系统）、驱动分解（基数+气象敏感+日历+结构性增量）、方法谱系（相似日/回归/机器学习/分层汇总）、基数负荷与 CBL 基线、误差考核与申报应用；与母线负荷（D-1 96 点）及供需平衡的接口。方法稳定，算例 D 级。</span>
+        </a>
+        <a class="related-card" href="预测误差申报与EMS闭环-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</b>
+          <span>把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。</span>
+        </a>
+        <a class="related-card" href="电价预测方法-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电价预测方法：从结构、统计到概率预测（2026-11）</b>
+          <span>把电价预测拆成对象、信息集、结构法、统计法、机器学习、概率预测与经济价值六层，讲清数据泄漏、滚动验证、分位数报价与 MAE/MAPE 陷阱，并附一个零依赖可复现的 D 级合成算例。</span>
+        </a>
+        <a class="related-card" href="气象与电力交易-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>气象与电力交易（2026 版）：数据源、四条转换链与天气风险</b>
+          <span>气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a><a href="德国电力市场-2026-11.html">德国电力市场（2026 版）</a><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场（2026 版）</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="负荷预测-从母线到系统-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">负荷预测：从母线到系统</span></a>
+          <a class="next" href="电价预测方法-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">电价预测方法：从结构、统计到概率预测（2026-11）</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../AI与概率预测实务-2026-12.md">knowledge/AI与概率预测实务-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. ML/深度学习落地要点</a></li>
+            <li class="lv3"><a href="#s3">1.1 什么时候用 ML</a></li>
+            <li class="lv3"><a href="#s4">1.2 七类泄漏（速查，详见 电价预测方法 §4）</a></li>
+            <li class="lv3"><a href="#s5">1.3 滚动验证纪律</a></li>
+            <li class="lv2"><a href="#s6">2. 概率预测与分位数申报</a></li>
+            <li class="lv3"><a href="#s7">2.1 为什么报分位数</a></li>
+            <li class="lv3"><a href="#s8">2.2 区间评价：覆盖率与宽度</a></li>
+            <li class="lv2"><a href="#s9">3. 场景集生成：预测到风险管理的接口</a></li>
+            <li class="lv2"><a href="#s10">4. 漂移管理：模型会变旧</a></li>
+            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s12">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s13">7. 观察点</a></li>
+            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="5" data-more-label="展开 5 个小节" data-less-label="收起小节">展开 5 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.14" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="127">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.14）" title="查看更新记录（当前 v2.14）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.14</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.14</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.14 · 数据截止 2026-12-02 · 127 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.14 · 2026-12-02 · 127 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

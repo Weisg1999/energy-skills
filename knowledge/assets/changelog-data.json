@@ -1,14 +1,25 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.13",
+  "version": "v2.14",
   "cutoff": "2026-12-02",
   "latest": "2026-12-04",
-  "count": 126,
+  "count": 127,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "v2.14 发布：新增「预测与气象」分区——两新模块 + 三篇迁入，15 分区 / 167 模块",
+          "items": [
+            "<strong>范围与状态</strong>：新增「预测与气象」分区（分区 14 → 15）——迁入《气象与电力交易》（cross → forecast 第 1 篇）、《预测误差申报与 EMS 闭环》（spot → 第 5 篇）、《电价预测方法》（spot → 第 4 篇）；新增《负荷预测：从母线到系统》（第 2 篇）与《AI 与概率预测实务》（第 3 篇）（均 P2）；spot 20 → 18 篇、cross 19 → 18 篇重排（仅 frontmatter 分区/序号 + 两个新文件）。发布为 v2.14，全站版本 v2.13 → v2.14（24 个 SKILL、中英 README/CHANGELOG、一致性断言、版本徽章与更新记录弹窗），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>负荷预测：从母线到系统</strong>：三层结构与分层协调；驱动分解（基数/气象敏感/日历/结构性增量——算力与充换电刚性增量单独建模）；方法谱系（相似日/回归/时序/ML/分层汇总）与陷阱；CBL 基线的反事实逻辑与三个博弈点；考核与申报应用（功率预测考核、售电偏差、储能净负荷）；D 级驱动分解算例（β 漂移藏进基数 → 尖峰低估 430 万 kW）。",
+            "<strong>AI 与概率预测实务</strong>：ML 落地要点（场景选择、七类泄漏速查、滚动验证与基准保留）；概率预测与分位数申报（不对称罚则下 q* = p_over/(p_over+p_under)，报 P60 而非均值）；区间评价（PICP/pinball/可靠性图）；场景集生成（时空相关性）与风险管理接口；漂移管理四源与运营三件套；分层评价算例（平均误差更低者输掉晚峰申报）。",
+            "<strong>计数与生成物</strong>：知识模块 165 → 167（分区 14 → 15，spot 20 → 18、cross 19 → 18、forecast 5）；正文 80,064 → 80,325 行（+261）；章节 7,009 → 7,037、表格 2,269 → 2,275、代码/图块 776 → 778；更新记录 126 → 127 条；P2 59 → 61；README 中英分区数与模块数同步（15 分区/167 模块）、分区速览表新增预测与气象行并修正现货/海外计数。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（311 个 Markdown）、维护检查全部通过；本版发布为 v2.14。"
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.13 发布：技能库扩容——新增三个专家技能与碳技能出口合规章，12 技能 / 165 模块",
@@ -1541,6 +1552,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "v2.14 release: a new Forecasting & weather section — two new modules plus three moved in, 15 sections / 167 modules",
+          "items": [
+            "<strong>Scope and status</strong>: a new <strong>forecasting &amp; weather</strong> section (sections 14 → 15) — moving in *Weather &amp; power trading* (cross → forecast #1), the *forecast-error declaration &amp; EMS loop* (spot → #5) and *electricity price forecasting methods* (spot → #4); adding *Load Forecasting: From Bus to System* (#2) and *AI &amp; Probabilistic Forecasting in Practice* (#3) (both P2); spot is re-sequenced 20 → 18 notes and cross 19 → 18 (frontmatter only plus two new files). Released as v2.14, moving the site version from v2.13 to v2.14 (24 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Load forecasting</strong>: the three-layer structure with hierarchical reconciliation; driver decomposition (base / weather-sensitive / calendar / structural growth — datacenter and charging rigid growth modelled separately); the method spectrum (similar-day, regression, time-series, ML, hierarchical) and traps; CBL baselines as counterfactuals with three negotiation points; assessment and application (regulatory power-forecast thresholds, retailer deviation, storage net load); a grade-D driver-decomposition example (beta drift hiding in the base term → a 4.3 GW peak underestimate).",
+            "<strong>AI &amp; probabilistic forecasting</strong>: ML deployment points (when similar-day wins, the seven-leakage checklist, rolling validation with a retained benchmark); probabilistic forecasting and quantile bidding (asymmetric penalties give q* = p_over/(p_over+p_under) — bid P60, not the mean); interval evaluation (PICP/pinball/reliability diagrams); scenario-set generation with spatio-temporal correlation and the risk interface; drift management with a four-source table and the operations triad; a layered-evaluation example where the lower-average model loses the bid-sensitive evening peak.",
+            "<strong>Counts and artifacts</strong>: knowledge modules 165 → 167 (sections 14 → 15; spot 20 → 18, cross 19 → 18, forecast 5); body 80,064 → 80,325 lines (+261); sections 7,009 → 7,037, tables 2,269 → 2,275, code/figures 776 → 778; changelog entries 126 → 127; P2 59 → 61; README section and module counts synced (15 sections / 167 modules) with a new forecasting row and corrected spot/overseas counts.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (311 Markdown files) and the maintenance check all pass; this release is v2.14."
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.13 release: skill-library expansion — three new expert skills and a carbon export-compliance chapter, 12 skills / 165 modules",
