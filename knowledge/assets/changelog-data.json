@@ -4,11 +4,22 @@
   "version": "v2.10",
   "cutoff": "2026-12-02",
   "latest": "2026-12-03",
-  "count": 117,
+  "count": 118,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "增补：《通识 I · 相量标幺值》深化至十节，版本仍 v2.10",
+          "items": [
+            "<strong>范围与状态</strong>：不新增模块；《通识 I》由七节扩为十节（新增无功与电压的地理、直流潮流与 PTDF、工具到市场概念的三条映射，算例扩为四组），cutoff 不变仍 2026-12-02；版本仍 v2.10。",
+            "<strong>新增内容</strong>：§4 无功与电压——&quot;Q 走不远&quot;的物理、电压是本地量 vs 频率是全网一个数、五种调压手段谱系速查表、无功市场化观察；§5.1 补 Y-bus 概念级（自导纳/互导纳、稀疏性、几万节点秒级可解的数学原因）；§5.2 补次暂态电抗与冲击系数（κ≈1.8、i_imp=κ√2I″）与&quot;运行方式决定短路容量、保护按最大/最小方式双校核&quot;；§5.3 直流潮流三步假设、PTDF 的叠加性、市场三件套（阻塞对偶/FTR/通道分配）与&quot;用直流潮流做安全结论不行&quot;的陷阱；§6 工具→市场三条映射表（PTDF→阻塞与输电权、SCR→系统强度资源化、基值→调度与结算口径、R→网损分量）并给产品/研究者&quot;物理变量与商务变量分两列抄&quot;建议。",
+            "<strong>算例扩充</strong>：§7.3 同一系统的标幺值重算（Z_B=121 Ω、ΔV≈0.060 pu，与有名值自洽）；§7.4 敏感性对比&quot;降无功 vs 增导线&quot;——Q 减半 4.7%、R 减半 4.4%、组合 3.0%，&quot;无功就地补偿优先&quot;在数据上成立；§7.2 补冲击峰值 26.7 kA；常见坑扩为 14 条（补冲击系数、pu 跨电压等级可比性、直流潮流越界使用、标称 vs 运行电压）。",
+            "<strong>计数与生成物</strong>：正文 79,276 → 79,347 行（+71）；章节 6,951 → 6,956、表格 2,232 → 2,236、代码/图块 774 不变；更新记录 117 → 118 条；模块数不变（162）。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性、维护检查全部通过。"
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "增补：通识分区新增《相量、标幺值与元件参数》工具篇，162 模块，版本仍 v2.10",
@@ -1441,6 +1452,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "supplement: *Primer I · Phasors and Per-Unit* deepened to ten sections, version stays v2.10",
+          "items": [
+            "<strong>Scope and status</strong>: no new modules; Primer I grows from seven to ten sections (adding the geography of reactive power and voltage, DC power flow and PTDF, and three tool-to-market mappings; the worked example expands to four parts), cutoff unchanged at 2026-12-02; the version stays v2.10.",
+            "<strong>New content</strong>: §4 reactive power and voltage — why Q cannot travel (the Q·X term eats voltage), voltage as a local quantity versus frequency as one system-wide number, a five-row voltage-regulation toolbox (AVC, OLTC, shunt caps/reactors, SVC/STATCOM, series compensation) and a reactive-power marketization watch; §5.1 adds the Y-bus at concept level (self/mutual admittance, sparsity, why ten-thousand-node networks solve in seconds); §5.2 adds subtransient reactance and the peak factor (κ≈1.8, i_imp=κ√2I″) plus &quot;operating mode drives fault duty — protection checks both max and min modes&quot;; §5.3 adds the three-step DC-flow assumptions, PTDF superposition, the market trio (congestion duals, FTRs, corridor allocation) and the trap of using DC flow for security conclusions; §6 adds a tool-to-market mapping table (PTDF→congestion/FTRs, SCR→system-strength remuneration, per-unit bases→dispatch-versus-settlement calibers, R→loss component) with the advice to copy physics and commerce variables in two separate columns.",
+            "<strong>Example expansion</strong>: §7.3 re-walks the same two-bus system in per unit (Z_B=121 Ω, ΔV≈0.060 pu, consistent with the ampere result); §7.4 compares cutting reactive power versus uprating the conductor (Q halved 4.7%, R halved 4.4%, both 3.0% — local compensation first, shown with data); §7.2 adds the 26.7 kA peak; pitfalls grow to fourteen (peak factor, pu comparability across voltage levels, DC-flow misuse, nameplate versus operating voltage).",
+            "<strong>Counts and artifacts</strong>: body 79,276 → 79,347 lines (+71); sections 6,951 → 6,956, tables 2,232 → 2,236, code/figures 774 unchanged; changelog entries 117 → 118; module count unchanged (162).",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency and the maintenance check all pass."
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "supplement: foundation gains the phasor/per-unit tool primer, 162 modules, version stays v2.10",
