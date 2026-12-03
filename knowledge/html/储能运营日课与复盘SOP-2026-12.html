@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>储能运营日课与复盘 SOP：从盘前计划到参数迭代 | energy-skills 知识库</title>
+<meta name="description" content="把储能现货与辅助服务的每日作业流程化：盘前五步（价差计划/SOC 核查/申报复核/风险预算/告警预检）、盘中触发器（预测更新/降额/限电/极端价格）、T+1 归因复盘与周月参数迭代；方法承接报价篇，模板对标交易台日课。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="storage-trading" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">09 · STOR-TRADE</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">储能运营日课与复盘 SOP：从盘前计划到参数迭代</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../储能运营日课与复盘SOP-2026-12.md">.md 源文件<small>knowledge/储能运营日课与复盘SOP-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">09 · STOR-TRADE</div>
+    <h2 class="nav-cat"><a href="../index.html#storage-trading">储能电力交易</a></h2>
+    <ul class="nav-list">
+              <li><a href="储能现货报价与SOC策略-2026-12.html">储能现货报价与 SOC 策略：从能量圆柱到申报曲线</a></li>
+              <li><a href="各省独立储能参与现货规则对照-2026-12.html">各省独立储能参与现货规则对照</a></li>
+              <li><a href="储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.html">储能收益堆叠实操：容量电价、现货、辅助服务与租赁</a></li>
+              <li><a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">储能辅助服务交易：调频里程、容量补偿与时段分配</a></li>
+              <li class="on" aria-current="page"><a href="储能运营日课与复盘SOP-2026-12.html">储能运营日课与复盘 SOP：从盘前计划到参数迭代</a></li>
+              <li><a href="容量租赁与共建合同实务-2026-12.html">容量租赁与共建合同实务：定价、条款与谈判清单</a></li>
+              <li><a href="储能投资与运营-2026-11.html">储能投资与运营</a></li>
+              <li><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#park"><b>10</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>11</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>12</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>13</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>14</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">09 · STOR-TRADE<i>知识模块</i></div>
+      <h1 class="doc-title">储能运营日课与复盘 SOP：从盘前计划到参数迭代（2026-12）</h1>
+      <p class="lede">把储能现货与辅助服务的每日作业流程化：盘前五步（价差计划/SOC 核查/申报复核/风险预算/告警预检）、盘中触发器（预测更新/降额/限电/极端价格）、T+1 归因复盘与周月参数迭代；方法承接报价篇，模板对标交易台日课。</p>
+      <p class="hook">储能电力交易（P1）</p>
+      <div class="tags"><span class="tag">储能运营</span><span class="tag">日课</span><span class="tag">SOP</span><span class="tag">复盘</span><span class="tag">盘前计划</span><span class="tag">触发器</span></div>
+      <div class="doc-meta"><span>约 2.7k 字</span><span>阅读约 5 分钟</span><span>8 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（8）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 盘前五步（D-1，申报截止前完成）</a></li>
+            <li class="lv2"><a href="#s8">2. 盘中触发器（日内，按事件驱动）</a></li>
+            <li class="lv2"><a href="#s9">3. T+1 复盘：从结算到归因</a></li>
+            <li class="lv2"><a href="#s12">4. 周与月度迭代</a></li>
+            <li class="lv2"><a href="#s13">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s14">6. 观察点</a></li>
+            <li class="lv2"><a href="#s15">7. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页是<strong>作业流程</strong>——把 <a href="储能现货报价与SOC策略-2026-12.html">报价与 SOC 策略</a> 的方法与 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务交易</a> 的时段分配，落成每天可执行的清单；执行与告警的系统实现见 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a>。结构对标《<a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>》（发电/售电盘面视角），本页是储能场站视角，两者互链不重复。</p><p>用途：新交易员按本页即可上手一日作业；成熟团队用它做 checklist 与复盘基准。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>储能日课的三个时钟</strong>：D-1 申报截止前（日前计划与申报）、交付日内（滚动修正触发器）、T+1（结算核对与归因）。</li><li><strong>储能区别于火电盘面的三件事</strong>：SOC 是每日重置的库存、退化是隐形成本、降额/告警随时改变可用容量——日课清单围绕这三件事设计。</li><li><strong>复盘的产出不是&quot;总结&quot;而是&quot;参数迭代&quot;</strong>：价差门槛、SOC 预留比例、触发器阈值，每个周期用实测数据回填。</li></ol>
+<hr>
+<h2 id="s2">1. 盘前五步（D-1，申报截止前完成）</h2>
+<h3 id="s3">第 1 步：价格与价差计划</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>动作</th><th>要点</th></tr></thead><tbody><tr><td>拉取最新预测（负荷/风光/检修/联络线）</td><td>输入变化才重算计划，不重算的&quot;沿用昨日&quot;要有豁免理由</td></tr><tr><td>生成分时价差曲线与两充两放计划</td><td>门槛 = 充电价/RTE + 退化 + 风险溢价；逐时段过门槛</td></tr><tr><td>叠加辅助服务时段分配</td><td>调频期望 vs 现货期望逐时比较（见 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务交易</a>）</td></tr><tr><td>对照周/月计划校准</td><td>当日计划是否符合周度 SOC 循环节奏（避免连续深度循环）</td></tr></tbody></table></div>
+<h3 id="s4">第 2 步：SOC 与设备状态核查</h3>
+<ul><li><strong>当前 SOC / 可用容量</strong>：与计划起点核对；告警降额（BMS/空调/变流器）当天按降额后的可用功率与能量重算计划。</li><li><strong>可用窗口确认</strong>：SOC 运行区间是否需按设备状态收紧（温度、电芯一致性）。</li><li><strong>计量与通信</strong>：申报链路、闭环控制、计量通道正常；链路异常按应急预案走人工申报。</li></ul>
+<h3 id="s5">第 3 步：申报复核（双人或双系统）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>检查项</th><th>通过标准</th></tr></thead><tbody><tr><td>曲线覆盖全部出清时段</td><td>无空段</td></tr><tr><td>价格段在省限价内</td><td>逐段核对</td></tr><tr><td>功率段不超并网/降额上限</td><td>按当日降额后口径</td></tr><tr><td>SOC 路径可行</td><td>逐时段 SOC 不越界、时段末符合次日计划</td></tr><tr><td>辅助服务预留与现货曲线一致</td><td>无重复占用</td></tr></tbody></table></div>
+<h3 id="s6">第 4 步：风险预算</h3>
+<ul><li><strong>当日最大可接受偏差</strong>：按考核规则换算成元，作为日内修正的成本上限。</li><li><strong>极端情景预案</strong>：价格触限价、负价时段延长、联络线/机组突发故障时的动作预案（谁决定、改哪段、多久完成）。</li></ul>
+<h3 id="s7">第 5 步：申报提交与留痕</h3>
+<ul><li>提交后<strong>回读确认</strong>（平台回执/曲线快照），申报截图与计划版本归档——复盘与争议处理都以留痕为准。</li></ul>
+<hr>
+<h2 id="s8">2. 盘中触发器（日内，按事件驱动）</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>触发器</th><th>阈值（示例，团队按波动水平定）</th><th>动作</th></tr></thead><tbody><tr><td>风光预测大幅更新</td><td>预测电量变化 &gt; 计划假设的 ±10%</td><td>重算剩余时段价差，必要时改申报</td></tr><tr><td>节点/出清价偏离计划</td><td>实时价偏离日前计划价 &gt; 阈值</td><td>评估偏差持仓的修正成本</td></tr><tr><td>设备降额/告警</td><td>可用功率 −5% 以上</td><td>改申报 + 通知运维 + 记录原因</td></tr><tr><td>限电/调度指令</td><td>收到调用或限发</td><td>按指令执行；评估对 SOC 路径的冲击并重排</td></tr><tr><td>极端价格</td><td>触及限价/深负价</td><td>启用极端情景预案；负价充电核对退化是否值得</td></tr><tr><td>SOC 越界预警</td><td>接近运行窗口边界</td><td>调整后续时段计划，避免被动</td></tr></tbody></table></div>
+<ul><li><strong>修正纪律</strong>：每次修正记录&quot;触发原因 − 决策人 − 改动内容 − 事后结果&quot;；没有留痕的修正无法复盘。</li><li><strong>不是所有偏差都值得动</strong>：修正本身有成本（流动性、考核重算、操作风险）；日内只处理&quot;显著性偏差&quot;。</li></ul>
+<hr>
+<h2 id="s9">3. T+1 复盘：从结算到归因</h2>
+<h3 id="s10">3.1 三层核对</h3>
+<ol><li><strong>结算核对</strong>：申报 vs 出清 vs 结算电量逐时段核对，差异定位到&quot;申报错/出清差异/结算口径&quot;。</li><li><strong>计划 vs 实际</strong>：计划充放电曲线、实际曲线、SOC 路径三层叠加；偏差拆到&quot;价格偏离 / 自身执行 / 被动事件（调用/限电/降额）&quot;。</li><li><strong>收入归因</strong>：当日收入拆成&quot;价差收入 + 辅助服务收入 − 考核 − 退化计提&quot;，与 T+1 结算单对齐。</li></ol>
+<h3 id="s11">3.2 归因输出（固定三问）</h3>
+<ul><li><strong>决策对不对</strong>：按当日已知信息，计划是否仍是最优？（区分&quot;决策错误&quot;与&quot;运气不好&quot;）</li><li><strong>执行走样没有</strong>：申报、指令执行、降额响应是否按 SOP。</li><li><strong>参数要不要改</strong>：价差门槛、SOC 预留、触发器阈值中，哪个被当日数据证明过松/过紧。</li></ul>
+<hr>
+<h2 id="s12">4. 周与月度迭代</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>周期</th><th>动作</th><th>产出</th></tr></thead><tbody><tr><td>每周</td><td>策略参数回顾：门槛命中率、触发器误报/漏报、考核明细</td><td>参数微调清单</td></tr><tr><td>每月</td><td>收益归因月报（对标 <a href="电力市场月度监测与复盘-2026-11.html">月度监测与复盘</a> 的 12 指标口径）；策略回测用当月分时序列重跑</td><td>月度复盘报告 + 回测更新</td></tr><tr><td>每季</td><td>省级规则/限价/考核变化核对（<code>更新清单.md</code> 节奏）；价格形状漂移评估</td><td>策略版本升级</td></tr></tbody></table></div>
+<ul><li><strong>参数迭代纪律</strong>：一次只改一个参数、保留旧版本号、用至少两周数据验证——避免把噪声调成信号。</li></ul>
+<hr>
+<h2 id="s13">5. 十个常见坑</h2>
+<ol><li>盘前不核对降额，按铭牌申报，全天偏差考核。</li><li>申报不留痕，争议与复盘无据。</li><li>触发器没有阈值，&quot;看着不对就改&quot;，频繁操作放大成本。</li><li>只复盘亏损日，不复盘赚钱日（运气与能力不分）。</li><li>归因停在&quot;价格低&quot;，不拆到因子。</li><li>SOC 起点/终点没有纳入次日计划，连续循环越充越深。</li><li>修正无留痕，同一错误重复犯。</li><li>极端日启用预案晚了（决策链没提前定义）。</li><li>参数天天调，把噪声当信号。</li><li>月度复盘不做回测更新，策略与市场脱节。</li></ol>
+<hr>
+<h2 id="s14">6. 观察点</h2>
+<ol><li><strong>申报接口自动化</strong>：省交易平台接口变化（见省档案）影响申报链路，日课第 2/5 步需同步更新。</li><li><strong>考核规则修订</strong>：偏差与细则考核的阈值调整后，风险预算口径重算。</li><li><strong>策略版本管理</strong>：每次参数迭代入版本库，保证可回溯。</li></ol>
+<hr>
+<h2 id="s15">7. 来源与口径</h2>
+<ul><li><strong>流程模板对标</strong>：《<a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>》（本页为储能场站版）。</li><li>规则参数：本省档案与 <a href="省级市场状态表-2026-11.html">省级市场状态表</a>（A/B）。</li><li>本页阈值均为示例（D 级演示口径）；团队应按本省波动水平与考核规则设定并随复盘迭代。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="储能现货报价与SOC策略-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>储能现货报价与 SOC 策略：从能量圆柱到申报曲线</b>
+          <span>把独立储能参与现货的申报身份、SOC 约束下的全天优化、报价曲线构建、滚动修正与偏差风险拆开；与 EMS 调度模块的分工是：那边讲执行，这边讲报价。</span>
+        </a>
+        <a class="related-card" href="储能辅助服务交易-调频里程与时段分配-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>储能辅助服务交易：调频里程、容量补偿与时段分配</b>
+          <span>从交易视角拆储能参与辅助服务：调频的容量+里程双层结构、按效果付费的 K 值逻辑、备用品种、收益测算方法、与现货的时段分配和机会成本；执行与考核细节链接 AGC-AVC 模块，省级参数以省档案为准。</span>
+        </a>
+        <a class="related-card" href="交易台日课与异常处置-SOP-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>交易台日课与异常处置 SOP</b>
+          <span>把交易台一日的五个时钟落成可执行流程：盘前简报、报价复核、盘中触发线、盘后复盘、交接班，配盘前简报、报价复核、异常事件三张模板与升级路径；本模块是流程与模板，规则值以链接模块与省级规则为准。</span>
+        </a>
+        <a class="related-card" href="储能EMS优化调度-算法与工程-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>储能 EMS 优化调度</b>
+          <span>把储能调度建成 MILP：96 点经济调度、多市场堆叠、SOC/退化、MPC 与安全联锁，并给出与交易层的四种融合模式。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.html">储能收益堆叠实操：容量电价、现货、辅助服务与租赁</a><a href="电力市场月度监测与复盘-2026-11.html">电力市场月度监测与复盘：从燃料、来水到捕获率</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="储能辅助服务交易-调频里程与时段分配-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">储能辅助服务交易：调频里程、容量补偿与时段分配</span></a>
+          <a class="next" href="容量租赁与共建合同实务-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">容量租赁与共建合同实务：定价、条款与谈判清单</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../储能运营日课与复盘SOP-2026-12.md">knowledge/储能运营日课与复盘SOP-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 盘前五步（D-1，申报截止前完成）</a></li>
+            <li class="lv3"><a href="#s3">第 1 步：价格与价差计划</a></li>
+            <li class="lv3"><a href="#s4">第 2 步：SOC 与设备状态核查</a></li>
+            <li class="lv3"><a href="#s5">第 3 步：申报复核（双人或双系统）</a></li>
+            <li class="lv3"><a href="#s6">第 4 步：风险预算</a></li>
+            <li class="lv3"><a href="#s7">第 5 步：申报提交与留痕</a></li>
+            <li class="lv2"><a href="#s8">2. 盘中触发器（日内，按事件驱动）</a></li>
+            <li class="lv2"><a href="#s9">3. T+1 复盘：从结算到归因</a></li>
+            <li class="lv3"><a href="#s10">3.1 三层核对</a></li>
+            <li class="lv3"><a href="#s11">3.2 归因输出（固定三问）</a></li>
+            <li class="lv2"><a href="#s12">4. 周与月度迭代</a></li>
+            <li class="lv2"><a href="#s13">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s14">6. 观察点</a></li>
+            <li class="lv2"><a href="#s15">7. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="7" data-more-label="展开 7 个小节" data-less-label="收起小节">展开 7 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="112">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.10）" title="查看更新记录（当前 v2.10）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.10</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.10</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 112 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 112 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

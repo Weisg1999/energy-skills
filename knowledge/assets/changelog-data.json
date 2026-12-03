@@ -4,11 +4,23 @@
   "version": "v2.10",
   "cutoff": "2026-12-02",
   "latest": "2026-12-03",
-  "count": 111,
+  "count": 112,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "增补：储能电力交易分区深化至 8 篇，157 模块，版本仍 v2.10",
+          "items": [
+            "<strong>范围与状态</strong>：不新增分区，storage-trading 5 → 8 篇——新增《储能辅助服务交易：调频里程与时段分配》《储能运营日课与复盘 SOP》《容量租赁与共建合同实务》，moved 模块 order 调整（投资第 7、收益建模第 8）；知识模块 154 → 157；版本仍 v2.10（本批随 v2.10 增补发布，不另增版本号），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>辅助服务交易</strong>：容量+里程双层结构与按效果付费的 K 值逻辑；里程是调节行程不是净电量；收益测算框架（容量补偿 + 里程 × 性能系数）与逐时&quot;调频 vs 现货&quot;分配（100 MW/200 MWh D 级分配算例：现货毛利全面占优、调频退化为填谷收入）；SOC 方向能力与履约风险；十条常见坑与中外对照。",
+            "<strong>运营日课 SOP</strong>：盘前五步（价差计划/SOC 与降额核查/双人申报复核/风险预算/提交留痕）、盘中六类触发器（预测更新/价差偏离/降额/调用限电/极端价格/SOC 越界）、T+1 三层核对与固定三问归因、周月参数迭代纪律；对标交易台日课，阈值全部为 D 级示例口径。",
+            "<strong>容量租赁合同实务</strong>：租赁/共建/代运营三模式对比；三种定价结构与租金上下限（自营模拟 P10 对租金的边际决策，50 MW D 级算例）；十项关键条款（调用优先级与容量电价归属为纠纷高发项）；出租方谈判要点与承租方尽调清单。",
+            "<strong>计数与生成物</strong>：正文 77,915 → 78,333 行（+418）；章节 6,798 → 6,845、表格 2,195 → 2,206、代码/图块 768 → 771；更新记录 111 → 112 条；storage-trading 5 → 8，总 157 模块；README 中英计数与徽章 154 → 157。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（292 个 Markdown）、维护检查（P1 56 → 59）全部通过。"
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "v2.10：新增「储能电力交易」分区、到期复核回填、德澳模块深化与画像阅读指南，154 模块",
@@ -1370,6 +1382,18 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "supplement: storage trading section deepened to 8 notes, 157 modules, version stays v2.10",
+          "items": [
+            "<strong>Scope and status</strong>: no new section — storage-trading grows 5 → 8 notes, adding *Storage Ancillary-Service Trading: Mileage and Hour Allocation*, *Storage Daily Operating SOP and Review* and *Capacity Leasing &amp; Co-development Contracts*, with the moved notes re-ordered (investment 7th, revenue modelling 8th); knowledge modules 154 → 157; the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Ancillary-service trading</strong>: the capacity-plus-mileage structure of frequency regulation with K-factor pay-for-effect logic; mileage as travelled path, not net energy; a revenue frame (capacity payment + mileage × performance factor) and hour-by-hour allocation between regulation and spot (a 100 MW/200 MWh grade-D example where spot outbids regulation in most hours as supply floods in); SOC direction-capability and compliance risks; ten pitfalls and a three-market comparison.",
+            "<strong>Daily operating SOP</strong>: five pre-market steps (spread plan, SOC/derating check, dual-signature bid review, risk budget, evidenced submission), six intraday triggers (forecast updates, price deviations, derating, dispatch/curtailment, extreme prices, SOC warnings), T+1 three-layer settlement and attribution checks with three fixed questions, and weekly/monthly parameter iteration; thresholds are grade-D example calibres.",
+            "<strong>Capacity leasing contracts</strong>: lease vs co-build vs O&amp;M-agency comparison; three pricing structures with rent bounds (own-use simulation P10 against rent; a 50 MW grade-D decision example); ten key clauses led by dispatch priority and capacity-payment ownership; lessor negotiation points and a lessee due-diligence checklist.",
+            "<strong>Counts and artifacts</strong>: body 77,915 → 78,333 lines (+418); sections 6,798 → 6,845, tables 2,195 → 2,206, code/figures 768 → 771; changelog entries 111 → 112; storage-trading 5 → 8, 157 modules total; README badges and counts 154 → 157.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (292 Markdown files) and the maintenance check (P1 56 → 59) all pass."
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "v2.10: new storage power trading section, due-date review backfill, Germany/Australia deepening and persona reading guides, 154 modules",
