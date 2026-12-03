@@ -2,6 +2,15 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.11**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-04 (supplement: semantic order rework — tools-first and dependency clustering, version stays v2.11)
+
+- **Scope and status**: no new modules; frontmatter `order` adjustments across 21 files; the version stays v2.11; data cutoff remains 2026-12-02.
+- **foundation**: *Primer I · Phasors/Per-Unit* moves 9 → 5, placing the tool primer before the technical block (protection, operations and planning all list it as a prerequisite), with E → 6, F → 7, G → 8 and the world primer H → 9; the narrative entry A–D (landscape/physics/reform/new actors) is untouched.
+- **spot**: *electricity price forecasting* moves 20 → 9, clustering with price attribution (7) and the forecast-loop (8) into an analytics quartet; quant bidding and the following nine notes shift by one (quant 10, inter-provincial 11, transmission rights 12, medium/long-term 13, retail 14, asset agency 15, desk SOP 16, monthly review 17, risk 18, market power 19, simulation lab 20).
+- **storage**: SCADA moves 11 → 8 ahead of state estimation at 9 (the measurements-to-estimation dependency), with dynamic security at 10 and protection setting at 11; the cluster/group-EMS/interface/cybersecurity tail is unchanged.
+- **Other sections verified**: storage-trading (matches the section description), cross (thematic clustering is sound), carbon/price/renewable/vpp/index/park need no change; research is newest-first, the intl overview sits mid-section and province is tiered P0/P1/P2 — all by design.
+- **Checks**: build, build `--check`, consistency and the maintenance check all pass; module count and body lines unchanged.
+
 ### 2026-12-03 (supplement: section order rework — the foundation A–I series made contiguous, version stays v2.11)
 
 - **Scope and status**: no new modules; frontmatter `order` adjustments only; the version stays v2.11; data cutoff remains 2026-12-02.
