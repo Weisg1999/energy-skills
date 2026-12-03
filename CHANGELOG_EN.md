@@ -2,6 +2,13 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.11**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-03 (supplement: section order rework — the foundation A–I series made contiguous, version stays v2.11)
+
+- **Scope and status**: no new modules; frontmatter `order` adjustments only; the version stays v2.11; data cutoff remains 2026-12-02.
+- **foundation**: *World Power-System Primer* (H) moves 10 → 8 and *Primer I · Phasors/Per-Unit* 11 → 9, while the two textbooks (*Power-System Economics* 8 → 10 and *Conventional-Asset Economics* 9 → 11) close the section — the lettered A–I primer series is contiguous again (A landscape → B physics → C reform → D new actors → E protection → F operations → G planning → H world primer → I tools), with the two textbooks as closing deep reads.
+- **storage**: *grid-side siting* moves 4 → 3, filling the gap; **cross**: *cross-border PPA* moves 5 → 4, filling the gap. All other sections (spot/province/intl/carbon/vpp/price/index/research) were scanned and are sane: research is newest-first by design, the intl aggregation note at 12 is an intentional overview-in-middle, and the VPP operations manual closes its section.
+- **Checks**: build, build `--check`, consistency and the maintenance check all pass; module count and body lines unchanged.
+
 ### 2026-12-03 (v2.11 release: policy sweep, Primers H/I added and deepened, the T1+T2 twelve-module deepening, three overseas additions, 165 modules)
 
 - **Scope and status**: this release consolidates the seven supplement batches of 2026-12-03 — (1) the policy sweep (Doc 1565 added, Doc 1217's validity corrected, draft-progress updates); (2) two new foundation primers, *World Power Systems* (H, later deepened to thirteen sections) and *Phasors/Per-Unit* (I, later deepened to ten sections), plus Primer C/D optimization; (3) the T1+T2 deepening of twelve modules (the full 33-province comparison, the daily SOP, leasing contracts, frequency regulation, the clause library, the GEC/CCER/CBAM boundary, weather, the spot-practice book note, international price comparison, carbon assets); (4) three overseas additions (*Southeast Asia: Vietnam and the Philippines*, *the Middle East: Saudi Arabia and the UAE*, *the EU Battery Regulation and storage carbon footprint*); (5) a `.gitignore` housekeeping addition. Knowledge modules 154 → 165 (sections unchanged at 14); released as v2.11, moving the site version from v2.10 to v2.11 (18 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.
