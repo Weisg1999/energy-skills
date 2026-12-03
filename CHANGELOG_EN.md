@@ -1,6 +1,13 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.11**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.12**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-04 (v2.12 release: semantic order rework and repository hygiene, 165 modules)
+
+- **Scope and status**: consolidating the two maintenance batches after v2.11 — (1) the semantic order rework (the 12-03 foundation contiguity and gap-filling plus the 12-04 tools-first and dependency clustering, 25 files across three sections); (2) a `.gitignore` housekeeping addition for the temp report and share-package directory. No new modules; released as v2.12, moving the site version from v2.11 to v2.12 (18 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02.
+- **Order rework**: the foundation A–I primer series is contiguous, with *Primer I* placed ahead of the technical block (E protection/F operations/G planning list it as a prerequisite); *price forecasting* joins the attribution–forecast-loop–quant quartet in spot; SCADA now precedes state estimation in storage; two numbering gaps filled. Frontmatter only — the A–D narrative entry and each section's thematic clustering are untouched.
+- **Counts and artifacts**: module count and body lines unchanged (165 modules / 80,064 lines); changelog entries 123 → 124.
+- **Checks**: build, build `--check`, consistency (303 Markdown files) and the maintenance check all pass; this release is v2.12.
 
 ### 2026-12-04 (supplement: semantic order rework — tools-first and dependency clustering, version stays v2.11)
 
