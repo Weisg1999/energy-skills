@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>园区碳核算与碳管理：从清单到降碳路径 | energy-skills 知识库</title>
+<meta name="description" content="园区级碳管理的操作层：清单边界（范围一/二/三与园区四类排放源）、活动数据与因子（电力因子、绿电扣减唯一性）、零碳园区评价的碳指标、降碳路径与 MACC 排序、MRV 与数据质量；与碳市场教材（履约）、绿证衔接（归属）、绿电直连（物理证据）分工互链；D 级园区清单与减排成本排序算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="park" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">11 · PARK</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">园区碳核算与碳管理：从清单到降碳路径</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../园区碳核算与碳管理-2026-12.md">.md 源文件<small>knowledge/园区碳核算与碳管理-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">11 · PARK</div>
+    <h2 class="nav-cat"><a href="../index.html#park">综合能源与零碳园区</a></h2>
+    <ul class="nav-list">
+              <li><a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a></li>
+              <li class="on" aria-current="page"><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a></li>
+              <li><a href="综合能源与多能互补-2026-12.html">综合能源与多能互补：冷热电、源网荷储与园区能源站</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">11 · PARK<i>知识模块</i></div>
+      <h1 class="doc-title">园区碳核算与碳管理：从清单到降碳路径（2026-12）</h1>
+      <p class="lede">园区级碳管理的操作层：清单边界（范围一/二/三与园区四类排放源）、活动数据与因子（电力因子、绿电扣减唯一性）、零碳园区评价的碳指标、降碳路径与 MACC 排序、MRV 与数据质量；与碳市场教材（履约）、绿证衔接（归属）、绿电直连（物理证据）分工互链；D 级园区清单与减排成本排序算例。</p>
+      <p class="hook">零碳园区（P2）</p>
+      <div class="tags"><span class="tag">园区碳核算</span><span class="tag">温室气体清单</span><span class="tag">范围一二三</span><span class="tag">绿电扣减</span><span class="tag">降碳路径</span><span class="tag">MACC</span><span class="tag">MRV</span><span class="tag">零碳园区</span></div>
+      <div class="doc-meta"><span>约 4.2k 字</span><span>阅读约 7 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s4">1. 清单边界：园区四类排放源</a></li>
+            <li class="lv2"><a href="#s5">2. 活动数据与排放因子</a></li>
+            <li class="lv2"><a href="#s8">3. 零碳园区评价里的碳指标</a></li>
+            <li class="lv2"><a href="#s9">4. 降碳路径：能效 → 电气化 → 绿电 → 抵消</a></li>
+            <li class="lv2"><a href="#s12">5. MRV 与数据质量</a></li>
+            <li class="lv2"><a href="#s13">6. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s14">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s15">8. 观察点</a></li>
+            <li class="lv2"><a href="#s16">9. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>园区级</strong>碳管理操作层——清单编制、因子与绿电扣减、评价碳指标、降碳路径排序与 MRV。全国碳市场履约（配额/CCER/罚则）见 <a href="碳资产实务-2026-11.html">碳资产实务</a> 与 <a href="中国碳排放权交易实务-主题笔记.html">碳交易教材</a>；碳管理方法学（组织/产品/碳中和声明）见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>；绿电与 CCER 的归属唯一性见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a>；零碳园区的评价体系与验收流程见 <a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a>。</p><p>用途：回答&quot;园区清单怎么划边界、电的排放怎么算、绿电怎么扣、降碳先做哪条、数据怎么管&quot;五类问题。不构成核查或认证意见。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 园区碳管理的一张图</h3>
+<figure class="flow-diagram" aria-label="流程示意">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">流程 · FLOW</span>
+        <span class="diagram-meta">4 个步骤</span>
+      </span>
+
+    </figcaption>
+    <ol class="flow-steps"><li>
+      <span class="flow-index" aria-hidden="true">01</span>
+      <span class="flow-text">清单（排放从哪来）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">02</span>
+      <span class="flow-text">指标（评价怎么算）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">03</span>
+      <span class="flow-text">路径（降碳先做谁）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">04</span>
+      <span class="flow-text">MRV（数据怎么可信）</span>
+
+    </li></ol>
+
+  </figure>
+<ol><li><strong>清单双层</strong>：组织级（园区或入园企业法人，范围一/二/三）+ 园区级（地理边界内的全部排放源，含非法人主体）——两层边界不同，混用即错；</li><li><strong>电是园区第一排放源</strong>：外购电力（范围二）通常占园区排放一半以上，绿电扣减的<strong>唯一性</strong>是园区碳管理的核心纪律；</li><li><strong>降碳排序看 MACC</strong>：能效/电气化/绿电/储能调峰/抵消各画一条边际减排成本，先做负成本与低成本项；</li><li><strong>MRV 决定可信度</strong>：计量分层、凭证留痕、第三方核查——没有 MRV 的&quot;零碳&quot;只是声明。</li></ol>
+<h3 id="s3">0.2 五个判断</h3>
+<ol><li><strong>范围二用双口径报告</strong>：location-based（区域电网因子）+ market-based（绿电/绿证扣减后）双列，只报一个会被采购方与评级追问；</li><li><strong>绿电扣减看注销</strong>：绿证未注销不可主张；直连电量的绿证归合同约定一方（归属规则见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §2.6）；</li><li><strong>范围三先做重要性筛选</strong>：15 个类别全算不现实，先做 purchased goods、上下游运输、员工通勤等高占比类别；</li><li><strong>零碳园区评价看碳指标</strong>：单位工业增加值/能耗碳排放、可再生电力占比等指标是验收硬项（口径以省级评价细则为准）；</li><li><strong>降碳路径有先后</strong>：能效与电气化（物理降排）→ 绿电替代（属性降排）→ 抵消（残余排放）——顺序颠倒会多花钱少减排。</li></ol>
+<hr>
+<h2 id="s4">1. 清单边界：园区四类排放源</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>排放源家族</th><th>范围</th><th>典型源</th><th>归属注意</th></tr></thead><tbody><tr><td>固定与移动燃烧</td><td>范围一</td><td>园区锅炉/天然气 CHP、自备车队</td><td>CHP 的电/热分配需要分配准则（热值法/焓值法）</td></tr><tr><td>外购能源</td><td>范围二</td><td>外购电力、热力/蒸汽</td><td>双口径报告；绿电扣减须注销凭证</td></tr><tr><td>过程与逸散</td><td>范围一</td><td>工业过程、制冷剂泄漏（HFCs）</td><td>GWP 用最新 IPCC 因子版本并注明</td></tr><tr><td>价值链</td><td>范围三</td><td>购买商品服务、上下游运输、员工通勤、废弃物</td><td>先重要性筛选再全算（§4.2）</td></tr></tbody></table></div>
+<ul><li><strong>组织边界二选一并声明</strong>：运营控制法（常见）或股权比例法；园区级清单（地理边界）与组织级清单并行时，台账里标&quot;边界口径&quot;列。</li><li><strong>对照模板</strong>：GHG Protocol Corporate Standard + Scope 2 Guidance + Scope 3 Standard；国内园区可对省级温室气体清单编制指南的园区简化口径（B/C，逐省核对）。</li></ul>
+<hr>
+<h2 id="s5">2. 活动数据与排放因子</h2>
+<h3 id="s6">2.1 电力排放（园区第一源）</h3>
+<ul><li><strong>location-based</strong>：外购电量 × 区域/全国电网因子——全国电网因子采用生态环境部发布的官方值（0.5306 tCO₂/MWh 为 2023 年官方口径，A，引用注明年份），并跟踪年度更新；</li><li><strong>market-based</strong>：绿电部分按零排放计，前提是<strong>绿证/直连合同已注销到本园区名下</strong>；非绿电部分用 residual 口径（国内 residual mix 尚不完善，声明时注明方法，B/C）；</li><li><strong>直连/自发自用</strong>：物理直连电量凭专线计量与绿证归属合同扣减（证据链方向，欧盟 CF/CBAM 逻辑同源，见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §2.6）。</li></ul>
+<h3 id="s7">2.2 其他因子</h3>
+<ul><li>天然气：按低位热值 × 排放因子（缺省因子用省级清单指南口径，注明版本）；</li><li>热力/蒸汽：按供应商提供因子或区域缺省值（注明是否含输配损耗）；</li><li>制冷剂：按设备铭牌工质 + IPCC GWP（版本注明）。</li><li><strong>因子台账纪律</strong>：每个因子登记&quot;来源机构 + 版本年份 + 适用边界&quot;，因子更新年度复核（省级清单指南与官方电力因子年度更新）。</li></ul>
+<hr>
+<h2 id="s8">3. 零碳园区评价里的碳指标</h2>
+<ul><li>指标体系以省级零碳园区评价细则为准（国家层面 910 号定任务、名单滚动，A），常见硬项（B/C，逐省核对）：<ul><li>单位工业增加值碳排放（tCO₂/万元）及降幅；</li><li>可再生能源消费/电力占比（与绿证扣减口径联动）；</li><li>能效水平（单位能耗限额达标）、电气化率；</li><li>碳管理能力（清单覆盖、计量分层、平台上线）。</li></ul></li><li><strong>申报材料的数据链</strong>：计量数据 → 活动数据台账 → 清单 → 指标 → 核查报告，五层可回溯——验收时每一层都可能被抽查（参见 <a href="综合能源与零碳园区-2026-11.html">园区模块</a> 的验收流程）。</li></ul>
+<hr>
+<h2 id="s9">4. 降碳路径：能效 → 电气化 → 绿电 → 抵消</h2>
+<h3 id="s10">4.1 四层路径</h3>
+<ol><li><strong>能效</strong>：电机变频、余热回收、照明与空调改造——物理减排、通常负成本或短回收期；</li><li><strong>电气化</strong>：燃煤/燃气工艺改电（热泵、电锅炉配储能调峰）——把范围一直接排放转为范围二，配合绿电才有净减排；</li><li><strong>绿电替代</strong>：自建分布式 + 绿电直连/绿电交易 + 绿证——属性减排，成本 = 绿电溢价；</li><li><strong>抵消</strong>：CCER/碳汇处理<strong>残余排放</strong>——只用于碳中和声明的最后一步（抵消纪律见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>）。</li></ol>
+<h3 id="s11">4.2 MACC：边际减排成本曲线排序</h3>
+<ul><li>每条措施画&quot;边际减排成本（元/tCO₂）× 减排量（tCO₂/年）&quot;，按成本从低到高排序成阶梯；</li><li><strong>负成本措施</strong>（节约的能源费 &gt; 年化成本）先做；绿电溢价是否为负取决于绿电价 vs 网购价的价差与碳价传导；</li><li>MACC 是&quot;排序工具&quot;不是&quot;投资计划&quot;——措施间存在耦合（电气化会增大绿电需求），需叠加情景复核（方法通则见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>）。</li></ul>
+<hr>
+<h2 id="s12">5. MRV 与数据质量</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层</th><th>内容</th><th>底线</th></tr></thead><tbody><tr><td>计量（M）</td><td>分表计量到主要排放源与绿电入口</td><td>分表覆盖 ≥ 主要源的 90% 量级（示例口径）</td></tr><tr><td>报告（R）</td><td>活动数据台账 → 清单 → 指标，逐层可回溯</td><td>台账字段含来源、因子版本、责任人</td></tr><tr><td>核查（V）</td><td>内审 + 第三方核查（按需）</td><td>证据链时间戳一致、凭证可调取</td></tr></tbody></table></div>
+<ul><li><strong>数据质量三查</strong>：完整性（缺测处理规则）、一致性（口径与边界不漂移）、准确性（因子版本与实测比例）——三查逻辑与 <a href="储能考核风控与合规专项-2026-12.html">考核风控</a> §2.3 的证据链纪律同源。</li><li>园区碳管理平台选型看三点：计量接入能力、因子库版本管理、报告导出是否符合申报口径（C 级选型口径）。</li></ul>
+<hr>
+<h2 id="s13">6. 算例（D 级：方法演示）</h2>
+<aside class="note"><p>园区：年购电 10,000 万 kWh（其中绿电 40%，凭证已注销）、天然气 800 万 Nm³、电网因子 0.5306 tCO₂/MWh（2023 官方）、气因子 2.16 kgCO₂/Nm³（缺省，C）、绿电溢价 0.03 元/kWh。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>范围二（location-based）</td><td>10,000 万 × 0.5306</td><td>53,060 tCO₂</td></tr><tr><td>范围二（market-based）</td><td>6,000 万 × 0.5306 + 4,000 万 × 0</td><td>31,836 tCO₂</td></tr><tr><td>范围一（天然气）</td><td>800 万 × 2.16 / 1000</td><td>17,280 tCO₂</td></tr><tr><td>清单合计（LB / MB）</td><td>53,060+17,280 / 31,836+17,280</td><td><strong>70,340 / 49,116 tCO₂</strong></td></tr><tr><td>措施①余热回收</td><td>减 6,000 t，净省 120 万元/年</td><td><strong>−200 元/t（负成本）</strong></td></tr><tr><td>措施②绿电覆盖 40%→60%</td><td>增购 2,000 万 kWh × 0.03 元</td><td>减 10,612 t，成本 60 万/年 ≈ <strong>+57 元/t</strong></td></tr><tr><td>措施③燃气锅炉电气化（配绿电）</td><td>减 17,280 t，增量电费与投资年化 900 万</td><td>≈ <strong>+521 元/t</strong></td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：MACC 排序 = ①余热回收（负成本）→ ②加购绿电（约 +57 元/t）→ ③电气化（+521 元/t，需与绿电联动才有效）。数字全部 D 级合成——真实项目用本园区计量数据与本省因子重算，并复核措施耦合。</li></ul>
+<hr>
+<h2 id="s14">7. 十个常见坑</h2>
+<ol><li>园区级（地理边界）与组织级（法人）清单混用不声明；</li><li>只报 location-based 不报 market-based（或反之），采购方追问无据；</li><li>绿证未注销就扣减范围二；</li><li>直连电量绿证归属没写进合同，双方各自主张；</li><li>CHP 电热不分摊，热与电的排放凭感觉分；</li><li>制冷剂泄漏不入清单（HFCs 常是隐形成本）；</li><li>范围三全量硬算，重要性筛选缺失；</li><li>因子版本不登记，年度更新后清单不可比；</li><li>把抵消当第一优先，能效与电气化被跳过；</li><li>MACC 按独立措施排序，忽略电气化→绿电需求的耦合。</li></ol>
+<hr>
+<h2 id="s15">8. 观察点</h2>
+<ol><li>国家级零碳园区名单滚动与省级评价细则的碳指标分化；2. 全国电力因子年度更新与区域因子口径；3. residual mix 方法学在国内的落地；4. 园区碳管理平台的标准接口（与用能、绿电交易数据贯通）；5. 范围三重要性筛选的行业模板。</li></ol>
+<hr>
+<h2 id="s16">9. 来源与口径</h2>
+<ul><li>方法框架：GHG Protocol 系列 + 国内园区清单指南口径（B 级），不复制原文；</li><li>电力因子 0.5306 tCO₂/MWh（2023，A，生态环境部官方口径）与绿电扣减唯一性（A，1044 号体系）：引用链见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> 与 <a href="碳资产实务-2026-11.html">碳资产实务</a>；</li><li>零碳园区评价指标：以省级评价细则为准（A/B 逐省核对）；</li><li>本页算例为 D 级合成，只演示方法与排序逻辑。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="综合能源与零碳园区-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>综合能源与零碳园区</b>
+          <span>910/1082/国发 22/650/688/1192 号，园区评价与验收、绿电直连结算与多用户分摊、源网荷储配置、商业模式与融资、碳核算与 CBAM 接口，附 D 级算例。</span>
+        </a>
+        <a class="related-card" href="中国碳排放权交易实务-主题笔记.html">
+          <span class="related-type">跨区对照</span>
+          <b>全国碳市场与碳资产：配额、MRV、履约与价格（2026-11）</b>
+          <span>从外部性理论讲到中国全国碳市场的配额分配、MRV、履约、CCER、碳金融与 CBAM：把碳价还原为配额供需、边际减排成本与制度约束的联立结果，附公式、算例与十道练习。</span>
+        </a>
+        <a class="related-card" href="碳管理-从零通往碳中和-主题笔记.html">
+          <span class="related-type">跨区对照</span>
+          <b>碳管理：从零通往碳中和</b>
+          <span>区域/组织/产品三层核算、电力排放因子、CCER/VCS/GS、碳金融与企业碳中和。</span>
+        </a>
+        <a class="related-card" href="碳资产实务-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>碳资产实务 2026-11</b>
+          <span>2025/2026 履约参数、履约成本算例、CCER、碳金融工具、CBAM 时点与电碳衔接。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 的衔接与重复计算边界</a><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a><a href="综合能源与多能互补-2026-12.html">综合能源与多能互补：冷热电、源网荷储与园区能源站</a><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="综合能源与零碳园区-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">综合能源与零碳园区</span></a>
+          <a class="next" href="综合能源与多能互补-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">综合能源与多能互补：冷热电、源网荷储与园区能源站</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../园区碳核算与碳管理-2026-12.md">knowledge/园区碳核算与碳管理-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 园区碳管理的一张图</a></li>
+            <li class="lv3"><a href="#s3">0.2 五个判断</a></li>
+            <li class="lv2"><a href="#s4">1. 清单边界：园区四类排放源</a></li>
+            <li class="lv2"><a href="#s5">2. 活动数据与排放因子</a></li>
+            <li class="lv3"><a href="#s6">2.1 电力排放（园区第一源）</a></li>
+            <li class="lv3"><a href="#s7">2.2 其他因子</a></li>
+            <li class="lv2"><a href="#s8">3. 零碳园区评价里的碳指标</a></li>
+            <li class="lv2"><a href="#s9">4. 降碳路径：能效 → 电气化 → 绿电 → 抵消</a></li>
+            <li class="lv3"><a href="#s10">4.1 四层路径</a></li>
+            <li class="lv3"><a href="#s11">4.2 MACC：边际减排成本曲线排序</a></li>
+            <li class="lv2"><a href="#s12">5. MRV 与数据质量</a></li>
+            <li class="lv2"><a href="#s13">6. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s14">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s15">8. 观察点</a></li>
+            <li class="lv2"><a href="#s16">9. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="6" data-more-label="展开 6 个小节" data-less-label="收起小节">展开 6 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.14" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="128">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.14）" title="查看更新记录（当前 v2.14）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.14</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.14</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.14 · 数据截止 2026-12-02 · 128 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.14 · 2026-12-02 · 128 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

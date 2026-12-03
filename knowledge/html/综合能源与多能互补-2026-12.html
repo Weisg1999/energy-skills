@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>综合能源与多能互补：冷热电、源网荷储与园区能源站 | energy-skills 知识库</title>
+<meta name="description" content="园区综合能源的工程与调度层：源网荷储一体化（280 号文口径）与多能互补、冷热电三联供与热泵/蓄冷蓄热、能源站电热冷定容、电热耦合调度（热定电 vs 电价驱动）、与绿电直连/储能/需求响应的接口；D 级园区冷热电日运行算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="park" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">11 · PARK</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">综合能源与多能互补：冷热电、源网荷储与园区能源站</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../综合能源与多能互补-2026-12.md">.md 源文件<small>knowledge/综合能源与多能互补-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">11 · PARK</div>
+    <h2 class="nav-cat"><a href="../index.html#park">综合能源与零碳园区</a></h2>
+    <ul class="nav-list">
+              <li><a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a></li>
+              <li><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a></li>
+              <li class="on" aria-current="page"><a href="综合能源与多能互补-2026-12.html">综合能源与多能互补：冷热电、源网荷储与园区能源站</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">11 · PARK<i>知识模块</i></div>
+      <h1 class="doc-title">综合能源与多能互补：冷热电、源网荷储与园区能源站（2026-12）</h1>
+      <p class="lede">园区综合能源的工程与调度层：源网荷储一体化（280 号文口径）与多能互补、冷热电三联供与热泵/蓄冷蓄热、能源站电热冷定容、电热耦合调度（热定电 vs 电价驱动）、与绿电直连/储能/需求响应的接口；D 级园区冷热电日运行算例。</p>
+      <p class="hook">零碳园区（P2）</p>
+      <div class="tags"><span class="tag">综合能源</span><span class="tag">源网荷储一体化</span><span class="tag">多能互补</span><span class="tag">冷热电三联供</span><span class="tag">能源站</span><span class="tag">热泵</span><span class="tag">蓄冷蓄热</span><span class="tag">电热耦合</span></div>
+      <div class="doc-meta"><span>约 3.2k 字</span><span>阅读约 6 分钟</span><span>8 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（8）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s4">2. 冷热电三链：设备与特性</a></li>
+            <li class="lv2"><a href="#s5">3. 能源站定容：负荷特征与设备组合</a></li>
+            <li class="lv2"><a href="#s6">4. 电热耦合调度：一天怎么跑</a></li>
+            <li class="lv2"><a href="#s9">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s10">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s11">7. 观察点</a></li>
+            <li class="lv2"><a href="#s12">8. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲园区<strong>综合能源的工程与调度层</strong>——冷热电三联供、能源站定容、电热耦合调度与政策框架（源网荷储一体化）；园区开发与验收见 <a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a>，碳核算与降碳路径见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a>，储能与微网控制见 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a> 与 <a href="微网运行方式与并离网切换-2026-11.html">微网运行方式</a>。</p><p>用途：回答&quot;园区能源站怎么配、冷热电怎么调度、热泵和蓄能怎么用、源网荷储一体化怎么申报&quot;四类问题。不构成设计与投资意见。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 政策框架与工程对象</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层</th><th>口径</th></tr></thead><tbody><tr><td>政策</td><td>发改能源〔2021〕280号《关于推进电力源网荷储一体化和多能互补发展的指导意见》：园区/市级<strong>源网荷储一体化</strong>（A）+ 电源侧<strong>多能互补</strong>（A）；结合 <a href="绿电直连-2026-12.html">绿电直连</a> 的 650/688 号形成园区供能组合</td></tr><tr><td>工程对象</td><td>能源站（CHP/热泵/电锅炉/蓄冷蓄热/光伏+储能）+ 园区配网（电/热/冷管网）+ 负荷（电/热/冷/蒸汽）</td></tr><tr><td>调度问题</td><td>多能耦合下&quot;电、热、冷、气&quot;联合优化——热定电 vs 电价驱动的选择</td></tr></tbody></table></div>
+<h3 id="s3">0.2 五个判断</h3>
+<ol><li><strong>电热耦合是综合能源的核心</strong>：CHP 既供电又供热、热泵把电变热、蓄能跨时段搬移——<strong>三条能量链互相替代</strong>，单独优化每一链都会亏；</li><li><strong>负荷特征决定方案</strong>：冷热电同时率高（数据中心、医院、工业蒸汽）才适合 CCHP；负荷错配大就退化为&quot;光伏+储能+热泵&quot;的电力方案；</li><li><strong>蓄能是综合能源的柔性</strong>：蓄冷蓄热把热/冷从&quot;即产即用&quot;变成&quot;可调度资源&quot;，与电储能同构（但成本低一个量级，C）；</li><li><strong>定容看同时率与年利用小时</strong>：能源站设备按&quot;基础负荷选高效机组 + 峰值负荷选低成本机组&quot;组合配置；</li><li><strong>一体化申报要有运行证明</strong>：280 号的园区源网荷储一体化要求&quot;以荷定源&quot;的运行证据，不是装机清单。</li></ol>
+<hr>
+<h2 id="s4">2. 冷热电三链：设备与特性</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>链</th><th>设备</th><th>关键参数</th><th>调度特征</th></tr></thead><tbody><tr><td>电</td><td>光伏、CHP 发电、储能、市电</td><td>RTE、SOC 窗口</td><td>现货响应主体</td></tr><tr><td>热</td><td>CHP 余热、燃气锅炉、热泵、电锅炉、蓄热罐</td><td>热泵 COP（空气源 2–4 / 水源 3–5，C）、锅炉效率 ~90%（C）</td><td>热泵是&quot;电→热&quot;的耦合点，受电价驱动</td></tr><tr><td>冷</td><td>电制冷机、吸收式（余热驱动）、蓄冰/蓄水</td><td>COP（电冷 4–6，C）、吸收式用热制冷</td><td>蓄冷把冷负荷从日间峰移到夜间谷</td></tr></tbody></table></div>
+<ul><li><strong>热泵经济学</strong>：COP × 电价效率折算后与气价比较——<code>等效气价 = 电价 / COP</code>；电价 0.4 元/kWh、COP 3.5 → 等效 0.114 元/kWh 热，与气价（1 元/Nm³ ≈ 0.28 元/kWh 热 ÷ 效率 0.9 ≈ 0.31）对比即可判断电替气是否划算（D 级演示）。</li><li><strong>CHP 的两难</strong>：热定电（跟热负荷，电是副产品）vs 电价驱动（跟电价，热由锅炉/热泵补）——选择取决于电价峰谷差与气价的相对水平。</li></ul>
+<hr>
+<h2 id="s5">3. 能源站定容：负荷特征与设备组合</h2>
+<ul><li><strong>负荷四特征</strong>：年负荷曲线形状、冷热电同时率、基荷占比、日/季峰谷差；</li><li><strong>配置组合原则</strong>：<ul><li>基荷：CHP/水源热泵（高效、高投资）；</li><li>峰段：电制冷/燃气锅炉（低投资、灵活）；</li><li>跨时段：蓄冷蓄热罐（削峰 + 谷电套利）；</li><li>顶层：光伏 + 储能（电链自治与需量管理）；</li></ul></li><li><strong>定容方法</strong>：典型日（夏/冬/过渡季）逐时冷热电负荷 → 能源站候选组合枚举 → 年化总成本（投资年化+燃料+电费+运维）最小化 → 敏感性（气价/电价/负荷增长）；</li><li><strong>与绿电直连的关系</strong>：直连解决&quot;绿电从哪来&quot;，能源站解决&quot;电怎么变成冷热并高效用&quot;——两者叠加才是园区全案（见 <a href="绿电直连-2026-12.html">绿电直连</a> 与 <a href="新能源配储与136机制电价-2026-12.html">配储篇</a>）。</li></ul>
+<hr>
+<h2 id="s6">4. 电热耦合调度：一天怎么跑</h2>
+<h3 id="s7">4.1 两种调度逻辑</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>热定电（heat-led）：CHP 跟热负荷跑，电出力是副产品
+  <span class="d-arrow">→</span> 适合热负荷刚性（医院/工业蒸汽）+ 电价平稳
+电价驱动（price-led）：热泵/电锅炉跟电价跑（谷电产热蓄热），CHP 只在高峰顶电
+  <span class="d-arrow">→</span> 适合冷热电错配 + 现货/分时价差大 + 有蓄热</pre>
+    </div>
+  </figure>
+<ul><li><strong>联合优化目标</strong>：<code>min（燃料费 + 购电费 + 需量费 + 碳成本 − 售电/响应收入）</code>，约束为热/冷平衡、设备出力上下限、蓄能状态跨时段转移；</li><li><strong>与现货的接口</strong>：园区能源站作为<strong>可调负荷/储能</strong>参与现货或需求响应（价格响应能力见 <a href="可调负荷的物理真值-2026-11.html">可调负荷物理真值</a>），执行层走 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a> 同构的 MPC 框架。</li></ul>
+<h3 id="s8">4.2 运行纪律</h3>
+<ul><li>蓄能罐状态是调度的&quot;库存&quot;——与储能 SOC 同纪律：留余量、不越界、跨时段计划闭环；</li><li><strong>需量管理</strong>：能源站最大需量受报装容量约束，蓄冷蓄热削峰直接省基本电费（口径见 <a href="../../skills/tariff-bill-optimization/SKILL.md">电费优化</a>）；</li><li><strong>碳联动</strong>：电热耦合的碳强度随电力因子时变——谷电（可再生多）产热更低碳（碳核算见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a>）。</li></ul>
+<hr>
+<h2 id="s9">5. 算例（D 级：方法演示）</h2>
+<aside class="note"><p>园区夏季典型日：冷负荷 8 MW（10 小时）、电负荷 4 MW 基荷；候选：电制冷 COP 5、蓄冷罐 20 MWh（夜间谷电制冰，谷电 0.30 元/kWh、峰电 0.90 元/kWh，制冰效率折减 0.97）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>日电冷运行成本（演示）</th><th>说明</th></tr></thead><tbody><tr><td>全峰电制冷</td><td>8 MW × 10 h ÷ COP5 × 0.90 元 = 14.4 万元</td><td>峰段全额，另推高需量</td></tr><tr><td>谷电蓄冷 + 峰段补充</td><td>谷间制 20 MWh 冷：20,000 kWh冷 ÷ (5×0.97) × 0.30 ≈ 1.24 万元；峰段 6 万 kWh冷 × 0.90 ÷5 = 1.08 万元</td><td>合计 ≈ 2.3 万元</td></tr><tr><td>差额</td><td>14.4 − 2.3</td><td><strong>≈ 12.1 万元/日（演示口径）</strong></td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：峰谷价差大 + 冷负荷刚性时，蓄冷是园区能效与成本的第一杠杆；真实项目以本园区冷负荷曲线、当地峰谷价差与蓄冷投资年化重算（全部 D 级合成）。</li></ul>
+<hr>
+<h2 id="s10">6. 十二个常见坑</h2>
+<ol><li>冷热电三链各自独立优化，忽略耦合替代；2. CHP 盲目&quot;热定电&quot;，高电价时段电出力贱卖；3. 热泵选型不看当地电价结构，等效热价比气价还贵；4. 蓄冷蓄热只算节能不算峰谷套利与需量费；5. 能源站按峰值负荷满配，年利用小时极低；6. 同时率拍脑袋，装机与实际错配；7. 一体化申报只有装机清单没有运行证据；8. 忽略管网损耗与输送距离限制；9. 数据中心等刚性负荷当可调资源参与响应；10. 电热耦合的碳强度按固定因子算（应随电力因子时变）；11. 蒸汽/热水计量缺分层，能效账不可回溯；12. 把综合能源方案与绿电直连/储能方案割裂设计。</li></ol>
+<hr>
+<h2 id="s11">7. 观察点</h2>
+<ol><li>源网荷储一体化的省级申报与运行证明口径；2. 园区级虚拟电厂/负荷聚合对能源站的调用规则（814 号落地）；3. 热价与气价改革对&quot;电替气&quot;经济性的影响；4. 长时蓄热与工业热泵的成本下降曲线；5. 算电协同园区（数据中心 + 直连 + 储能）的示范结构。</li></ol>
+<hr>
+<h2 id="s12">8. 来源与口径</h2>
+<ul><li><strong>政策</strong>：280 号（源网荷储一体化/多能互补，A，见 <a href="政策列表-2026-11.html">政策列表</a>）；650/688/1192 号直连与价格线（A，见 <a href="绿电直连-2026-12.html">绿电直连</a>）；</li><li>设备参数（COP/效率）：行业典型量级（C），逐项目以设备选型为准；</li><li>本页算例为 D 级合成，只演示方法与量级。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>9</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="综合能源与零碳园区-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>综合能源与零碳园区</b>
+          <span>910/1082/国发 22/650/688/1192 号，园区评价与验收、绿电直连结算与多用户分摊、源网荷储配置、商业模式与融资、碳核算与 CBAM 接口，附 D 级算例。</span>
+        </a>
+        <a class="related-card" href="园区碳核算与碳管理-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>园区碳核算与碳管理：从清单到降碳路径</b>
+          <span>园区级碳管理的操作层：清单边界（范围一/二/三与园区四类排放源）、活动数据与因子（电力因子、绿电扣减唯一性）、零碳园区评价的碳指标、降碳路径与 MACC 排序、MRV 与数据质量；与碳市场教材（履约）、绿证衔接（归属）、绿电直连（物理证据）分工互链；D 级园区清单与减排成本排序算例。</span>
+        </a>
+        <a class="related-card" href="绿电直连-2026-12.html">
+          <span class="related-type">跨区对照</span>
+          <b>绿电直连：650/688/1192 号文、结算分摊与项目开发</b>
+          <span>把绿电直连的政策谱系、四种模式、自用与上网比例、输配电价与基金附加、1192 结算单与多用户分摊、项目开发流程和经济性测算拆开；与零碳园区、VPP、售电、碳核算的边界单独说明。</span>
+        </a>
+        <a class="related-card" href="园区碳核算与碳管理-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>园区碳核算与碳管理：从清单到降碳路径</b>
+          <span>园区级碳管理的操作层：清单边界（范围一/二/三与园区四类排放源）、活动数据与因子（电力因子、绿电扣减唯一性）、零碳园区评价的碳指标、降碳路径与 MACC 排序、MRV 与数据质量；与碳市场教材（履约）、绿证衔接（归属）、绿电直连（物理证据）分工互链；D 级园区清单与减排成本排序算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a><a href="可调负荷的物理真值-2026-11.html">可调负荷的物理真值：从可行域到聚合</a><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换：从状态机到黑启动</a><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="园区碳核算与碳管理-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">园区碳核算与碳管理：从清单到降碳路径</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../综合能源与多能互补-2026-12.md">knowledge/综合能源与多能互补-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 政策框架与工程对象</a></li>
+            <li class="lv3"><a href="#s3">0.2 五个判断</a></li>
+            <li class="lv2"><a href="#s4">2. 冷热电三链：设备与特性</a></li>
+            <li class="lv2"><a href="#s5">3. 能源站定容：负荷特征与设备组合</a></li>
+            <li class="lv2"><a href="#s6">4. 电热耦合调度：一天怎么跑</a></li>
+            <li class="lv3"><a href="#s7">4.1 两种调度逻辑</a></li>
+            <li class="lv3"><a href="#s8">4.2 运行纪律</a></li>
+            <li class="lv2"><a href="#s9">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s10">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s11">7. 观察点</a></li>
+            <li class="lv2"><a href="#s12">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="4" data-more-label="展开 4 个小节" data-less-label="收起小节">展开 4 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.14" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="128">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.14）" title="查看更新记录（当前 v2.14）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.14</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.14</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.14 · 数据截止 2026-12-02 · 128 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.14 · 2026-12-02 · 128 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
