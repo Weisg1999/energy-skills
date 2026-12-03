@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>供应链碳数据与 CBAM 治理：采集、质量与申报链路 | energy-skills 知识库</title>
+<meta name="description" content="把供应链碳从'问卷'做成'数据资产'：供应商数据分级（实测/缺省/推算）、TfS 与客户问卷体系、CBAM 申报的设施数据链路（嵌入排放→前体→证书）、数据质量评分与缺口补救、披露与跨境合规、平台六模块与一次采集多处复用；D 级供应链缺口补救算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="carbon" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">12 · CARBON</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">供应链碳数据与 CBAM 治理：采集、质量与申报链路</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../供应链碳数据与CBAM治理-2026-12.md">.md 源文件<small>knowledge/供应链碳数据与CBAM治理-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">12 · CARBON</div>
+    <h2 class="nav-cat"><a href="../index.html#carbon">碳市场与碳管理</a></h2>
+    <ul class="nav-list">
+              <li><a href="中国碳排放权交易实务-主题笔记.html">全国碳市场与碳资产：配额、MRV、履约与价格（2026-11）</a></li>
+              <li><a href="碳管理-从零通往碳中和-主题笔记.html">碳管理：从零通往碳中和</a></li>
+              <li><a href="碳资产实务-2026-11.html">碳资产实务 2026-11</a></li>
+              <li><a href="绿证-CCER-CBAM衔接-2026-11.html">绿证、CCER 与 CBAM 的衔接与重复计算边界</a></li>
+              <li><a href="产品碳足迹与EPD-2026-12.html">产品碳足迹与 EPD：LCA 工程、因子库与核查</a></li>
+              <li class="on" aria-current="page"><a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据与 CBAM 治理：采集、质量与申报链路</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">12 · CARBON<i>知识模块</i></div>
+      <h1 class="doc-title">供应链碳数据与 CBAM 治理：采集、质量与申报链路（2026-12）</h1>
+      <p class="lede">把供应链碳从'问卷'做成'数据资产'：供应商数据分级（实测/缺省/推算）、TfS 与客户问卷体系、CBAM 申报的设施数据链路（嵌入排放→前体→证书）、数据质量评分与缺口补救、披露与跨境合规、平台六模块与一次采集多处复用；D 级供应链缺口补救算例。</p>
+      <p class="hook">碳市场与碳管理（P2）</p>
+      <div class="tags"><span class="tag">供应链碳管理</span><span class="tag">CBAM 申报</span><span class="tag">供应商数据</span><span class="tag">TfS</span><span class="tag">数据质量</span><span class="tag">嵌入排放</span><span class="tag">披露</span><span class="tag">碳数据跨境</span></div>
+      <div class="doc-meta"><span>约 3.3k 字</span><span>阅读约 6 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 供应商数据三级与采集机制</a></li>
+            <li class="lv2"><a href="#s3">2. 客户问卷与行业体系</a></li>
+            <li class="lv2"><a href="#s4">3. CBAM 申报的数据链路</a></li>
+            <li class="lv2"><a href="#s5">4. 数据质量评分与缺口补救</a></li>
+            <li class="lv2"><a href="#s8">5. 披露、跨境与平台架构</a></li>
+            <li class="lv2"><a href="#s9">6. 算例（D 级：缺口补救排序）</a></li>
+            <li class="lv2"><a href="#s10">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s11">8. 观察点</a></li>
+            <li class="lv2"><a href="#s12">9. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>供应链侧的数据治理与申报链路</strong>——供应商数据怎么收、质量怎么评、CBAM 申报怎么贯通、披露怎么复用。产品级核算方法见 <a href="产品碳足迹与EPD-2026-12.html">产品碳足迹与 EPD</a>；CBAM 时点与证书算例见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §5 与附录 D；绿证/CCER/CBAM 的凭证边界见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a>；欧盟电池法规的供应链尽调见 <a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规</a>。</p><p>用途：回答&quot;供应商数据怎么收、数据质量怎么打分、CBAM 申报要哪些数据、客户问卷怎么复用、披露怎么一次采集多处用&quot;五类问题。不构成法律或核查意见。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>供应链碳不是&quot;发问卷&quot;，是&quot;建数据资产&quot;</strong>：一次采集 → 产品碳足迹 / CBAM 申报 / ESG 披露 / 客户问卷多处复用，重复采集是最大浪费。</li><li><strong>供应商数据分三级</strong>：实测（初级，供应商提供计量/检测）&gt; 缺省（行业平均/数据库）&gt; 推算（支出法/相似产品替代）——<strong>申报与披露必须标明级别</strong>，缺省冒充实测是核查驳回的头号原因。</li><li><strong>CBAM 申报是一条链不是一张表</strong>：设施级排放 → 产品嵌入排放（含前体）→ 原产国已支付碳价扣减 → 证书清缴，每一环的数据来源都要可追溯。</li><li><strong>数据质量可以量化</strong>：完整性、时效性、来源级别、可核查性四维打分，缺口用&quot;分级补救&quot;而不是&quot;拍数补全&quot;。</li><li><strong>碳数据跨境是硬约束</strong>：出口企业的产品碳足迹与 CBAM 数据出境须走合规路径（安全评估/标准合同/认证，B/C），平台选型先回答这一问。</li></ol>
+<hr>
+<h2 id="s2">1. 供应商数据三级与采集机制</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>定义</th><th>采集方式</th><th>可信度</th></tr></thead><tbody><tr><td>实测（初级）</td><td>供应商自有计量/检测/核查报告</td><td>供应商填报 + 凭证上传</td><td>高；核查可采信</td></tr><tr><td>缺省（次级）</td><td>行业平均、数据库因子、区域缺省</td><td>平台内置因子库</td><td>中；需注版本</td></tr><tr><td>推算</td><td>支出法、相似产品替代、工艺估算</td><td>模型推算</td><td>低；仅用于缺口初值</td></tr></tbody></table></div>
+<ul><li><strong>采集机制四件套</strong>：统一模板（字段+单位+边界声明）、截止时点、凭证要求（发票/计量单/检测报告）、复核流程（采购/碳管理双签）；</li><li><strong>供应商分级管理</strong>：按采购额×排放占比排优先级（帕累托：前 20% 供应商常覆盖 80% 排放），高优先级供应商要求实测数据，低优先级用缺省并逐年替换；</li><li><strong>与采购流程绑定</strong>：把碳数据要求写进供应商准入与年度评审（合同条款模板见 <a href="合同与条款库-2026-11.html">合同与条款库</a> §13.1），否则永远收不上来。</li></ul>
+<hr>
+<h2 id="s3">2. 客户问卷与行业体系</h2>
+<ul><li><strong>常见问卷体系</strong>：CDP 气候问卷、EcoVadis、客户自建问卷；化工行业有 TfS（Together for Sustainability）评估与审计体系（B）；</li><li><strong>复用策略</strong>：建立&quot;字段映射表&quot;——问卷每个问题映射到内部数据字段，一次填报多处复用（映射表版本化，同 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §9.3）；</li><li><strong>问卷应答三纪律</strong>：口径与内部清单一致、数据标级别与时点、不确定项留&quot;待核&quot;而不编造（同 <a href="../../skills/policy-research-compliance/SKILL.md">政策查证</a> 的挂账纪律）。</li></ul>
+<hr>
+<h2 id="s4">3. CBAM 申报的数据链路</h2>
+<figure class="flow-diagram" aria-label="流程示意">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">流程 · FLOW</span>
+        <span class="diagram-meta">6 个步骤</span>
+      </span>
+
+    </figcaption>
+    <ol class="flow-steps"><li>
+      <span class="flow-index" aria-hidden="true">01</span>
+      <span class="flow-text">设施级活动数据（燃料/电力/原料）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">02</span>
+      <span class="flow-text">设施直接与间接排放</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">03</span>
+      <span class="flow-text">产品嵌入排放（含前体材料的嵌入排放）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">04</span>
+      <span class="flow-text">扣减：原产国已支付碳价（可举证部分）</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">05</span>
+      <span class="flow-text">应缴证书 × 季度均价</span>
+
+    </li><li>
+      <span class="flow-index" aria-hidden="true">06</span>
+      <span class="flow-text">清缴</span>
+
+    </li></ol>
+
+  </figure>
+<ul><li><strong>数据颗粒度</strong>：按设施（installation）与产品 CN 码归集；多产品共线用分配规则（同 <a href="产品碳足迹与EPD-2026-12.html">产品碳足迹</a> §3）；</li><li><strong>前体材料</strong>：必须向上游追一层或多层（如钢→铁水→烧结矿），<strong>前体数据的供应商配合度决定申报质量</strong>；</li><li><strong>默认值与实测值</strong>：默认值保守、实测值需核查——选择策略按&quot;数据可得性 × 核查成本&quot;权衡（申报要点见 <a href="碳资产实务-2026-11.html">碳资产实务</a> 附录 D）；</li><li><strong>时间线</strong>：2026 进口年为首个申报年，证书 2027-02 起购买、季度持有 ≥50%、2027-09-30 首次清缴（A，欧盟）；<strong>申报准备必须提前一个年度周期启动</strong>。</li></ul>
+<hr>
+<h2 id="s5">4. 数据质量评分与缺口补救</h2>
+<h3 id="s6">4.1 四维评分（示例口径，D）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>权重示例</th><th>评分要点</th></tr></thead><tbody><tr><td>来源级别</td><td>40%</td><td>实测 100 / 缺省 60 / 推算 30</td></tr><tr><td>完整性</td><td>25%</td><td>关键字段填报率</td></tr><tr><td>时效性</td><td>20%</td><td>数据年度与申报年度差</td></tr><tr><td>可核查性</td><td>15%</td><td>凭证齐套率</td></tr></tbody></table></div>
+<ul><li><strong>先评分再补数</strong>：缺口按&quot;排放占比 × 分值缺口&quot;排序，优先补高排放、低分值项。</li></ul>
+<h3 id="s7">4.2 缺口补救的三条路径</h3>
+<ol><li><strong>供应商实测替换</strong>：高排放供应商发模板+辅导，给过渡期；</li><li><strong>行业因子替代</strong>：用可引用的行业平均值并注明版本；</li><li><strong>工艺推算</strong>：仅用于初值，标注&quot;推算，待实测替换&quot;——<strong>禁止把推算值写成实测</strong>。</li></ol>
+<hr>
+<h2 id="s8">5. 披露、跨境与平台架构</h2>
+<ul><li><strong>披露复用</strong>：供应链数据 → 企业清单 → ESG 报告（GRI/ISSB）→ 客户问卷 → CBAM——同一份数据五处使用，映射表与版本管理是核心（同 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §9）；</li><li><strong>碳数据跨境</strong>：产品碳足迹与 CBAM 数据出境需走合规路径（安全评估/标准合同/认证，以现行法规为准，B/C）；境外客户平台直连时要评估数据驻留要求；</li><li><strong>平台六模块</strong>（对标商业碳管理 SaaS）：能耗、碳核算、供应链碳、CBAM 合规、ESG 合规、碳资产——<strong>一条数据底座贯通</strong>，不重复采集（架构见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §9.1）；</li><li><strong>上链边界</strong>：区块链证明防篡改，不证明真实性（同 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §4）。</li></ul>
+<hr>
+<h2 id="s9">6. 算例（D 级：缺口补救排序）</h2>
+<aside class="note"><p>某出口企业 5 家主要供应商，按采购额与排放占比排序（合成数据）：</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>供应商</th><th>排放占比</th><th>当前数据级别</th><th>质量分</th><th>补救动作</th><th>优先级</th></tr></thead><tbody><tr><td>A</td><td>40%</td><td>缺省</td><td>60</td><td>要求实测（辅导+过渡期）</td><td><strong>高</strong></td></tr><tr><td>B</td><td>25%</td><td>推算</td><td>30</td><td>要求实测，临时用行业因子</td><td><strong>高</strong></td></tr><tr><td>C</td><td>20%</td><td>实测</td><td>95</td><td>保持，年度复核</td><td>低</td></tr><tr><td>D</td><td>10%</td><td>缺省</td><td>60</td><td>行业因子替代</td><td>中</td></tr><tr><td>E</td><td>5%</td><td>推算</td><td>30</td><td>暂用推算，明替换</td><td>低</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：A+B 合计 65% 排放且分值低——<strong>两家供应商的整改决定申报质量</strong>；C 已达实测无需投入；D/E 用替代因子即可。这就是&quot;按排放占比×分值缺口排序&quot;的实操含义（D 级合成）。</li></ul>
+<hr>
+<h2 id="s10">7. 十个常见坑</h2>
+<ol><li>发问卷不建台账，每年重收一遍；2. 缺省/推算冒充实测；3. 前体材料只追一层；4. 供应商数据无凭证，核查驳回；5. 问卷字段与内部清单不一致，两套数；6. 忽略碳数据出境合规；7. 平台选型不看既有计量接入能力；8. 把 TfS/客户问卷当&quot;一次性任务&quot;而非数据资产；9. CBAM 申报启动太晚（应提前一个年度周期）；10. 区块链上链当&quot;真实性证明&quot;对外宣称。</li></ol>
+<hr>
+<h2 id="s11">8. 观察点</h2>
+<ol><li>CBAM 2027 年操作细则（CCP 平台、原产国碳价举证）；2. TfS 等体系在国内的采纳与互认；3. 国内产品碳足迹因子数据库与披露平台（如绿色贸易公共服务平台类）进展；4. 碳数据跨境规则的细化；5. 供应链碳数据标准的行业统一（字段与质量分级）。</li></ol>
+<hr>
+<h2 id="s12">9. 来源与口径</h2>
+<ul><li><strong>CBAM 时点与规则</strong>：欧盟 (EU) 2023/956 与委员会 FAQ（A，引用链见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §5）；</li><li>TfS/CDP/EcoVadis 为行业体系口径（B），具体问卷字段以各体系现行版本为准；</li><li>平台功能架构为行业产品口径（C，参考商业碳管理 SaaS 的公开业务布局）；</li><li>本页算例为 D 级合成，只演示评分与排序方法。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="碳资产实务-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>碳资产实务 2026-11</b>
+          <span>2025/2026 履约参数、履约成本算例、CCER、碳金融工具、CBAM 时点与电碳衔接。</span>
+        </a>
+        <a class="related-card" href="产品碳足迹与EPD-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>产品碳足迹与 EPD：LCA 工程、因子库与核查</b>
+          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；D 级产品碳足迹算例。</span>
+        </a>
+        <a class="related-card" href="绿证-CCER-CBAM衔接-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>绿证、CCER 与 CBAM 的衔接与重复计算边界</b>
+          <span>回答同一度绿电、同一吨减排量能否同时在绿证、CCER、CBAM、Scope 2 里使用：给出归属总表、六组能不能、四种重复计算错法、三条申报留痕清单与 D 级合成算例。只写交叉边界，单体系规则留指针。</span>
+        </a>
+        <a class="related-card" href="欧盟电池法规与储能碳足迹-2026-12.html">
+          <span class="related-type">跨区对照</span>
+          <b>欧盟电池法规与储能碳足迹：从 2023/1542 到出口合规</b>
+          <span>欧盟电池法规（EU）2023/1542 的中国储能出口视角：碳足迹声明与分阶段时点（固定式储能 delegated act 多数待核）、电池护照（2027-02-18）、再生材料比例与尽职调查；与中国产品碳足迹口径（GB/T 24067、622 号）的衔接与绿电归属边界；出口合规清单与 D 级 CF 组成算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a><a href="德国电力市场-2026-11.html">德国电力市场（2026 版）</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="产品碳足迹与EPD-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">产品碳足迹与 EPD：LCA 工程、因子库与核查</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../供应链碳数据与CBAM治理-2026-12.md">knowledge/供应链碳数据与CBAM治理-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 供应商数据三级与采集机制</a></li>
+            <li class="lv2"><a href="#s3">2. 客户问卷与行业体系</a></li>
+            <li class="lv2"><a href="#s4">3. CBAM 申报的数据链路</a></li>
+            <li class="lv2"><a href="#s5">4. 数据质量评分与缺口补救</a></li>
+            <li class="lv3"><a href="#s6">4.1 四维评分（示例口径，D）</a></li>
+            <li class="lv3"><a href="#s7">4.2 缺口补救的三条路径</a></li>
+            <li class="lv2"><a href="#s8">5. 披露、跨境与平台架构</a></li>
+            <li class="lv2"><a href="#s9">6. 算例（D 级：缺口补救排序）</a></li>
+            <li class="lv2"><a href="#s10">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s11">8. 观察点</a></li>
+            <li class="lv2"><a href="#s12">9. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="2" data-more-label="展开 2 个小节" data-less-label="收起小节">展开 2 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.14" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="129">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.14）" title="查看更新记录（当前 v2.14）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.14</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.14</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.14 · 数据截止 2026-12-02 · 129 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.14 · 2026-12-02 · 129 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
