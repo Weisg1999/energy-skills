@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力系统通识 H · 世界电力系统速览：同步电网、电源结构与中国对照 | energy-skills 知识库</title>
-<meta name="description" content="一张图看懂全球电力系统的物理形态：主要同步电网版图（欧洲大陆、北欧、北美四互联、日本 50/60Hz、中国多直流互联、澳洲 NEM）、各国电源结构对照、互联容量与价格分区的物理根源；只讲系统形态，市场规则在各国别模块。">
+<meta name="description" content="加深版：主要同步电网版图（欧洲大陆/北欧/北美四互联/日本 50-60Hz/中国大同步+大直流/澳洲 NEM）逐区拆解，报价区形成的物理根源，电源结构→价格形状对照，互联容量与市场耦合 D 级演示，世界大停电对照、低惯量前沿（SNSP）与互联工程管线；只讲系统形态，市场规则在各国别模块。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -85,86 +85,109 @@
     <header class="doc-head">
       <div class="kicker">01 · BASE<i>知识模块</i></div>
       <h1 class="doc-title">电力系统通识 H · 世界电力系统速览：同步电网、电源结构与中国对照（2026-12）</h1>
-      <p class="lede">一张图看懂全球电力系统的物理形态：主要同步电网版图（欧洲大陆、北欧、北美四互联、日本 50/60Hz、中国多直流互联、澳洲 NEM）、各国电源结构对照、互联容量与价格分区的物理根源；只讲系统形态，市场规则在各国别模块。</p>
+      <p class="lede">加深版：主要同步电网版图（欧洲大陆/北欧/北美四互联/日本 50-60Hz/中国大同步+大直流/澳洲 NEM）逐区拆解，报价区形成的物理根源，电源结构→价格形状对照，互联容量与市场耦合 D 级演示，世界大停电对照、低惯量前沿（SNSP）与互联工程管线；只讲系统形态，市场规则在各国别模块。</p>
       <p class="hook">电力系统通识（P2）</p>
-      <div class="tags"><span class="tag">同步电网</span><span class="tag">异步互联</span><span class="tag">电源结构</span><span class="tag">报价区</span><span class="tag">频率</span><span class="tag">互联容量</span></div>
-      <div class="doc-meta"><span>约 6.2k 字</span><span>阅读约 12 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">同步电网</span><span class="tag">异步互联</span><span class="tag">电源结构</span><span class="tag">报价区</span><span class="tag">频率</span><span class="tag">互联容量</span><span class="tag">低惯量</span><span class="tag">大停电</span></div>
+      <div class="doc-meta"><span>约 10.5k 字</span><span>阅读约 20 分钟</span><span>14 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（11）</summary>
+      <summary>本页目录（14）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 同步电网：物理约束的边界</a></li>
             <li class="lv2"><a href="#s5">2. 版图速览：各区域的形态逻辑</a></li>
-            <li class="lv2"><a href="#s11">3. 电源结构对照</a></li>
-            <li class="lv2"><a href="#s12">4. 互联容量与市场耦合：从物理到价格</a></li>
-            <li class="lv2"><a href="#s13">5. 标准速查</a></li>
-            <li class="lv2"><a href="#s14">6. 算例（D 级：两区耦合的价格收敛演示）</a></li>
-            <li class="lv2"><a href="#s15">7. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s16">8. 与中国对照（一张表）</a></li>
-            <li class="lv2"><a href="#s17">9. 观察点</a></li>
-            <li class="lv2"><a href="#s18">10. 来源与口径</a></li>
+            <li class="lv2"><a href="#s12">3. 电源结构与价格形状：从结构读价格</a></li>
+            <li class="lv2"><a href="#s15">4. 互联容量与市场耦合：从物理到价格</a></li>
+            <li class="lv2"><a href="#s16">5. 标准速查</a></li>
+            <li class="lv2"><a href="#s17">6. 算例（D 级：两个最小演示）</a></li>
+            <li class="lv2"><a href="#s20">7. 世界大停电对照：五个案例留下的教训</a></li>
+            <li class="lv2"><a href="#s21">8. 低惯量前沿：SNSP 与孤岛系统</a></li>
+            <li class="lv2"><a href="#s22">9. 互联工程与未来版图</a></li>
+            <li class="lv2"><a href="#s23">10. 与中国对照（一张表）</a></li>
+            <li class="lv2"><a href="#s24">11. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s25">12. 观察点</a></li>
+            <li class="lv2"><a href="#s26">13. 来源与口径</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>适用边界：本页讲<strong>系统形态</strong>——同步电网版图、异步互联方式、电源结构对照、互联容量与价格分区的物理根源。各国市场规则、价格与结算在 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场</a> 分区；直流技术细节在 <a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流</a>；惯量与频率物理在 <a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>。</p><p>用途：回答&quot;为什么欧洲按报价区出清&quot;&quot;日本东西部为什么有价差&quot;&quot;德州为什么容易出极端价&quot;&quot;中国一张网和欧洲多同步区差在哪&quot;四类问题。地理与结构口径为 B/C 级常识，数字一律带级别与出处。</p></aside>
+<aside class="note note-head"><p>适用边界：本页讲<strong>系统形态</strong>——同步电网版图、异步互联方式、报价区形成的物理根源、电源结构与价格形状、大停电与低惯量前沿。各国市场规则、价格与结算在 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照</a> 与各国别模块；直流技术在 <a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流</a>；惯量物理在 <a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>。</p><p>用途：回答&quot;为什么欧洲按报价区出清&quot;&quot;日本东西部为什么有价差&quot;&quot;德州为什么容易出极端价&quot;&quot;哪里的低惯量问题最尖锐&quot;&quot;世界大停电各留下了什么教训&quot;五类问题。地理与结构口径为 B/C 级常识，数字一律带级别与出处。</p></aside>
 <hr>
 <h2 id="s1">0. 一页看懂</h2>
 <h3 id="s2">0.1 主要同步电网版图</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>同步区域</th><th>频率</th><th>覆盖</th><th>与邻区的联络</th></tr></thead><tbody><tr><td>欧洲大陆同步网</td><td>50 Hz</td><td>欧洲大陆核心 + 土耳其（2015 接入）+ 乌克兰/摩尔多瓦（2022 紧急并入）+ 波罗的海三国（2025-02 切换）</td><td>与北欧/英国/爱尔兰均为直流（异步）</td></tr><tr><td>北欧同步区</td><td>50 Hz</td><td>挪威、瑞典、芬兰、丹麦东部</td><td>与大陆/英国/欧洲大陆市场经直流耦合</td></tr><tr><td>英国</td><td>50 Hz</td><td>英格兰、苏格兰、威尔士</td><td>与大陆（IFA 等）与爱尔兰（Moyle）均为直流</td></tr><tr><td>爱尔兰岛</td><td>50 Hz</td><td>爱尔兰 + 北爱尔兰</td><td>与英国直流；岛内低惯量问题突出</td></tr><tr><td>北美东部互联</td><td>60 Hz</td><td>落基山以东（含加拿大东部）</td><td>与西部/德州/魁北克间以直流背靠背为主</td></tr><tr><td>北美西部互联</td><td>60 Hz</td><td>落基山以西</td><td>与东部异步</td></tr><tr><td>ERCOT（德州）</td><td>60 Hz</td><td>基本孤立运行</td><td>仅少量直流联络，设计上避免跨州监管</td></tr><tr><td>魁北克</td><td>60 Hz</td><td>魁北克水电系统</td><td>与美国东北多直流</td></tr><tr><td>日本东部</td><td>50 Hz</td><td>北海道、东北、东京</td><td>经三处背靠背频率变换接 60 Hz 西部</td></tr><tr><td>日本西部</td><td>60 Hz</td><td>中部、关西以西至九州</td><td>同上；东西交换能力有限</td></tr><tr><td>中国大陆</td><td>50 Hz</td><td>华北—华中—华东特高压交流同步为主，西北为独立同步网，东北经背靠背与华北异步</td><td>直流为主，特高压大容量外送</td></tr><tr><td>澳洲 NEM</td><td>50 Hz</td><td>昆士兰至南澳的链式同步网</td><td>塔斯马尼亚经 Basslink 直流（异步）接入；西澳 SWIS 孤立</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>同步区域</th><th>频率</th><th>覆盖</th><th>与邻区的联络</th></tr></thead><tbody><tr><td>欧洲大陆同步网</td><td>50 Hz</td><td>欧洲大陆核心 + 土耳其（2015 接入）+ 乌克兰/摩尔多瓦（2022 紧急并入）+ 波罗的海三国（2025-02 切换）</td><td>与北欧/英国/爱尔兰均为直流（异步）</td></tr><tr><td>北欧同步区</td><td>50 Hz</td><td>挪威、瑞典、芬兰、丹麦东部</td><td>与大陆/英国经直流耦合</td></tr><tr><td>英国</td><td>50 Hz</td><td>英格兰、苏格兰、威尔士</td><td>与大陆（IFA 等）与爱尔兰（Moyle）均为直流</td></tr><tr><td>爱尔兰岛</td><td>50 Hz</td><td>爱尔兰 + 北爱尔兰</td><td>与英国直流；岛内低惯量问题突出</td></tr><tr><td>北美东部互联</td><td>60 Hz</td><td>落基山以东（含加拿大东部）</td><td>与西部/德州/魁北克间以直流背靠背为主</td></tr><tr><td>北美西部互联</td><td>60 Hz</td><td>落基山以西</td><td>与东部异步</td></tr><tr><td>ERCOT（德州）</td><td>60 Hz</td><td>基本孤立运行</td><td>仅少量直流联络，设计上避免跨州监管</td></tr><tr><td>魁北克</td><td>60 Hz</td><td>魁北克水电系统</td><td>与美国东北多直流</td></tr><tr><td>日本东部</td><td>50 Hz</td><td>北海道、东北、东京</td><td>经三处背靠背频率变换接 60 Hz 西部</td></tr><tr><td>日本西部</td><td>60 Hz</td><td>中部、关西以西至九州</td><td>同上；东西交换能力有限</td></tr><tr><td>中国大陆</td><td>50 Hz</td><td>华北—华中—华东特高压交流同步为主，西北为独立同步网，东北经背靠背与华北异步</td><td>直流为主，特高压大容量外送</td></tr><tr><td>澳洲 NEM</td><td>50 Hz</td><td>昆士兰至南澳的链式同步网</td><td>塔斯马尼亚经 Basslink 直流（异步）接入；西澳 SWIS 孤立</td></tr></tbody></table></div>
 <h3 id="s3">0.2 三个判断</h3>
 <ol><li><strong>同步边界是价格分区的物理根源</strong>：同步区内频率一致、潮流连续，价格差异只来自阻塞；同步区之间只能经直流交换，交换上限由换流容量决定——欧洲报价区、日本东西价差、德州极端价，根子都在电网形态。</li><li><strong>互联容量决定&quot;市场耦合&quot;能吃掉多少价差</strong>：联络线没送满时两区价格收敛，送满后价差重现（§6 有 D 级演示）；所以&quot;互联率&quot;（互联容量/峰荷）是欧洲市场一体化的核心指标。</li><li><strong>中国是&quot;大同步 + 大直流&quot;形态</strong>：一个以特高压交流为骨架的大同步区，加上多条点对点特高压直流，把西部电源送到东部负荷——这决定了中国跨省交易的成本结构与欧洲&quot;多区耦合&quot;不同。</li></ol>
 <hr>
 <h2 id="s4">1. 同步电网：物理约束的边界</h2>
-<ul><li><strong>同步运行</strong>意味着全网同一频率、机组功角稳定共存；任何一台机组的功率缺口由全网的转动惯量共同抗住（惯量物理见 <a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>）。失步即解列，解列后各孤岛自己救频率。</li><li><strong>同步区之间只能异步互联</strong>：背靠背直流、常规直流（点对点），把两侧频率解耦——交换多少由换流阀容量决定，与两侧频率无关。</li><li><strong>边界不是国界</strong>：英国脱欧后与欧洲大陆只剩直流联络（B）；波罗的海三国 2025-02 从俄罗斯/白罗斯侧的同步区切换进欧洲大陆同步网（B）；乌克兰与摩尔多瓦 2022-02 紧急并入大陆同步网（B）。<strong>政治边界会变，同步边界随工程走。</strong></li><li>交流联网的优势是共享备用与惯量、潮流可以自然分配；代价是扰动会跨边界传播——同步区越大，单点故障的影响范围越大，稳定控制越复杂（三道防线见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>）。</li></ul>
+<ul><li><strong>同步运行</strong>意味着全网同一频率、机组功角稳定共存；任何一台机组的功率缺口由全网的转动惯量共同抗住（惯量物理见 <a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>）。失步即解列，解列后各孤岛自己救频率。</li><li><strong>同步区之间只能异步互联</strong>：背靠背直流、常规直流（点对点），把两侧频率解耦——交换多少由换流阀容量决定，与两侧频率无关。</li><li><strong>边界不是国界</strong>：英国脱欧后与欧洲大陆只剩直流联络（B）；波罗的海三国 2025-02 从俄罗斯/白罗斯侧的同步区切换进欧洲大陆同步网（B）；乌克兰与摩尔多瓦 2022-02 紧急并入大陆同步网（B）。<strong>政治边界会变，同步边界随工程走。</strong></li><li><strong>同步区内部也有分层</strong>：大陆同步网内的各国 TSO 各自是控制区，按 ENTSO-E 协调框架分担频率恢复责任（FCR 跨区共享、aFRR/mFRR 分区招标）——&quot;一个大同步网&quot;不等于&quot;一个控制中心&quot;（产品与招标细节见 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>）。</li><li>交流联网的优势是共享备用与惯量、潮流可以自然分配；代价是扰动会跨边界传播——同步区越大，单点故障的影响范围越大，稳定控制越复杂（三道防线见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>）。</li></ul>
 <hr>
 <h2 id="s5">2. 版图速览：各区域的形态逻辑</h2>
 <h3 id="s6">2.1 欧洲：多同步区 + 市场耦合</h3>
-<ul><li><strong>欧洲大陆同步网</strong>是全球互联规模最大的同步区之一，从伊比利亚到波兰、从丹麦南部到土耳其；北欧四国构成另一个同步区（丹麦西部属大陆、东部属北欧）。</li><li>同步区之间全部直流联络；<strong>市场耦合（SDAC）把各区价格用互联容量约束下的寻优绑在一起</strong>——耦合越深、联络越强，跨区价差越小（各国规则见 <a href="德国电力市场-2026-11.html">德国</a>、<a href="比利时与北欧电力市场-2026-11.html">比利时与北欧</a> 模块）。</li><li>欧盟把&quot;互联率&quot;（互联容量/装机或峰荷）当政策指标，2030 年 15% 目标（B）；北海-波罗的海的联网工程与海岛退出孤立的讨论都在往这个方向走。</li><li><strong>法国样本</strong>（A 级）：装机 164.5 GW，核电 62.99 GW / 373.0 TWh（2025 占 68.1%），2025 日前均价 €61.1/MWh、513 个负价小时——核电主导结构决定了它是欧洲大陆的基荷出口国，负价集中在午间光伏大发时段。</li></ul>
-<h3 id="s7">2.2 北美：四互联 + 能量-only 样本</h3>
-<ul><li>东部、西部、德州（ERCOT）、魁北克四个互联，彼此以直流背靠背联络，扰动基本不跨区（B）。</li><li><strong>ERCOT 有意保持孤立</strong>：不跨州就规避了联邦监管，代价是没有&quot;邻居救急&quot;，极端天气下价格与可靠性风险都更尖锐（机制见 <a href="美国电力市场-2026-11.html">美国电力市场</a>）。</li><li>加拿大水电（魁北克、不列颠哥伦比亚、曼尼托巴）经直流向美国出口，是美国东北部清洁电力的稳定来源（B/C）。</li></ul>
+<ul><li><strong>欧洲大陆同步网</strong>是全球互联规模最大的同步区之一，从伊比利亚到波兰、从丹麦南部到土耳其；北欧四国构成另一个同步区（丹麦西部属大陆、东部属北欧）。</li><li><strong>报价区（bidding zone）是阻塞管理的产物，不是行政边界</strong>：德国与卢森堡合并为 DE-LU 单区（A）；荷兰刻意与 DE-LU 分区（A/B）；意大利按断面切成七个区、PUN 只是参考价而非结算价（A）；西班牙与葡萄牙在 MIBEL 内是两个区（A）。分区调整（如北欧四区审查，报告日程 2027-01-29，见快照）动辄牵动全欧对冲头寸——<strong>报价区是欧洲电力市场最大的&quot;制度基础设施&quot;</strong>。</li><li>同步区之间全部直流联络；<strong>市场耦合（SDAC/SIDC）把各区价格用互联容量约束下的寻优绑在一起</strong>——耦合越深、联络越强，跨区价差越小（日前统一耦合的价格下限为 −500 €/MWh 量级、日内连续更深（A，见德国模块），负价已是常态事件：德国 2024 年 457 个负价小时（B）、西班牙 2025 年约 555 小时（C））。</li><li>欧盟把&quot;互联率&quot;（互联容量/装机或峰荷）当政策指标，2030 年 15% 目标（B）；新联络线（§9）与报价区审查都在往&quot;更少分离、更多流动&quot;走。</li><li><strong>法国样本</strong>（A 级）：装机 164.5 GW，核电 62.99 GW / 373.0 TWh（2025 占 68.1%），2025 日前均价 €61.1/MWh、513 个负价小时——核电主导结构决定了它是大陆基荷出口国，负价集中在午间光伏大发时段。</li></ul>
+<h3 id="s7">2.2 北美：四互联 + 三种市场范式</h3>
+<ul><li>东部、西部、德州（ERCOT）、魁北克四个互联，彼此以直流背靠背联络，扰动基本不跨区（B）。</li><li>同一副大陆地图上是<strong>三种资源充裕性范式</strong>的对照（详见 <a href="美国电力市场-2026-11.html">美国电力市场</a>）：<ul><li><strong>容量市场</strong>（PJM，东部）：2028/29 拍卖出清 152.1 GW、缺口 6.8 GW、备用率 14.7%（A/B）——用四年前的拍卖给容量发钱，价格周期性剧烈波动；</li><li><strong>能量-only + 稀缺定价</strong>（ERCOT，德州孤立）：5 分钟 SCED、ORDC 加价、价格上限 $5,000/下限 −$2,000（A/B），2025-09 已投运电池 15,008 MW（A/B）——孤立系统把稀缺性直接写进价格；</li><li><strong>容量月份派（RA）</strong>（CAISO，西部）：逐月保证容量 + 实时市场，2026-08 储能已超 21 GW（A）——用行政 RA 兜底，市场只管能量。</li></ul></li><li>加拿大水电（魁北克、不列颠哥伦比亚、曼尼托巴）经直流向美国出口，是美国东北部清洁电力的稳定来源（B/C）。</li></ul>
 <h3 id="s8">2.3 日本：50/60 Hz 的历史裂缝</h3>
-<ul><li>世纪之交定型的两套电网：东部 50 Hz（东京湾系）与西部 60 Hz（关西系），中间靠<strong>佐久间、新信浓、南福光</strong>三处背靠背频率变换站交换（B）。</li><li>变换容量相对全国负荷偏小（具体容量见 <a href="日本电力市场-2026-11.html">日本电力市场</a>），3·11 之后&quot;东西能不能互救&quot;成为长期议题——扩容讨论至今仍在（观察点 §9）。</li><li>对交易员的含义：东西两部实际上是<strong>两个耦合很弱的市场</strong>，跨区价差经常不收敛。</li></ul>
+<ul><li>世纪之交定型的两套电网：东部 50 Hz（东京湾系）与西部 60 Hz（关西系），中间靠<strong>佐久间、新信浓、南福光</strong>三处背靠背频率变换站交换（B）。</li><li>变换容量相对全国负荷偏小（具体容量见 <a href="日本电力市场-2026-11.html">日本电力市场</a>），3·11 之后&quot;东西能不能互救&quot;成为长期议题——扩容讨论至今仍在（观察点 §12）。</li><li>形态的另一个后果是<strong>接入瓶颈按部细分</strong>：FY2025 接续检讨（并网研究）申请 24,880 件，2026-08 起按申请人设上限（东京 11 件、关西 12 件、九州 8 件等）（A/C）——电网不是&quot;一张网 uniformly 稀缺&quot;，而是每个断面有各自的拥挤刻度。</li><li>对交易员的含义：东西两部实际上是<strong>两个耦合很弱的市场</strong>，跨区价差经常不收敛。</li></ul>
 <h3 id="s9">2.4 中国：大同步 + 大直流</h3>
-<ul><li><strong>华北—华中—华东</strong>以 1,000 kV 特高压交流为骨架构成大同步区（B，2009 年晋东南—南阳—荆门特高压交流投运起扩展）；<strong>西北</strong>（陕甘青宁新）是独立同步网，以直流外送为主（B）；<strong>东北</strong>经背靠背直流与华北异步互联（B）；<strong>台湾</strong>是孤立同步网（B）。</li><li>形态逻辑与欧洲相反：中国用<strong>点对点特高压直流把西部电源定向送到东部负荷中心</strong>，跨区交换是&quot;规划出来的&quot;，不是市场耦合出来的；省间市场的物理基础是一张跨区输电能力清单（见 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a>）。</li><li>蒙西电网在运营与市场主体上独立（一省一网一市场，见 <a href="电力系统通识-A-格局与主体.html">通识 A</a>），物理上与华北同步网相连——<strong>运营边界和同步边界不是一回事</strong>。</li><li><strong>中国规模锚点</strong>（A 级）：总装机约 41.3 亿 kW（2026 年中口径，见通识 A 快照）；风光 20.1 亿 kW、占比 48.66%（2026-10）；新型储能 1.53 亿 kW / 3.96 亿 kWh；2026 年 1—10 月市场化交易电量 64,971 亿 kWh（+18.3%）。</li></ul>
+<ul><li><strong>华北—华中—华东</strong>以 1,000 kV 特高压交流为骨架构成大同步区（B，2009 年晋东南—南阳—荆门特高压交流投运起扩展）；<strong>西北</strong>（陕甘青宁新）是独立同步网，以直流外送为主（B）；<strong>东北</strong>经背靠背直流与华北异步互联（B）；<strong>台湾</strong>是孤立同步网（B）。</li><li>形态逻辑与欧洲相反：中国用<strong>点对点特高压直流把西部电源定向送到东部负荷中心</strong>，跨区交换是&quot;规划出来的&quot;，不是市场耦合出来的；省间市场的物理基础是一张跨区输电能力清单（见 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a>）。</li><li>蒙西电网在运营与市场主体上独立（一省一网一市场，见 <a href="电力系统通识-A-格局与主体.html">通识 A</a>），物理上与华北同步网相连——<strong>运营边界和同步边界不是一回事</strong>。</li><li>区域层面，<strong>南方区域市场</strong>2026-10-24 正式运行：29 万+ 主体、购售电市场化比例 71.2%、日成交约 3.3 亿 kWh（A/B）——这是&quot;多省共享一个区域市场实体&quot;的中国样本，与欧洲耦合在制度目标上同向，物理基础（同步网）不同。</li><li><strong>中国规模锚点</strong>（A 级）：总装机约 41.3 亿 kW（2026 年中口径，见通识 A 快照）；风光 20.1 亿 kW、占比 48.66%（2026-10）；新型储能 1.53 亿 kW / 3.96 亿 kWh；2026 年 1—10 月市场化交易电量 64,971 亿 kWh（+18.3%）。</li></ul>
 <h3 id="s10">2.5 澳洲与孤岛系统</h3>
-<ul><li><strong>NEM</strong> 是昆士兰到南澳的链式同步网，塔斯马尼亚经 Basslink 直流异步接入；西澳 SWIS 独立。链式结构使北部与南部之间潮流通道有限，区域价差与 FCAS 分区由此而来（见 <a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚NEM电力市场</a>）。</li><li>冰岛、塞浦路斯、新西兰南北两岛（经直流互联）等小系统：惯量小、单机占比高，频率控制难度大（C）——这类系统是构网型技术最早的试验场。</li></ul>
+<ul><li><strong>NEM</strong> 是昆士兰到南澳的链式同步网，五个区域（QLD/NSW/VIC/SA/TAS）共用一个 5 分钟出清（A），塔斯马尼亚经 Basslink 直流异步接入；西澳 WEM 与北部领地是独立系统（A）。链式结构使北部与南部之间潮流通道有限，区域价差与 FCAS 分区由此而来（见 <a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚NEM电力市场</a>）。</li><li><strong>价格带是形态的镜像</strong>：市场价上限 A$23,200/MWh、地板 −A$1,000/MWh（2026-27，A）——孤立链式系统 + 屋顶光伏全球最高渗透，决定了宽价格带与高负价频率（2025Q2 单季 2,101 个 30 分钟负价段，A）。</li><li>冰岛、塞浦路斯、新西兰南北两岛（经直流互联）等小系统：惯量小、单机占比高，频率控制难度大（C）——这类系统是构网型技术最早的试验场。</li></ul>
+<h3 id="s11">2.6 其余世界：值得知道的三笔</h3>
+<ul><li><strong>印度</strong>：2013–2014 年南部电网并入后实现全国同步联网（B/C）——把&quot;分步同步、最终全国一张网&quot;走完的大陆样本，与中国的路径同向。</li><li><strong>南美</strong>：巴西 60 Hz、巴拉圭 50 Hz，伊泰普水电两台机组侧各按一侧频率发电、经直流/交流分别送两国（B/C）——一个电站横跨两种频率与两个市场，形态多样性的极端例子。</li><li><strong>海湾与非洲</strong>：海湾合作委员会电网已实现六国互联、非洲南部 SAPP 与东部 EAPP 各成区域性互联（B/C）——本库暂不展开，引用前先核当地官方口径。</li></ul>
 <hr>
-<h2 id="s11">3. 电源结构对照</h2>
-<aside class="note"><p>只填库内已核的 A/B 级数字；空格不填数，指向对应模块。</p></aside>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>区域</th><th>结构特征（库内核到口径）</th><th>参考模块</th></tr></thead><tbody><tr><td>中国</td><td>风光 20.1 亿 kW 占 48.66%（2026-10，A）；煤电仍是顶梁柱但角色转向容量+灵活性；新型储能 1.53 亿 kW（A）</td><td><a href="电力系统通识-A-格局与主体.html">通识 A</a></td></tr><tr><td>法国</td><td>核电 68.1%（2025 发电量口径，A）；水电+风电次之</td><td><a href="法国电力市场-2026-11.html">法国</a></td></tr><tr><td>德国</td><td>高比例风光+煤电退役；2024 年 457 个负价小时（B）</td><td><a href="德国电力市场-2026-11.html">德国</a></td></tr><tr><td>美国</td><td>燃气为最大电源，州际差异极大；ERCOT/PJM/CAISO 三种范式</td><td><a href="美国电力市场-2026-11.html">美国</a></td></tr><tr><td>日本</td><td>LNG 主力电源；50/60 Hz 两部电网</td><td><a href="日本电力市场-2026-11.html">日本</a></td></tr><tr><td>澳大利亚</td><td>煤电退出+屋顶光伏全球最高渗透；NEM 2025Q2 单季 2,101 个负价段（A）</td><td><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM</a></td></tr></tbody></table></div>
-<ul><li><strong>结构决定价格形状</strong>：核电主导（法国）→ 基荷便宜、峰谷靠进出的水电与进口；燃气主导（美国/日本）→ 燃料联动、点火价差敏感（<a href="燃料与电力交易-2026-11.html">燃料与电力交易</a>）；风光高渗透（德国/澳洲/中国西北）→ 午间低价与负价、晚峰稀缺。</li></ul>
+<h2 id="s12">3. 电源结构与价格形状：从结构读价格</h2>
+<h3 id="s13">3.1 对照表</h3>
+<aside class="note"><p>只填库内已核的 A/B/C 级数字；空格不填数，指向对应模块。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>区域</th><th>结构特征（库内核到口径）</th><th>储能规模（库内核到）</th><th>参考模块</th></tr></thead><tbody><tr><td>中国</td><td>风光 20.1 亿 kW 占 48.66%（2026-10，A）；煤电角色转向容量+灵活性</td><td>新型储能 1.53 亿 kW / 3.96 亿 kWh（A）</td><td><a href="电力系统通识-A-格局与主体.html">通识 A</a></td></tr><tr><td>法国</td><td>核电 68.1%（2025 发电量，A）；负价小时 513（2025，A）</td><td>—</td><td><a href="法国电力市场-2026-11.html">法国</a></td></tr><tr><td>德国</td><td>高比例风光+煤电退出；负价 457 h（2024，B）</td><td>—</td><td><a href="德国电力市场-2026-11.html">德国</a></td></tr><tr><td>英国</td><td>燃气+风电+核电；表前电池 7.5 GW（2025 底，A/B）</td><td>2030 目标 23–27 GW（A/B）</td><td><a href="英国电力市场-2026-11.html">英国</a></td></tr><tr><td>意大利</td><td>七报价区、南贫北富；累计储能 7.961 GW/19.3 GWh（2026-06，B）</td><td>PNIEC 2030 目标 22.5 GW（B）</td><td><a href="意大利电力市场-2026-11.html">意大利</a></td></tr><tr><td>西班牙</td><td>光伏捕获价 €33.95/MWh、较均价 −19.7%（2025，C）；负价 ~555 h（2025，C）</td><td>PNIEC 2030 目标 22.5 GW（A/B）</td><td><a href="西班牙电力市场-2026-11.html">西班牙</a></td></tr><tr><td>美国</td><td>燃气为最大电源；ERCOT 电池 15 GW（A/B）、CAISO 储能 &gt;21 GW（A）</td><td>表前+表后并进</td><td><a href="美国电力市场-2026-11.html">美国</a></td></tr><tr><td>日本</td><td>LNG 主力；50/60 两部电网；并网研究积压 24,880 件（FY2025，A/C）</td><td>LTDA 拉动长时电池</td><td><a href="日本电力市场-2026-11.html">日本</a></td></tr><tr><td>澳大利亚</td><td>屋顶光伏全球最高渗透；负价段 2,101 个/季（2025Q2，A）</td><td>CIS Tender 8 一次授出 4.2 GW/16.1 GWh（B）</td><td><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM</a></td></tr></tbody></table></div>
+<h3 id="s14">3.2 结构决定价格形状（四条直觉）</h3>
+<ol><li><strong>核电/水电基荷主导</strong>（法国、魁北克、巴西）：基荷便宜、边际机组少，价格由少数顶峰资源决定——峰谷价差大、负价少（除非邻区光伏倒灌）。</li><li><strong>燃气主导</strong>（美国、日本）：价格与燃料强联动，点火价差是核心变量（<a href="燃料与电力交易-2026-11.html">燃料与电力交易</a>）；气价冲击直接搬移整个价格中枢。</li><li><strong>风光高渗透</strong>（德国、西班牙、澳洲、中国西北）：午间低价/负价 + 晚峰稀缺成为日内结构，捕获价与均价的裂口持续扩大（西班牙 2025 光伏捕获价已低至均价的八成）。</li><li><strong>孤立或弱联系统</strong>（ERCOT、NEM、爱尔兰）：本地天气与机组可用性直接写进价格，极端分位数远比互联系统尖锐——同样 5% 分位的&quot;坏日子&quot;，孤立系统贵得多。</li></ol>
 <hr>
-<h2 id="s12">4. 互联容量与市场耦合：从物理到价格</h2>
-<ul><li><strong>耦合原理</strong>：两区无联络时各自出清；有联络且未送满时，套利使两区价格收敛；送满后价格分离，价差由&quot;剩余阻塞&quot;定价。欧洲 SDAC 的市场耦合算法就是这个原理的工程化（<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>）。</li><li><strong>三个容量口径别混</strong>：总传输能力（TTC）≥ 净传输能力（NTC）≥ 实际可用容量（ATC/FA）；拍卖和耦合用的是逐日下修后的可用口径，不是铭牌联络容量（口径细节见 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a> §5.6）。</li><li><strong>互联不是免费的可靠性</strong>：交流同步网内扰动传播，直流背靠背防火墙但也防火墙掉了共享备用——每个同步区都要自己攒足充裕性（<a href="电力系统通识-G-规划与资源充裕性-2026-11.html">通识 G</a>）。</li></ul>
+<h2 id="s15">4. 互联容量与市场耦合：从物理到价格</h2>
+<ul><li><strong>耦合原理</strong>：两区无联络时各自出清；有联络且未送满时，套利使两区价格收敛；送满后价格分离，价差由&quot;剩余阻塞&quot;定价。欧洲 SDAC 的市场耦合算法就是这个原理的工程化（<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>）。</li><li><strong>欧洲的组织方式</strong>：联络容量按日做 NTC/AA 口径下修，日前耦合用剩余容量做寻优，日内再分配——&quot;物理可达性&quot;每一步都在缩水，这是欧洲对冲跨区价差时必须盯的口径链。</li><li><strong>中国的组织方式</strong>：跨区跨省通道按规划建成、按年度/月度/多日交易组织，省间现货出清同样受通道约束——物理逻辑同欧洲，制度载体是&quot;通道清单 + 省间市场&quot;而非&quot;报价区耦合&quot;（<a href="省间与跨区交易-2026-11.html">省间与跨区交易</a>）。</li><li><strong>三个容量口径别混</strong>：总传输能力（TTC）≥ 净传输能力（NTC）≥ 实际可用容量（ATC/FA）；拍卖和耦合用的是逐日下修后的可用口径，不是铭牌联络容量。</li><li><strong>互联不是免费的可靠性</strong>：交流同步网内扰动传播，直流背靠背防火墙但也防火墙掉了共享备用——每个同步区都要自己攒足充裕性（<a href="电力系统通识-G-规划与资源充裕性-2026-11.html">通识 G</a>）。</li></ul>
 <hr>
-<h2 id="s13">5. 标准速查</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>中国/欧洲/亚洲多数</th><th>北美/日本西部</th><th>备注</th></tr></thead><tbody><tr><td>标称频率</td><td>50 Hz</td><td>60 Hz</td><td>日本一国两制，其余少有混合</td></tr><tr><td>家用电压</td><td>220–230 V（中国 220/380 三相）</td><td>北美 120/240 V</td><td>影响家电与分布式逆变器规格</td></tr><tr><td>频率偏差容限</td><td>正常 ±0.2 Hz 量级，事故可至 ±0.5 Hz 以上</td><td>同量级</td><td>具体限值以各系统运行准则为准</td></tr><tr><td>大系统惯量时间尺度</td><td>秒级（RoCoF 与一次调频）</td><td>同</td><td>物理见 <a href="频率惯量与灵活性供需-2026-11.html">频率惯量与灵活性</a></td></tr></tbody></table></div>
+<h2 id="s16">5. 标准速查</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>中国/欧洲/亚洲多数</th><th>北美/日本西部</th><th>备注</th></tr></thead><tbody><tr><td>标称频率</td><td>50 Hz</td><td>60 Hz</td><td>日本一国两制；巴西/巴拉圭因伊泰普共存两制</td></tr><tr><td>家用电压</td><td>220–230 V（中国 220/380 三相）</td><td>北美 120/240 V</td><td>影响家电与分布式逆变器规格</td></tr><tr><td>输电电压序列</td><td>中国 1000/750/500/330/220 kV；欧洲常见 400/220/110 kV</td><td>北美 765/500/345/230 kV</td><td>各系统序列不同，读图先对口径</td></tr><tr><td>频率偏差容限</td><td>正常 ±0.2 Hz 量级，事故可至 ±0.5 Hz 以上</td><td>同量级</td><td>具体限值以各系统运行准则为准</td></tr><tr><td>大系统惯量时间尺度</td><td>秒级（RoCoF 与一次调频）</td><td>同</td><td>物理见 <a href="频率惯量与灵活性供需-2026-11.html">频率惯量与灵活性</a></td></tr></tbody></table></div>
 <ul><li>常数级常识（50/60 Hz、电压等级）不随政策变；具体限值引用各系统准则原文，不跨系统套用。</li></ul>
 <hr>
-<h2 id="s14">6. 算例（D 级：两区耦合的价格收敛演示）</h2>
+<h2 id="s17">6. 算例（D 级：两个最小演示）</h2>
+<h3 id="s18">6.1 两区耦合的价格收敛</h3>
 <aside class="note"><p>假设：A 区无交换出清价 300 元/MWh、每送出 1 GW 价格抬 40 元；B 区无交换 400 元/MWh、每受入 1 GW 价格降 60 元（线性供需，纯演示）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>联络容量</th><th>交换量</th><th>A 区价格</th><th>B 区价格</th><th>价差</th></tr></thead><tbody><tr><td>0（无互联）</td><td>0</td><td>300</td><td>400</td><td>100</td></tr><tr><td>0.5 GW（受限）</td><td>0.5 GW</td><td>320</td><td>370</td><td>50</td></tr><tr><td>2 GW（充裕）</td><td>1.0 GW（收敛点）</td><td>340</td><td>340</td><td>0</td></tr></tbody></table></div>
-<ul><li><strong>读法</strong>：收敛点在 X = 1 GW（300 + 40X = 400 − 60X）；互联 2 GW 超过收敛所需，两区价格拉平；互联只有 0.5 GW 时联络满送，价差 50 元全部由剩余阻塞&quot;吃掉&quot;。这就是&quot;互联率决定价格收敛度&quot;的最小演示——欧洲市场耦合、中国的省间通道利用，都在处理同一个问题的大号版本。</li><li><strong>敏感性</strong>：供需斜率越平（弹性越大），同样互联容量下价差越小；需求冲高时两区同向移动，互联的套利空间收窄。</li></ul>
+<ul><li><strong>读法</strong>：收敛点在 X = 1 GW（300 + 40X = 400 − 60X）；互联 2 GW 超过收敛所需，两区价格拉平；互联只有 0.5 GW 时联络满送，价差 50 元全部由剩余阻塞&quot;吃掉&quot;。欧洲市场耦合、中国的省间通道利用，都在处理同一个问题的大号版本。</li><li><strong>敏感性</strong>：供需斜率越平（弹性越大），同样互联容量下价差越小；需求冲高时两区同向移动，互联的套利空间收窄。</li></ul>
+<h3 id="s19">6.2 扰动传播 vs 直流隔离（为什么形态决定连锁风险）</h3>
+<aside class="note"><p>假设：两区各有 2 GW 在运同步机组、系统惯量常数相同；A 区突然损失 1 GW 电源（合成演示）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>联络方式</th><th>扰动后果</th><th>支援来源</th><th>第二区经历</th></tr></thead><tbody><tr><td>交流同步联网</td><td>频率跌落立即共享：两区一起掉</td><td>邻区一次调频自动响应（惯量共享）</td><td>同一次频率跌落、同样的 RoCoF</td></tr><tr><td>直流背靠背</td><td>频率跌落只在本区</td><td>邻区可按调度紧急直流增送（人为、有上限）</td><td>频率无感，只看到联络计划变化</td></tr><tr><td>完全孤立</td><td>全部自扛</td><td>无</td><td>无任何感知</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：同步换来&quot;惯量与备用的共享&quot;，也换来&quot;扰动的共享&quot;；直流隔离反过来。2003 美加与 2006 欧洲的连锁大停电走的是第一行，德州 2021 的孤立困境走的是第三行——没有免费的形态，只有各选各的失败模式（案例见 §7）。</li></ul>
 <hr>
-<h2 id="s15">7. 十个常见坑</h2>
-<ol><li>把政治边界当同步边界（英国/波罗的海/乌克兰都反例）。</li><li>把&quot;同步&quot;当&quot;无阻塞&quot;——同步区内照样有断面与分区价。</li><li>把联络线铭牌容量当可用容量（TTC/NTC/ATC 三层）。</li><li>把欧洲报价区当&quot;省&quot;——报价区是阻塞管理产物，不对应行政边界。</li><li>忽略日本 50/60 Hz 裂缝，把日本当单一市场物理体。</li><li>把 ERCOT 的孤立当缺陷——它是设计选择，代价与收益并存。</li><li>用中国&quot;一张大同步网&quot;的直觉去理解欧洲多区耦合（或反过来）。</li><li>把互联当免费备用——背靠背直流两侧的充裕性要各自负责。</li><li>忽略运营边界与物理边界的错位（蒙西、跨区电网公司）。</li><li>拿一国电源结构线性外推另一国的价格形状。</li></ol>
+<h2 id="s20">7. 世界大停电对照：五个案例留下的教训</h2>
+<aside class="note"><p>伤亡与影响人数为媒体/官方转引口径（C 级为主），用于量级感知；机制还原以各调查报告与对应模块为准。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>案例</th><th>规模</th><th>起因与连锁（一句话）</th><th>留下的制度遗产</th></tr></thead><tbody><tr><td>2003-08 美加东部</td><td>约 5,000 万人（C）</td><td>俄亥俄线树障+告警失效，级联跳闸跨州扩散</td><td>NERC 强制可靠性标准体系成型</td></tr><tr><td>2006-11 欧洲大陆</td><td>约 1,500 万人（C）</td><td>跨区船运作业切线触发大同步网解列为三块</td><td>UCTE→ENTSO-E 运行政策与再同步程序强化</td></tr><tr><td>2019-08 英国</td><td>约 100 万人（C）</td><td>海上风电+燃气机组同时脱网，低频减载切负荷</td><td>嵌入式发电的频率稳定责任收紧</td></tr><tr><td>2021-02 德州</td><td>数百人死亡（官方最终口径 246 人，C）</td><td>冬季风暴下气井冻结+机组脱网，孤立系统无外援</td><td>防寒硬性标准与更高稀缺价格并存</td></tr><tr><td>2025-04 伊比利亚</td><td>半岛大范围停电（规模见 <a href="西班牙电力市场-2026-11.html">西班牙模块</a>）</td><td>调查结论与还原细节见西班牙模块（A/B）</td><td>欧洲低惯量运行边界与动态电压支撑的再审视</td></tr></tbody></table></div>
+<ul><li><strong>三条共性教训</strong>：① 大停电几乎都是&quot;小故障 × 状态感知失效 × 保护级差不当&quot;的乘积，不是单一原因；② 形态决定扩散半径——同步网内跨区扩散、孤立系统自扛到底；③ 每次事故后市场规则都会改一版（备用、防寒、惯量、并网导则），<strong>交易员要盯事故调查结论，它就是下一轮规则修订的目录</strong>。</li></ul>
 <hr>
-<h2 id="s16">8. 与中国对照（一张表）</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国</th><th>欧洲</th><th>美国</th><th>日本</th><th>澳洲 NEM</th></tr></thead><tbody><tr><td>同步形态</td><td>大同步区+独立西北+背靠背东北</td><td>多同步区直流互联</td><td>四互联背靠背</td><td>50/60 两部</td><td>单链同步+塔州直流</td></tr><tr><td>跨区交换组织</td><td>规划通道+省间市场</td><td>市场耦合（SDAC/SIDC）</td><td>区域市场间弱联络</td><td>三处频变，容量有限</td><td>区内 NEM 出清</td></tr><tr><td>价格分区</td><td>省级市场为主，节点试点有限</td><td>报价区+区内核算</td><td>节点（LMP）为主</td><td>区域出清</td><td>区域价（5 分钟）</td></tr><tr><td>极端价格风险</td><td>限价区间内波动</td><td>耦合缓冲+负价常态化</td><td>ERCOT 孤立放大</td><td>频变约束压制跨区互救</td><td>低互联+屋顶光伏冲击</td></tr><tr><td>储能规模</td><td>新型储能 1.53 亿 kW（A）</td><td>各国政策驱动（MACSE/容量机制等）</td><td>表后+表前并进</td><td>LTDA 拉动长时</td><td>CIS 招标驱动</td></tr></tbody></table></div>
+<h2 id="s21">8. 低惯量前沿：SNSP 与孤岛系统</h2>
+<ul><li><strong>SNSP（系统非同步渗透率）</strong>= 电力电子电源瞬时出力 /（需求 + 出口）。爱尔兰 EirGrid 把 75% 作为常规运行上限（B）——超过就得压新能源或拉系统服务，是&quot;惯量变成稀缺品&quot;的最直白表达。</li><li><strong>南澳</strong>（NEM 内的弱端）：已多次记录瞬时 100% 由可再生能源供给的运行点（B/C）——低惯量、低短路容量、频变依赖三件事在同一个子区域叠加，是全球构网型与系统服务定价的试验场。</li><li><strong>共同压力测试清单</strong>（低惯量系统都要回答）：RoCoF 上限与保护定值兼容吗？频率最低点（nadir）够不够高？短路容量够逆变器稳定吗？惯量从哪买、按什么买？</li><li>对储能交易的含义：低惯量系统的<strong>系统服务收入（惯量/快频/电压）占比显著高于大系统</strong>，收益堆叠时不能只看能量价差（产品对照见 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>，技术路线见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a>）。</li></ul>
+<hr>
+<h2 id="s22">9. 互联工程与未来版图</h2>
+<ul><li><strong>欧洲</strong>：丹麦—英国 Viking Link（约 1.4 GW 海底直流，2024-12 投运，B）刷新最长陆间联络；希腊—塞浦路斯 EuroAsia 在建（B/C）；波罗的海三国同步切换后与芬兰/瑞典/波兰的新联络强化（B/C）；欧盟 15% 互联率目标（2030）仍是总纲（B）。</li><li><strong>亚洲</strong>：老挝—泰国—马来西亚—新加坡的 LTMS 水电多边通道是东南亚跨境贸易的首个制度化样本（B/C）；日韩互联、东北亚超级电网仍停留在研究层（C）。</li><li><strong>中国</strong>：沙戈荒大基地配套特高压直流批次与藏东南水电外送是未来十年跨区形态的主变量（方向性，B/C；通道清单以 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a> 与规划文件为准）。</li><li><strong>工程口径提醒</strong>：新联络线的&quot;投产日&quot;不等于&quot;满额可用日&quot;——调试期降额、N-1 限额与合同容量分阶段放开，把它当期权的交易员会在第一年踩坑。</li></ul>
+<hr>
+<h2 id="s23">10. 与中国对照（一张表）</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国</th><th>欧洲</th><th>美国</th><th>日本</th><th>澳洲 NEM</th></tr></thead><tbody><tr><td>同步形态</td><td>大同步区+独立西北+背靠背东北</td><td>多同步区直流互联</td><td>四互联背靠背</td><td>50/60 两部</td><td>单链同步+塔州直流</td></tr><tr><td>跨区交换组织</td><td>规划通道+省间市场</td><td>市场耦合（SDAC/SIDC）</td><td>区域市场间弱联络</td><td>三处频变，容量有限</td><td>区内 NEM 出清</td></tr><tr><td>价格分区</td><td>省级市场为主，节点试点有限</td><td>报价区（阻塞产物）</td><td>节点（LMP）为主</td><td>区域出清</td><td>区域价（5 分钟）</td></tr><tr><td>充裕性机制</td><td>容量电价（煤电/独立储能）+规划</td><td>各国各异（CM/CRM/无）</td><td>PJM BRA / RA / energy-only</td><td>容量拍卖+LTDA</td><td>能量-only+CIS</td></tr><tr><td>极端价格风险</td><td>限价区间内波动</td><td>耦合缓冲+负价常态化</td><td>ERCOT 孤立放大</td><td>频变约束压制跨区互救</td><td>低互联+屋顶光伏冲击</td></tr><tr><td>储能规模</td><td>新型储能 1.53 亿 kW（A）</td><td>各国政策驱动（MACSE/容量机制等）</td><td>ERCOT 15 GW、CAISO &gt;21 GW（A/B）</td><td>LTDA 拉动长时</td><td>CIS 招标驱动</td></tr></tbody></table></div>
 <ul><li>各列的市场规则口径以 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历</a> 与各国模块为准；本表只给&quot;系统形态→价格形态&quot;的直觉映射。</li></ul>
 <hr>
-<h2 id="s17">9. 观察点</h2>
-<ol><li><strong>波罗的海三国并入大陆同步网后的运行</strong>（2025-02 起）：惯量、直流依赖与价格收敛的实际表现。</li><li><strong>欧洲互联扩容</strong>：15% 互联率目标下的新联络线与海岛退出孤立进展。</li><li><strong>日本东西频变扩容</strong>：3·11 以来反复讨论的扩容是否落地（见日本模块）。</li><li><strong>中国全国统一市场与同步结构</strong>：特高压通道利用、省间现货与区域市场整合的物理约束。</li><li><strong>构网型技术在孤岛/弱系统的渗透</strong>：爱尔兰、澳洲、台湾等低惯量系统是风向标（技术见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a>）。</li></ol>
+<h2 id="s24">11. 十二个常见坑</h2>
+<ol><li>把政治边界当同步边界（英国/波罗的海/乌克兰都反例）。</li><li>把&quot;同步&quot;当&quot;无阻塞&quot;——同步区内照样有断面与分区价。</li><li>把联络线铭牌容量当可用容量（TTC/NTC/ATC 三层，逐日下修）。</li><li>把欧洲报价区当&quot;省&quot;——报价区是阻塞管理产物，不对应行政边界。</li><li>忽略日本 50/60 Hz 裂缝，把日本当单一市场物理体。</li><li>把 ERCOT 的孤立当缺陷——它是设计选择，代价与收益并存。</li><li>用中国&quot;一张大同步网&quot;的直觉去理解欧洲多区耦合（或反过来）。</li><li>把互联当免费备用——背靠背直流两侧的充裕性要各自负责。</li><li>忽略运营边界与物理边界的错位（蒙西、跨区电网公司）。</li><li>拿一国电源结构线性外推另一国的价格形状。</li><li>把低惯量系统当普通系统报价——系统服务收入占比完全不同。</li><li>把新联络线投产日当满额可用日——调试降额与分阶段放开是常态。</li></ol>
 <hr>
-<h2 id="s18">10. 来源与口径</h2>
-<ul><li><strong>中国规模数字</strong>：<a href="电力系统通识-A-格局与主体.html">通识 A</a> 与 <a href="2026电力市场年度复盘与2027观察-2026-12.html">2026 年度复盘</a>（A 级）。</li><li><strong>法德美日澳数字</strong>：各国别模块与 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照</a>（A/B 级，随季度复核）。</li><li>同步电网版图、频率变换站、互联历史事件（波罗的海切换、乌克兰并入、英国异步化）：B/C 级教科书与行业常识口径，未逐项挂官方原文；用于建立直觉，<strong>写报告引用前请回到对应国别模块与官方来源</strong>。</li><li>本页算例为 D 级合成，只演示耦合定价方法。</li></ul>
+<h2 id="s25">12. 观察点</h2>
+<ol><li><strong>波罗的海三国并入大陆同步网后的运行</strong>（2025-02 起）：惯量、直流依赖与价格收敛的实际表现。</li><li><strong>欧洲互联扩容与报价区审查</strong>：Viking Link 之后的跨区流量、北欧四区审查报告（2027-01-29 日程，见快照）。</li><li><strong>日本东西频变扩容</strong>：3·11 以来反复讨论的扩容是否落地（见日本模块）。</li><li><strong>中国全国统一市场与同步结构</strong>：特高压通道利用、省间现货与区域市场整合的物理约束。</li><li><strong>构网型技术在孤岛/弱系统的渗透</strong>：爱尔兰、南澳、台湾等低惯量系统是风向标（技术见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a>）。</li></ol>
+<hr>
+<h2 id="s26">13. 来源与口径</h2>
+<ul><li><strong>中国规模与区域市场数字</strong>：<a href="电力系统通识-A-格局与主体.html">通识 A</a> 与 <a href="2026电力市场年度复盘与2027观察-2026-12.html">2026 年度复盘</a>、<a href="南方区域电力市场-2026-12.html">南方区域电力市场</a>（A/B 级）。</li><li><strong>国别结构、储能与价格数字</strong>：各国别模块与 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照</a>（A/B/C 级，随季度复核），本页只做汇总映射不新增数字。</li><li><strong>同步电网版图、频率变换站、互联历史事件</strong>（波罗的海切换、乌克兰并入、英国异步化、伊泰普双频、印度全国同步、LTMS、Viking Link）：B/C 级教科书与行业常识口径，未逐项挂官方原文；用于建立直觉，<strong>写报告引用前请回到对应国别模块与官方来源</strong>。</li><li><strong>大停电案例</strong>：伤亡与影响人数为媒体/官方转引（C 级为主）；机制还原以各调查报告与对应模块为准（伊比利亚 4·28 见西班牙模块）。</li><li>本页算例为 D 级合成，只演示耦合与扰动传播方法。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>12</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>17</span></div>
       <div class="related-grid">
         <a class="related-card" href="电力系统通识-A-格局与主体.html">
           <span class="related-type">同区延伸</span>
@@ -176,18 +199,18 @@
           <b>电力系统通识 B · 发输配变用</b>
           <span>功率与电量、50 Hz、发输配变用五环节、备用与稳定，建立电力系统的物理常识。</span>
         </a>
+        <a class="related-card" href="故障保护与安全防御-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力系统通识 E · 故障、保护与安全防御</b>
+          <span>短路与故障类型、继电保护四性与整定配合、新能源故障电流的特殊性、防孤岛、三道防线、低频减载与黑启动。</span>
+        </a>
         <a class="related-card" href="电力系统通识-F-运行与调度-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>电力系统通识 F · 运行与调度：从日计划到实时平衡</b>
           <span>把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工、为什么计划总在变、新能源和储能把哪些环节变难；附三机组 D 级算例与 10 条常见错误。</span>
         </a>
-        <a class="related-card" href="德国电力市场-2026-11.html">
-          <span class="related-type">跨区对照</span>
-          <b>德国电力市场（2026 版）</b>
-          <span>DE-LU 报价区、EPEX 日前/日内 15 分钟、平衡市场、再调度 2.0、EEG 负价规则与容量机制。</span>
-        </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="法国电力市场-2026-11.html">法国电力市场（2026 版）：核电、ARENH 退场与容量机制</a><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场（2026 版）</a><a href="美国电力市场-2026-11.html">美国电力市场（2026 版）：ERCOT / PJM / CAISO</a><a href="日本电力市场-2026-11.html">日本电力市场（2026 版）：现货、容量市场与 LTDA</a><a href="比利时与北欧电力市场-2026-11.html">比利时与北欧电力市场（2026 版）</a><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a><a href="德国电力市场-2026-11.html">德国电力市场（2026 版）</a><a href="法国电力市场-2026-11.html">法国电力市场（2026 版）：核电、ARENH 退场与容量机制</a><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场（2026 版）</a><a href="美国电力市场-2026-11.html">美国电力市场（2026 版）：ERCOT / PJM / CAISO</a><a href="日本电力市场-2026-11.html">日本电力市场（2026 版）：现货、容量市场与 LTDA</a><a href="比利时与北欧电力市场-2026-11.html">比利时与北欧电力市场（2026 版）</a><a href="西班牙电力市场-2026-11.html">西班牙电力市场（2026 版）</a><a href="英国电力市场-2026-11.html">英国电力市场（2026 版）</a><a href="意大利电力市场-2026-11.html">意大利电力市场（2026 版）</a><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></p>
     </section>
 
 
@@ -215,26 +238,34 @@
             <li class="lv2"><a href="#s4">1. 同步电网：物理约束的边界</a></li>
             <li class="lv2"><a href="#s5">2. 版图速览：各区域的形态逻辑</a></li>
             <li class="lv3"><a href="#s6">2.1 欧洲：多同步区 + 市场耦合</a></li>
-            <li class="lv3"><a href="#s7">2.2 北美：四互联 + 能量-only 样本</a></li>
+            <li class="lv3"><a href="#s7">2.2 北美：四互联 + 三种市场范式</a></li>
             <li class="lv3"><a href="#s8">2.3 日本：50/60 Hz 的历史裂缝</a></li>
             <li class="lv3"><a href="#s9">2.4 中国：大同步 + 大直流</a></li>
             <li class="lv3"><a href="#s10">2.5 澳洲与孤岛系统</a></li>
-            <li class="lv2"><a href="#s11">3. 电源结构对照</a></li>
-            <li class="lv2"><a href="#s12">4. 互联容量与市场耦合：从物理到价格</a></li>
-            <li class="lv2"><a href="#s13">5. 标准速查</a></li>
-            <li class="lv2"><a href="#s14">6. 算例（D 级：两区耦合的价格收敛演示）</a></li>
-            <li class="lv2"><a href="#s15">7. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s16">8. 与中国对照（一张表）</a></li>
-            <li class="lv2"><a href="#s17">9. 观察点</a></li>
-            <li class="lv2"><a href="#s18">10. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="7" data-more-label="展开 7 个小节" data-less-label="收起小节">展开 7 个小节</button>
+            <li class="lv3"><a href="#s11">2.6 其余世界：值得知道的三笔</a></li>
+            <li class="lv2"><a href="#s12">3. 电源结构与价格形状：从结构读价格</a></li>
+            <li class="lv3"><a href="#s13">3.1 对照表</a></li>
+            <li class="lv3"><a href="#s14">3.2 结构决定价格形状（四条直觉）</a></li>
+            <li class="lv2"><a href="#s15">4. 互联容量与市场耦合：从物理到价格</a></li>
+            <li class="lv2"><a href="#s16">5. 标准速查</a></li>
+            <li class="lv2"><a href="#s17">6. 算例（D 级：两个最小演示）</a></li>
+            <li class="lv3"><a href="#s18">6.1 两区耦合的价格收敛</a></li>
+            <li class="lv3"><a href="#s19">6.2 扰动传播 vs 直流隔离（为什么形态决定连锁风险）</a></li>
+            <li class="lv2"><a href="#s20">7. 世界大停电对照：五个案例留下的教训</a></li>
+            <li class="lv2"><a href="#s21">8. 低惯量前沿：SNSP 与孤岛系统</a></li>
+            <li class="lv2"><a href="#s22">9. 互联工程与未来版图</a></li>
+            <li class="lv2"><a href="#s23">10. 与中国对照（一张表）</a></li>
+            <li class="lv2"><a href="#s24">11. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s25">12. 观察点</a></li>
+            <li class="lv2"><a href="#s26">13. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="115">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="116">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.10）" title="查看更新记录（当前 v2.10）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.10</span>
@@ -247,7 +278,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.10</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 115 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 116 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -264,7 +295,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.10 · 2026-12-02 · 115 条记录</span>
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 116 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
