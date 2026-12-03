@@ -60,6 +60,7 @@
               <li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a></li>
               <li><a href="常规电源资产经济学-2026-11.html">常规电源资产经济学：煤电、气电与核电（2026-11）</a></li>
               <li><a href="世界电力系统速览-2026-12.html">电力系统通识 H · 世界电力系统速览：同步电网、电源结构与中国对照</a></li>
+              <li><a href="电力系统通识-I-相量标幺值与元件参数-2026-12.html">电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具</a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">其他分类</div>
@@ -111,7 +112,7 @@
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（通识·系统安全与二次系统）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源项目开发与并网专家</a>（涉网试验与并网验收）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（构网型与黑启动）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（故障停运与价格尾部）</p><p>用途：回答&quot;短路电流怎么算、保护为什么讲四性、新能源为什么让保护变难、防孤岛到底防什么、三道防线各自管哪一段、低频减载和黑启动什么时候用&quot;六类问题。本文做工程通识整理；具体定值、试验判据与调度规程以设备说明书、并网检测报告和现行标准为准。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（通识·系统安全与二次系统）</p><p>前置工具：短路计算涉及的相量、标幺值与阻抗参数见 <a href="电力系统通识-I-相量标幺值与元件参数-2026-12.html">通识 I</a>。</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源项目开发与并网专家</a>（涉网试验与并网验收）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（构网型与黑启动）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（故障停运与价格尾部）</p><p>用途：回答&quot;短路电流怎么算、保护为什么讲四性、新能源为什么让保护变难、防孤岛到底防什么、三道防线各自管哪一段、低频减载和黑启动什么时候用&quot;六类问题。本文做工程通识整理；具体定值、试验判据与调度规程以设备说明书、并网检测报告和现行标准为准。</p></aside>
 <hr>
 <h2 id="s1">0. 一页看懂</h2>
 <h3 id="s2">0.1 三句话</h3>
@@ -297,7 +298,7 @@ K_sen,total = 5.43 / 0.50 = 10.9</code></pre>
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>9</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>10</span></div>
       <div class="related-grid">
         <a class="related-card" href="电力系统通识-B-发输配变用.html">
           <span class="related-type">同区延伸</span>
@@ -309,18 +310,18 @@ K_sen,total = 5.43 / 0.50 = 10.9</code></pre>
           <b>电力系统通识 D · 新角色与现货市场</b>
           <span>现货、高比例风光、储能/构网型、VPP 与系统成本，用 2026 年装机与市场数据解释新角色如何改变系统运行。</span>
         </a>
+        <a class="related-card" href="电力系统通识-I-相量标幺值与元件参数-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具</b>
+          <span>教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束，再用一套两母线 D 级算例把手算电压降落与短路电流走一遍；是 B/E/潮流/状态估计/EMS 各篇的前置工具。</span>
+        </a>
         <a class="related-card" href="并网测试与涉网验收实务清单-2026-11.html">
           <span class="related-type">跨区对照</span>
           <b>并网测试与涉网验收实务清单：AGC/AVC/一次调频投运试验与考核点闭环</b>
           <span>从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与判据，故障穿越/电能质量/模型验证，验收清单与整改闭环，把两个细则考核点倒推为试验验证项。</span>
         </a>
-        <a class="related-card" href="频率惯量与灵活性供需-2026-11.html">
-          <span class="related-type">跨区对照</span>
-          <b>频率、惯量与灵活性供需：从摇摆方程到低惯量系统</b>
-          <span>教材级原创长文：从摇摆方程、惯量与 RoCoF 出发，讲清一次/二次/三次调频、ACE/CPS、备用与爬坡、UFLS、低惯量系统、惯量市场与灵活性货架；含公式表、8 道习题与 D 级合成算例。</span>
-        </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换：从状态机到黑启动</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换：从状态机到黑启动</a><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a></p>
     </section>
 
 
@@ -401,7 +402,7 @@ K_sen,total = 5.43 / 0.50 = 10.9</code></pre>
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="116">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="117">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.10）" title="查看更新记录（当前 v2.10）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.10</span>
@@ -414,7 +415,7 @@ K_sen,total = 5.43 / 0.50 = 10.9</code></pre>
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.10</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 116 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 117 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -431,7 +432,7 @@ K_sen,total = 5.43 / 0.50 = 10.9</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.10 · 2026-12-02 · 116 条记录</span>
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 117 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

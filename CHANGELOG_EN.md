@@ -2,6 +2,15 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.10**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-03 (supplement: foundation gains the phasor/per-unit tool primer, 162 modules, version stays v2.10)
+
+- **Scope and status**: the foundation section adds *Primer I · Phasors, Per-Unit and Element Parameters: the prerequisite for reading power flow and short circuits* (11th note, P2); Primers B and E gain forward pointers and the related backfill; knowledge modules 161 → 162; the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02; the worked examples are synthetic grade D and the module confidence is verified (stable theory).
+- **Tool-primer content**: a generalist rendering of chapters 2–3 of the classic power-system-analysis textbook — phasors and complex power with the power triangle and the three-phase formula (a 10 kV feeder example: raising cosφ from 0.90 to 0.98 carries 8.9% more active power at the same current); per-unit base-value discipline and the re-basing formula; line equivalent circuits (R/X/B, the Ferranti effect, cable-versus-overhead differences) and the three transmission-capability limits (thermal, steady-state stability, voltage drop); transformer uk% and tap changers; the synchronous-machine power-angle curve and P-Q capability chart (how far you can ramp or absorb reactive power is a feasibility-region question); the shared skeleton of power-flow and short-circuit problems; SCR and the weak-grid criterion, hooked into the oscillation and grid-forming modules.
+- **Grade-D example**: one two-bus system (110 kV, a 50 km line with R=8/X=20 Ω, source fault capacity 2,000 MVA) — a hand-calculated voltage drop of ≈6.6 kV (6.0%, with the Q·X term consuming 45%, showing reactive power eating the corridor); short-circuit currents of 10.5 kA at the bus versus 2.4 kA fifty kilometres out (1.4 kA with the line doubled); an SCR check for a 100 MW inverter plant at the line end (4.6 → 2.6, entering the weak-grid watch range).
+- **Pointers**: Primer B §11 and the Primer E header each add a "prerequisite tool" link; B/E related fields backfill m-ts-i.
+- **Counts and artifacts**: body 79,114 → 79,276 lines (+162); sections 6,933 → 6,951, tables 2,228 → 2,232, code/figures 772 → 774; changelog entries 116 → 117; 162 modules, P2 58 → 59; README badges and counts 161 → 162.
+- **Checks**: build, build `--check`, consistency (300 Markdown files) and the maintenance check (P2 58 → 59) all pass.
+
 ### 2026-12-03 (supplement: *World Power-System Primer* deepened to thirteen sections, version stays v2.10)
 
 - **Scope and status**: no new modules; the *World Power-System Primer* grows from ten to thirteen sections following the house deepening convention (region-by-region map, blackout comparison, low-inertia frontier, interconnection pipeline); cutoff unchanged at 2026-12-02; the version stays v2.10.

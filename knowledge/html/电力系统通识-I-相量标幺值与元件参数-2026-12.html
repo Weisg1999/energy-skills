@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具 | energy-skills 知识库</title>
+<meta name="description" content="教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束，再用一套两母线 D 级算例把手算电压降落与短路电流走一遍；是 B/E/潮流/状态估计/EMS 各篇的前置工具。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="foundation" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">01 · BASE</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../电力系统通识-I-相量标幺值与元件参数-2026-12.md">.md 源文件<small>knowledge/电力系统通识-I-相量标幺值与元件参数-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">01 · BASE</div>
+    <h2 class="nav-cat"><a href="../index.html#foundation">通识与经济学</a></h2>
+    <ul class="nav-list">
+              <li><a href="电力系统通识-A-格局与主体.html">电力系统通识 A · 格局与主体</a></li>
+              <li><a href="电力系统通识-B-发输配变用.html">电力系统通识 B · 发输配变用</a></li>
+              <li><a href="电力系统通识-C-改革史.html">电力系统通识 C · 改革史</a></li>
+              <li><a href="电力系统通识-D-新角色与现货市场.html">电力系统通识 D · 新角色与现货市场</a></li>
+              <li><a href="故障保护与安全防御-2026-11.html">电力系统通识 E · 故障、保护与安全防御</a></li>
+              <li><a href="电力系统通识-F-运行与调度-2026-11.html">电力系统通识 F · 运行与调度：从日计划到实时平衡</a></li>
+              <li><a href="电力系统通识-G-规划与资源充裕性-2026-11.html">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合</a></li>
+              <li><a href="电力系统经济学原理-主题笔记.html">电力系统经济学原理</a></li>
+              <li><a href="常规电源资产经济学-2026-11.html">常规电源资产经济学：煤电、气电与核电（2026-11）</a></li>
+              <li><a href="世界电力系统速览-2026-12.html">电力系统通识 H · 世界电力系统速览：同步电网、电源结构与中国对照</a></li>
+              <li class="on" aria-current="page"><a href="电力系统通识-I-相量标幺值与元件参数-2026-12.html">电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>03</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>04</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>05</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>06</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>07</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>08</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>09</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>10</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>11</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>12</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>13</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>14</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">01 · BASE<i>知识模块</i></div>
+      <h1 class="doc-title">电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具（2026-12）</h1>
+      <p class="lede">教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束，再用一套两母线 D 级算例把手算电压降落与短路电流走一遍；是 B/E/潮流/状态估计/EMS 各篇的前置工具。</p>
+      <p class="hook">电力系统通识（P2）</p>
+      <div class="tags"><span class="tag">相量</span><span class="tag">复功率</span><span class="tag">标幺值</span><span class="tag">元件参数</span><span class="tag">短路电流</span><span class="tag">系统强度</span></div>
+      <div class="doc-meta"><span>约 4.8k 字</span><span>阅读约 9 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（9）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s4">1. 相量与复功率：交流世界的语言</a></li>
+            <li class="lv2"><a href="#s5">2. 标幺值：把网络压成同一量纲</a></li>
+            <li class="lv2"><a href="#s6">3. 元件等值电路与参数</a></li>
+            <li class="lv2"><a href="#s10">4. 两类问题：潮流与短路</a></li>
+            <li class="lv2"><a href="#s13">5. 算例（D 级：一套两母线系统走两个问题）</a></li>
+            <li class="lv2"><a href="#s16">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">8. 观察点</a></li>
+            <li class="lv2"><a href="#s18">9. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页是<strong>工具层</strong>——对应教材《电力系统分析》第 2—3 章的通识版。它本身不回答市场问题，而是 <a href="电力系统通识-B-发输配变用.html">通识 B</a>（物理常识）、<a href="故障保护与安全防御-2026-11.html">通识 E</a>（短路）、<a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>、<a href="状态估计与安全分析-2026-11.html">状态估计与安全分析</a>、<a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a> 这些模块的共同前置；读不懂&quot;阻抗&quot;&quot;标幺值&quot;&quot;短路容量&quot;时，先回这里。</p><p>用途：回答&quot;MVA 和 MW 差在哪&quot;&quot;标幺值为什么存在、怎么换算&quot;&quot;线路参数 R/X/B 各管什么&quot;&quot;短路电流怎么估、SCR 多少算弱电网&quot;四类问题。原理为教科书通用内容（B 级），全部数值为 D 级合成演示。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 三个工具，一条主线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>工具</th><th>解决什么</th><th>用在哪</th></tr></thead><tbody><tr><td>相量与复功率</td><td>交流量有幅值有相位；P/Q/S 分开才能算电压与损耗</td><td>一切交流计算的语言</td></tr><tr><td>标幺值</td><td>把多电压等级的网络压缩成同一量纲，数量级一目了然</td><td>潮流、短路、稳定计算</td></tr><tr><td>元件等值电路</td><td>把真实设备抽象成 R/X/B 集中参数</td><td>潮流与短路的原料</td></tr></tbody></table></div>
+<ul><li>主线：<strong>元件参数（§3）→ 等值电路 → 标幺值网络（§2）→ 两类问题：潮流（正常时电压与功率怎么分布）与短路（故障时电流多大）</strong>（§4、§6）。</li></ul>
+<h3 id="s3">0.2 四个判断</h3>
+<ol><li><strong>MW 不是 MVA</strong>：P（有功）做功、Q（无功）撑电压、S（视在）受发热限制；设备的&quot;容量&quot;都是 MVA，交易结算几乎都是 MWh——两套口径不能互除（差一个功率因数）。</li><li><strong>标幺值是换算规则不是新物理</strong>：基值选好，一切除以基值；基值变了要重算，这是最常出错的一步。</li><li><strong>线路的 R 管发热、X 管电压与功角、B 管充电功率</strong>：三个参数分别对应损耗、电压降落/输送极限、空载过电压—— cables（电缆）的 B 远大于架空线，空载问题完全不同。</li><li><strong>短路电流随电气距离快速衰减</strong>：同一条 110 kV 线路，母线侧短路 10 kA 量级、50 km 外只剩 2 kA 量级（§5.2）；这个衰减速度既决定保护整定，也定义了&quot;弱电网&quot;（SCR）。</li></ol>
+<hr>
+<h2 id="s4">1. 相量与复功率：交流世界的语言</h2>
+<ul><li><strong>正弦量用相量表示</strong>：u(t) = √2·U·sin(ωt+φ) 记作 U∠φ。交流计算的加减乘除都在相量域做，相位差与幅值同样重要。</li><li><strong>复功率三角形</strong>：S = P + jQ；|S| = √(P² + Q²)；功率因数 cosφ = P/S。</li></ul>
+<pre tabindex="0"><code>P（有功，MW）  ——做功、进结算
+Q（无功，Mvar）——撑电压、不过网收费（多数市场）
+S（视在，MVA） ——√(P²+Q²)，设备发热与容量约束
+cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）</code></pre>
+<ul><li><strong>三相功率公式</strong>：P = √3·U·I·cosφ（U 为线电压）。同一台设备，功率因数越高，同一电流能送的有功越多。</li><li><strong>直觉算例（D 级）</strong>：10 kV 馈线电流 400 A。cosφ = 0.90 时 P = 1.732 × 10 × 400 × 0.9 ≈ 6,235 kW；补偿到 0.98 后同电流可送 ≈ 6,789 kW（+8.9%）——这就是力率管理与无功补偿的经济来源（力率电费见 <a href="无功电压与电能质量-2026-11.html">无功电压与电能质量</a>）。</li></ul>
+<hr>
+<h2 id="s5">2. 标幺值：把网络压成同一量纲</h2>
+<ul><li><strong>动机</strong>：一个电网里 500 kV 与 10 kV 并存，有名值阻抗差好几个数量级；把一切除以&quot;基值&quot;后，数量级归一、公式变简洁。</li><li><strong>基值三件套</strong>：基准容量 S_B（常取 100 MVA）、基准电压 V_B（取各电压等级标称值）、基准电流与基准阻抗由前两者推出：Z_B = V_B²/S_B。</li><li><strong>换算公式（最常考也最常错）</strong>：</li></ul>
+<pre tabindex="0"><code>Z_pu(new) = Z_pu(old) × (V_B(old)/V_B(new))² × (S_B(new)/S_B(old))</code></pre>
+<ul><li><strong>纪律</strong>：写出标幺值必须同时写基值——没有基值的 pu 数没有意义；跨电压等级变换时要经过变压器变比（近似计算用平均额定电压比，工程简化）。</li><li><strong>变压器的常见给法</strong>：铭牌给&quot;阻抗电压 uk%&quot;（如 uk = 10.5%），含义就是以自身额定容量为基值的阻抗标幺值 ×100；换到自己网络的 S_B 时按上式折算。</li></ul>
+<hr>
+<h2 id="s6">3. 元件等值电路与参数</h2>
+<h3 id="s7">3.1 线路：R、X、B 各管一件事</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th>物理来源</th><th>影响</th></tr></thead><tbody><tr><td>R（电阻，Ω/km）</td><td>导线发热</td><td>有功损耗（线损）、电压降落的电阻分量</td></tr><tr><td>X（电抗，Ω/km，约 0.4）</td><td>磁场储能</td><td>电压降落/功角、输送极限的主要成分</td></tr><tr><td>B（电纳，S/km）</td><td>对地电容 → 充电功率</td><td>空载/轻载电压抬高（费兰梯效应）；电缆 B 是架空线约 10–20 倍</td></tr></tbody></table></div>
+<ul><li><strong>架空线典型量级</strong>（110–500 kV，B 级工程常识）：R ≈ 0.1–0.2 Ω/km（分裂数越多越小）、X ≈ 0.3–0.45 Ω/km、充电功率约 0.1–1 Mvar/km（电压越高越大）。</li><li><strong>输送能力三约束</strong>：① 热稳极限（导线载流量，线路的&quot;铭牌&quot;）；② 静稳极限（P ≈ U₁U₂/X·sinδ，功角 δ 越接近 90° 越接近极限）；③ 电压降落约束（负荷重的线路末端电压越拉越低）。<strong>一条线路的可用容量是三者最小值，且随两端电压与无功状况变化</strong>——这就是&quot;线路容量不是常数&quot;的物理来源（工程版 ATC/N-1 见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>）。</li></ul>
+<h3 id="s8">3.2 变压器：阻抗电压与分接头</h3>
+<ul><li>uk% 是变压器的&quot;内阻抗&quot;铭牌（以自身容量为基）；容量越大、uk% 越小是设计取向。</li><li><strong>有载调压分接头（OLTC）是调压手段之一</strong>：改变变比抬/降低压侧电压（调压手段谱系见 <a href="无功电压与电能质量-2026-11.html">无功电压与电能质量</a>）。</li></ul>
+<h3 id="s9">3.3 同步发电机：功角与 P-Q 极限</h3>
+<ul><li><strong>功角特性</strong>：P ≈ (E·U/X_d)·sinδ——电势、机端电压与内电抗决定一台机能&quot;推&quot;进系统的功率上限；δ 是稳定性的 watch 变量（暂态版见 <a href="动态安全评估与紧急控制-2026-11.html">动态安全评估</a>）。</li><li><strong>P-Q 极限图</strong>：定子电流圆、转子电流圆、原动机出力线、进相稳定边界围成一台机的可运行区域——<strong>&quot;调峰到多少&quot;&quot;能进相多少&quot;不是态度问题，是这张图上的可行域问题</strong>（经济侧的最小出力/爬坡见 <a href="常规电源资产经济学-2026-11.html">常规电源资产经济学</a>）。</li><li>新能源与储能经逆变器并网，没有功角稳定性问题的&quot;经典版&quot;，但引入了宽频振荡与弱电网稳定（SCR）问题——见 §4.2 与 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>。</li></ul>
+<hr>
+<h2 id="s10">4. 两类问题：潮流与短路</h2>
+<h3 id="s11">4.1 潮流：正常工况下&quot;功率怎么流、电压在哪&quot;</h3>
+<ul><li>给定发电、负荷与网络参数，解非线性方程组求各母线电压与支路潮流——牛拉法/PQ 分解法是标准解法，直流潮流是其线性化简化（方法与 LMP 见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>）。</li><li>潮流计算的&quot;原料单&quot;就是本页三件套：元件参数 + 标幺值网络 + 边界条件（平衡机/负荷/发电计划）。</li></ul>
+<h3 id="s12">4.2 短路：故障工况下&quot;电流多大、设备扛不扛得住&quot;</h3>
+<ul><li>三相短路近似 = 阻抗分压：I_SC ≈ U/(√3·X_Σ)（忽略电阻），短路容量 S_k = √3·U·I_SC。</li><li><strong>系统强度与 SCR</strong>：SCR = 母线短路容量 / 所接逆变器额定容量。SCR 大 → 电压硬、逆变器好干活；SCR 小（工程上常以 &lt;2–3 为弱电网量级，B/C）→ 宽频振荡与稳定风险上升，构网型需求由此而来（机理与整定见 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>）。</li><li>不对称短路要用对称分量法（正/负/零序网络）——属于保护专章，见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>。</li></ul>
+<hr>
+<h2 id="s13">5. 算例（D 级：一套两母线系统走两个问题）</h2>
+<aside class="note"><p>设定：110 kV 变电站经 50 km 线路接电源侧母线；线路 R = 0.16 Ω/km、X = 0.40 Ω/km（即 R = 8 Ω、X = 20 Ω）；电源侧母线短路容量 2,000 MVA；馈出负荷 50 MW / cosφ 0.95（Q ≈ 16.4 Mvar）。全部合成。</p></aside>
+<h3 id="s14">5.1 正常工况：手算电压降落</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>纵分量</td><td>ΔU = (P·R + Q·X)/U = (50×8 + 16.4×20)/110</td><td>≈ 6.6 kV（6.0%）</td></tr><tr><td>横分量（相角）</td><td>δU = (P·X − Q·R)/U = (1000 − 131)/110</td><td>≈ 7.9 kV</td></tr><tr><td>判断</td><td>电压降落超 6%，叠加系统电压偏移后贴近运行带</td><td>需无功补偿或抬高送端电压</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：电压降落主要被 Q·X 项吃掉（328/728 ≈ 45%）——<strong>输送能力不只看有功，无功与电抗同样在消耗通道</strong>；这就是调压与无功补偿的物理动机。</li></ul>
+<h3 id="s15">5.2 故障工况：短路电流与 SCR</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>系统侧等值电抗</td><td>X_S = U²/S_sc = 110²/2,000</td><td>≈ 6.05 Ω</td></tr><tr><td>母线三相短路</td><td>I = U/(√3·X_S) = 110,000/(1.732×6.05)</td><td>≈ 10.5 kA（S_k = 2,000 MVA，定义使然）</td></tr><tr><td>线路末端短路</td><td>X_Σ = 6.05 + 20 = 26.05 Ω，同式</td><td>≈ 2.4 kA（S_k ≈ 464 MVA）</td></tr><tr><td>敏感性：线路加倍</td><td>X_Σ = 46.05 Ω</td><td>≈ 1.4 kA（S_k ≈ 262 MVA）</td></tr><tr><td>SCR 检查</td><td>线路末端接 100 MW 逆变器场站：464/100</td><td>≈ 4.6（尚可）；线路加倍后 262/100 ≈ 2.6，进入弱电网观察区</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：电气距离每加一倍，短路电流砍半不止；保护整定、设备遮断容量、SCR 与弱电网判断，全部源于这一条衰减曲线（振荡风险与构网需求见 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>）。</li><li><strong>敏感性</strong>：负荷功率因数 0.95 → 0.90，ΔU 从 6.0% 升到约 6.8%——力率每降一点，电压与损耗同步恶化；参数全部是演示值，工程计算必须用实测参数与调度口径。</li></ul>
+<hr>
+<h2 id="s16">7. 十个常见坑</h2>
+<ol><li>把 MVA 当 MW 用（差一个功率因数，容量与电量混算）。</li><li>标幺值不写基值，或换基值时忘乘换算系数。</li><li>把铭牌 uk% 直接当本网络基值下的 pu 阻抗。</li><li>用有功潮流判断线路是否到极限——热稳是 S 不是 P。</li><li>忽略电缆充电功率，轻载过电压找不到原因。</li><li>电压降落只算 P·R 项，漏掉通常更大的 Q·X 项。</li><li>把系统短路容量当常数——运行方式一变（开机少、联络断）它就变。</li><li>弱电网判断不看 SCR 而看&quot;电压等级高不高&quot;。</li><li>用平均额定电压比的简化算法做需要精确变比的计算。</li><li>把功角特性用到逆变器电源上（跟网/构网的稳定机制完全不同）。</li></ol>
+<hr>
+<h2 id="s17">8. 观察点</h2>
+<ol><li><strong>参数数据的可获得性</strong>：电网元件参数（尤其 X、SCR）在国内披露有限，公开分析常退化为假设值——跟踪各省披露与工程手册口径。</li><li><strong>构网型并网导则</strong>：SCR 门槛与构网能力要求是否进入并网标准与调度规程（技术见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a>）。</li><li>本页原理为稳定内容（B 级教科书口径），预计只在术语与标准引用变化时勘误。</li></ol>
+<hr>
+<h2 id="s18">9. 来源与口径</h2>
+<ul><li>原理框架：电力系统分析类教材通用内容（相量/标幺值/等值电路/短路近似），B 级；不复制任何教材图表与例题。</li><li>工程量级（架空线参数、SCR 阈值）：行业常识口径 B/C，逐项目必须以实测参数与设备铭牌为准。</li><li>全部算例为 D 级合成（两母线、理想化参数），只演示方法与数量级，不得用于任何工程或结算场景。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>9</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="电力系统通识-B-发输配变用.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力系统通识 B · 发输配变用</b>
+          <span>功率与电量、50 Hz、发输配变用五环节、备用与稳定，建立电力系统的物理常识。</span>
+        </a>
+        <a class="related-card" href="故障保护与安全防御-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力系统通识 E · 故障、保护与安全防御</b>
+          <span>短路与故障类型、继电保护四性与整定配合、新能源故障电流的特殊性、防孤岛、三道防线、低频减载与黑启动。</span>
+        </a>
+        <a class="related-card" href="潮流阻塞与节点电价-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>从潮流到节点电价：阻塞、断面与网损的价格传导</b>
+          <span>工程级原创长文：从 AC/DC 潮流、B 矩阵与 PTDF/LODF 出发，推导 SCED/AC OPF 的节点价、阻塞租金、N-1 开断、边际网损与负价；含三节点手算、N-1 越限、网损与 10 道习题，算例均为 D 级合成。</span>
+        </a>
+        <a class="related-card" href="状态估计与安全分析-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>状态估计与安全分析：从 SCADA 量测到可信运行方式</b>
+          <span>把 EMS 高级应用的第一块地基讲清楚：SCADA 量测如何变成可计算的网络状态，WLS 状态估计、可观测性与坏数据辨识，N-1/ATC 与安全校核，以及状态估计结果如何进入 AGC/AVC/ED；附 3 节点 D 级合成算例与 10 条常见错误。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a><a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析：从阻抗扫描到参数整定</a><a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环：从 ACE 到场站考核</a><a href="常规电源资产经济学-2026-11.html">常规电源资产经济学：煤电、气电与核电（2026-11）</a><a href="无功电压与电能质量-2026-11.html">无功、电压与电能质量：从无功平衡到力调电费</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="世界电力系统速览-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">电力系统通识 H · 世界电力系统速览：同步电网、电源结构与中国对照</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../电力系统通识-I-相量标幺值与元件参数-2026-12.md">knowledge/电力系统通识-I-相量标幺值与元件参数-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 三个工具，一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 四个判断</a></li>
+            <li class="lv2"><a href="#s4">1. 相量与复功率：交流世界的语言</a></li>
+            <li class="lv2"><a href="#s5">2. 标幺值：把网络压成同一量纲</a></li>
+            <li class="lv2"><a href="#s6">3. 元件等值电路与参数</a></li>
+            <li class="lv3"><a href="#s7">3.1 线路：R、X、B 各管一件事</a></li>
+            <li class="lv3"><a href="#s8">3.2 变压器：阻抗电压与分接头</a></li>
+            <li class="lv3"><a href="#s9">3.3 同步发电机：功角与 P-Q 极限</a></li>
+            <li class="lv2"><a href="#s10">4. 两类问题：潮流与短路</a></li>
+            <li class="lv3"><a href="#s11">4.1 潮流：正常工况下"功率怎么流、电压在哪"</a></li>
+            <li class="lv3"><a href="#s12">4.2 短路：故障工况下"电流多大、设备扛不扛得住"</a></li>
+            <li class="lv2"><a href="#s13">5. 算例（D 级：一套两母线系统走两个问题）</a></li>
+            <li class="lv3"><a href="#s14">5.1 正常工况：手算电压降落</a></li>
+            <li class="lv3"><a href="#s15">5.2 故障工况：短路电流与 SCR</a></li>
+            <li class="lv2"><a href="#s16">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">8. 观察点</a></li>
+            <li class="lv2"><a href="#s18">9. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="9" data-more-label="展开 9 个小节" data-less-label="收起小节">展开 9 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.10" data-cutoff="2026-12-02" data-latest="2026-12-03" data-count="117">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.10）" title="查看更新记录（当前 v2.10）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.10</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.10</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.10 · 数据截止 2026-12-02 · 117 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.10 · 2026-12-02 · 117 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
