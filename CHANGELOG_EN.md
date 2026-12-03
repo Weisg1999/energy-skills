@@ -2,6 +2,14 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.12**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-04 (supplement: skill content aligned with policy calibers — Doc 1217 wording fixed, Doc 1565/814 added, new VPP scale, version stays v2.12)
+
+- **Scope and status**: no new modules; four skill files aligned (electricity-trading-expert bilingual, storage-investment-operations bilingual, virtual-power-plant Chinese); the version stays v2.12; data cutoff remains 2026-12-02.
+- **Doc 1217 wording fixed (ete and sbq, bilingual)**: statements of the form "2026 still runs on Doc 1217 and provincial rules" are uniformly replaced with "Doc 1217's own validity expired on 2026-10-15 with no extension verified — interim spot operations rest on provincial rules", aligning with the policy-sweep correction so the skills no longer output the lapsed caliber.
+- **Doc 1565/814 added (ete and sio, bilingual)**: electricity-trading-expert §15.2 adds 发改能源〔2026〕1565号 (the 15th FYP storage plan) and 发改办能源〔2026〕814号 (the VPP trading guideline); storage-investment-operations gains a Doc 1565 header entry (300 GW / ~3 h by 2030, grade A) as the sector-level volume anchor.
+- **New VPP scale (vpp)**: "470 projects / 16.85 GW" now carries the end-2025 caliber tag plus "592 projects / 20.428 GW by 2026-06 (grade A, Doc 814 press Q&A)".
+- **Checks**: build (18 skill pages and TXTs regenerated), build `--check`, consistency and the maintenance check all pass; module count and body lines unchanged.
+
 ### 2026-12-04 (v2.12 release: semantic order rework and repository hygiene, 165 modules)
 
 - **Scope and status**: consolidating the two maintenance batches after v2.11 — (1) the semantic order rework (the 12-03 foundation contiguity and gap-filling plus the 12-04 tools-first and dependency clustering, 25 files across three sections); (2) a `.gitignore` housekeeping addition for the temp report and share-package directory. No new modules; released as v2.12, moving the site version from v2.11 to v2.12 (18 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff remains 2026-12-02.

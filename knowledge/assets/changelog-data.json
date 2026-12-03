@@ -4,11 +4,22 @@
   "version": "v2.12",
   "cutoff": "2026-12-02",
   "latest": "2026-12-04",
-  "count": 124,
+  "count": 125,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "增补：技能内容与政策口径对齐——1217 表述修正、1565/814 补录、VPP 新口径，版本仍 v2.12",
+          "items": [
+            "<strong>范围与状态</strong>：不新增模块；对 4 个技能文件（electricity-trading-expert 中英、storage-investment-operations 中英、virtual-power-plant 中）做政策口径对齐；版本仍 v2.12，数据截止仍 2026-12-02。",
+            "<strong>1217 表述修正（ete 中英、sbq 中英）</strong>：把&quot;2026 年仍按 1217 号文及省（各）级细则&quot;类表述统一改为&quot;1217 号附则有效期已于 2026-10-15 届满（未核到延长文件），过渡期现货运行细则以省级规则为准&quot;——与政策盘点轮的修正对齐，避免技能继续输出已失效口径。",
+            "<strong>1565/814 补录（ete 中英、sio 中英）</strong>：electricity-trading-expert §15.2 政策清单补发改能源〔2026〕1565号（《&quot;十五五&quot;新型储能实施方案》）与发改办能源〔2026〕814号（VPP 交易指引）；storage-investment-operations 篇首补 1565 号条目（2030 年 3 亿 kW、平均 3 h，A）作为行业总量锚。",
+            "<strong>VPP 新口径（vpp 中）</strong>：&quot;470 个项目/1,685 万 kW&quot;补注 2025 年底口径标记并增补&quot;2026-06 已达 592 个、最大调节能力 2,042.8 万 kW（A，814 号答记者问）&quot;。",
+            "<strong>校验</strong>：构建（18 个技能页与 TXT 重新生成）、构建 <code>--check</code>、一致性、维护检查全部通过；模块数与正文行数不变。"
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.12 发布：分区 order 语义重排与仓库卫生，165 模块",
@@ -1517,6 +1528,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "supplement: skill content aligned with policy calibers — Doc 1217 wording fixed, Doc 1565/814 added, new VPP scale, version stays v2.12",
+          "items": [
+            "<strong>Scope and status</strong>: no new modules; four skill files aligned (electricity-trading-expert bilingual, storage-investment-operations bilingual, virtual-power-plant Chinese); the version stays v2.12; data cutoff remains 2026-12-02.",
+            "<strong>Doc 1217 wording fixed (ete and sbq, bilingual)</strong>: statements of the form &quot;2026 still runs on Doc 1217 and provincial rules&quot; are uniformly replaced with &quot;Doc 1217's own validity expired on 2026-10-15 with no extension verified — interim spot operations rest on provincial rules&quot;, aligning with the policy-sweep correction so the skills no longer output the lapsed caliber.",
+            "<strong>Doc 1565/814 added (ete and sio, bilingual)</strong>: electricity-trading-expert §15.2 adds 发改能源〔2026〕1565号 (the 15th FYP storage plan) and 发改办能源〔2026〕814号 (the VPP trading guideline); storage-investment-operations gains a Doc 1565 header entry (300 GW / ~3 h by 2030, grade A) as the sector-level volume anchor.",
+            "<strong>New VPP scale (vpp)</strong>: &quot;470 projects / 16.85 GW&quot; now carries the end-2025 caliber tag plus &quot;592 projects / 20.428 GW by 2026-06 (grade A, Doc 814 press Q&amp;A)&quot;.",
+            "<strong>Checks</strong>: build (18 skill pages and TXTs regenerated), build <code>--check</code>, consistency and the maintenance check all pass; module count and body lines unchanged."
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.12 release: semantic order rework and repository hygiene, 165 modules",

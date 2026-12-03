@@ -10,6 +10,7 @@ description: Storage investment and operations expert — investment appraisal a
 > Version v2.12 · data cutoff 2026-11-01
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the worked examples still hold), [storage investment and operations note](../../knowledge/储能投资与运营-2026-11.md) (policy milestones, cost ranges, indicator calibres), [storage EMS optimization](../../knowledge/储能EMS优化调度-算法与工程-2026-11.md) (dispatch algorithms), [microgrid EMS optimization](../../knowledge/微网EMS优化调度-算法与工程-2026-11.md) (microgrid operation), [Overseas storage business](../../knowledge/海外储能业务-2026-11.md) (eleven-market revenue and appraisal calibres), [UK electricity market](../../knowledge/英国电力市场-2026-11.md), [Italy electricity market](../../knowledge/意大利电力市场-2026-11.md) (BM/CM/LDES, MACSE), [US electricity market](../../knowledge/美国电力市场-2026-11.md) and [Japan electricity market](../../knowledge/日本电力市场-2026-11.md) (ERCOT/PJM/CAISO, JEPX/capacity/LTDA).
+> **Doc 1565 (2026-11-13)**: the 15th FYP New-Type Energy Storage Implementation Plan — 3 亿 kW (300 GW) and ~3-hour average duration by 2030 (grade A, NEA press Q&A); the sector-level volume anchor for storage investment decisions, with implementing rules tracked quarterly.
 > **Open items 2026-2027**: provincial coverage and assessment deductions under Document 114, retail-side pass-through of Document 1656, the denominator duration for the capacity price (4/6/8/10 h), revision of ancillary-service rules, upgrades to fire-safety and grid-connection standards, and the storage system price trend.
 
 ---
