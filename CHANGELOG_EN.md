@@ -2,6 +2,14 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.10**, data cutoff **2026-12-02**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-03 (supplement: foundation gains *World Power-System Primer*, reform history updated, 161 modules, version stays v2.10)
+
+- **Scope and status**: the foundation section adds *Power-Systems Primer H · World Power Systems at a Glance: synchronous grids, generation mixes and a China comparison* (10th note, P2); Primer C gains 2026 milestones; knowledge modules 160 → 161; the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02; the worked example is synthetic grade D.
+- **World power-system primer**: a one-table map of major synchronous areas (Continental Europe/Nordics/Britain/Ireland, the four North American interconnections, Japan's 50/60 Hz split with three back-to-back stations, China's grand synchronous grid plus DC-linked Northwest/Northeast, Australia's chained NEM with Basslink); the physics of synchronous boundaries and asynchronous ties (Baltic switch 2025-02, Ukraine's 2022 emergency synchronisation, post-Brexit asynchronous Britain — grade B/C common knowledge); a generation-mix comparison restricted to in-repo grade-A/B figures (China 20.1 亿 kW wind+solar at 48.66%, France nuclear 68.1%, Australia's 2,101 negative intervals in 2025Q2); the "converge when unsaturated, separate when saturated" logic of interconnection with a two-zone grade-D demo (NTC 0/0.5/2 GW → spread 100/50/0); a five-market shape-to-price mapping, ten pitfalls and watch items; explicit boundary — system shapes only, rules and metrics stay in the country modules and the same-caliber snapshot.
+- **Primer C optimization**: §8 table adds the State Council Doc. 4 (2027/2030/2035 milestones) and Doc 814 (VPP market-entry guideline) rows plus a note on Document 1217's validity clause (2026-10-15, grade A) linking the year-in-review §2.3; cutoff 2026-11-01 → 2026-12-02.
+- **Counts and artifacts**: body 78,854 → 79,035 lines (+181); sections 6,907 → 6,925, tables 2,221 → 2,226, code/figures 772 unchanged; changelog entries 114 → 115; 161 modules, P2 57 → 58; README badges and counts 160 → 161.
+- **Checks**: build, build `--check`, consistency (299 Markdown files) and the maintenance check (P2 57 → 58) all pass.
+
 ### 2026-12-03 (supplement: policy sweep — the 15th FYP energy-storage implementation plan added and Document 1217's validity corrected, version stays v2.10)
 
 - **Scope and status**: no new modules; the national policy index (m-policies) gains one document, one status correction and one draft-progress update; the policy index cutoff moves 2026-11-08 → 2026-12-02 (reviewed 2026-12-03); the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02.

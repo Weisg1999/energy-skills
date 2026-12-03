@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  160 个知识模块 · 9 份领域技能 · 32 个可运行实例包 · 14 个内容分区
+  161 个知识模块 · 9 份领域技能 · 32 个可运行实例包 · 14 个内容分区
 </p>
 
 <p align="center">
   <a href="CHANGELOG.md"><img alt="version v2.10" src="knowledge/assets/badge-version.svg"></a>&nbsp;
-  <a href="knowledge/index.html"><img alt="160 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
+  <a href="knowledge/index.html"><img alt="161 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
 </p>
@@ -26,7 +26,7 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.10**，数据截止 **2026-12-02**，正文 78,854 行。知识中心、160 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.10**，数据截止 **2026-12-02**，正文 79,035 行。知识中心、161 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
 > **v2.10 更新**：新增「储能电力交易」分区——现货报价与 SOC 策略、各省独立储能参与现货规则对照、收益堆叠实操三篇新模块，储能投资与收益建模移入；2026-12-03 到期复核回填（MACSE 第二轮、StromVKG 第二轮、PL-4 参数与三项空缺格补数）；德澳模块深化；新增六份画像阅读指南（guides/）。详见 [CHANGELOG](CHANGELOG.md)。
 
@@ -150,7 +150,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 | 目录 | 职责 |
 |---|---|
 | `skills/` | 9 份技能、Python 工具、自测与 32 个实例包 |
-| `knowledge/` | 160 个知识模块、数据源、模板与生成物 |
+| `knowledge/` | 161 个知识模块、数据源、模板与生成物 |
 | `scripts/` | 构建、可信度、链接、版本与维护校验 |
 | `.github/workflows/` | 一致性检查、Pages 发布与定期维护 |
 | `更新清单.md` | P0 月度、P1 季度、P2 半年、P3 年度及事件驱动复核 |
