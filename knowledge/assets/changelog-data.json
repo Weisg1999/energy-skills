@@ -4,11 +4,23 @@
   "version": "v2.10",
   "cutoff": "2026-12-02",
   "latest": "2026-12-03",
-  "count": 112,
+  "count": 113,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "增补：储能电力交易分区深化至 11 篇，160 模块，版本仍 v2.10",
+          "items": [
+            "<strong>范围与状态</strong>：不新增分区，storage-trading 8 → 11 篇——新增《新能源配储与 136 机制电价：从入场券到收益资产》《负价与高波动情景交易手册：四类极端日的预案》《储能考核、风控与合规：从偏差形态到成本建模》，moved 模块 order 调整（投资第 10、收益建模第 11）；知识模块 157 → 160；版本仍 v2.10（本批随 v2.10 增补发布，不另增版本号），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>配储与 136</strong>：136 号文取消强制配储后的价值重估——机制电价&quot;低补高退&quot;差价结算与机制外电量捕获价、配储四类剩余价值（峰谷搬移/曲线平滑与偏差管理/负价避险/转独立后容量类收入）、转独立三条路径的得失表、自建/租赁/不配三本账与一句话决策规则（10 MW/20 MWh D 级年化算例：自建约 138.6 万元/年 vs 自营约 95.7 万元/年 vs 租赁带 80–150 万元/年，安徽 165 元/kW·年只作该省该机制参照）。",
+            "<strong>负价与高波动手册</strong>：负价日、限价日、节假日、极端天气四类 playbook，统一&quot;前一日识别 → 当日执行 → 次日复盘&quot;三步法；省级负价/限价速查表（山东下限草案 −0.12/−0.14 元/kWh、蒙西 −50–1,500、浙江 −200–1,200 待正式文、辽宁 −0.1–1.5、河北南网/山西/甘肃无负价空间）；海外锚点（德国 2024 年 457 负价小时、澳洲 2025Q2 2,101 个 30 分钟负价段、法国 2025 年 513 小时）；100 MW/200 MWh 负价日 D 级算例（较正常日 +4 万元/日，增益全部来自充电段）。",
+            "<strong>考核风控与合规</strong>：现货偏差、两个细则、市场信用三层考核地图；SOC 耦合四类偏差形态（充不上→放不出、降额未申报、指令与 SOC 冲突、充放转换爬坡）与逐项防线；免考举证三件套（EMS/调度指令/BMS 时间戳一致）与申诉时限；考核成本折算清单（元/MWh 加进报价门槛，D 级算例 8% 偏差率 → 门槛 +20 元/MWh）；日课与月度风控流程、申报真实性与市场力红线。",
+            "<strong>计数与生成物</strong>：正文 78,333 → 78,852 行（+519）；章节 6,845 → 6,907、表格 2,206 → 2,221、代码/图块 771 → 772；更新记录 112 → 113 条；storage-trading 8 → 11，总 160 模块；README 中英计数与徽章 157 → 160（阅读页徽章 alt 154 → 160 一并修正）。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（298 个 Markdown）、维护检查（P1 59 → 62）全部通过。"
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "增补：储能电力交易分区深化至 8 篇，157 模块，版本仍 v2.10",
@@ -1382,6 +1394,18 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-03",
+          "label": "supplement: storage trading section deepened to 11 notes, 160 modules, version stays v2.10",
+          "items": [
+            "<strong>Scope and status</strong>: no new section — storage-trading grows 8 → 11 notes, adding *Renewable-Paired Storage and the No.136 Mechanism Price*, *A Playbook Manual for Negative-Price and High-Volatility Days* and *Storage Assessment, Risk Control and Compliance*, with the moved notes re-ordered (investment 10th, revenue modelling 11th); knowledge modules 157 → 160; the version stays v2.10 (released as a v2.10 supplement without a new version number); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Paired storage and No.136</strong>: re-pricing paired storage after mandatory pairing was removed — two-way CfD settlement of mechanism energy versus the capture price of out-of-mechanism energy, the four remaining value sources (peak-valley shifting, curve smoothing and deviation management, negative-price avoidance, capacity-class income after conversion), gain/forfeit tables for three identity-conversion paths, and a self-build/lease/none frame (a 10 MW/20 MWh grade-D example: ~1.386m CNY/yr annualised cost vs ~0.957m own-operation and an 0.8–1.5m lease band; Anhui's 165 CNY/kW-yr cited only for that province and mechanism).",
+            "<strong>Negative-price and volatility playbook</strong>: four scenario playbooks (negative-price, price-cap, holiday, extreme weather) on a common D-1 / intraday / T+1 routine; a provincial negative/cap band quick table (Shandong draft floor −0.12/−0.14 CNY/kWh, Inner Mongolia −50/+1,500, Zhejiang draft −200/−1,200, Liaoning −0.1/−1.5, no negative room in Hebei South/Shanxi/Gansu); overseas anchors (Germany 457 negative hours in 2024, Australia 2,101 negative 30-minute periods in 2025Q2, France 513 hours in 2025); a 100 MW/200 MWh grade-D negative-day example (+40,000 CNY vs a normal day, all of it from the charging leg).",
+            "<strong>Assessment, risk and compliance</strong>: a three-layer assessment map (spot deviation, the two detail rules, market credit); four SOC-coupled deviation shapes (failed-charge cascades, undeclared derating, instruction-versus-SOC conflict, charge-discharge ramp crossovers) with per-shape defences; exemption evidence chains and appeal deadlines; a checklist converting assessments into a CNY/MWh add-on to the bidding threshold (grade-D: 8% deviation → +20 CNY/MWh); daily/monthly risk-control routines and declaration-truthfulness plus market-power red lines.",
+            "<strong>Counts and artifacts</strong>: body 78,333 → 78,852 lines (+519); sections 6,845 → 6,907, tables 2,206 → 2,221, code/figures 771 → 772; changelog entries 112 → 113; storage-trading 8 → 11, 160 modules total; README badges and counts 157 → 160 (reading-page badge alt corrected from 154).",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (298 Markdown files) and the maintenance check (P1 59 → 62) all pass."
+          ]
+        },
         {
           "date": "2026-12-03",
           "label": "supplement: storage trading section deepened to 8 notes, 157 modules, version stays v2.10",
