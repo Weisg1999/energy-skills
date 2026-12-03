@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  167 个知识模块 · 12 份领域技能 · 32 个可运行实例包 · 15 个内容分区
+  174 个知识模块 · 12 份领域技能 · 32 个可运行实例包 · 15 个内容分区
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.14" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.15" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="165 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-02" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.14**，数据截止 **2026-12-02**，正文 80,325 行。知识中心、167 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.15**，数据截止 **2026-12-02**，正文 81,388 行。知识中心、174 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.14 更新**：新增「预测与气象」分区（15 个分区）——迁入气象与电力交易、预测误差闭环、电价预测方法三篇，新增《负荷预测：从母线到系统》与《AI 与概率预测实务》两篇；spot/cross 相应重排。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.15 更新**：碳相关模块全面复核与深化——《碳管理》史料笔记增补 2026 对照批注层（CCER 重启、绿证制度建立、CBAM 正式期、GWP 版本），《碳资产实务》补碳资产会计四步与交易方式履约策略；关键口径（电力因子、CBAM 时点、5% 上限、二选一过渡、覆盖企业数）全库一致性核查通过。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
@@ -80,7 +80,7 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 
 ## 知识库索引
 
-知识库与技能同等重要：**167 个模块按 15 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
+知识库与技能同等重要：**174 个模块按 15 个分区组织**。下表给出领域级地图和代表入口；完整标题、摘要与正文请到[知识中心](https://weisg1999.github.io/energy-skills/)检索，不必在 README 里维护第二份全文目录。
 
 | 分区 | 模块数 | 覆盖领域与代表入口 |
 |---|---:|---|
