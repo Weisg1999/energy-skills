@@ -82,7 +82,7 @@
       <p class="lede">园区综合能源的工程与调度层：源网荷储一体化（280 号文口径）与多能互补、冷热电三联供与热泵/蓄冷蓄热、能源站电热冷定容、电热耦合调度（热定电 vs 电价驱动）、与绿电直连/储能/需求响应的接口；D 级园区冷热电日运行算例。</p>
       <p class="hook">零碳园区（P2）</p>
       <div class="tags"><span class="tag">综合能源</span><span class="tag">源网荷储一体化</span><span class="tag">多能互补</span><span class="tag">冷热电三联供</span><span class="tag">能源站</span><span class="tag">热泵</span><span class="tag">蓄冷蓄热</span><span class="tag">电热耦合</span></div>
-      <div class="doc-meta"><span>约 4.0k 字</span><span>阅读约 7 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 7.8k 字</span><span>阅读约 15 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -93,10 +93,10 @@
             <li class="lv2"><a href="#s5">3. 能源站定容：负荷特征与设备组合</a></li>
             <li class="lv2"><a href="#s6">4. 电热耦合调度：一天怎么跑</a></li>
             <li class="lv2"><a href="#s9">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s10">6. 十二个常见坑</a></li>
-            <li class="lv2"><a href="#s11">7. 观察点</a></li>
-            <li class="lv2"><a href="#s12">7. 能源站商务模式与投资口径（深化）</a></li>
-            <li class="lv2"><a href="#s16">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s13">6. 常见坑（十二个基础 + 联调增补三条）</a></li>
+            <li class="lv2"><a href="#s14">7. 观察点</a></li>
+            <li class="lv2"><a href="#s15">7. 能源站商务模式与投资口径（深化）</a></li>
+            <li class="lv2"><a href="#s19">8. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -140,25 +140,42 @@
 <aside class="note"><p>园区夏季典型日：冷负荷 8 MW（10 小时）、电负荷 4 MW 基荷；候选：电制冷 COP 5、蓄冷罐 20 MWh（夜间谷电制冰，谷电 0.30 元/kWh、峰电 0.90 元/kWh，制冰效率折减 0.97）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>日电冷运行成本（演示）</th><th>说明</th></tr></thead><tbody><tr><td>全峰电制冷</td><td>8 MW × 10 h ÷ COP5 × 0.90 元 = 14.4 万元</td><td>峰段全额，另推高需量</td></tr><tr><td>谷电蓄冷 + 峰段补充</td><td>谷间制 20 MWh 冷：20,000 kWh冷 ÷ (5×0.97) × 0.30 ≈ 1.24 万元；峰段 6 万 kWh冷 × 0.90 ÷5 = 1.08 万元</td><td>合计 ≈ 2.3 万元</td></tr><tr><td>差额</td><td>14.4 − 2.3</td><td><strong>≈ 12.1 万元/日（演示口径）</strong></td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：峰谷价差大 + 冷负荷刚性时，蓄冷是园区能效与成本的第一杠杆；真实项目以本园区冷负荷曲线、当地峰谷价差与蓄冷投资年化重算（全部 D 级合成）。</li></ul>
+<h3 id="s10">5.1 典型日 24 小时电热联调：热泵 + CHP + 蓄热（D 级合成）</h3>
+<aside class="note"><p>冬季典型日。园区电负荷 4 MW 基荷；热负荷全天 70.5 MWh_th（峰段 3.5–4.0 MW、谷段 2.0 MW）。设备：CHP 2.0 MW 电 + 2.4 MW 热（满载燃料费 1,650 元/h，D）；热泵 3.5 MW_th、COP 3.5（C）；蓄热罐 14 MWh_th（≈热泵 4 h 满负荷，充放效率按 100% 简化，实际 90%–95%，C）。分时电价为演示口径（D）：谷 0.30 / 平 0.60 / 峰 0.90 元/kWh。调度逻辑：<strong>谷段热泵蓄热、平段热泵直供、峰段 CHP 满发 + 蓄热放热</strong>。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th>电价（元/kWh）</th><th>热负荷（MW_th）</th><th>CHP 电/热（MW）</th><th>热泵出力（MW_th）</th><th>蓄热充放（MW_th）</th><th>罐存（MWh_th）</th></tr></thead><tbody><tr><td>00–06 谷</td><td>0.30</td><td>2.0</td><td>0 / 0</td><td>3.5</td><td>+1.5</td><td>0→9.0</td></tr><tr><td>06–09 平</td><td>0.60</td><td>3.5</td><td>0 / 0</td><td>3.5</td><td>0</td><td>9.0</td></tr><tr><td>09–12 峰</td><td>0.90</td><td>4.0</td><td>2.0 / 2.4</td><td>0</td><td>−1.6</td><td>9.0→4.2</td></tr><tr><td>12–15 平</td><td>0.60</td><td>3.0</td><td>0 / 0</td><td>3.0</td><td>0</td><td>4.2</td></tr><tr><td>15–18 平</td><td>0.60</td><td>3.0</td><td>0 / 0</td><td>3.0</td><td>0</td><td>4.2</td></tr><tr><td>18–21 峰</td><td>0.90</td><td>3.5</td><td>2.0 / 2.4</td><td>0</td><td>−1.1</td><td>4.2→0.9</td></tr><tr><td>21–24 平</td><td>0.60</td><td>2.5</td><td>0 / 0</td><td>2.5</td><td>0</td><td>0.9</td></tr></tbody></table></div>
+<p><strong>谷电蓄热经济性（D 级演算）</strong>：</p>
+<ul><li><strong>折算热成本</strong>：谷电蓄热 0.30÷3.5≈0.086 元/kWh_th；平电直供 0.60÷3.5≈0.171；峰电直供 0.90÷3.5≈0.257；</li><li>谷段蓄入 9 MWh_th，其中 8.1 MWh_th 在两个峰段放出（4.8+3.3）替代峰电热泵：日节省 ≈ 8,100 × (0.257−0.086) ≈ 1,385 元，扣末罐残量 0.9 MWh_th 后 ≈1,312 元/日，采暖季 120 天 ≈ <strong>15.7 万元/年</strong>（未扣罐投资年化，扣除后见 §5.2 矩阵）；</li><li><strong>CHP 只在峰段开 6 h</strong>：燃料 9,900 元/日，抵峰电 2.0 MW × 6 h × 0.90 = 10,800 元，联产热 14.4 MWh_th 再白得——峰谷价差大的省份&quot;电价驱动 + 峰段 CHP&quot;优于&quot;热定电&quot;全年运行（D 级演示）；</li><li><strong>蓄冷同构</strong>：夏季谷电制冰即 §5 算例（谷电制冰日成本约 2.3 万元 vs 全峰电制冷 14.4 万元）；冬季蓄热 + 夏季蓄冷共用罐体与控制系统时年利用小时翻倍，投资年化可摊薄约 40%（D 级经验值，逐项目核算）；</li><li><strong>自检两条</strong>：热泵谷段满负荷会把园区最大需量顶上去，省电费与省基本电费要并算（口径见 <a href="../../skills/tariff-bill-optimization/SKILL.md">电费优化</a>）；分时表须替换为当地目录分时或现货曲线后重算，演示价不对应任何省份；</li><li>蓄冷/蓄热共用同一套&quot;谷充峰放&quot;逻辑与 EMS 约束（见 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>），运行中以 MPC 滚动修正罐存与需量。</li><li><strong>边界条件三条（D 级简化声明）</strong>：蓄热效率按 100%、罐损与热泵冬季除霜折衰未计（实际蓄热效率 90%–95%，C）；CHP 只给满载点，部分负荷下效率下降 5–10 个百分点（C，逐机型待核）；逐时曲线为三小时块简化，正式设计应做逐时仿真。三条替换为实测数据后，&quot;谷充峰放 + 峰段 CHP&quot;的方向性结论通常不变，节省幅度缩水约 10%–30%（D 级经验区间）。</li></ul>
+<h3 id="s11">5.2 能源站容量敏感性：热泵容量 × 蓄热时长（D 级）</h3>
+<aside class="note"><p>口径：采暖季 120 天、日热负荷同 §5.1；热泵 800 元/kW_th、水蓄热 50 元/kWh_th（设备价为 C 级量级）；年化系数 0.10（D 级近似）；峰段 CHP 恒开、成本各方案相同不计入矩阵；热泵容量不足时燃气锅炉补 0.35 元/kWh_th。表内为年化总成本（电费 + 锅炉燃料 + 投资年化，万元/年），可复算：日运行成本 × 120 天 + 投资年化，与 §5.1 同一套数。矩阵是&quot;相对量级&quot;不是&quot;报价&quot;——绝对值仅供方法演示，横向比较同表方案才有意义。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>热泵容量＼蓄热时长</th><th>0 h</th><th>4 h</th><th>8 h</th></tr></thead><tbody><tr><td>2.5 MW</td><td>144.3</td><td>143.1</td><td>148.1</td></tr><tr><td>3.5 MW（基准）</td><td>139.4</td><td><strong>130.7</strong></td><td>137.7</td></tr><tr><td>4.5 MW</td><td>147.4</td><td>146.8</td><td>155.8</td></tr></tbody></table></div>
+<p><strong>容量—时长—成本的边际结论（D 级）</strong>：</p>
+<ol><li>最优点在 <strong>3.5 MW + 4 h</strong>（罐 14 MWh_th）：热泵容量刚好盖住平段峰值负荷，谷段富余产能把峰段缺口 8.1 MWh_th 全部搬走；</li><li><strong>热泵容量过峰即浪费</strong>：4.5 MW 比 3.5 MW 多花 8 万元/年投资，但平/谷段负荷封顶了利用率，电费一分不多省；</li><li><strong>蓄热时长超过&quot;可转移热量&quot;上限后纯增加成本</strong>：4 h→8 h 罐容翻倍，但日转移量受&quot;谷段富余产能&quot;与&quot;峰段缺口&quot;取小封顶（min 规则），收益不变、年化成本 +7 万元；</li><li>定容次序：先算<strong>可转移热量 = min(谷段富余产能 × 谷时长, 峰段缺口 × 峰时长)</strong>，再谈罐价与投资年化——顺序反了就是&quot;先买罐再找负荷&quot;；</li><li><strong>矩阵里的差值是&quot;结构差&quot;不是&quot;运营差&quot;</strong>：3.5 MW+4 h 与 2.5 MW+4 h 相差 12.4 万元/年，主要来自锅炉补热量与谷电利用率的差异，不是运行管理水平（D 级归因）。</li></ol>
+<h3 id="s12">5.3 电价驱动 vs 热定电：判定门槛与切换纪律（D 级）</h3>
+<aside class="note"><p>用 §5.1 同一套参数给&quot;何时该切换调度逻辑&quot;的可复算判据（D 级演示，不替代逐时仿真与 §3 定容流程）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>判据</th><th>电价驱动占优的条件</th><th>热定电占优的条件</th><th>数据来源</th></tr></thead><tbody><tr><td>峰谷价差</td><td>峰谷价差 ÷ COP 明显大于燃料折热成本（演示口径档位差 0.171 元/kWh_th）</td><td>价差小、热负荷刚性</td><td>电价：省级分时/现货（A/B）；气价：门站 + 配气（C）</td></tr><tr><td>蓄能配置</td><td>有蓄热/蓄冷且容量 ≥ 可转移热量（§5.2 的 min 规则）</td><td>无蓄能或罐容不足</td><td>§5.2 矩阵（D）</td></tr><tr><td>设备效率</td><td>热泵 COP 高且冬季不衰减</td><td>CHP 综合能效 ≥75% 且热负荷平稳</td><td>设备选型（C，逐机型待核）</td></tr><tr><td>约束条件</td><td>谷段富余配电容量 ≥ 热泵电耗，需量有裕度</td><td>报装容量/气网约束限制热泵</td><td>报装批复与气价文件（A/B）</td></tr><tr><td>余电出口</td><td>CHP 峰段富余电可入市或自用抵扣</td><td>无售电资质、余电贱卖</td><td>市场规则（A，见电力交易技能）</td></tr><tr><td>人员与运维</td><td>有能源站运维团队，可跑多策略</td><td>无人值守，策略求简</td><td>运营方案（D）</td></tr></tbody></table></div>
+<ul><li>切换不是二选一：多数园区按&quot;<strong>谷段电价驱动蓄能、平段热泵直供、峰段 CHP 顶峰</strong>&quot;分时混合，等效于把 §5.1 的调度表写进年度运行计划；</li><li>每年用上一年实际电价曲线回放两种策略，成本差超过 5% 就重排调度表（D 级经验阈值）；价差收窄省份（2026 年浙江 −28.5%、江苏约 −25%，B/C）尤其要做这步，电价驱动的优势在收缩；</li><li>热负荷刚性用户（医院蒸汽、连续工业）不适用本表，仍以&quot;热定电 + 锅炉/热泵调峰&quot;为基线，参见 §2 CHP 两难与 §4.1；</li><li><strong>表中&quot;数据来源&quot;列即取数纪律</strong>：电价与气价逐项标注来源与级别；C 级参数（COP、能效、罐价）只进敏感性区间，不进单点结论；</li><li><strong>把本表判据写进能源站运行规程的&quot;季度复核&quot;项</strong>：价差、气价、负荷三输入任一变化超 10%，重新走一遍判定（D 级管理建议）；</li><li>本节与 §5.1/§5.2 同为 D 级合成，三者共用一套参数，改动任何参数必须三节联动重算。</li></ul>
 <hr>
-<h2 id="s10">6. 十二个常见坑</h2>
+<h2 id="s13">6. 常见坑（十二个基础 + 联调增补三条）</h2>
 <ol><li>冷热电三链各自独立优化，忽略耦合替代；2. CHP 盲目&quot;热定电&quot;，高电价时段电出力贱卖；3. 热泵选型不看当地电价结构，等效热价比气价还贵；4. 蓄冷蓄热只算节能不算峰谷套利与需量费；5. 能源站按峰值负荷满配，年利用小时极低；6. 同时率拍脑袋，装机与实际错配；7. 一体化申报只有装机清单没有运行证据；8. 忽略管网损耗与输送距离限制；9. 数据中心等刚性负荷当可调资源参与响应；10. 电热耦合的碳强度按固定因子算（应随电力因子时变）；11. 蒸汽/热水计量缺分层，能效账不可回溯；12. 把综合能源方案与绿电直连/储能方案割裂设计。</li></ol>
+<p>联调增补三条：13. 蓄热/蓄冷罐只记&quot;充—放&quot;两个数，不记末罐余量与温度分层，次日可调热量与计划对不上，联调计划越滚越偏；14. 电价驱动模式下热泵谷段满负荷&quot;充电式产热&quot;，把园区最大需量顶上新台阶，省下的电度电费被基本电费吃回（§5.1 自检第一条）；15. 把氢锅炉/电转氢当现役热源写进调度计划与备用容量，实际仍在示范期，纸面参数与可调出力是两回事。</p>
 <hr>
-<h2 id="s11">7. 观察点</h2>
+<h2 id="s14">7. 观察点</h2>
 <ol><li>源网荷储一体化的省级申报与运行证明口径；2. 园区级虚拟电厂/负荷聚合对能源站的调用规则（814 号落地）；3. 热价与气价改革对&quot;电替气&quot;经济性的影响；4. 长时蓄热与工业热泵的成本下降曲线；5. 算电协同园区（数据中心 + 直连 + 储能）的示范结构。</li></ol>
 <hr>
-<h2 id="s12">7. 能源站商务模式与投资口径（深化）</h2>
-<h3 id="s13">7.1 四种商务模式</h3>
+<h2 id="s15">7. 能源站商务模式与投资口径（深化）</h2>
+<h3 id="s16">7.1 四种商务模式</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>结构</th><th>适用</th><th>风险归属</th></tr></thead><tbody><tr><td>自建自营</td><td>业主投资、自营</td><td>负荷稳定、有运维团队</td><td>业主全担</td></tr><tr><td>EMC（合同能源管理）</td><td>服务商投资、按节能效益分成</td><td>节能改造、负荷可测</td><td>服务商担投资风险</td></tr><tr><td>能源站 BOT/BOO</td><td>服务商建站运营，按热/冷/汽价收费</td><td>区域供冷供热、园区集中站</td><td>需求与价格风险共担</td></tr><tr><td>合资运营</td><td>双方持股项目公司</td><td>长期绑定、大投资</td><td>按股比</td></tr></tbody></table></div>
 <ul><li><strong>EMC 的基线问题</strong>：节能效益分成的前提是&quot;基线可核&quot;——与 CBL 基线同源纪律（见 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §3），基线与修正规则必须写进合同，否则分成年年扯皮；</li><li><strong>BOT 的价格锚</strong>：热/冷价通常与&quot;天然气价 + 电价&quot;指数化联动，合同要写联动公式与调价窗口（模板同 <a href="合同与条款库-2026-11.html">合同与条款库</a> §13.1）。</li></ul>
-<h3 id="s14">7.2 投资评价三本账（与碳账衔接）</h3>
+<h3 id="s17">7.2 投资评价三本账（与碳账衔接）</h3>
 <pre tabindex="0"><code>年化总成本 = 投资年化（CRF） + 燃料/电费 + 运维 − 节能收益 − 需求响应/辅助服务收入
 另加：碳成本（如纳入内部碳价）与碳收益（绿电/CCER 变现）</code></pre>
 <ul><li><strong>CRF 与敏感性</strong>：气价、电价、负荷增长三变量做情景表；能源站投资回收期通常 5–10 年量级（C，随规模与价格结构差异大）；</li><li><strong>碳账并入</strong>：MACC 排序里的措施（能效/电气化/绿电）与能源站设备选择是同一批决策——碳账与投资账分开算、合并排序（方法见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §4.2）。</li></ul>
-<h3 id="s15">7.3 氢与新型热源（观察层）</h3>
-<ul><li><strong>氢热电联供/氢锅炉</strong>：园区级示范为主，成本仍高（绿氢价格决定），2026 年不具备普遍经济性（C）；</li><li><strong>工业热泵</strong>：高温热泵（&gt;100℃）在蒸汽替代上的成本在下降，是&quot;电替气&quot;的新变量（C，跟踪厂商与示范项目）；</li><li><strong>长时蓄热</strong>：跨日/跨周蓄热（相变/熔盐）为园区提供&quot;热侧长时储能&quot;，与电储能互补（C）。</li></ul>
+<h3 id="s18">7.3 氢与新型热源（观察层）</h3>
+<ul><li><strong>氢热电联供/氢锅炉</strong>：园区级示范为主，成本仍高（绿氢价格决定），2026 年不具备普遍经济性（C）；</li><li><strong>工业热泵</strong>：高温热泵（&gt;100℃）在蒸汽替代上的成本在下降，是&quot;电替气&quot;的新变量（C，跟踪厂商与示范项目）；</li><li><strong>长时蓄热</strong>：跨日/跨周蓄热（相变/熔盐）为园区提供&quot;热侧长时储能&quot;，与电储能互补（C）；</li><li><strong>电转氢效率链</strong>（B/C 级行业区间，逐项目待核）：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>效率/损耗</th><th>口径</th></tr></thead><tbody><tr><td>电解制氢（碱性/PEM，按 LHV）</td><td>60%–70%</td><td>B/C（待核）</td></tr><tr><td>压缩、储运（管束车/储罐）</td><td>再扣 5%–15%</td><td>C（待核）</td></tr><tr><td>燃料电池发电</td><td>50%–55%</td><td>B/C（待核）</td></tr><tr><td>电→电全程</td><td>≈20%–35%</td><td>D（上行区间连乘）</td></tr><tr><td>电→热（氢锅炉/燃料电池余热回收）</td><td>高于电→电，但仍远低于热泵</td><td>D</td></tr></tbody></table></div>
+<ul><li><strong>对照读法（D 级）</strong>：1 MWh 绿电经&quot;电解 → 储运 → 燃料电池&quot;回到电侧只剩 0.2–0.35 MWh；同样 1 MWh 电经热泵（COP 3.5）可得 3.5 MWh 热。园区级&quot;电转氢再烧/再发电&quot;只有在<strong>弃电价趋近于零的季节性长时储能</strong>场景才谈得上经济性，2026 年仍列观察项，不进定容与调度基线；</li><li><strong>引用纪律</strong>：链上每个效率都随制式（碱性/PEM）、功率规模、储运方式与 LHV/HHV 口径浮动，跨项目比较必须注明这四件事，拿不准一律标&quot;待核&quot;；</li><li><strong>立项判断锚（D 级决策口径）</strong>：园区是否引入氢路线先看三条——有没有接近零成本的富余绿电、有没有跨季长时充放需求、有没有可直接承接氢的既有燃烧设备；三条不齐不立项，先把热泵与蓄能做满。</li></ul>
 <hr>
-<h2 id="s16">8. 来源与口径</h2>
+<h2 id="s19">8. 来源与口径</h2>
 <ul><li><strong>政策</strong>：280 号（源网荷储一体化/多能互补，A，见 <a href="政策列表-2026-11.html">政策列表</a>）；650/688/1192 号直连与价格线（A，见 <a href="绿电直连-2026-12.html">绿电直连</a>）；</li><li>设备参数（COP/效率）：行业典型量级（C），逐项目以设备选型为准；</li><li>本页算例为 D 级合成，只演示方法与量级。</li></ul>
     </article>
 
@@ -217,21 +234,24 @@
             <li class="lv3"><a href="#s7">4.1 两种调度逻辑</a></li>
             <li class="lv3"><a href="#s8">4.2 运行纪律</a></li>
             <li class="lv2"><a href="#s9">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s10">6. 十二个常见坑</a></li>
-            <li class="lv2"><a href="#s11">7. 观察点</a></li>
-            <li class="lv2"><a href="#s12">7. 能源站商务模式与投资口径（深化）</a></li>
-            <li class="lv3"><a href="#s13">7.1 四种商务模式</a></li>
-            <li class="lv3"><a href="#s14">7.2 投资评价三本账（与碳账衔接）</a></li>
-            <li class="lv3"><a href="#s15">7.3 氢与新型热源（观察层）</a></li>
-            <li class="lv2"><a href="#s16">8. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="7" data-more-label="展开 7 个小节" data-less-label="收起小节">展开 7 个小节</button>
+            <li class="lv3"><a href="#s10">5.1 典型日 24 小时电热联调：热泵 + CHP + 蓄热（D 级合成）</a></li>
+            <li class="lv3"><a href="#s11">5.2 能源站容量敏感性：热泵容量 × 蓄热时长（D 级）</a></li>
+            <li class="lv3"><a href="#s12">5.3 电价驱动 vs 热定电：判定门槛与切换纪律（D 级）</a></li>
+            <li class="lv2"><a href="#s13">6. 常见坑（十二个基础 + 联调增补三条）</a></li>
+            <li class="lv2"><a href="#s14">7. 观察点</a></li>
+            <li class="lv2"><a href="#s15">7. 能源站商务模式与投资口径（深化）</a></li>
+            <li class="lv3"><a href="#s16">7.1 四种商务模式</a></li>
+            <li class="lv3"><a href="#s17">7.2 投资评价三本账（与碳账衔接）</a></li>
+            <li class="lv3"><a href="#s18">7.3 氢与新型热源（观察层）</a></li>
+            <li class="lv2"><a href="#s19">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -244,7 +264,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -261,7 +281,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

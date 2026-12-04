@@ -52,8 +52,10 @@
     <ul class="nav-list">
               <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
               <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
               <li class="on" aria-current="page"><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
               <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
               <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
     </ul>
     <div class="nav-others">
@@ -84,7 +86,7 @@
       <p class="lede">预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。</p>
       <p class="hook">预测与气象（P2）</p>
       <div class="tags"><span class="tag">AI 预测</span><span class="tag">机器学习</span><span class="tag">深度学习</span><span class="tag">概率预测</span><span class="tag">分位数申报</span><span class="tag">场景集</span><span class="tag">泄漏</span><span class="tag">滚动验证</span></div>
-      <div class="doc-meta"><span>约 3.0k 字</span><span>阅读约 6 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 7.3k 字</span><span>阅读约 14 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -93,12 +95,12 @@
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s2">1. ML/深度学习落地要点</a></li>
             <li class="lv2"><a href="#s6">2. 概率预测与分位数申报</a></li>
-            <li class="lv2"><a href="#s9">3. 场景集生成：预测到风险管理的接口</a></li>
-            <li class="lv2"><a href="#s10">4. 漂移管理：模型会变旧</a></li>
-            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s12">6. 十二个常见坑</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s12">3. 场景集生成：预测到风险管理的接口</a></li>
+            <li class="lv2"><a href="#s15">4. 漂移管理：模型会变旧</a></li>
+            <li class="lv2"><a href="#s18">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s19">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s20">7. 观察点</a></li>
+            <li class="lv2"><a href="#s21">8. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -113,8 +115,23 @@
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>建议</th></tr></thead><tbody><tr><td>单母线小样本</td><td>相似日+修正优先；ML 易过拟合</td></tr><tr><td>系统级 96 点、多年数据</td><td>回归基线 + ML（GBDT/神经网络）混合</td></tr><tr><td>净负荷（含分布式）</td><td>ML 主场：协变量多、非线性强</td></tr><tr><td>电价预测</td><td>结构法打底 + ML 残差（纯 ML 易在机制切换年崩）</td></tr></tbody></table></div>
 <h3 id="s4">1.2 七类泄漏（速查，详见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §4）</h3>
 <p>目标时段实况气象、含目标日的统计特征、目标日的申报结果、滚动修正后的&quot;历史&quot;、随机拆分替代时序拆分、因子在预测时点不可得、超短期模型回填日前任务。</p>
+<p>七类逐条展开（现象 → 检测 → 修复；场景均为 D 级合成）：</p>
+<p><strong>泄漏 1｜目标泄漏</strong>——目标变量的派生量混进特征。</p>
+<ul><li>现象：单特征重要性畸高，回测精度好到不真实；</li><li>检测：逐特征核对口径——删除该特征后精度应回落到常识水平；</li><li>修复：回到决策时点重算特征，建立&quot;特征可得时间戳&quot;台账。</li><li>场景：把当日实际结算电量派生的收入指标当负荷特征，回测 MAPE 1.2%、上线后 8%。</li></ul>
+<p><strong>泄漏 2｜时序泄漏</strong>——随机拆分替代时序拆分。</p>
+<ul><li>现象：交叉验证分数高且方差小，上线首周即大幅劣化；</li><li>检测：核对切分代码里测试期是否晚于训练期；改时序切分重跑对比；</li><li>修复：按时间切分 + embargo 隔离带，滚动起点逐期外推验证。</li><li>场景：母线 96 点模型随机五折 MAPE 2.1%，改时序切分后 4.6%——后者才是真实水平。</li></ul>
+<p><strong>泄漏 3｜特征泄漏</strong>——未来信息经特征进入（预测时点不可得）。</p>
+<ul><li>现象：加入某&quot;气象特征&quot;后误差骤降，上线用同源数据却拿不到该增益；</li><li>检测：对每个特征回答&quot;申报截止时刻拿得到吗&quot;，逐一核对发布时间戳；</li><li>修复：改用 D−1 已发布的预报场，弃用目标日实况观测。</li><li>场景：用目标日实况温度回测 3.0%，换 D−1 预报温度后 4.2%——模型真实水平是后者。</li></ul>
+<p><strong>泄漏 4｜分组泄漏</strong>——同一实体/同一日的样本跨训练与验证集。</p>
+<ul><li>现象：按样本拆分时验证集&quot;见过近亲&quot;（同用户、同日相邻时段），精度虚高；</li><li>检测：按用户/日期分组切分重跑，分数明显下降即坐实；</li><li>修复：分组切分，训练/验证互斥到实体级或日级。</li><li>场景：96 点样本按点拆分 RMSE 5.2 MW，按日分组后 7.8 MW。</li></ul>
+<p><strong>泄漏 5｜聚合泄漏</strong>——聚合期统计量越过决策时点回填明细。</p>
+<ul><li>现象：日/月级统计特征（均值、总量）让明细预测&quot;集体虚准&quot;；</li><li>检测：检查滑窗统计的右端点是否越过决策时点；</li><li>修复：统计窗口截至决策时点并滚动重算。</li><li>场景：特征&quot;当月日均负荷&quot;用了整月数据，月内预测全虚准；改为&quot;截至昨日&quot;后恢复常态。</li></ul>
+<p><strong>泄漏 6｜标签定义泄漏</strong>——标签口径混入事后修正。</p>
+<ul><li>现象：训练标签与上线评价口径不一致（事后修订、退补电量回流训练库）；</li><li>检测：比对同一时段训练标签与结算终值，差异分布非零即有回流污染；</li><li>修复：标签取冻结快照；口径变更后重刷历史并在断点处重训。</li><li>场景：某月偏差电量退补后标签整体平移，模型把&quot;退补规则&quot;当物理规律学走。</li></ul>
+<p><strong>泄漏 7｜部署期泄漏</strong>——离线管线与线上输入源不一致（含超短期模型回填日前任务）。</p>
+<ul><li>现象：离线报告好，部署后输入迟到、缺测、粒度不同，精度塌方；</li><li>检测：影子运行逐字段比对&quot;离线口径输入&quot;与&quot;线上真实输入&quot;；</li><li>修复：按线上真实时延与缺测重做训练管线，契约测试锁住输入 schema。</li><li>场景：离线用分钟级实况、线上只有 15 min 粒度——影子运行两周后按线上口径重训，误差回落 1.8 个百分点。</li></ul>
 <h3 id="s5">1.3 滚动验证纪律</h3>
-<ul><li><strong>滚动起点（rolling origin）</strong>：训练窗滚动前移，逐期外推验证；不看单点、看全期分布；</li><li><strong>分层评价</strong>：分季节、分天气类型（晴/云/雨）、分时段（午间光伏/晚峰）分别看误差——平均精度掩盖尾部；</li><li><strong>基准必须保留</strong>：任何 ML 模型与&quot;相似日/持续性&quot;基准同表对比，跑不赢基准不上线。</li></ul>
+<ul><li><strong>滚动起点（rolling origin）</strong>：训练窗滚动前移，逐期外推验证；不看单点、看全期分布；</li><li><strong>分层评价</strong>：分季节、分天气类型（晴/云/雨）、分时段（午间光伏/晚峰）分别看误差——平均精度掩盖尾部；</li><li><strong>基准必须保留</strong>：任何 ML 模型与&quot;相似日/持续性&quot;基准同表对比，跑不赢基准不上线。</li><li><strong>操作规程（防&quot;离线最优、在线报废&quot;）</strong>：<ol><li>测试集冻结：留最近 8–12 周只用于最终评审，不进调参与特征筛选；</li><li>一次一改：重训窗口内只改特征或超参之一，改动带版本号与回测报告；</li><li>基准同表：相似日/持续性基准与 ML 同版本归档，跑不赢基准不上线；</li><li>影子运行：新模型并行出预测 2–4 周（不进申报），分层指标达标才切换；</li><li>线上落库：输入快照、输出、模型版本、时间戳全量入库，任何一天可复现。</li></ol></li></ul>
 <hr>
 <h2 id="s6">2. 概率预测与分位数申报</h2>
 <h3 id="s7">2.1 为什么报分位数</h3>
@@ -134,26 +151,62 @@ p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-
 <ul><li>示例（D 级，与 <a href="气象与电力交易-2026-11.html">气象模块</a> 算例 4 同口径）：9 场景 80–120 MW、少报罚 0.6/多报罚 0.4 → q* = 0.60 → 申报 P60 = 104 MW，而非均值 100；</li><li><strong>分位数来自概率预测</strong>：集合预报成员、分位回归或历史残差加扰动；成员不独立，不能当独立抽样。</li></ul>
 <h3 id="s8">2.2 区间评价：覆盖率与宽度</h3>
 <ul><li><strong>PICP</strong>（区间覆盖率）应接近名义水平（如 80% 区间实际覆盖 ~80%）；覆盖过高 = 区间太宽（无用），过低 = 过度自信；</li><li><strong>pinball loss</strong> 逐分位数评价；<strong>CRPS</strong> 评价整条分布——报告至少给 MAE + pinball 两行（点 + 概率）；</li><li><strong>校准检验</strong>：分位数带实测落入率 vs 名义值画图（reliability diagram），偏了就做分位数校准（如等分位回归修正）。</li></ul>
+<h3 id="s9">2.3 不对称罚则下 q* 的推导与数字算例</h3>
+<p>设申报量 x、实际量 Y（分布 F）。少报（Y &gt; x，备用不足侧）单位罚 p_over，多报（Y &lt; x，弃电/买回侧）单位罚 p_under，期望损失：</p>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>L(x) = p_over·E[(Y−x)⁺] + p_under·E[(x−Y)⁺]
+dL/dx = −p_over·(1−F(x)) + p_under·F(x) = 0
+<span class="d-arrow">→</span> F(x*) = p_over/(p_over+p_under) ≡ q*，x* = F⁻¹(q*)</pre>
+    </div>
+  </figure>
+<ul><li><strong>直觉</strong>：申报右移一单位，把一单位&quot;少报暴露&quot;换成&quot;多报暴露&quot;；在&quot;多报概率 × 少报罚&quot;与&quot;少报概率 × 多报罚&quot;打平处最优；</li><li><strong>数字算例（D 级合成/仅演示口径）</strong>：光伏电站日前申报，少报罚 0.8 元/kWh、多报罚 0.4 元/kWh → q* = 0.8/1.2 = 0.667；P50 = 100 MW、σ = 10 MW、正态假设下 z(0.667) ≈ 0.43 → 申报 ≈ 104.3 MW；罚比反转（0.4:0.8）时 q* = 0.333，申报 ≈ 95.7 MW——申报位置由罚比主导，报均值只是罚则对称时的特例；</li><li>与 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> 同构：p_over 即 Cu（报低代价）、p_under 即 Co（报高代价）；设有免考 band 时解析解被截断，需数值求解（band 口径见该篇 §3.4）。</li></ul>
+<h3 id="s10">2.4 pinball loss 手算示例（D 级合成/仅演示口径）</h3>
+<p>ρ_τ(y−q) = max(τ(y−q), (τ−1)(y−q))：实测高于申报按 τ 罚、低于按 1−τ 罚。取 3 个分位数预测（q10=90、q50=100、q90=110 MW）对 5 个简化实测样本逐项计算：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>样本</th><th>实测 y</th><th>q10=90（τ=0.1）</th><th>q50=100（τ=0.5）</th><th>q90=110（τ=0.9）</th></tr></thead><tbody><tr><td>1</td><td>95</td><td>0.1×5 = 0.50</td><td>0.5×5 = 2.50</td><td>0.1×15 = 1.50</td></tr><tr><td>2</td><td>102</td><td>0.1×12 = 1.20</td><td>0.5×2 = 1.00</td><td>0.1×8 = 0.80</td></tr><tr><td>3</td><td>88</td><td>0.9×2 = 1.80</td><td>0.5×12 = 6.00</td><td>0.1×22 = 2.20</td></tr><tr><td>4</td><td>118</td><td>0.1×28 = 2.80</td><td>0.5×18 = 9.00</td><td>0.9×8 = 7.20</td></tr><tr><td>5</td><td>100</td><td>0.1×10 = 1.00</td><td>0</td><td>0.1×10 = 1.00</td></tr><tr><td>均值</td><td>—</td><td><strong>1.46</strong></td><td><strong>3.70</strong></td><td><strong>2.54</strong></td></tr></tbody></table></div>
+<ul><li><strong>读法 1</strong>：q50 的 pinball = 3.70 恰为 MAE（7.4）的一半——τ=0.5 时 ρ = |y−q|/2，可作手算自检；</li><li><strong>读法 2</strong>：样本 4（实测 118）把 q90 的损失从 0.8 量级拉到 7.2——高分位对尾部突破最敏感，正是申报最关心的方向；</li><li>读法 3：均值行要和逐样本一起看，样本 3、4 的大偏差被均值稀释——分层报告不可省（与 §5 算例同理）。</li></ul>
+<h3 id="s11">2.5 区间评价：PICP、PINAW 与可靠性图</h3>
+<pre tabindex="0"><code>PICP  = (1/N)·Σ 1{L_t ≤ y_t ≤ U_t}    名义 80% 区间的实测覆盖应 ≈ 80%
+PINAW = (1/(N·R))·Σ (U_t − L_t)        R 为量程；覆盖率达标前提下越窄越好</code></pre>
+<ul><li><strong>可靠性图构建四步</strong>：①名义分位 10%–90% 每档一列；②在滚动验证期统计各分位的实测经验覆盖率（实测低于该分位预测值的频率）；③横轴名义、纵轴实测画点，贴对角线为校准；④系统性偏离 → 分位数校准（经验分位映射或共形化修正）后重画；</li><li><strong>平均覆盖率偏离（PICP − 名义）的解读</strong>：80% 名义实测 65% = 过度自信，尾部损失被低估，进申报前必须校准；实测 ≥ 90% = 用宽度换覆盖，锐度不足，须同时报 PINAW 与 pinball 判断性价比；</li><li>偏离必须分层报告（分季节/分天气类型）：全年平均覆盖达标不代表夏季光伏大发时段达标。</li></ul>
 <hr>
-<h2 id="s9">3. 场景集生成：预测到风险管理的接口</h2>
+<h2 id="s12">3. 场景集生成：预测到风险管理的接口</h2>
 <ul><li><strong>场景三来源</strong>：集合预报成员（气象不确定性）、历史残差自助抽样（模型不确定性）、情景手工构造（极端日、检修、故障）；</li><li><strong>用场</strong>：储能充放电计划的 CVaR、售电采购的组合优化、报价的风险前沿（期望-CVaR 前沿方法见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> §13.2）；</li><li><strong>纪律</strong>：场景集要保留时空相关性（全场站联合抽样），独立抽样会低估联合尾部；场景数量与置信度声明进报告四要素。</li></ul>
+<h3 id="s13">3.1 场景集怎么生成：残差采样与 Copula（概念级）</h3>
+<ul><li><strong>残差采样</strong>：对滚动验证残差做块自助（block bootstrap）保住日内自相关，并按天气类型分层抽——避免&quot;晴天残差&quot;被配到&quot;雨天基线&quot;上；</li><li><strong>Copula 保时空相关</strong>：各场站/各时段用边缘分布 + 秩相关结构（Gaussian/t-Copula 概念级）联合重构；独立抽样会塌掉&quot;全场同低&quot;的联合尾部——5 场站各自 10% 低出力概率时，独立假设下同时低出力概率 0.1⁵ ≈ 0.001%，秩相关 0.5 时升至百分之一量级（D 级数量级演示）；</li><li><strong>集合成员不独立</strong>：成员共享同一模式偏差，当独立样本抽样会重复计入同一误差——§6 第 3 坑在场景层的翻版。</li></ul>
+<h3 id="s14">3.2 场景集接 VaR/ES 与申报决策</h3>
+<ul><li>链路：场景集（负荷/出力/价格逐时段）→ 逐场景利润 → 利润分布 → VaR/ES 定限额；</li><li><strong>申报双接口</strong>：申报量取 §2.3 的 q* 分位；q* 之外剩余尾部的期望损失由 ES 度量，超限额则降申报或配储能缓冲（期望-CVaR 前沿见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> §13.2）；</li><li><strong>复盘锚点</strong>：逐日登记&quot;实际偏差落在场景集第几百分位&quot;——连续落在两端 5% 以内说明场景集低估了不确定性，先查场景集再查点预测。</li></ul>
 <hr>
-<h2 id="s10">4. 漂移管理：模型会变旧</h2>
+<h2 id="s15">4. 漂移管理：模型会变旧</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>漂移源</th><th>信号</th><th>对策</th></tr></thead><tbody><tr><td>结构性负荷增量</td><td>残差趋势项持续同号</td><td>结构项单独建模/分段基数</td></tr><tr><td>电源与 policy 变化</td><td>机制切换年误差跳升</td><td>特征加政策虚拟项，切换期降权旧样本</td></tr><tr><td>气象模式升级</td><td>同输入不同输出</td><td>锁版本训练，回测同版本 hindcast</td></tr><tr><td>设备老化/污损</td><td>单场站残差渐变</td><td>场站级修正系数滚动重估</td></tr></tbody></table></div>
 <ul><li><strong>运营三件套</strong>：逐日残差监控 + 漂移报警阈值 + 定期重训窗口；重训不是天天做——与 <a href="交易台日课与异常处置-SOP-2026-11.html">日课</a> 的参数迭代纪律一致（一次一改、留版本、两周验证）。</li></ul>
+<h3 id="s16">4.1 漂移统计量落地：PSI 与 KS</h3>
+<ul><li><strong>PSI（群体稳定性指数）</strong>：按基线期分布十分位分 10 桶，逐桶比对监控期占比 A_i 与基线占比 B_i：</li></ul>
+<pre tabindex="0"><code>PSI = Σ_{i=1..10} (A_i − B_i) × ln(A_i/B_i)</code></pre>
+<p>  阈值经验：PSI &lt; 0.1 稳定；0.1–0.25 观察（加大监控密度）；&gt; 0.25 显著漂移（触发重训评估）——0.1/0.25 是信贷风控行业沿用的经验阈值而非监管要求，应按本地误差噪声重标定；</p>
+<ul><li><strong>KS 检验</strong>：两样本经验分布最大距离 D = max|F_基线(x) − F_近期(x)|，p &lt; 0.05 判分布显著变化；样本量注意——上万样本时微小漂移也&quot;显著&quot;（p 值不度量漂移大小，须与 PSI 和业务含义联判），百级以下样本功效不足，应拉长窗口而非硬检；</li><li>分位数漂移监控表（D 级格式，逐周滚动更新）：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>监控项</th><th>上周</th><th>本周</th><th>偏移</th><th>触发动作</th></tr></thead><tbody><tr><td>残差 P90（晚峰时段）</td><td>+6 MW</td><td>+11 MW</td><td>+5 MW</td><td>超 ±4 MW → 报警并查特征</td></tr><tr><td>80% 区间 PICP</td><td>79%</td><td>68%</td><td>−11 pp</td><td>连续两周 &lt; 75% → 分位数校准</td></tr><tr><td>q50 pinball</td><td>3.7</td><td>4.9</td><td>+32%</td><td>超 +25% → 查输入源与漂移源</td></tr></tbody></table></div>
+<h3 id="s17">4.2 漂移四源处置动作表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>漂移源</th><th>监控信号</th><th>处置动作</th><th>不处置的后果</th></tr></thead><tbody><tr><td>气象（季节切换/气候异常）</td><td>分季节 PSI 超阈</td><td>季节切换月提高监控频率，分季节基线</td><td>上季模型在新季&quot;假准&quot;</td></tr><tr><td>负荷结构（算力/充电/新用户）</td><td>残差趋势项持续同号</td><td>结构项单独建模，逐月回测解释份额</td><td>β 与基数被污染，误差缓涨</td></tr><tr><td>政策（规则/电价机制切换）</td><td>切换日误差跳升</td><td>断点标记，切换期降权旧样本，加政策虚拟项</td><td>用旧机制规律预测新机制</td></tr><tr><td>模型老化（模式升级/设备污损）</td><td>同输入不同输出、单场站残差渐变</td><td>锁版本回测，场站级修正系数滚动重估</td><td>回测不可复现，修正过期</td></tr></tbody></table></div>
 <hr>
-<h2 id="s11">5. 算例（D 级：方法演示）</h2>
+<h2 id="s18">5. 算例（D 级：方法演示）</h2>
 <aside class="note"><p>负荷 96 点预测的分层评价（合成）：模型 A 平均 MAE 2.1%，模型 B 平均 MAE 2.3%；分时段看晚峰（18–21 时）误差：A 4.8%、B 3.1%。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>模型 A</th><th>模型 B</th><th>选谁</th></tr></thead><tbody><tr><td>全日平均 MAE</td><td>2.1%</td><td>2.3%</td><td>A</td></tr><tr><td>晚峰误差（申报敏感段）</td><td>4.8%</td><td>3.1%</td><td><strong>B</strong></td></tr><tr><td>80% 区间覆盖率</td><td>68%（过自信）</td><td>79%</td><td>B</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：平均指标选 A，按用途（晚峰申报 + 区间可用性）选 B——<strong>评价口径必须对齐用途</strong>；报价用 B 的分位数区间比用 A 的点值更有价值。</li></ul>
 <hr>
-<h2 id="s12">6. 十二个常见坑</h2>
+<h2 id="s19">6. 十二个常见坑</h2>
 <ol><li>随机拆分替代时序拆分，泄漏出&quot;假准&quot;模型；</li><li>用目标时段实况气象做特征；</li><li>集合成员当独立样本抽样；</li><li>报均值不报分位数，忽略罚则不对称；</li><li>只看平均精度不看尖峰时段；</li><li>区间覆盖率不校准，过度自信直接进申报；</li><li>ML 跑赢基准才算数——基准都懒得留；</li><li>AI 气象当唯一输入，弱对流日裸奔；</li><li>模型不锁版本，回测不可复现；</li><li>重训天天做，把噪声当漂移；</li><li>场景集独立抽样，联合尾部被低估；</li><li>把电价预测的评价口径（分布）套到负荷预测（电量/曲线）上。</li></ol>
 <hr>
-<h2 id="s13">7. 观察点</h2>
+<h2 id="s20">7. 观察点</h2>
 <ol><li>AI 气象的业务准入与评测基准（年度重验，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §1.4）；2. 各省功率预测考核是否引入分位数/区间口径；3. GHG/电力之外的概率预测标准化（如调度侧概率预报产品）；4. 数据中心等结构性增量的预测方法学收敛。</li></ol>
 <hr>
-<h2 id="s14">8. 来源与口径</h2>
+<h2 id="s21">8. 来源与口径</h2>
 <ul><li><strong>方法框架</strong>：预测方法学与概率预测教材通用内容（B 级），与 <a href="电价预测方法-2026-11.html">电价预测方法</a>、<a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a> 分工——本页讲操作纪律，不重复数学推导；</li><li>AI 气象：文献级常识口径（B/C），采购前按当年官方评测重验；</li><li>本页算例为 D 级合成，与 <code>weather.py</code>/量化工具口径衔接，不得作为精度承诺。</li></ul>
     </article>
 
@@ -186,7 +239,7 @@ p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-
 
 
     <nav class="pager" aria-label="上下篇">
-          <a class="prev" href="负荷预测-从母线到系统-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">负荷预测：从母线到系统</span></a>
+          <a class="prev" href="光伏功率预测-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">光伏功率预测：从辐照到出力</span></a>
           <a class="next" href="电价预测方法-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">电价预测方法：从结构、统计到概率预测（2026-11）</span></a>
     </nav>
 
@@ -211,20 +264,27 @@ p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-
             <li class="lv2"><a href="#s6">2. 概率预测与分位数申报</a></li>
             <li class="lv3"><a href="#s7">2.1 为什么报分位数</a></li>
             <li class="lv3"><a href="#s8">2.2 区间评价：覆盖率与宽度</a></li>
-            <li class="lv2"><a href="#s9">3. 场景集生成：预测到风险管理的接口</a></li>
-            <li class="lv2"><a href="#s10">4. 漂移管理：模型会变旧</a></li>
-            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s12">6. 十二个常见坑</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="5" data-more-label="展开 5 个小节" data-less-label="收起小节">展开 5 个小节</button>
+            <li class="lv3"><a href="#s9">2.3 不对称罚则下 q* 的推导与数字算例</a></li>
+            <li class="lv3"><a href="#s10">2.4 pinball loss 手算示例（D 级合成/仅演示口径）</a></li>
+            <li class="lv3"><a href="#s11">2.5 区间评价：PICP、PINAW 与可靠性图</a></li>
+            <li class="lv2"><a href="#s12">3. 场景集生成：预测到风险管理的接口</a></li>
+            <li class="lv3"><a href="#s13">3.1 场景集怎么生成：残差采样与 Copula（概念级）</a></li>
+            <li class="lv3"><a href="#s14">3.2 场景集接 VaR/ES 与申报决策</a></li>
+            <li class="lv2"><a href="#s15">4. 漂移管理：模型会变旧</a></li>
+            <li class="lv3"><a href="#s16">4.1 漂移统计量落地：PSI 与 KS</a></li>
+            <li class="lv3"><a href="#s17">4.2 漂移四源处置动作表</a></li>
+            <li class="lv2"><a href="#s18">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s19">6. 十二个常见坑</a></li>
+            <li class="lv2"><a href="#s20">7. 观察点</a></li>
+            <li class="lv2"><a href="#s21">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -237,7 +297,7 @@ p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -254,7 +314,7 @@ p_over &gt; p_under <span class="d-arrow">→</span> q* &gt; 0.5 <span class="d-
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

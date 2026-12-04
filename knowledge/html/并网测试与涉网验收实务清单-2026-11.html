@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>并网测试与涉网验收实务清单：AGC/AVC/一次调频投运试验与考核点闭环 | energy-skills 知识库</title>
-<meta name="description" content="从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与判据，故障穿越/电能质量/模型验证，验收清单与整改闭环，把两个细则考核点倒推为试验验证项。">
+<meta name="description" content="从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与区间判据门槛，试验组织流程与资料清单，常见不通过项的定位与整改，新能源场站与独立储能试验差异，把两个细则考核点倒推为试验验证项。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -84,10 +84,10 @@
     <header class="doc-head">
       <div class="kicker">08 · RENEWABLE<i>知识模块</i></div>
       <h1 class="doc-title">并网测试与涉网验收实务清单：AGC/AVC/一次调频投运试验与考核点闭环（2026-11）</h1>
-      <p class="lede">从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与判据，故障穿越/电能质量/模型验证，验收清单与整改闭环，把两个细则考核点倒推为试验验证项。</p>
+      <p class="lede">从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与区间判据门槛，试验组织流程与资料清单，常见不通过项的定位与整改，新能源场站与独立储能试验差异，把两个细则考核点倒推为试验验证项。</p>
       <p class="hook">并网测试与涉网验收</p>
-      <div class="tags"><span class="tag">并网测试</span><span class="tag">涉网验收</span><span class="tag">投运试验</span><span class="tag">AGC</span></div>
-      <div class="doc-meta"><span>约 5.0k 字</span><span>阅读约 9 分钟</span><span>14 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="tags"><span class="tag">并网测试</span><span class="tag">涉网验收</span><span class="tag">投运试验</span><span class="tag">AGC</span><span class="tag">试验判据</span><span class="tag">储能试验差异</span></div>
+      <div class="doc-meta"><span>约 7.6k 字</span><span>阅读约 14 分钟</span><span>14 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -95,23 +95,23 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 测试体系全景</a></li>
-            <li class="lv2"><a href="#s7">2. AGC 投运试验</a></li>
-            <li class="lv2"><a href="#s11">3. AVC 投运试验</a></li>
-            <li class="lv2"><a href="#s14">4. 一次调频投运试验</a></li>
-            <li class="lv2"><a href="#s18">5. 故障穿越与涉网保护</a></li>
-            <li class="lv2"><a href="#s21">6. 电能质量与模型验证</a></li>
-            <li class="lv2"><a href="#s24">7. 验收清单与整改闭环</a></li>
-            <li class="lv2"><a href="#s27">8. 两个细则考核点怎么过</a></li>
-            <li class="lv2"><a href="#s31">9. 合成算例（D 级）：一次调频频率阶跃试验</a></li>
-            <li class="lv2"><a href="#s36">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s37">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s38">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s39">速查</a></li>
+            <li class="lv2"><a href="#s8">2. AGC 投运试验</a></li>
+            <li class="lv2"><a href="#s12">3. AVC 投运试验</a></li>
+            <li class="lv2"><a href="#s15">4. 一次调频投运试验</a></li>
+            <li class="lv2"><a href="#s21">5. 故障穿越与涉网保护</a></li>
+            <li class="lv2"><a href="#s24">6. 电能质量与模型验证</a></li>
+            <li class="lv2"><a href="#s27">7. 验收清单与整改闭环</a></li>
+            <li class="lv2"><a href="#s31">8. 两个细则考核点怎么过</a></li>
+            <li class="lv2"><a href="#s35">9. 合成算例（D 级）：一次调频频率阶跃试验</a></li>
+            <li class="lv2"><a href="#s40">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s41">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s42">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s43">速查</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（新能源与并网·工程验收）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源开发与并网专家</a>（并网流程）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（涉网性能）、<a href="../../skills/ems-dispatch/SKILL.md">EMS 优化调度专家</a>（调度接口）</p><p>用途：回答&quot;并网要做哪些试验、AGC/AVC/一次调频投运试验怎么做、判据是什么、两个细则考核点怎么过、验收清单怎么闭环&quot;五类问题。本文做试验方法与清单整理；具体标准号、判据阈值与考核公式以现行国标/行标、区域两个细则与并网调度协议为准。</p><p>控制层衔接：AGC/AVC/一次调频投运试验之后，运行期如何考核与闭环，见<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-12-02｜定位：知识库模块（新能源与并网·工程验收）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源开发与并网专家</a>（并网流程）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（涉网性能）、<a href="../../skills/ems-dispatch/SKILL.md">EMS 优化调度专家</a>（调度接口）</p><p>用途：回答&quot;并网要做哪些试验、AGC/AVC/一次调频投运试验怎么做、判据是什么、两个细则考核点怎么过、验收清单怎么闭环&quot;五类问题。本文做试验方法与清单整理；具体标准号、判据阈值与考核公式以现行国标/行标、区域两个细则与并网调度协议为准。</p><p>控制层衔接：AGC/AVC/一次调频投运试验之后，运行期如何考核与闭环，见<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>。</p></aside>
 <hr>
 <h2 id="s1">0. 一页看懂</h2>
 <h3 id="s2">0.1 三句话</h3>
@@ -126,83 +126,99 @@
 <p>构网型储能的型式/并网测试细节见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a> §5.10。</p>
 <h3 id="s6">1.2 场站级 ≠ 单机型式</h3>
 <p>单机/单 PCS 型式试验过了，不等于场站级涉网性能达标。多机并联的环流、功率分配、主从切换、振荡，以及场站级 AGC/AVC 协调，必须做场站级试验。AEMO 经验：场站级验收、模型先行、分阶段调试、弱网实测。</p>
+<h3 id="s7">1.3 试验组织流程与资料清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>阶段</th><th>主要工作</th><th>责任方</th><th>关键输出</th></tr></thead><tbody><tr><td>准备</td><td>资料清单齐备、定值单与调度下发单逐项核对、试验方案报调度审核、联系人与时限确认</td><td>业主 + 试验机构 + 调度</td><td>批准的涉网试验方案、工作票</td></tr><tr><td>预演</td><td>不扰动电网的信号/通道/采集核对，模拟扰动注入与数据记录流程走一遍</td><td>试验机构 + 场站运维</td><td>预演记录与问题清单</td></tr><tr><td>正式试验</td><td>按方案执行阶跃/扰动/连续调节，逐项记录原始数据与调度令</td><td>试验机构主导，调度许可</td><td>原始录波与试验记录</td></tr><tr><td>报告</td><td>数据分析、按判据逐项判定、偏差与工况说明</td><td>试验机构</td><td>试验报告（含编号/版本/日期）</td></tr><tr><td>验收归档</td><td>电网验收、不合格项整改复测销号、报告/定值/模型参数归档</td><td>业主 + 电网公司</td><td>验收意见与归档清单</td></tr></tbody></table></div>
+<p>准备阶段资料清单（最小可用）：并网调度协议、涉网试验方案（报批版）、定值单（继电保护/安全自动装置/AGC/AVC 参数）、试验报告模板、试验机构资质与授权文件、调度与场站联系人清单、通信通道与对时确认记录。缺哪一项，验收时就可能被要求补哪一项。</p>
 <hr>
-<h2 id="s7">2. AGC 投运试验</h2>
-<h3 id="s8">2.1 测试方法</h3>
+<h2 id="s8">2. AGC 投运试验</h2>
+<h3 id="s9">2.1 测试方法</h3>
 <ul><li><strong>阶跃指令</strong>：调度下发有功阶跃（升/降），记录响应时间、调节速率、调节精度；</li><li><strong>连续调节</strong>：跟踪计划曲线，记录跟踪偏差；</li><li><strong>往返试验</strong>：升→降→升，验证双向调节与死区。</li></ul>
-<h3 id="s9">2.2 判据（对应考核）</h3>
+<h3 id="s10">2.2 判据（对应考核）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>含义</th><th>考核对应</th></tr></thead><tbody><tr><td>响应时间</td><td>指令到开始动作</td><td>火电 60 s / 水电 20 s 标准（B）</td></tr><tr><td>调节速率</td><td>MW/min</td><td>区域细则速率门槛</td></tr><tr><td>调节精度</td><td>稳态偏差占指令比</td><td>区域细则精度门槛</td></tr></tbody></table></div>
 <p>考核公式与罚则见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §4。试验判据须与所在区域考核口径一致，否则试验过了运行仍考核。</p>
-<h3 id="s10">2.3 试验条件</h3>
+<h3 id="s11">2.3 试验条件</h3>
 <p>记录试验时机组工况（负荷率/煤质/水头）、AGC 投运方式、通信通道、数据采集时标。条件不同结果不可比。</p>
 <hr>
-<h2 id="s11">3. AVC 投运试验</h2>
-<h3 id="s12">3.1 测试方法</h3>
+<h2 id="s12">3. AVC 投运试验</h2>
+<h3 id="s13">3.1 测试方法</h3>
 <ul><li><strong>电压阶跃</strong>：并网点电压目标阶跃，记录无功响应与电压调节速率/精度；</li><li><strong>无功指令跟踪</strong>：跟踪调度无功曲线；</li><li><strong>闭锁逻辑</strong>：验证电压越限/保护闭锁正确动作。</li></ul>
-<h3 id="s13">3.2 判据</h3>
+<h3 id="s14">3.2 判据</h3>
 <p>电压调节速率、调节精度、无功响应时间，对应 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a> §5 AVC 考核。新能源/储能 AVC 需验证无功容量与电压支撑能力。</p>
 <hr>
-<h2 id="s14">4. 一次调频投运试验</h2>
-<h3 id="s15">4.1 测试方法</h3>
+<h2 id="s15">4. 一次调频投运试验</h2>
+<h3 id="s16">4.1 测试方法</h3>
 <ul><li><strong>频率阶跃/扰动注入</strong>：模拟频率偏差（如 −0.1 Hz），记录机组有功响应；</li><li><strong>下垂特性验证</strong>：实测 ΔP-Δf 关系与调差 R 一致；</li><li><strong>动作时间</strong>：频率越限到功率响应的时间；</li><li><strong>贡献电量</strong>：动作期间实际贡献电量与理论贡献之比。</li></ul>
-<h3 id="s16">4.2 判据（对应考核）</h3>
+<h3 id="s17">4.2 判据（对应考核）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>含义</th><th>考核对应</th></tr></thead><tbody><tr><td>动作合格率</td><td>正确动作次数占比</td><td>区域细则合格率门槛</td></tr><tr><td>贡献电量门槛</td><td>实际/理论贡献比</td><td>如南方 70%/35% 档（B）</td></tr><tr><td>响应时间</td><td>频率越限到响应</td><td>区域细则时间门槛</td></tr><tr><td>调差 R</td><td>下垂斜率</td><td>4%–5% 典型（B）</td></tr></tbody></table></div>
 <p>考核公式见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a> §6。</p>
-<h3 id="s17">4.3 新能源与储能专项</h3>
+<h3 id="s18">4.3 新能源与储能专项</h3>
 <p>新能源场站/储能一次调频需验证快速频率响应能力、变流器控制参数、SOC 裕度（储能）与可用功率。储能一次调频受 SOC 与功率限制，试验须覆盖不同 SOC 工况。新能源与储能专项考核见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a> §10。</p>
+<h3 id="s19">4.4 AGC/AVC/一次调频试验判据汇总（区间口径）</h3>
+<p>下表把 §2–§4 的判据合并为一张门槛表，均为<strong>区间口径</strong>：逐省/逐区域细则差异大，投运试验判据必须对齐所在区域现行细则与并网调度协议（B/待核），考核公式见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>试验</th><th>指标</th><th>常见门槛（区间口径）</th><th>来源与级别</th></tr></thead><tbody><tr><td>AGC</td><td>响应时间</td><td>火电 60 s、水电 20 s；山东 2026 独立储能 ≤15 s、调节时间 ≤20 s</td><td>区域细则常见值，B；山东 A</td></tr><tr><td>AGC</td><td>调节速率</td><td>标准速率按机组类型：直吹式火电 1.5% Pn/min、水电 10% Pn/min 量级</td><td>区域细则，B</td></tr><tr><td>AGC</td><td>调节精度</td><td>常见 1% Pn；山东储能 ≤0.5 MW 或 1% 容量（取大）</td><td>区域细则，B；山东 A/B</td></tr><tr><td>AGC</td><td>可用率/投运率</td><td>常见 96%–98% 门槛</td><td>区域细则，B</td></tr><tr><td>AGC</td><td>K 值</td><td>K1/K2/K3 分项常见上限 2、下限 0.1；综合 Kp 原则 ≤2</td><td>196 号文，A；区域细则，B</td></tr><tr><td>AVC</td><td>投运率/调节合格率</td><td>常见 98%/96%（山东储能）；安徽口径 99%/99%</td><td>山东 A/B；安徽 B/C</td></tr><tr><td>AVC</td><td>无功调用合格率</td><td>山东 90%；月度封顶常见 0.5%–2%</td><td>山东 A/B；封顶 B</td></tr><tr><td>一次调频</td><td>死区</td><td>风电 ±0.03~0.06 Hz、光伏 ±0.02~0.05 Hz、储能 ±0.03~0.05 Hz；山东储能 ±0.05 Hz</td><td>GB/T 40595-2021，B；山东 A/B</td></tr><tr><td>一次调频</td><td>调差率</td><td>新能源/储能 2%–6%（推荐 5%）；山东储能取 2%</td><td>GB/T 40595，B；山东 A/B</td></tr><tr><td>一次调频</td><td>响应时间</td><td>响应滞后 ≤1 s、上升 ≤3 s、调节 ≤4 s（新能源/储能口径）；火电按 15 s 达 75%、30 s 达 90%</td><td>GB/T 40595 与 GB/T 30370，B</td></tr><tr><td>一次调频</td><td>贡献电量门槛</td><td>南方 70%（循环流化床等 35%）；华北口径 60 s ≥65%（草案）</td><td>区域细则，B；华北草案</td></tr><tr><td>一次调频</td><td>投入率</td><td>月度投入率不低于 90% 量级，逐档计考核</td><td>区域细则，B</td></tr></tbody></table></div>
+<p>读表纪律：门槛数值是&quot;检索起点&quot;不是&quot;验收依据&quot;——先取所在区域现行细则与调度下发的定值单，再写进试验方案；区域换版年（2026）尤其要核对版本号。</p>
+<h3 id="s20">4.5 新能源场站与独立储能的试验差异</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>新能源场站</th><th>独立储能</th></tr></thead><tbody><tr><td>AGC 方向</td><td>单向发电调节为主，配合功率预测计划曲线</td><td>充/放双向调节，上/下两个方向都要测</td></tr><tr><td>工况覆盖</td><td>负荷率/来水/辐照工况</td><td>需覆盖不同 SOC 档位与温度工况，低 SOC 的退出与闭锁逻辑必测（库内口径，§4.3）</td></tr><tr><td>一次调频</td><td>变流器快速频率响应，受当时出力限制</td><td>受 SOC 与可用功率双重限制，理论上限随工况变化</td></tr><tr><td>计划曲线跟踪</td><td>日前/超短期预测曲线联调</td><td>更细粒度计划曲线跟踪（山东 5 min/±1%，A/B），SOC 沿曲线闭环</td></tr><tr><td>专项考核数据链</td><td>功率预测准确率上报链路</td><td>SOC 准确率与能量可用率数据链（山东 2026 考核口径，A/B）</td></tr><tr><td>故障穿越/防孤岛</td><td>场站级 LVRT/HVRT、防孤岛（分布式场景）</td><td>故障穿越按接入系统要求执行；防孤岛是否单独试验库内无明确口径（待核）</td></tr></tbody></table></div>
+<p>差异的根源：储能的约束变量多一个 SOC——试验方案如果只照抄风电/光伏模板，会漏掉&quot;半个 SOC 就被调度指令卡死&quot;的失败模式。</p>
 <hr>
-<h2 id="s18">5. 故障穿越与涉网保护</h2>
-<h3 id="s19">5.1 故障穿越</h3>
+<h2 id="s21">5. 故障穿越与涉网保护</h2>
+<h3 id="s22">5.1 故障穿越</h3>
 <ul><li><strong>低电压穿越（LVRT）</strong>：并网点电压跌落时不脱网、按要求注入无功；</li><li><strong>高电压穿越（HVRT）</strong>：电压升高时不脱网、吸收无功；</li><li><strong>频率适应性</strong>：频率偏移范围内持续运行。</li></ul>
-<h3 id="s20">5.2 防孤岛与保护定值</h3>
+<h3 id="s23">5.2 防孤岛与保护定值</h3>
 <p>防孤岛保护动作时间、保护定值与电网配合校验。构网型储能的故障穿越/孤岛/黑启动测试见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线</a> §5。</p>
 <hr>
-<h2 id="s21">6. 电能质量与模型验证</h2>
-<h3 id="s22">6.1 电能质量</h3>
+<h2 id="s24">6. 电能质量与模型验证</h2>
+<h3 id="s25">6.1 电能质量</h3>
 <p>谐波、闪变、三相不平衡、直流分量按国标限值测试。变流器型电源（新能源/储能）谐波与开关频率相关，需现场实测。</p>
-<h3 id="s23">6.2 模型验证</h3>
+<h3 id="s26">6.2 模型验证</h3>
 <p>机电暂态/电磁暂态模型参数辨识，仿真与实测一致性校验。模型先行是场站级验收的前提——模型不准，调度仿真校核失真。弱网（低 SCR）项目尤其需要弱网实测与模型校核。</p>
 <hr>
-<h2 id="s24">7. 验收清单与整改闭环</h2>
-<h3 id="s25">7.1 验收清单（最小可用）</h3>
+<h2 id="s27">7. 验收清单与整改闭环</h2>
+<h3 id="s28">7.1 验收清单（最小可用）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>标准号</td><td>试验依据的国标/行标/企标版本</td></tr><tr><td>测试项目</td><td>AGC/AVC/一次调频/故障穿越/电能质量/防孤岛/模型</td></tr><tr><td>测试条件</td><td>SCR、SOC、温度、负荷率、电网工况</td></tr><tr><td>判据</td><td>各指标阈值（与区域考核口径一致）</td></tr><tr><td>第三方机构</td><td>试验主体与资质</td></tr><tr><td>报告版本</td><td>报告编号/版本/日期</td></tr><tr><td>模型参数</td><td>辨识参数与仿真一致性</td></tr><tr><td>保护定值</td><td>定值单与电网配合</td></tr><tr><td>整改闭环</td><td>不合格项→整改→复测→销号</td></tr></tbody></table></div>
-<h3 id="s26">7.2 整改闭环</h3>
+<h3 id="s29">7.2 整改闭环</h3>
 <p>不合格项必须整改→复测→销号，不能&quot;带病并网&quot;。整改记录与复测报告归档，支持运行期考核争议追溯。</p>
+<h3 id="s30">7.3 常见不通过项清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>不通过项</th><th>现场表现</th><th>定位方法</th><th>整改动作</th></tr></thead><tbody><tr><td>信号未接或接错</td><td>试验数据缺项、遥测恒零/恒满量程、功率极性反</td><td>逐点四级对线：源端加信号 → 装置 → 远动/网关 → 主站，比对数值与极性</td><td>重接并做点表版本变更，受影响判据全部复测</td></tr><tr><td>定值与调度单不符</td><td>死区/调差/限幅/响应时间实测与调度下发定值单不一致</td><td>对照定值单逐项读取装置实际定值并拍照留痕</td><td>按调度单重新整定，履行涉网参数变更报备后再复测</td></tr><tr><td>扰动响应超时</td><td>阶跃后功率未在门槛时间内跨出死区</td><td>分段计时定位：指令下发 → 通信 → 控制器 → 执行器，查录波时标</td><td>优化控制周期/通信路径/执行机构，必要时升级硬件后重试</td></tr><tr><td>死区设置错误</td><td>小扰动不动作或频繁动作、贡献电量指数不足</td><td>用频率阶跃实测 ΔP-Δf 折线反推实际死区与调差率</td><td>按并网调度协议与 GB/T 40595 区间重设死区/调差并复测</td></tr><tr><td>通信中断</td><td>试验中通道闪断、数据丢帧、时标漂移导致判据无法计算</td><td>查通道告警、对时偏差、丢帧统计与补传记录</td><td>修复冗余通道与对时源，补齐原时标数据后重做该工况</td></tr></tbody></table></div>
+<p>前四项都指向同一个根因家族：<strong>试验判据必须与考核口径、调度定值单三方一致</strong>（§8.1 倒推逻辑）；通信类不通过项则先修数据链路，再谈性能——没有可信时标，任何判据都不成立。</p>
 <hr>
-<h2 id="s27">8. 两个细则考核点怎么过</h2>
-<h3 id="s28">8.1 倒推逻辑</h3>
+<h2 id="s31">8. 两个细则考核点怎么过</h2>
+<h3 id="s32">8.1 倒推逻辑</h3>
 <pre tabindex="0"><code>运行期考核点 -&gt; 试验验证项 -&gt; 整改达标 -&gt; 运行期监测 -&gt; 免考条款利用</code></pre>
 <p>把考核公式倒推为试验验证项：考核调节速率→试验测速率达标；考核贡献电量→试验测贡献比达标；考核响应时间→试验测时间达标。</p>
-<h3 id="s29">8.2 运行期持续达标</h3>
+<h3 id="s33">8.2 运行期持续达标</h3>
 <p>试验达标只是起点。运行期需监测 AGC/AVC/一次调频性能不漂移（设备老化/工况变化/参数失配），定期复测。合规运维清单见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a> §11。</p>
-<h3 id="s30">8.3 免考条款利用</h3>
+<h3 id="s34">8.3 免考条款利用</h3>
 <p>合理利用免考核条款（调度指令异常/不可抗力/试验期等），但免考不是常态依赖。免考条款见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核</a> §8。</p>
 <hr>
-<h2 id="s31">9. 合成算例（D 级）：一次调频频率阶跃试验</h2>
-<h3 id="s32">9.1 场景</h3>
+<h2 id="s35">9. 合成算例（D 级）：一次调频频率阶跃试验</h2>
+<h3 id="s36">9.1 场景</h3>
 <p>机组额定 100 MW，调差 R = 5%，频率阶跃 −0.1 Hz（50 → 49.9 Hz）。</p>
-<h3 id="s33">9.2 理论贡献</h3>
+<h3 id="s37">9.2 理论贡献</h3>
 <pre tabindex="0"><code>DeltaP = -(1/R) * (Deltaf/f0) * Pn
        = -(1/0.05) * (-0.1/50) * 100
        = -20 * (-0.002) * 100 = +4 MW</code></pre>
 <p>频率下降，机组应增发 4 MW 支撑频率。</p>
-<h3 id="s34">9.3 实测与判据（D 级假设）</h3>
+<h3 id="s38">9.3 实测与判据（D 级假设）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>理论/判据</th><th>实测</th><th>结论</th></tr></thead><tbody><tr><td>贡献功率</td><td>4 MW</td><td>3.6 MW（90%）</td><td>达 70% 门槛，合格</td></tr><tr><td>响应时间</td><td>≤ 区域门槛</td><td>15 s</td><td>合格（假设门槛内）</td></tr><tr><td>调差 R</td><td>5%</td><td>实测斜率一致</td><td>合格</td></tr></tbody></table></div>
-<h3 id="s35">9.4 读图</h3>
+<h3 id="s39">9.4 读图</h3>
 <ul><li>实测贡献 3.6 MW = 理论的 90%，高于 70% 门槛 → 动作合格；</li><li>若实测仅 2 MW（50%），低于门槛 → 不合格，需整改控制参数/调差；</li><li>试验须覆盖不同工况（负荷率/SOC），单点合格不代表全工况合格。</li></ul>
 <hr>
-<h2 id="s36">10. 常见错误（10 条）</h2>
+<h2 id="s40">10. 常见错误（10 条）</h2>
 <ol><li>只做单机型式试验，不做场站级并网验收。</li><li>试验判据与区域考核口径不一致，试验过了运行仍考核。</li><li>一次调频只测单工况，不覆盖负荷率/SOC 变化。</li><li>模型不先行，仿真校核失真。</li><li>弱网项目不做弱网实测，强网判据套弱网。</li><li>验收清单缺测试条件/报告版本/保护定值，无法追溯。</li><li>不合格项不整改复测，带病并网。</li><li>试验达标后运行期不复测，性能漂移被考核。</li><li>把免考条款当常态依赖。</li><li>保护定值不与电网配合校验，故障穿越/防孤岛误动。</li></ol>
 <hr>
-<h2 id="s37">11. 待核实与未定事项</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各区域 AGC/AVC/一次调频试验判据阈值</td><td>分区域、会调整</td><td>区域两个细则 + 并网调度协议</td></tr><tr><td>故障穿越/电能质量现行国标版本</td><td>标准更新</td><td>国标/行标全文</td></tr><tr><td>构网型储能差异化并网指标</td><td>演进中</td><td>区域并网细则 + 调度规程</td></tr><tr><td>模型验证与参数辨识规范</td><td>分区域</td><td>调度机构模型管理要求</td></tr><tr><td>新能源/储能一次调频强制要求范围</td><td>分地区</td><td>区域并网细则</td></tr></tbody></table></div>
+<h2 id="s41">11. 待核实与未定事项</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各区域 AGC/AVC/一次调频试验判据阈值</td><td>分区域、会调整</td><td>区域两个细则 + 并网调度协议</td></tr><tr><td>故障穿越/电能质量现行国标版本</td><td>标准更新</td><td>国标/行标全文</td></tr><tr><td>构网型储能差异化并网指标</td><td>演进中</td><td>区域并网细则 + 调度规程</td></tr><tr><td>模型验证与参数辨识规范</td><td>分区域</td><td>调度机构模型管理要求</td></tr><tr><td>新能源/储能一次调频强制要求范围</td><td>分地区</td><td>区域并网细则</td></tr><tr><td>§4.5 各省储能试验工况档位（SOC/温度分档）与防孤岛适用性</td><td>逐项目、待核</td><td>并网调度协议 + 省级并网细则</td></tr><tr><td>§4.4 华北 65% 贡献门槛等草案口径的定稿值</td><td>草案</td><td>区域细则定稿公告</td></tr></tbody></table></div>
 <hr>
-<h2 id="s38">12. 与技能和其他笔记的分工</h2>
+<h2 id="s42">12. 与技能和其他笔记的分工</h2>
 <ul><li><strong>本文</strong>：试验体系 + AGC/AVC/一次调频投运试验方法判据 + 验收清单 + 考核点倒推闭环。</li><li><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>：考核公式、罚则、免考（本文是其试验验证侧）。</li><li><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a> §5：构网型测试与并网指标。</li><li><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a>：项目并网流程与可研。</li><li><a href="EMS数据接口参考架构-2026-11.html">EMS 数据接口参考架构</a>：调度接口契约（试验验证的对象）。</li><li><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>：试验数据采集与时标。</li><li>技能正文引用本文，不复述试验判据表。</li></ul>
-<h2 id="s39">速查</h2>
+<h2 id="s43">速查</h2>
 <pre tabindex="0"><code>测试体系：型式 -&gt; 出厂 -&gt; 现场调试 -&gt; 并网验收 -&gt; 投运试验 -&gt; 运行期考核
-AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s 水电20s）
+试验组织：准备(资料/定值/联系人) -&gt; 预演 -&gt; 正式试验 -&gt; 报告 -&gt; 验收归档
+AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s 水电20s；区间口径待核）
 一次调频：频率阶跃，DeltaP=-(1/R)*(Deltaf/f0)*Pn，测贡献比/响应/调差
+储能差异：双向调节 + SOC 档位工况 + 能量可用率/SOC 准确率数据链
+不通过五项：信号接错 / 定值不符 / 响应超时 / 死区错误 / 通信中断，先修链路再谈性能
 考核点倒推：考核公式 -&gt; 试验验证项 -&gt; 整改达标 -&gt; 运行监测 -&gt; 免考利用
 验收清单：标准号/项目/条件(SCR/SOC/温度)/判据/第三方/报告/模型/定值/整改闭环
 铁律：场站级≠单机型式；试验判据对齐考核口径；不合格必整改复测</code></pre>
@@ -229,7 +245,7 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
         <a class="related-card" href="EMS数据接口参考架构-2026-11.html">
           <span class="related-type">跨区对照</span>
           <b>EMS 数据接口参考架构：设备、调度、市场与计量结算的契约</b>
-          <span>把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、同源同时标铁律、计量点映射、接口设计六原则与演进观察清单，附计量偏差算例。</span>
+          <span>把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差算例。</span>
         </a>
       </div>
       <p class="related-rest"><b>更多关联</b><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a><a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环：从 ACE 到场站考核</a><a href="动态安全评估与紧急控制-2026-11.html">动态安全评估与紧急控制：从静态 N-1 到暂态稳定</a><a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析：从阻抗扫描到参数整定</a><a href="微电网与储能电站保护整定-2026-11.html">微电网与储能电站保护整定：从 IBR 故障电流到并离网定值切换</a><a href="BMS与储能EMS的状态边界-2026-11.html">BMS 与储能 EMS 的状态边界：SOC/SOH/SOP、均衡与安全联锁</a></p>
@@ -270,47 +286,51 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
             <li class="lv2"><a href="#s4">1. 测试体系全景</a></li>
             <li class="lv3"><a href="#s5">1.1 分阶段</a></li>
             <li class="lv3"><a href="#s6">1.2 场站级 ≠ 单机型式</a></li>
-            <li class="lv2"><a href="#s7">2. AGC 投运试验</a></li>
-            <li class="lv3"><a href="#s8">2.1 测试方法</a></li>
-            <li class="lv3"><a href="#s9">2.2 判据（对应考核）</a></li>
-            <li class="lv3"><a href="#s10">2.3 试验条件</a></li>
-            <li class="lv2"><a href="#s11">3. AVC 投运试验</a></li>
-            <li class="lv3"><a href="#s12">3.1 测试方法</a></li>
-            <li class="lv3"><a href="#s13">3.2 判据</a></li>
-            <li class="lv2"><a href="#s14">4. 一次调频投运试验</a></li>
-            <li class="lv3"><a href="#s15">4.1 测试方法</a></li>
-            <li class="lv3"><a href="#s16">4.2 判据（对应考核）</a></li>
-            <li class="lv3"><a href="#s17">4.3 新能源与储能专项</a></li>
-            <li class="lv2"><a href="#s18">5. 故障穿越与涉网保护</a></li>
-            <li class="lv3"><a href="#s19">5.1 故障穿越</a></li>
-            <li class="lv3"><a href="#s20">5.2 防孤岛与保护定值</a></li>
-            <li class="lv2"><a href="#s21">6. 电能质量与模型验证</a></li>
-            <li class="lv3"><a href="#s22">6.1 电能质量</a></li>
-            <li class="lv3"><a href="#s23">6.2 模型验证</a></li>
-            <li class="lv2"><a href="#s24">7. 验收清单与整改闭环</a></li>
-            <li class="lv3"><a href="#s25">7.1 验收清单（最小可用）</a></li>
-            <li class="lv3"><a href="#s26">7.2 整改闭环</a></li>
-            <li class="lv2"><a href="#s27">8. 两个细则考核点怎么过</a></li>
-            <li class="lv3"><a href="#s28">8.1 倒推逻辑</a></li>
-            <li class="lv3"><a href="#s29">8.2 运行期持续达标</a></li>
-            <li class="lv3"><a href="#s30">8.3 免考条款利用</a></li>
-            <li class="lv2"><a href="#s31">9. 合成算例（D 级）：一次调频频率阶跃试验</a></li>
-            <li class="lv3"><a href="#s32">9.1 场景</a></li>
-            <li class="lv3"><a href="#s33">9.2 理论贡献</a></li>
-            <li class="lv3"><a href="#s34">9.3 实测与判据（D 级假设）</a></li>
-            <li class="lv3"><a href="#s35">9.4 读图</a></li>
-            <li class="lv2"><a href="#s36">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s37">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s38">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s39">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="25" data-more-label="展开 25 个小节" data-less-label="收起小节">展开 25 个小节</button>
+            <li class="lv3"><a href="#s7">1.3 试验组织流程与资料清单</a></li>
+            <li class="lv2"><a href="#s8">2. AGC 投运试验</a></li>
+            <li class="lv3"><a href="#s9">2.1 测试方法</a></li>
+            <li class="lv3"><a href="#s10">2.2 判据（对应考核）</a></li>
+            <li class="lv3"><a href="#s11">2.3 试验条件</a></li>
+            <li class="lv2"><a href="#s12">3. AVC 投运试验</a></li>
+            <li class="lv3"><a href="#s13">3.1 测试方法</a></li>
+            <li class="lv3"><a href="#s14">3.2 判据</a></li>
+            <li class="lv2"><a href="#s15">4. 一次调频投运试验</a></li>
+            <li class="lv3"><a href="#s16">4.1 测试方法</a></li>
+            <li class="lv3"><a href="#s17">4.2 判据（对应考核）</a></li>
+            <li class="lv3"><a href="#s18">4.3 新能源与储能专项</a></li>
+            <li class="lv3"><a href="#s19">4.4 AGC/AVC/一次调频试验判据汇总（区间口径）</a></li>
+            <li class="lv3"><a href="#s20">4.5 新能源场站与独立储能的试验差异</a></li>
+            <li class="lv2"><a href="#s21">5. 故障穿越与涉网保护</a></li>
+            <li class="lv3"><a href="#s22">5.1 故障穿越</a></li>
+            <li class="lv3"><a href="#s23">5.2 防孤岛与保护定值</a></li>
+            <li class="lv2"><a href="#s24">6. 电能质量与模型验证</a></li>
+            <li class="lv3"><a href="#s25">6.1 电能质量</a></li>
+            <li class="lv3"><a href="#s26">6.2 模型验证</a></li>
+            <li class="lv2"><a href="#s27">7. 验收清单与整改闭环</a></li>
+            <li class="lv3"><a href="#s28">7.1 验收清单（最小可用）</a></li>
+            <li class="lv3"><a href="#s29">7.2 整改闭环</a></li>
+            <li class="lv3"><a href="#s30">7.3 常见不通过项清单</a></li>
+            <li class="lv2"><a href="#s31">8. 两个细则考核点怎么过</a></li>
+            <li class="lv3"><a href="#s32">8.1 倒推逻辑</a></li>
+            <li class="lv3"><a href="#s33">8.2 运行期持续达标</a></li>
+            <li class="lv3"><a href="#s34">8.3 免考条款利用</a></li>
+            <li class="lv2"><a href="#s35">9. 合成算例（D 级）：一次调频频率阶跃试验</a></li>
+            <li class="lv3"><a href="#s36">9.1 场景</a></li>
+            <li class="lv3"><a href="#s37">9.2 理论贡献</a></li>
+            <li class="lv3"><a href="#s38">9.3 实测与判据（D 级假设）</a></li>
+            <li class="lv3"><a href="#s39">9.4 读图</a></li>
+            <li class="lv2"><a href="#s40">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s41">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s42">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s43">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="29" data-more-label="展开 29 个小节" data-less-label="收起小节">展开 29 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -323,7 +343,7 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -340,7 +360,7 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

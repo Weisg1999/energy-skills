@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>光伏功率预测：从辐照到出力 | energy-skills 知识库</title>
+<meta name="description" content="光伏功率预测的辐照到出力全链：NWP 与云图到辐照、辐照到功率转换（温度/灰尘/clipping）、超短期与短期分层、损耗与限电修正、两个细则考核与申报联动，附 100 MW 电站两日全链 D 级算例与风电对照。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="forecast" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">03 · FORECAST</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">光伏功率预测：从辐照到出力</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../光伏功率预测-2026-12.md">.md 源文件<small>knowledge/光伏功率预测-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">03 · FORECAST</div>
+    <h2 class="nav-cat"><a href="../index.html#forecast">预测与气象</a></h2>
+    <ul class="nav-list">
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li class="on" aria-current="page"><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
+              <li><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
+              <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">03 · FORECAST<i>知识模块</i></div>
+      <h1 class="doc-title">光伏功率预测：从辐照到出力（2026-12）</h1>
+      <p class="lede">光伏功率预测的辐照到出力全链：NWP 与云图到辐照、辐照到功率转换（温度/灰尘/clipping）、超短期与短期分层、损耗与限电修正、两个细则考核与申报联动，附 100 MW 电站两日全链 D 级算例与风电对照。</p>
+      <p class="hook">预测与气象（P2）</p>
+      <div class="tags"><span class="tag">辐照度</span><span class="tag">NWP 订正</span><span class="tag">功率预测考核</span></div>
+      <div class="doc-meta"><span>约 9.4k 字</span><span>阅读约 18 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（11）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s3">1. 预测链条总览：四段链路与时间尺度</a></li>
+            <li class="lv2"><a href="#s6">2. 辐照预测：分解、订正与外推</a></li>
+            <li class="lv2"><a href="#s12">3. 功率转换链：从 POA 到可用出力</a></li>
+            <li class="lv2"><a href="#s15">4. 考核与申报联动（口径对齐两个细则篇）</a></li>
+            <li class="lv2"><a href="#s19">5. 数据与工程：传感器、质控与评价</a></li>
+            <li class="lv2"><a href="#s21">6. 风电对照：为什么风功率预测通常更难</a></li>
+            <li class="lv2"><a href="#s23">7. D 级算例：100 MW 电站两日全链演示</a></li>
+            <li class="lv2"><a href="#s24">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s25">9. 观察点</a></li>
+            <li class="lv2"><a href="#s26">10. 来源与口径</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>光伏发电功率预测本身</strong>——辐照预测、功率转换链、损耗与限电修正、两个细则考核与申报联动；气象数据怎么取见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a>，负荷侧三层结构与考核联动见 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a>，分位数申报与泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>，考核公式与免考条款的原文口径见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>。</p><p>用途：回答&quot;光伏预测分几段链路、辐照怎么订正、损耗怎么修、限电日怎么算、考核怎么扣、与风电预测差在哪&quot;六类问题。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>光伏预测是物理链，不是黑箱拟合</strong>：气象 → 辐照 → 功率 → 场站群汇总，四段各自可检验、可订正——误差藏在哪一段，拆开看才知道。</li><li><strong>短期靠 NWP，超短期靠外推</strong>：0–72 h 由数值天气预报主导；15 min–4 h 由卫星云图/天空图像外推加滚动订正主导，两套数据源、两套模型，不能互混。</li><li><strong>误差大头在云不在转换</strong>：功率转换链（温度/灰尘/clipping）误差是系统性的、可订正的；云的生消与移动误差是随机的、分型相关的——多云转折日误差可比晴天大数倍（C 级行业经验）。</li><li><strong>考核基准是可用出力不是实发</strong>：限电日拿实发当预测目标，模型学会的是&quot;限电&quot;而不是&quot;资源&quot;（§3）。</li><li><strong>申报位置由罚比定，不由均值定</strong>：少报与多报罚则不对称时，最优申报是分位数（q* 逻辑与光伏算例见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2.3，本页不重复推导）。</li></ol>
+<h3 id="s2">0.1 关键数字速览</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>数字/区间</th><th>含义</th><th>级别与出处</th></tr></thead><tbody><tr><td>240 h / 72 h / 15 min–4 h</td><td>中期/短期/超短期报送窗口，报送率 100%、分辨率 ≥15 min</td><td>A，区域细则（同 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §4.1）</td></tr><tr><td>−0.3% ~ −0.4%/℃</td><td>组件功率温度系数（常见规格书区间）</td><td>B</td></tr><tr><td>3%–8%</td><td>灰尘/污损损失区间（随季节与清洗周期波动）</td><td>C，行业经验</td></tr><tr><td>8%–15% / 3%–8%</td><td>短期日前 / 超短期 RMSE 占装机比的行业经验量级</td><td>C，随场站而异</td></tr><tr><td>（1 − RMSE ÷ 装机）× 100%</td><td>短期准确率公式骨架，考核电量 = 上网电量 × 档位系数</td><td>C，口径因省而异（两个细则篇 §10.1）</td></tr><tr><td>风 ≥83% / 光 ≥85%</td><td>短期准确率阈值样本（湖南），一省一策</td><td>A，省级细则</td></tr><tr><td>3 档 → 8 档、过渡期 0.8、2027-04-01</td><td>山东 2026 功率预测考核细化与分布式光伏纳入节奏</td><td>A，鲁监能市场规〔2026〕52号</td></tr><tr><td>电网检修 / 调度限电 / 预测系统更换（报备）</td><td>功率预测常见免考情形</td><td>B，区域细则常见口径</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：本页所有数字只在&quot;级别与出处&quot;列注明的口径内成立；跨省、跨版本套用前先回到原文条款。</li></ul>
+<hr>
+<h2 id="s3">1. 预测链条总览：四段链路与时间尺度</h2>
+<h3 id="s4">1.1 时间尺度分层</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>尺度</th><th>窗口</th><th>主导数据源</th><th>主要用途</th></tr></thead><tbody><tr><td>超短期</td><td>未来 15 min–4 h</td><td>卫星云图/天空图像外推 + 15 min 滚动订正</td><td>实时调度、AGC 计划、日内滚动申报</td></tr><tr><td>短期</td><td>次日 0–72 h</td><td>NWP 主导（模式原生辐照 + 统计订正）</td><td>日前申报、开机方式、现货报量报价</td></tr><tr><td>中期</td><td>月度电量</td><td>气候预估 + 装机投产/检修计划</td><td>月度电量平衡、中长期交易</td></tr></tbody></table></div>
+<ul><li><strong>报送口径</strong>：中期 240 h / 短期 72 h / 超短期 15 min–4 h，报送率 100%、分辨率 ≥15 min（A，区域细则，与 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §4.1 同口径）。</li></ul>
+<h3 id="s5">1.2 四段链路（气象 → 辐照 → 功率 → 场站群汇总）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>链段</th><th>输入 → 输出</th><th>主要方法/数据</th><th>误差特征</th></tr></thead><tbody><tr><td>气象</td><td>NWP 格点场 / 卫星云图 / 地面观测 → 云量、辐照、气温</td><td>短期：NWP 模式原生辐照；超短期：云图与天空图像外推</td><td>云的生消、移速误差主导，转折日突发</td></tr><tr><td>辐照</td><td>模式辐照（水平面）→ 阵列面辐照 POA</td><td>分量分解（GHI→DNI/DHI）+ 倾角转换 + MOS 订正</td><td>晴天小、多云/转折大；系统性偏差可订正</td></tr><tr><td>功率</td><td>POA、组件温度 → 逆变器出口可用出力</td><td>物理链：温度修正、灰尘、clipping、可用率</td><td>系统性损耗，可单列订正</td></tr><tr><td>场站群汇总</td><td>单站预测 → 全省/集群光伏出力</td><td>分站加权 + 相关性/同时率处理</td><td>误差部分抵消；转折日&quot;同低&quot;抵消失效</td></tr></tbody></table></div>
+<ul><li><strong>链路纪律</strong>：每段独立留痕（输入版本、订正系数、输出快照），考核争议时能定位到段——黑箱整体拟合无法申诉（免考证据链要求见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §8.2）。</li></ul>
+<hr>
+<h2 id="s6">2. 辐照预测：分解、订正与外推</h2>
+<h3 id="s7">2.1 分量分解与 POA 转换</h3>
+<ul><li><strong>GHI/DNI/DHI 三分量</strong>：水平面总辐照 GHI = 直接辐照 DNI 的水平投影 + 散射辐照 DHI；NWP 原生输出多为水平面总辐照，转换为阵列面（POA）需先分解分量再做倾角/跟踪面转换（B，通用方法学）；</li><li><strong>固定倾角与跟踪</strong>：固定倾角面早晚低太阳高度角时入射角增大、转换增益下降；平单轴跟踪把早晚出力&quot;抬平&quot;，改变日内曲线形状——预测模型必须按实际支架类型选转换模型，跟踪电站套固定倾角模型会系统性错形（B，方法学）。</li></ul>
+<h3 id="s8">2.2 NWP 原生辐照的系统性偏差与 MOS 订正</h3>
+<ul><li><strong>系统性偏差客观存在</strong>：模式对云量、气溶胶、水汽的粗化处理使原生辐照在阴天/雾霾/复杂地形下偏差显著，且偏差有稳定的符号与量级——用站址实测（或辐照仪）历史对模式输出做<strong>模式输出统计订正（MOS）</strong>，按季节/天空分型建立映射（B，方法学）；</li><li><strong>纪律</strong>：MOS 订正系数分型存储、锁版本、滚动重估——把&quot;晴天订正&quot;用到多云日是 §8 的经典坑；订正后要回测分层残差（方法见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.3）。</li></ul>
+<h3 id="s9">2.3 云图外推与天空图像 nowcasting</h3>
+<ul><li><strong>卫星云图外推</strong>（Himawari-8/9、FY-4 系列等静止轨道卫星，概念级，B）：识别云团并按移速外推，适用于 0–4 h 的超短期窗口；空间覆盖广、更新周期为十分钟级，但对云的生消（对流初生与消散）钝感；</li><li><strong>天空图像 nowcasting</strong>：地面全天空相机分钟级更新，捕捉 0–30 min 量级的云影过境（B/C，适用窗口随云速与相机视场而异），单站/小范围适用，覆盖不了全省；</li><li><strong>工程组合</strong>：超短期 = 云图外推打底 + 天空图像近端修正 + 近 15 min 实发残差滚动订正；三者任一断源时退化为持续性外推并标注降级（数据链路与 SLA 思路见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a>）。</li></ul>
+<h3 id="s10">2.3.1 三种外推手段对照（概念级）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>手段</th><th>适用窗口</th><th>更新周期</th><th>覆盖范围</th><th>主要弱项</th></tr></thead><tbody><tr><td>卫星云图外推</td><td>0–4 h（超短期主战场）</td><td>十分钟级</td><td>区域/全国</td><td>对云的生消（初生/消散）钝感</td></tr><tr><td>天空图像 nowcasting</td><td>0–30 min 量级</td><td>分钟级</td><td>单站相机视场</td><td>覆盖小，降水/雾霾遮挡即失效</td></tr><tr><td>实发残差滚动订正</td><td>0–1 h 量级</td><td>15 min</td><td>单站</td><td>大转折滞后，只能修&quot;最近的错&quot;</td></tr></tbody></table></div>
+<ul><li><strong>三者层级互补</strong>：天空图像修&quot;最近 30 min 的云影&quot;，云图管&quot;未来 1–4 h 的来云&quot;，残差订正收尾——窗口与更新周期为方法学常识（B），具体产品指标随厂商与卫星而异（待核采购时逐项验证）。</li></ul>
+<h3 id="s11">2.4 天空分型与误差带（D 级演示，C 级来源）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>天空分型</th><th>误差特征</th><th>短期日前 RMSE（装机占比，演示带）</th><th>超短期 RMSE（装机占比，演示带）</th></tr></thead><tbody><tr><td>晴天</td><td>误差最小，主要是气温与气溶胶慢变项</td><td>5%–8%</td><td>2%–4%</td></tr><tr><td>多云/转折日</td><td>云影过境、生消随机，误差最大且双向</td><td>12%–20%</td><td>5%–10%</td></tr><tr><td>阴天</td><td>出力低且平滑，相对误差可高、绝对误差小</td><td>8%–12%</td><td>3%–6%</td></tr></tbody></table></div>
+<ul><li><strong>级别声明</strong>：上表数值为<strong> D 级合成演示带</strong>；行业经验量级为短期日前 RMSE 约占装机 8%–15%、超短期 3%–8%（C 级行业经验，随场站纬度、气候区、跟踪方式与数据质量而异，不得当作任何场站的精度承诺）；</li><li><strong>分型评价不可省</strong>：全年平均误差达标不代表多云转折日达标——按天空类型分层报告误差（分层评价纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.3）。</li></ul>
+<hr>
+<h2 id="s12">3. 功率转换链：从 POA 到可用出力</h2>
+<h3 id="s13">3.1 转换链四件套</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>修正内容</th><th>常见取值/区间</th><th>级别</th></tr></thead><tbody><tr><td>组件温度修正</td><td>电池温度升高、转换效率下降，按功率温度系数折减</td><td>常见 −0.3% ~ −0.4%/℃（组件规格书区间）</td><td>B</td></tr><tr><td>灰尘与清洗</td><td>表面污损折减，随干旱/扬尘季节累积、清洗后跳变恢复</td><td>损失 3%–8% 区间（行业经验）</td><td>C</td></tr><tr><td>逆变器 clipping</td><td>直流侧功率超过交流额定后的封顶截断（容配比大于 1 的常态）</td><td>按逆变器额定容量封顶；容配比随项目而异（待核逐项目取值）</td><td>B/C</td></tr><tr><td>可用率</td><td>设备故障、检修、限功率运行</td><td>按场站运行统计滚动更新</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>温度系数方向不能搞反</strong>：系数为负——组件温度每升 1 ℃，功率按 0.3%–0.4% 折减；寒冬晴日低温反而放大直流出力，是 clipping 高发时段之一（B，规格书口径）；</li><li><strong>clipping 的预测含义</strong>：饱和段辐照信息被截断，拿交流实发反推辐照会系统性低估大发资源——训练样本要剔除或单独处理 clipping 时段（§8 第 7 坑）。</li></ul>
+<h3 id="s14">3.2 三口径与限电修正</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>定义</th><th>用途</th><th>限电日的坑</th></tr></thead><tbody><tr><td>可用出力</td><td>无限电约束时场站本可发出的功率</td><td><strong>功率预测考核的偏差基准</strong>（西北已从实际值改为可用值，B，区域补充规则，省区细节见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §1.2/§4）</td><td>拿实发当可用会&quot;假好&quot;，考核复算时翻车</td></tr><tr><td>计划出力/申报曲线</td><td>报给调度的日前/超短期曲线</td><td>出清边界、开机方式、现货报量报价</td><td>与可用出力脱节即申报偏差</td></tr><tr><td>实发</td><td>关口计量实测</td><td>结算与复盘</td><td>被限电压低，不代表资源与预测水平</td></tr></tbody></table></div>
+<ul><li><strong>修正纪律</strong>：限电时段预测模型仍输出<strong>可用出力</strong>，限电作为外生约束叠加在申报/实发层，不进模型标签；训练与评价数据按&quot;限电时段剔除或改标可用出力&quot;处理（免考含调度限电，见 §4）；</li><li><strong>申报衔接</strong>：现货报量报价的量基准要与考核基准一致（都用可用出力口径），否则申报最优位置与免罚位置错位——误差费用化的 q* 逻辑见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> 与 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2.3。</li></ul>
+<hr>
+<h2 id="s15">4. 考核与申报联动（口径对齐两个细则篇）</h2>
+<h3 id="s16">4.1 准确率公式与阈值</h3>
+<ul><li><strong>公式骨架</strong>：短期准确率 =（1 − RMSE ÷ 装机容量）× 100%；考核电量 = 考核时段上网电量 × 档位系数（C，口径因省而异，原文口径见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §10.1）；</li><li><strong>超短期</strong>：同样有准确率与及时率要求，但统计时段（考核第 15 min 还是第 4 h 点）、是否按开机/可用容量归一，各省不同，不能跨省套用（B，待核本省条款原文）；</li><li><strong>阈值一省一策</strong>：如湖南短期风电 ≥83%、光伏 ≥85% 等（A，省级细则，与 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §4.1 同口径）；山东 2026 版把功率预测考核系数由 3 档细化为 8 档，发电计划曲线偏差条款设 3 个月过渡期、过渡期系数暂按 0.8，10 kV 及以上分布式光伏设模拟运行期、2027 年 Q1 系数 0.5、2027-04-01 起正式执行（A，鲁监能市场规〔2026〕52号口径）；</li><li><strong>上限</strong>：功率预测考核有月度封顶，具体按所在区域细则（B）；<strong>瞒报、虚假上报预测数据不设考核比例系数和上限</strong>（A，山东 2026）——数据造假是功率预测条款里唯一&quot;上不封顶&quot;的失分项。</li></ul>
+<h3 id="s17">4.2 免考情形与申报联动</h3>
+<ul><li><strong>常见免考</strong>：电网检修/通道中断、调度限电、预测系统更换（报备）等（B，区域细则常见口径，免考证据链与申请时限见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §8）；免考要主动申请、留痕，不自动生效；</li><li><strong>申报曲线与现货衔接</strong>：日前申报用短期预测、日内滚动用超短期，报量报价的量基准取可用出力口径；预测误差经免考 band 后费用化为 Cu/Co，最优申报分位 q* = Cu/(Cu+Co)——费用结构、band 口径与闭环机制见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a>；</li><li><strong>联动算例</strong>：装机归一的准确率代入与偏差费用映射的完整手算（D 级）见 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §4.4，本页不重复。</li></ul>
+<h3 id="s18">4.3 功率预测考核要点速查</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>要点</th><th>口径</th><th>级别</th></tr></thead><tbody><tr><td>准确率公式</td><td>（1 − RMSE ÷ 装机）× 100%，分省可改按开机/可用容量归一</td><td>C，骨架</td></tr><tr><td>统计口径</td><td>短期与超短期分开评价；超短期统计点（第 15 min / 第 4 h）各省不同</td><td>B，待核本省</td></tr><tr><td>考核电量</td><td>考核时段上网电量 × 档位系数；山东 2026 细化 8 档</td><td>A（山东）</td></tr><tr><td>封顶</td><td>功率预测设月度封顶，具体按区域细则</td><td>B</td></tr><tr><td>免考</td><td>电网检修/通道中断、调度限电、预测系统更换（报备），须主动申请</td><td>B</td></tr><tr><td>红线</td><td>瞒报、虚假上报不设比例系数与上限</td><td>A（山东 2026）</td></tr></tbody></table></div>
+<ul><li><strong>只查这张表不够</strong>：本表是&quot;考核地图&quot;不是条款原文，结算争议必须回到所在区域现行细则原文（见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §1.2 文件表）。</li></ul>
+<hr>
+<h2 id="s19">5. 数据与工程：传感器、质控与评价</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项</th><th>做法</th><th>风险/纪律</th></tr></thead><tbody><tr><td>辐照基准</td><td>总日射表（热电式）为基准观测</td><td>定期标定；脏污与漂移直接污染 MOS 订正系数</td></tr><tr><td>组件级监测</td><td>用组件自身功率反推等效辐照</td><td>成本低、覆盖广，但混入温度/灰尘/clipping 误差，只作备份与融合项</td></tr><tr><td>气象输入质控</td><td>NWP 版本锁号、云图断源报警、实测超阈剔除</td><td>输入源切换日要做断点标注，否则模型把&quot;换数据&quot;当&quot;变天气&quot;</td></tr><tr><td>评价口径</td><td>分层评价：分天空类型、分时段（午间大发段）、分季节</td><td>平均精度掩盖转折日尾部（方法见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.3）</td></tr><tr><td>服务采购</td><td>预测服务 SLA：数据源清单、降级预案、分层精度承诺、订正响应时限</td><td>SLA 框架与验收方法见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a></td></tr></tbody></table></div>
+<ul><li><strong>漂移监控</strong>：辐照仪年漂移与脏污是缓变量，用&quot;晴空指数残差&quot;逐周监控——晴天残差持续同号即查传感器，而不是先调模型（D 级演示规则：连续 2 周同向偏离超 3% 触发检查，阈值按本地噪声标定）；</li><li><strong>概率化出口</strong>：点预测之外同步输出分位数/场景集，供现货报价与储能配比使用（场景集纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §3）。</li></ul>
+<h3 id="s20">5.1 日常质控检查清单</h3>
+<ol><li>晴空指数残差逐周看：晴天残差持续同号 → 先查辐照仪脏污/漂移，再查模型（§5 漂移监控）；</li><li>NWP 模式版本号与云图数据源入库存档，换源日做断点标注；</li><li>限电时段单独打标，训练/评价按可用出力口径处理（§3.2）；</li><li>分层报表三件套：分天空类型 × 分时段 × 分季节，任何&quot;平均精度达标&quot;结论都要附分层明细；</li><li>上报成功率与及时率逐日核对——报送率 100% 是硬性要求（§1.1），漏报本身就是考核项。</li></ol>
+<hr>
+<h2 id="s21">6. 风电对照：为什么风功率预测通常更难</h2>
+<ul><li><strong>风速要外推到轮毂高度</strong>：NWP 输出地面/标准层风，外推到 100 m 量级轮毂高度依赖切变模型，复杂地形误差进一步放大（B，方法学）；</li><li><strong>尾流与场内布局</strong>：下游机组受上游尾流影响，风向切换改变全场折减——尾流模型的不确定性直接进预测误差（B，方法学）；</li><li><strong>功率曲线非线性</strong>：光伏近似&quot;单值转换&quot;（POA → 功率，温度修正微调）；风机功率曲线在切入–额定区间陡峭，小风/过渡段对风速误差极敏感，额定平台段反而钝感——但风资源日多为非平台段（B，方法学）；</li><li><strong>结果</strong>：同等时间尺度下风电预测误差带通常整体高于光伏（C 级行业经验，具体以本场实测评价为准）。</li></ul>
+<h3 id="s22">6.1 光伏 vs 风电预测要素对照</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>要素</th><th>光伏</th><th>风电</th></tr></thead><tbody><tr><td>主导气象量</td><td>云量/辐照、气温</td><td>风速/风向、空气密度</td></tr><tr><td>高度/位置转换</td><td>阵列面辐照转换（倾角/跟踪）</td><td>轮毂高度风速外推（切变模型）</td></tr><tr><td>局地效应</td><td>周边遮挡、灰尘、雪覆</td><td>尾流、地形加速、湍流</td></tr><tr><td>转换曲线</td><td>近似单值 + 温度修正，clipping 封顶</td><td>非线性功率曲线：小风段敏感、平台段钝感、切出截断</td></tr><tr><td>误差突发源</td><td>云的生消与移速、转折日</td><td>天气过程节奏、大风切出日、风向摆动</td></tr><tr><td>超短期手段</td><td>云图/天空图像外推 + 实发滚动订正</td><td>测风塔/激光雷达 + 实发滚动订正</td></tr><tr><td>精度相对关系</td><td>通常更高（C）</td><td>通常更低（C，同上声明）</td></tr></tbody></table></div>
+<hr>
+<h2 id="s23">7. D 级算例：100 MW 电站两日全链演示</h2>
+<aside class="note"><p>假设（全部为 <strong>D 级合成，仅演示链路</strong>）：交流额定 100 MW，直流容配比 1.25（即 125 MWp）；功率温度系数 −0.35%/℃（B 级规格书区间内取演示值）；灰尘损失 5%（C 级 3%–8% 区间内取演示值）；失配/线损等其他损耗 2%；逆变器效率 98.5%。链路：理想直流 = 125 × POA/1000 × 温度系数；损耗后直流 = 理想直流 × 0.95 × 0.98；交流出力 = 损耗后直流 × 0.985，超 100 MW 封顶（clipping）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>时点</th><th>天况</th><th>POA (W/m²)</th><th>组件温度 (℃)</th><th>温度修正后直流 (MW)</th><th>损耗后直流 (MW)</th><th>交流出力（封顶/限电后）(MW)</th></tr></thead><tbody><tr><td>晴天日</td><td>08:00</td><td>晴</td><td>300</td><td>35</td><td>36.2</td><td>33.7</td><td>33.2</td></tr><tr><td>晴天日</td><td>11:00</td><td>晴</td><td>900</td><td>48</td><td>103.4</td><td>96.3</td><td>94.9</td></tr><tr><td>晴天日</td><td>13:00</td><td>晴</td><td>1000</td><td>55</td><td>111.9</td><td>104.2</td><td>100.0（clipping 2.6）</td></tr><tr><td>晴天日</td><td>15:00</td><td>晴</td><td>750</td><td>50</td><td>85.5</td><td>79.6</td><td>78.5</td></tr><tr><td>转折日</td><td>08:00</td><td>晴转多云</td><td>280</td><td>33</td><td>34.0</td><td>31.7</td><td>31.2</td></tr><tr><td>转折日</td><td>11:00</td><td>云过境</td><td>400</td><td>40</td><td>47.4</td><td>44.1</td><td>43.4</td></tr><tr><td>转折日</td><td>13:00</td><td>厚云</td><td>250</td><td>43</td><td>29.3</td><td>27.3</td><td>26.9</td></tr><tr><td>转折日</td><td>15:00</td><td>云隙回升</td><td>800</td><td>48</td><td>92.0</td><td>85.6</td><td>84.4（若 15–16 时调度限电 60 MW，实发 60，考核基准仍为可用出力 84.4）</td></tr></tbody></table></div>
+<ul><li><strong>手算示例（13:00 晴天日）</strong>：理想直流 = 125 × (1000/1000) × [1 − 0.35% × (55−25)] = 125 × 0.895 = 111.9 MW；损耗后 = 111.9 × 0.95 × 0.98 = 104.2 MW；交流 = 104.2 × 0.985 = 102.6 MW → 封顶 100 MW，clipping 损失 2.6 MW；</li><li><strong>读法 1（温度）</strong>：13:00 辐照最大但组件 55 ℃，温度折减把直流压到 111.9 MW——高温日大发段被温度&quot;削顶&quot;；寒冬同辐照下组件温度低，clipping 反而更大；</li><li><strong>读法 2（转折日）</strong>：同是 11:00/13:00，云过境使出力只有晴天日的 45%/27%（D 级演示比值）——这就是 §2.4 多云/转折日误差带最宽的物理原因，也是分型建模与分型订正的必要性；</li><li><strong>读法 3（限电）</strong>：15:00 限电时段实发 60 MW ≠ 可用出力 84.4 MW——考核偏差基准用 84.4，训练与评价不得拿 60 当标签（§3.2 纪律的算例化）；</li><li><strong>读法 4（clipping 段的申报含义）</strong>：13:00 可用出力被交流额定封顶在 100 MW——封顶段申报接近&quot;确定性上界&quot;，误差风险集中在爬坡段与云转折段而非大发段；这决定精度改进的优先时段是早晚爬坡与多云日，而非正午晴天；</li><li><strong>级别声明</strong>：本表 POA、温度、损耗取值均为合成演示，只验证链路算法，不构成任何电站的出力承诺。</li></ul>
+<hr>
+<h2 id="s24">8. 十个常见坑</h2>
+<ol><li>把 NWP 格点辐照当站址实测用——格点≠站址，地形与云差异必须做 MOS 订正；</li><li>组件温度系数方向搞反——系数为负，升温降功率；寒冬晴日低温放大出力常被低估；</li><li>限电日拿实发当可用出力训练与评价——模型学会&quot;限电&quot;而非&quot;资源&quot;，考核复算翻车（§3.2）；</li><li>多云转折日沿用晴天分型的订正系数——分型不切换，转折日误差翻倍（§2.2/§2.4）；</li><li>超短期不滚动订正——15 min 窗口过期仍外推，云图断源也不降级标注（§2.3）；</li><li>辐照仪脏污漂移不质控——把传感器衰减当资源变差，MOS 系数越订越歪（§5）；</li><li>用 clipping 饱和段的交流实发反推辐照——封顶截断不可逆，信息已丢失（§3.1）；</li><li>装机、开机容量、可用容量三种归一混用——准确率口径错位，跨省套用更要不得（§4.1）；</li><li>只报均值点预测不报分位数——少报与多报罚则不对称，申报位置系统性偏离（<a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2.3）；</li><li>分布式光伏当&quot;看不见就为零&quot;——净负荷漂移、母线预测失真（<a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §0.1）。</li></ol>
+<hr>
+<h2 id="s25">9. 观察点</h2>
+<ol><li>各省功率预测考核是否从&quot;点准确率&quot;向分时段/分位数口径演进（山东 8 档后的扩散效应）；</li><li>西北&quot;可用值偏差基准&quot;向其他区域复制的进度（细节见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §1.2/§4）；</li><li>分布式光伏可观、可测、可测准的推进速度——预测聚合边界与 10 kV 纳入考核（2027-04-01 节点）的实际执行；</li><li>云图/天空图像与 AI 气象产品的业务准入口径（评测与年度重验纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §0）。</li></ol>
+<hr>
+<h2 id="s26">10. 来源与口径</h2>
+<ul><li>转换链物理（GHI/DNI/DHI、POA 转换、温度系数、clipping）：光伏工程与组件规格书通用内容（B 级）；容配比逐项目取值（待核）；</li><li>灰尘损失 3%–8%、精度带 8%–15% / 3%–8%：行业经验（C 级，随场站而异，本页仅演示量级）；</li><li>考核公式、阈值、免考、封顶：区域/省级细则（A/B），以 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §3/§8/§10 原文口径为准；超短期统计口径细节（待核本省条款）；</li><li>云图外推与天空图像 nowcasting：概念级（B/C），采购前按本站数据实测重验；</li><li>本页算例为 <strong>D 级合成</strong>，只演示全链方法，不得作为精度或收益承诺。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>5</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="气象与电力交易-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>气象与电力交易（2026 版）：数据源、四条转换链与天气风险</b>
+          <span>气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同。</span>
+        </a>
+        <a class="related-card" href="负荷预测-从母线到系统-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>负荷预测：从母线到系统</b>
+          <span>负荷预测的三层结构（母线/供电区/系统）、驱动分解（基数+气象敏感+日历+结构性增量）、方法谱系（相似日/回归/机器学习/分层汇总）、基数负荷与 CBL 基线、误差考核与申报应用；与母线负荷（D-1 96 点）及供需平衡的接口。方法稳定，算例 D 级。</span>
+        </a>
+        <a class="related-card" href="AI与概率预测实务-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>AI 与概率预测实务：从点预测到分位数申报</b>
+          <span>预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。</span>
+        </a>
+        <a class="related-card" href="预测误差申报与EMS闭环-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</b>
+          <span>把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="负荷预测-从母线到系统-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">负荷预测：从母线到系统</span></a>
+          <a class="next" href="AI与概率预测实务-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">AI 与概率预测实务：从点预测到分位数申报</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../光伏功率预测-2026-12.md">knowledge/光伏功率预测-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 关键数字速览</a></li>
+            <li class="lv2"><a href="#s3">1. 预测链条总览：四段链路与时间尺度</a></li>
+            <li class="lv3"><a href="#s4">1.1 时间尺度分层</a></li>
+            <li class="lv3"><a href="#s5">1.2 四段链路（气象 → 辐照 → 功率 → 场站群汇总）</a></li>
+            <li class="lv2"><a href="#s6">2. 辐照预测：分解、订正与外推</a></li>
+            <li class="lv3"><a href="#s7">2.1 分量分解与 POA 转换</a></li>
+            <li class="lv3"><a href="#s8">2.2 NWP 原生辐照的系统性偏差与 MOS 订正</a></li>
+            <li class="lv3"><a href="#s9">2.3 云图外推与天空图像 nowcasting</a></li>
+            <li class="lv3"><a href="#s10">2.3.1 三种外推手段对照（概念级）</a></li>
+            <li class="lv3"><a href="#s11">2.4 天空分型与误差带（D 级演示，C 级来源）</a></li>
+            <li class="lv2"><a href="#s12">3. 功率转换链：从 POA 到可用出力</a></li>
+            <li class="lv3"><a href="#s13">3.1 转换链四件套</a></li>
+            <li class="lv3"><a href="#s14">3.2 三口径与限电修正</a></li>
+            <li class="lv2"><a href="#s15">4. 考核与申报联动（口径对齐两个细则篇）</a></li>
+            <li class="lv3"><a href="#s16">4.1 准确率公式与阈值</a></li>
+            <li class="lv3"><a href="#s17">4.2 免考情形与申报联动</a></li>
+            <li class="lv3"><a href="#s18">4.3 功率预测考核要点速查</a></li>
+            <li class="lv2"><a href="#s19">5. 数据与工程：传感器、质控与评价</a></li>
+            <li class="lv3"><a href="#s20">5.1 日常质控检查清单</a></li>
+            <li class="lv2"><a href="#s21">6. 风电对照：为什么风功率预测通常更难</a></li>
+            <li class="lv3"><a href="#s22">6.1 光伏 vs 风电预测要素对照</a></li>
+            <li class="lv2"><a href="#s23">7. D 级算例：100 MW 电站两日全链演示</a></li>
+            <li class="lv2"><a href="#s24">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s25">9. 观察点</a></li>
+            <li class="lv2"><a href="#s26">10. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="15" data-more-label="展开 15 个小节" data-less-label="收起小节">展开 15 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.15</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

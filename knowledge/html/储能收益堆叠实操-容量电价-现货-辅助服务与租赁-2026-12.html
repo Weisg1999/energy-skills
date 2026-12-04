@@ -90,7 +90,7 @@
       <p class="lede">把四类收入的资格、口径与排他冲突拆开：容量电价（114/526）、现货套利、辅助服务、容量租赁；讲叠加的前提、小时数与退化内化、考核扣减，附 100 MW/400 MWh 独立储能三收入堆叠的 D 级算例。</p>
       <p class="hook">储能电力交易（P1）</p>
       <div class="tags"><span class="tag">收益堆叠</span><span class="tag">容量电价</span><span class="tag">现货套利</span><span class="tag">辅助服务</span><span class="tag">容量租赁</span><span class="tag">排他冲突</span></div>
-      <div class="doc-meta"><span>约 3.4k 字</span><span>阅读约 6 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 6.7k 字</span><span>阅读约 13 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -98,13 +98,13 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s2">1. 四类收入的资格与口径</a></li>
-            <li class="lv2"><a href="#s3">2. 排他冲突矩阵</a></li>
-            <li class="lv2"><a href="#s4">3. 建模口径</a></li>
-            <li class="lv2"><a href="#s8">4. 算例（D 级：方法演示，不是投资建议）</a></li>
-            <li class="lv2"><a href="#s11">5. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s12">6. 中外对照</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s4">2. 排他冲突矩阵</a></li>
+            <li class="lv2"><a href="#s7">3. 建模口径</a></li>
+            <li class="lv2"><a href="#s12">4. 算例（D 级：方法演示，不是投资建议）</a></li>
+            <li class="lv2"><a href="#s16">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">6. 中外对照</a></li>
+            <li class="lv2"><a href="#s18">7. 观察点</a></li>
+            <li class="lv2"><a href="#s19">8. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -117,8 +117,12 @@
 <h2 id="s2">1. 四类收入的资格与口径</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收入</th><th>资格依据</th><th>付费口径</th><th>主要约束</th></tr></thead><tbody><tr><td>容量电价</td><td>114 号框架 + 省级落实（如安徽 526 号 165 元/kW·年、6 h 分母，A）</td><td>元/kW·年，按折算/可用容量</td><td>可用率考核、电网调用义务；执行日与逐省状态见 <a href="各省独立储能参与现货规则对照-2026-12.html">对照篇</a></td></tr><tr><td>现货套利</td><td>独立储能身份 + 现货准入</td><td>分时价差 × 电量</td><td>SOC/RTE/退化、偏差考核、限价</td></tr><tr><td>辅助服务</td><td>AGC/调频资格（两个细则口径）</td><td>容量补偿 + 里程/能量（逐省不同）</td><td>占用能量容量、SOC 预留、响应精度考核</td></tr><tr><td>容量租赁</td><td>配储/租赁双方合同</td><td>元/kW·年，合同定价</td><td><strong>使用权排他</strong>：调用优先级、期限、与容量电价是否可兼得需逐省/逐合同确认</td></tr></tbody></table></div>
 <ul><li><strong>容量电价与租赁能否兼得</strong>：多数已落地规则要求享受容量电价的容量&quot;服务于电网&quot;，已租赁容量是否计入需按省级细则与合同确认——这是尽调必问项，本库未见统一答案，逐省核。</li></ul>
+<h3 id="s3">1.1 已核参数锚点（引用前回对应模块与省档案原文）</h3>
+<aside class="note"><p>本表只做&quot;收益建模从哪里取数&quot;的导航；每个数字的级别与口径以来源模块为准，不跨省套用。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成分</th><th>库内已核锚点</th><th>级别</th><th>来源模块</th></tr></thead><tbody><tr><td>容量电价</td><td>安徽 165 元/kW·年（6 h 分母，526 号，2027-01-01 执行）；陕西 165/6 h（2026-08-01 起）；新疆 165/6 h（C）；湖北 165 清单制（B/C）；河北南网 100（待省级正式通知）；辽宁 165/370 为草案未生效</td><td>A/B（草案单列）</td><td><a href="各省独立储能参与现货规则对照-2026-12.html">各省规则对照</a> 表二</td></tr><tr><td>现货价差区间</td><td>蒙西 2025 年日均峰谷价差 630.86 元/MWh、日均最大价差 1,650.27 元/MWh；山东 2025 年日前均价 325.17/实时 315.46 元/MWh、2026 年 1–9 月现货均价 348–477 元/MWh</td><td>B</td><td>山东/蒙西档案与 <a href="省级市场状态表-2026-11.html">省级市场状态表</a></td></tr><tr><td>限价结构</td><td>四组：负价组（山东出清下限 −100、辽宁 −100、浙江 −200 待正式、蒙西修订草案 −50）、宽幅组（山西/江苏 0–1,500 等）、地板组（甘肃 40–650、青海 80–650）、未运行组（京津冀北藏）</td><td>A/B/C</td><td><a href="各省独立储能参与现货规则对照-2026-12.html">各省规则对照</a> §6</td></tr><tr><td>调频里程与补偿</td><td>全国 196 号：性能系数上限 2、里程价上限 0.015 元/kW（框架）；山东 52 号：储能 AGC 基准 K1/K2/K3=1.3/1.7/1.4、计划曲线 5 min、±1%、月度总考核 ≤10%</td><td>A（196 号）；A/B（山东）</td><td><a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">储能辅助服务交易</a> §2</td></tr><tr><td>容量租赁费</td><td>库内无省级官方定价；合同定价=出租方下限（自营净收益−风险溢价）到承租方上限（替代方案年化成本）；市场成交示例 80 元/kW·年量级</td><td>C（合同定价）</td><td><a href="容量租赁与共建合同实务-2026-12.html">容量租赁与共建合同实务</a> §2</td></tr><tr><td>身份与准入</td><td>独立储能准入常见 10 MW 量级或更低；吉林独立储能 ≥5 MW/2 h、山东 ≥1 MW</td><td>A/B</td><td>同对照篇 §2</td></tr></tbody></table></div>
+<ul><li><strong>用表纪律</strong>：容量类数字先分机制——煤电容量电价、可靠容量补偿、应急备用分别表述（甘肃 330 为发电侧可靠容量先行口径 A/B；吉林/湖南/云南等 330 是煤电口径 C），都不能当&quot;全国储能容量电价&quot;引用。</li><li><strong>价差数字的用法</strong>：630.86/325.17 这类是<strong>历史实绩与均值</strong>，建模要用分时序列重演（§3.3 敏感性口径），不得把均价当价差。</li></ul>
 <hr>
-<h2 id="s3">2. 排他冲突矩阵</h2>
+<h2 id="s4">2. 排他冲突矩阵</h2>
 <pre tabindex="0"><code>                容量电价   现货套利   辅助服务   容量租赁
 容量电价          —        部分兼容*   部分兼容*   视省细则（常见不可兼得）
 现货套利         部分兼容*   —        时段互斥   不可兼容（容量已租出）
@@ -126,45 +130,61 @@
 容量租赁        视省细则   不可兼容   不可兼容    —</code></pre>
 <p>\* &quot;部分兼容&quot;= 同一 MW 在不同时段可切换用途，但调用时段由电网指令决定，套利计划要为调用预留。</p>
 <ul><li><strong>时间轴排他才是实义</strong>：容量类收入&quot;占用&quot;的不是容量本身，而是<strong>特定时段的使用权</strong>；把一年拆成 8,760 个小时、逐时标注使用权归属，排他就一目了然。</li><li><strong>调用的不可预期性</strong>：容量电价/电网调用通常在紧张时段激活——恰好也是现货高价时段；调用补偿与现货机会成本的差值是堆叠模型的关键参数。</li></ul>
+<h3 id="s5">2.1 排他判定树（条件表）</h3>
+<p><strong>身份互斥</strong>——先定&quot;谁能报&quot;：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>如果…</th><th>则只能…</th><th>依据</th></tr></thead><tbody><tr><td>已按独立储能注册（独立计量、独立结算户）</td><td>以自己名义报量报价参与现货与辅助服务；不能再回到配储身份跟随场站结算</td><td><a href="各省独立储能参与现货规则对照-2026-12.html">各省规则对照</a> §2</td></tr><tr><td>仍是新能源配储身份（共用并网点/结算户头）</td><td>跟随场站联合申报；储能不单独报价、不单独拿容量电价与租赁收入</td><td>同上</td></tr><tr><td>配储转独立（计量改造+备案生效）</td><td>自生效日起按独立身份交易；生效前的租赁、补贴安排按合同重议</td><td><a href="新能源配储与136机制电价-2026-12.html">配储篇</a> §3</td></tr><tr><td>以联合体参与（允许的省份）</td><td>对外只有一个申报主体，场站与储能内部分账；分账与考核归属写进合同</td><td>同上</td></tr></tbody></table></div>
+<p><strong>市场互斥</strong>——再定&quot;同一小时谁能用&quot;：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>如果…</th><th>则只能…</th></tr></thead><tbody><tr><td>该时段调频中标</td><td>中标容量让渡给调频义务；现货按剩余能力申报，SOC 同时满足调频方向能力</td></tr><tr><td>该容量处于租赁期（已租出）</td><td>使用权归承租方；出租方不得自营套利，也不得把该容量再计入自己的收益模型</td></tr><tr><td>容量享受容量电价（电网可调用）</td><td>调用指令时段优先服从电网；套利计划为其预留 SOC 与功率</td></tr><tr><td>同一 MW、同一小时</td><td>只计一次收入——调频里程、现货电量、租赁对价三者不得重复</td></tr></tbody></table></div>
+<ul><li><strong>判定顺序</strong>：身份判定（年尺度）→ 容量切分（月/年尺度）→ 时段分配（日尺度，逐时框架见 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务篇</a> §4）→ 逐时使用权台账。</li></ul>
+<h3 id="s6">2.2 逐时使用权台账（示例）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th>使用权归属示例（某常规日）</th><th>收入计法</th></tr></thead><tbody><tr><td>00–06 深夜低谷</td><td>自营现货（第一次充电）</td><td>充电成本进价差，不计收入</td></tr><tr><td>11–15 午间</td><td>调频预留 10 MW + 自营充电 90 MW</td><td>调频时段收入 + 剩余功率的充电安排</td></tr><tr><td>18–21 晚峰</td><td>自营现货（放电）</td><td>放电收入逐段计</td></tr><tr><td>全天（租赁窗口内）</td><td>20 MW 已租出</td><td>租金按年摊入，不按小时计</td></tr></tbody></table></div>
+<ul><li><strong>台账的意义</strong>：排他冲突在&quot;日&quot;以下才见真章——年尺度的容量切分对了，小时内电网调用与套利撞车仍会发生；调用时段的&quot;补偿 vs 机会成本&quot;差值是台账单独记录的一列。</li></ul>
 <hr>
-<h2 id="s4">3. 建模口径</h2>
-<h3 id="s5">3.1 从铭牌到可堆叠容量</h3>
+<h2 id="s7">3. 建模口径</h2>
+<h3 id="s8">3.1 从铭牌到可堆叠容量</h3>
 <pre tabindex="0"><code>可堆叠容量 = 铭牌功率 × 可用率修正
   × 时长折算（容量电价分母口径，如安徽 6 h）
   − 辅助服务预留（品种 × 持续时间）
   − 已租出容量
   − 退化导致的功率/能量衰减（逐年折减）</code></pre>
 <ul><li><strong>时长折算</strong>：安徽 526 号以 6 h 为分母（2 h≈55、4 h≈110、6 h=165 元/kW·年，A）——短时储能的容量收入被分母稀释；这一&quot;折算思维&quot;适用于所有按小时口径付费的机制。</li><li><strong>逐年折减</strong>：退化让第 N 年的可用功率/能量低于第 1 年；容量类收入按年折减，现货收入按退化后曲线重算。</li></ul>
-<h3 id="s6">3.2 净收入公式</h3>
+<h3 id="s9">3.2 净收入公式</h3>
 <pre tabindex="0"><code>年净收入 = Σ[容量类收入（按资格与排他后容量）]
         + Σ[分时现货价差收入（逐时模拟）]
         + Σ[辅助服务收入（扣除机会成本）]
         − 考核扣减（偏差 + 细则 + 容量可用率）
         − 站用电与损耗成本
         − 退化成本（内化或按质保外修理计提）</code></pre>
-<h3 id="s7">3.3 敏感性必做项</h3>
+<h3 id="s10">3.3 敏感性必做项</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>为什么必做</th></tr></thead><tbody><tr><td>价差 ±20%</td><td>现货收入占比最大的变量；用近两年分时序列分档跑</td></tr><tr><td>调用次数/补偿</td><td>容量类收入的核心不确定性</td></tr><tr><td>租赁价与出租比例</td><td>租赁 vs 自营的边际决策</td></tr><tr><td>RTE/退化曲线</td><td>直接改写价差门槛与可用能量</td></tr><tr><td>考核强度</td><td>偏差与可用率罚则逐省不同</td></tr></tbody></table></div>
+<h3 id="s11">3.4 收益侵蚀清单：四类侵蚀的量化口径</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>侵蚀项</th><th>量化口径</th><th>建模取数</th></tr></thead><tbody><tr><td>考核扣罚</td><td>偏差超免考带电量 × 考核单价 + 两个细则考核分 × 分值金额 + 容量电价可用率阶梯扣减</td><td>月度结算单与细则账单，折算元/MWh 加进门槛（见 <a href="储能考核风控与合规专项-2026-12.html">考核风控篇</a> §4）</td></tr><tr><td>损耗电费</td><td>（充电量 − 放电量）× 充电侧电价口径 + 站用电（空调、变损、PCS 自耗，通常再吃几个点 RTE）</td><td>交流侧完整 RTE 建模（口径见 <a href="储能现货报价与SOC策略-2026-12.html">报价篇</a> §3.1）</td></tr><tr><td>辅助服务分摊</td><td>按省规则的辅助服务费用分摊（发电侧/用户侧口径逐省不同），从收入侧扣减</td><td>本省结算细则与月度分摊账单</td></tr><tr><td>偏差结算</td><td>中长期合同分解曲线与实际出力的偏差，按现货价或差价规则多退少补</td><td>合同分解 + 现货结算单逐日对账</td></tr><tr><td>调用机会成本</td><td>电网调用时段放弃的现货毛利（收入侧机会成本，非账单科目）</td><td>调用记录 × 当日实际价差重演</td></tr></tbody></table></div>
+<ul><li>建模纪律：四类侵蚀<strong>先按月折成元/MWh 再进门槛</strong>——只按年度总额拍一个百分比，会抹掉&quot;考核重的月份恰是价差好的月份&quot;这个相关性。</li><li>常见漏项：辅助服务分摊常被当成&quot;别人的费用&quot;漏掉；损耗按 DC 侧 RTE 计算会低估 2–4 个百分点。</li></ul>
 <hr>
-<h2 id="s8">4. 算例（D 级：方法演示，不是投资建议）</h2>
-<h3 id="s9">4.1 100 MW / 400 MWh 独立储能，某&quot;容量电价已落地省&quot;</h3>
+<h2 id="s12">4. 算例（D 级：方法演示，不是投资建议）</h2>
+<h3 id="s13">4.1 100 MW / 400 MWh 独立储能，某&quot;容量电价已落地省&quot;</h3>
 <aside class="note"><p>假设全部为合成参数：容量电价 165 元/kW·年（6 h 分母折算后按 4 h 计约 110 元/kW·年口径）、可用率 98%、现货价差 150 元/MWh（分时模拟均值口径，演示）、单次循环 300 MWh 放电、年 330 次循环、RTE 88%、退化已内化为 30 元/MWh、辅助服务预留 10 MW（容量补偿暂计零以保守）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收入项</th><th>口径</th><th>年额（万元，演示）</th></tr></thead><tbody><tr><td>容量电价</td><td>100 MW × 110 元/kW·年 × 98%</td><td>约 108</td></tr><tr><td>现货套利</td><td>300 MWh × 330 循环 × (150 − 30)</td><td>约 1,188</td></tr><tr><td>辅助服务</td><td>保守计零（机会成本已扣 SOC 预留）</td><td>0（演示口径）</td></tr><tr><td>考核扣减</td><td>按现货收入 3% 计提</td><td>约 −36</td></tr><tr><td>合计</td><td>—</td><td>约 1,260</td></tr></tbody></table></div>
 <ul><li><strong>要点</strong>：容量电价只占约 9%——但它是&quot;类固定收益&quot;，对融资模型的价值远超占比；现货是主力也是波动源。把容量电价占比当&quot;压舱石&quot;论证，而不是当主要收入论证。</li></ul>
-<h3 id="s10">4.2 加租赁后的对比（演示）</h3>
+<h3 id="s14">4.2 加租赁后的对比（演示）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>容量安排</th><th>年收入结构变化（演示口径）</th></tr></thead><tbody><tr><td>全自营</td><td>100 MW 全部现货+容量电价</td><td>约 1,260 万元，收益随价差波动</td></tr><tr><td>租 50 MW + 自营 50 MW</td><td>租金按 80 元/kW·年（市场口径演示，C）</td><td>租金约 +400 万元；自营收入减半；整体波动下降</td></tr></tbody></table></div>
 <ul><li><strong>决策逻辑</strong>：租赁是把&quot;现货波动风险&quot;换成&quot;固定租金&quot;；租价高于自营期望收益（含风险溢价）就租。<strong>不要既租又偷偷自营</strong>——调用优先级冲突会同时触发租赁违约与电网考核。</li></ul>
+<h3 id="s15">4.3 三成分堆叠算例：容量租赁 + 现货套利 + 调频（D 级）</h3>
+<aside class="note"><p>同一座 100 MW/400 MWh 独立储能（4 h），容量切分为：租出 50 MW、自营现货 40 MW、预留调频 10 MW。全部参数为合成演示：租金 80 元/kW·年（C 级市场口径演示）；现货可用窗口 90%（对应 360 MWh 的 40% = 144 MWh）、RTE 88%、价差 150 元/MWh、退化 30 元/MWh、年 330 循环；调频演示参数沿用 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务篇</a> §5（容量补偿 6 元/MW·时段、里程价 5 元/MW、性能系数 1.1、日均 2 时段、期望里程 60 MW/时段、年 300 天中标）；考核扣减按现货收入 3% 计提。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>成分</th><th>逐项计算</th><th>年额（万元，演示）</th></tr></thead><tbody><tr><td>容量租赁（50 MW）</td><td>5 万 kW × 80 元/kW·年</td><td>400</td></tr><tr><td>现货套利（自营 40 MW）</td><td>144 × 0.88 = 126.7 MWh 净放电 × 330 循环 × (150 − 30)</td><td>约 502</td></tr><tr><td>调频（预留 10 MW）</td><td>每日 2 × (10×6 + 60×5×1.1) = 780 元 × 300 天</td><td>约 23</td></tr><tr><td>考核扣减</td><td>502 × 3%</td><td>约 −15</td></tr><tr><td><strong>合计</strong></td><td>—</td><td><strong>约 910</strong></td></tr></tbody></table></div>
+<ul><li><strong>不能与 §4.1 相加</strong>：§4.1（容量电价+现货全自营）与本表是同一座电站的两种商业方案，容量切分互相排斥——全成分堆叠必须先过 §2.1 判定树切容量，再逐成分计算。</li><li><strong>读法</strong>：调频占比约 2.5%——供给涌入后调频是填谷收入（辅助服务篇 §5 同结论），它改善收益结构而不决定收益；租赁 400 万元是最大单项固定收益，对应代价是 50 MW 的全部上行让渡。</li><li><strong>敏感性一行</strong>：价差 ±20% → 合计约 1,008/813 万元；租金升至 100 元/kW·年 → 租赁 +100 万元；里程价 −40% → 调频降至约 15 万元；RTE −3pp → 现货约 −17 万元。</li></ul>
 <hr>
-<h2 id="s11">5. 十个常见坑</h2>
+<h2 id="s16">5. 十个常见坑</h2>
 <ol><li>四类收入简单相加，不查排他与调用优先级。</li><li>容量电价按铭牌算，忽略 6 h 分母折算与可用率考核。</li><li>现货收入用均价 × 电量，不用分时序列。</li><li>租赁合同没写调用优先级与例外条款。</li><li>退化不内化，收益模型逐年虚高。</li><li>辅助服务预留不计机会成本。</li><li>用试运行期价格外推全年（价格形态在变）。</li><li>忽略站用电、变压器损耗与空调能耗（通常吃掉几个点的 RTE）。</li><li>考核扣减按零计提。</li><li>把 D 级演示算例直接当项目收益预期引用。</li></ol>
 <hr>
-<h2 id="s12">6. 中外对照</h2>
+<h2 id="s17">6. 中外对照</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国省级</th><th>澳大利亚 NEM</th><th>德国</th></tr></thead><tbody><tr><td>容量类收入</td><td>容量电价（省级落地）+ 租赁</td><td>CIS/州 scheme（收入支持）</td><td>StromVKG 容量机制（2031 起，15 年合同）</td></tr><tr><td>能量类收入</td><td>省级现货价差</td><td>5 分钟区域价差</td><td>日前 + 日内连续（关闸至交付前 0 分钟）</td></tr><tr><td>辅助服务</td><td>逐省品种</td><td>8 品种共同出清</td><td>FCR/aFRR/mFRR 容量+能量</td></tr><tr><td>排他要点</td><td>租赁调用优先级、容量电价调用</td><td>能量与 FCAS 共同优化由市场处理</td><td>容量合同可用性义务</td></tr></tbody></table></div>
 <ul><li>海外收益结构与投决口径见 <a href="海外储能业务-2026-11.html">海外储能业务</a>；机制对照见 <a href="容量机制横向对照-2026-11.html">容量机制横向对照</a>。</li></ul>
 <hr>
-<h2 id="s13">7. 观察点</h2>
+<h2 id="s18">7. 观察点</h2>
 <ol><li><strong>容量电价扩围</strong>：继安徽之后各省是否定价；分母口径是否统一。</li><li><strong>现货基本规则正式稿</strong>：对独立储能身份与容量类收入衔接的规定（仍为征求意见稿，截至 2026-12-03）。</li><li><strong>容量租赁市场规范化</strong>：示范合同文本与调用优先级标准是否出台。</li><li><strong>辅助服务与现货耦合</strong>：共同出清扩围后，机会成本的建模方式改变。</li><li><strong>负价时段扩围</strong>（山东等）：充电收益与退化的平衡点变化。</li></ol>
 <hr>
-<h2 id="s14">8. 来源与口径</h2>
+<h2 id="s19">8. 来源与口径</h2>
 <ul><li><strong>容量电价</strong>：114 号框架、安徽 526 号及各省落实文件，见 <a href="电力市场规则条款库-2026-12.html">规则条款库</a> 与各省档案（A/B）。</li><li>现货与辅助服务规则：本省档案；全国机制见 <a href="政策列表-2026-11.html">政策列表</a>。</li><li>本页算例全部为 D 级合成（参数为演示口径）；真实项目必须按本省现行文件与自有价格序列重算，不得引用本页数字。</li></ul>
     </article>
 
@@ -216,26 +236,31 @@
     <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s2">1. 四类收入的资格与口径</a></li>
-            <li class="lv2"><a href="#s3">2. 排他冲突矩阵</a></li>
-            <li class="lv2"><a href="#s4">3. 建模口径</a></li>
-            <li class="lv3"><a href="#s5">3.1 从铭牌到可堆叠容量</a></li>
-            <li class="lv3"><a href="#s6">3.2 净收入公式</a></li>
-            <li class="lv3"><a href="#s7">3.3 敏感性必做项</a></li>
-            <li class="lv2"><a href="#s8">4. 算例（D 级：方法演示，不是投资建议）</a></li>
-            <li class="lv3"><a href="#s9">4.1 100 MW / 400 MWh 独立储能，某"容量电价已落地省"</a></li>
-            <li class="lv3"><a href="#s10">4.2 加租赁后的对比（演示）</a></li>
-            <li class="lv2"><a href="#s11">5. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s12">6. 中外对照</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="5" data-more-label="展开 5 个小节" data-less-label="收起小节">展开 5 个小节</button>
+            <li class="lv3"><a href="#s3">1.1 已核参数锚点（引用前回对应模块与省档案原文）</a></li>
+            <li class="lv2"><a href="#s4">2. 排他冲突矩阵</a></li>
+            <li class="lv3"><a href="#s5">2.1 排他判定树（条件表）</a></li>
+            <li class="lv3"><a href="#s6">2.2 逐时使用权台账（示例）</a></li>
+            <li class="lv2"><a href="#s7">3. 建模口径</a></li>
+            <li class="lv3"><a href="#s8">3.1 从铭牌到可堆叠容量</a></li>
+            <li class="lv3"><a href="#s9">3.2 净收入公式</a></li>
+            <li class="lv3"><a href="#s10">3.3 敏感性必做项</a></li>
+            <li class="lv3"><a href="#s11">3.4 收益侵蚀清单：四类侵蚀的量化口径</a></li>
+            <li class="lv2"><a href="#s12">4. 算例（D 级：方法演示，不是投资建议）</a></li>
+            <li class="lv3"><a href="#s13">4.1 100 MW / 400 MWh 独立储能，某"容量电价已落地省"</a></li>
+            <li class="lv3"><a href="#s14">4.2 加租赁后的对比（演示）</a></li>
+            <li class="lv3"><a href="#s15">4.3 三成分堆叠算例：容量租赁 + 现货套利 + 调频（D 级）</a></li>
+            <li class="lv2"><a href="#s16">5. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">6. 中外对照</a></li>
+            <li class="lv2"><a href="#s18">7. 观察点</a></li>
+            <li class="lv2"><a href="#s19">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -248,7 +273,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -265,7 +290,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>碳数据平台产品架构：从需求到验收（PM 视角） | energy-skills 知识库</title>
-<meta name="description" content="碳管理 SaaS/企业内部平台的產品化方法：用户角色与场景、三层数据模型（组织-设施-活动数据/产品-BOM-工艺）、六模块功能架构、数据接入与因子库管理、可重算的计算引擎、填报-审核-锁定工作流、权限审计与非功能要求、需求清单与验收标准；D 级需求优先级与验收用例。">
+<meta name="description" content="碳管理 SaaS/企业内部平台的產品化方法：用户角色与场景、三层数据模型（组织-设施-活动数据/产品-BOM-工艺）、六模块功能架构、数据接入与因子库管理、可重算的计算引擎、填报-审核-锁定工作流、权限审计与非功能要求、需求清单与验收标准；字段级数据字典、重算测试断言、权限矩阵、字段级变更留痕与验收用例三步展开；D 级需求优先级与验收用例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -85,10 +85,10 @@
     <header class="doc-head">
       <div class="kicker">12 · CARBON<i>知识模块</i></div>
       <h1 class="doc-title">碳数据平台产品架构：从需求到验收（PM 视角）（2026-12）</h1>
-      <p class="lede">碳管理 SaaS/企业内部平台的產品化方法：用户角色与场景、三层数据模型（组织-设施-活动数据/产品-BOM-工艺）、六模块功能架构、数据接入与因子库管理、可重算的计算引擎、填报-审核-锁定工作流、权限审计与非功能要求、需求清单与验收标准；D 级需求优先级与验收用例。</p>
+      <p class="lede">碳管理 SaaS/企业内部平台的產品化方法：用户角色与场景、三层数据模型（组织-设施-活动数据/产品-BOM-工艺）、六模块功能架构、数据接入与因子库管理、可重算的计算引擎、填报-审核-锁定工作流、权限审计与非功能要求、需求清单与验收标准；字段级数据字典、重算测试断言、权限矩阵、字段级变更留痕与验收用例三步展开；D 级需求优先级与验收用例。</p>
       <p class="hook">碳市场与碳管理（P2）</p>
-      <div class="tags"><span class="tag">碳数据平台</span><span class="tag">产品架构</span><span class="tag">数据模型</span><span class="tag">因子库</span><span class="tag">计算引擎</span><span class="tag">工作流</span><span class="tag">验收标准</span></div>
-      <div class="doc-meta"><span>约 3.5k 字</span><span>阅读约 6 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">碳数据平台</span><span class="tag">产品架构</span><span class="tag">数据模型</span><span class="tag">因子库</span><span class="tag">计算引擎</span><span class="tag">工作流</span><span class="tag">验收标准</span><span class="tag">数据字典</span><span class="tag">权限矩阵</span><span class="tag">变更留痕</span></div>
+      <div class="doc-meta"><span>约 7.0k 字</span><span>阅读约 11 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -97,14 +97,14 @@
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 用户角色与核心场景</a></li>
             <li class="lv2"><a href="#s5">2. 数据模型：三层主干</a></li>
-            <li class="lv2"><a href="#s6">3. 六模块功能架构（与商业平台业务布局对齐）</a></li>
-            <li class="lv2"><a href="#s7">4. 计算引擎：可重算、可追溯</a></li>
-            <li class="lv2"><a href="#s8">5. 工作流、权限与审计</a></li>
-            <li class="lv2"><a href="#s9">6. 非功能要求与合规</a></li>
-            <li class="lv2"><a href="#s10">7. 需求清单与验收（D 级示例）</a></li>
-            <li class="lv2"><a href="#s13">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s14">9. 观察点</a></li>
-            <li class="lv2"><a href="#s15">10. 来源与口径</a></li>
+            <li class="lv2"><a href="#s7">3. 六模块功能架构（与商业平台业务布局对齐）</a></li>
+            <li class="lv2"><a href="#s8">4. 计算引擎：可重算、可追溯</a></li>
+            <li class="lv2"><a href="#s10">5. 工作流、权限与审计</a></li>
+            <li class="lv2"><a href="#s13">6. 非功能要求与合规</a></li>
+            <li class="lv2"><a href="#s14">7. 需求清单与验收（D 级示例）</a></li>
+            <li class="lv2"><a href="#s18">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">9. 观察点</a></li>
+            <li class="lv2"><a href="#s20">10. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -136,34 +136,83 @@
     </div>
   </figure>
 <ul><li><strong>设施是关键粒度</strong>：CBAM 按设施申报、园区按设施计量、组织清单按设施合并——<strong>设施模型设计错，三个场景全部返工</strong>；</li><li><strong>计量点挂接</strong>：设备/计量点关联 SCADA/EMS 点位（接口字段见 <a href="SCADA与电力监控数据链路-2026-11.html">SCADA</a>），实现自动采集与人工补录并存；</li><li><strong>时间与版本</strong>：所有记录带&quot;数据版本+报告期+锁定状态&quot;三字段，支撑重算与审计；</li><li><strong>多租户（SaaS）</strong>：租户隔离、因子库可继承可覆盖、跨境数据驻留策略（见 §6）。</li></ul>
+<h3 id="s6">2.1 字段级数据字典（样例，D 级）</h3>
+<p><strong>活动数据实体（activity_data）</strong>——14 个代表性字段，含类型、单位、必填、校验与版本化要求：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>类型</th><th>单位/取值</th><th>必填</th><th>校验规则</th><th>版本化</th></tr></thead><tbody><tr><td>record_id</td><td>字符串</td><td>系统主键</td><td>是</td><td>全局唯一、不可变</td><td>否（主键不变）</td></tr><tr><td>org_id / facility_id</td><td>字符串</td><td>组织树节点</td><td>是</td><td>节点存在且未停用</td><td>否</td></tr><tr><td>meter_point_id</td><td>字符串</td><td>计量点 ID</td><td>否</td><td>填写时须已挂接点位</td><td>否</td></tr><tr><td>source_type</td><td>枚举</td><td>燃料/外购电力/热力/原料/运输/过程</td><td>是</td><td>枚举白名单</td><td>否</td></tr><tr><td>period</td><td>期间</td><td>YYYY-MM</td><td>是</td><td>与报告期对齐，不得重复申报</td><td>否</td></tr><tr><td>quantity</td><td>高精度数值</td><td>随 unit</td><td>是</td><td>≥0；环比变化超 50% 触发告警</td><td>是（变更留痕）</td></tr><tr><td>unit</td><td>枚举</td><td>kWh、t、万 Nm³、t·km</td><td>是</td><td>与 source_type 组合校验</td><td>否</td></tr><tr><td>data_source</td><td>枚举</td><td>自动采集/手工填报/接口导入</td><td>是</td><td>自动采集须带点位与采集时间</td><td>否</td></tr><tr><td>evidence_id</td><td>外键</td><td>凭证附件</td><td>手工填报必填</td><td>凭证日期不得晚于 period 月末+宽限期</td><td>附件只追加不替换</td></tr><tr><td>factor_id</td><td>外键</td><td>因子记录</td><td>是</td><td>因子状态现行、年份/地理匹配 period</td><td>是（绑定因子版本）</td></tr><tr><td>status</td><td>枚举</td><td>草稿/待审核/已审核/已锁定</td><td>是</td><td>状态机单向流转</td><td>是</td></tr><tr><td>data_version</td><td>整数</td><td>递增</td><td>是</td><td>仅变更单通过后自增</td><td>是（本体）</td></tr><tr><td>quality_flag</td><td>枚举</td><td>正常/缺测/插值/异常</td><td>是</td><td>非正常须填处理说明</td><td>是</td></tr><tr><td>created_by / updated_by</td><td>字符串</td><td>用户 ID</td><td>是</td><td>与权限矩阵（§5.1）匹配</td><td>是（留痕）</td></tr></tbody></table></div>
+<p><strong>因子实体（factor_lib）</strong>——只增不改，&quot;更新&quot;即新增行、旧行置历史：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>factor_id</td><td>字符串</td><td>主键</td></tr><tr><td>factor_value</td><td>高精度数值</td><td>tCO2/因子分母单位</td></tr><tr><td>unit_denom</td><td>枚举</td><td>分母单位（MWh、t、万 Nm³）</td></tr><tr><td>region</td><td>字符串</td><td>适用地理（全国/区域/省级）</td></tr><tr><td>vintage_year</td><td>年份</td><td>适用排放年份（如 0.5306 对应 2023 年，A）</td></tr><tr><td>source_org</td><td>字符串</td><td>发布机构</td></tr><tr><td>source_version</td><td>字符串</td><td>发布版本/公告标识（允许空）</td></tr><tr><td>applicable_type</td><td>枚举</td><td>适用排放源类型</td></tr><tr><td>status</td><td>枚举</td><td>现行/历史/停用</td></tr><tr><td>effective_from / effective_to</td><td>日期</td><td>生效区间，历史版本不删除</td></tr></tbody></table></div>
+<ul><li><strong>落地三纪律</strong>：①数值字段用定点十进制而非浮点，重算才能逐位一致（§4.1）；②凡&quot;版本化=是&quot;的字段，变更必须进变更留痕（§5.2）；③计算记录绑定 factor_id——因子表&quot;改值&quot;意味着历史不可复现，属设计事故。</li></ul>
 <hr>
-<h2 id="s6">3. 六模块功能架构（与商业平台业务布局对齐）</h2>
+<h2 id="s7">3. 六模块功能架构（与商业平台业务布局对齐）</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模块</th><th>核心功能</th><th>最小可用版本（MVP）边界</th></tr></thead><tbody><tr><td>能耗管理</td><td>分项计量接入、能耗看板、能效对标</td><td>计量接入+月度汇总即可</td></tr><tr><td>碳核算</td><td>清单编制、因子管理、报告导出</td><td>范围一二+电力因子版本化</td></tr><tr><td>供应链碳</td><td>问卷分发、供应商台账、质量评分</td><td>模板+台账+评分，不做自动评级模型</td></tr><tr><td>CBAM 合规</td><td>嵌入排放计算、字段导出、证书测算</td><td>设施级计算+申报字段模板</td></tr><tr><td>ESG 合规</td><td>指标映射、报告草稿、鉴证包导出</td><td>映射表+数据引用，不做报告排版</td></tr><tr><td>碳资产</td><td>配额/CCER/绿证台账、履约提醒</td><td>台账+到期提醒，不做交易</td></tr></tbody></table></div>
 <ul><li><strong>MVP 取舍原则</strong>：先做&quot;能出可审计报告&quot;的最小闭环（计量→台账→计算→报告→证据包），再扩管理优化功能（MACC、情景）。</li><li><strong>与外部系统的边界</strong>：平台不替代 EMS（不做控制）、不替代 ERP（不做采购结算）——只做&quot;取数-核算-报告&quot;。</li></ul>
 <hr>
-<h2 id="s7">4. 计算引擎：可重算、可追溯</h2>
+<h2 id="s8">4. 计算引擎：可重算、可追溯</h2>
 <ul><li><strong>计算即配置</strong>：计算规则（公式、边界、分配方法）以配置项存储，不写死在代码里——方法学/标准换版时只改配置；</li><li><strong>重算三原则</strong>：<ol><li>重算生成新版本，<strong>已锁定报告保持不变</strong>；</li><li>重算差异可对比（新旧结果并排+差异原因）；</li><li>因子更新、分配方法变更、边界调整三类事件必须触发&quot;是否需要重算&quot;的判定；</li></ol></li><li><strong>性能要求</strong>：年度清单（万级设施）批量重算在可接受时间内完成（示例目标：单租户全量重算 &lt; 30 分钟，D 级示例）；</li><li><strong>校验规则内置</strong>：单位一致性、量级异常（如电耗环比 &gt;50% 告警）、因子适用边界（年份/地理）。</li></ul>
+<h3 id="s9">4.1 重算测试设计：两场景的断言写法（D 级示例）</h3>
+<p><strong>场景一：幂等——同输入两次计算逐位一致</strong></p>
+<pre tabindex="0"><code>r1 = engine.compute(dataset=D, config=C, factor_snapshot=F)
+r2 = engine.compute(dataset=D, config=C, factor_snapshot=F)
+断言 assert serialize_canonical(r1) == serialize_canonical(r2)
+断言 assert r1.总排放 == r2.总排放      # 定点十进制相等，不用浮点容差
+断言 assert sha256(canonical_json(r1)) == sha256(canonical_json(r2))</code></pre>
+<p>要点：数值用定点十进制；序列化前做字段排序与换行归一（canonical JSON），否则键序不同会误报；时间戳与随机数必须注入而非引擎内部生成。</p>
+<p><strong>场景二：版本隔离——因子升级后历史版本不漂移</strong></p>
+<pre tabindex="0"><code>locked = repo.load_report(snapshot=&quot;2025 年度-已锁定&quot;)
+factor_lib.publish(new_row)              # 因子库新增现行版本，旧行置历史
+re = engine.compute(dataset=D_2025, config=C, factor_snapshot=F_new)
+断言 assert locked.序列化哈希 == 存档基线.序列化哈希   # 锁定报告逐字节不变
+断言 assert re.factor_id != locked.factor_id          # 重算绑定新因子版本
+断言 assert re.status == &quot;未锁定-新版本&quot;               # 新结果另立版本，不覆盖</code></pre>
+<p>要点：断言作用于&quot;报告快照的序列化哈希&quot;，不是界面显示或内存对象；重算与原计算使用同一数据集副本；差异对比输出&quot;旧值→新值+原因（新因子版本标识）&quot;三件套。</p>
 <hr>
-<h2 id="s8">5. 工作流、权限与审计</h2>
+<h2 id="s10">5. 工作流、权限与审计</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>能力</th><th>要求</th></tr></thead><tbody><tr><td>填报-审核-锁定</td><td>三态流转；锁定后仅能通过&quot;变更单&quot;修改并留痕</td></tr><tr><td>凭证管理</td><td>每条活动数据可挂附件（发票/计量单/检测报告），支持批量上传与OCR辅助（可选）</td></tr><tr><td>变更历史</td><td>字段级变更记录（谁、何时、原值→新值、原因）</td></tr><tr><td>导出</td><td>报告口径导出 + 审计证据包导出（按指标/设施/期间）</td></tr><tr><td>权限</td><td>组织树×数据域×操作类型三维；核查员只读</td></tr></tbody></table></div>
 <ul><li><strong>审计友好是产品竞争力</strong>：核查员用得顺手，客户的鉴证成本就低——这是碳平台区别于普通报表工具的核心价值（判断，C）。</li></ul>
+<h3 id="s11">5.1 权限矩阵（D 级示例）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>操作</th><th>填报员</th><th>审核员</th><th>集团管理员</th><th>外部核查员</th></tr></thead><tbody><tr><td>新增/修改（限草稿态）</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td>删除（限草稿态）</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td>审核/驳回</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr><tr><td>锁定（审核通过后）</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>解锁/发起变更单</td><td>—</td><td>发起变更单</td><td>✓（终审）</td><td>—</td></tr><tr><td>导出报告/证据包</td><td>限本组织</td><td>✓</td><td>✓</td><td>✓（只读证据包）</td></tr><tr><td>因子库与规则配置</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>全量只读</td><td>—</td><td>限授权范围</td><td>✓</td><td>✓（按授权范围）</td></tr></tbody></table></div>
+<ul><li>矩阵是 §1&quot;组织树×数据域×操作类型&quot;三维模型的投影演示——实现按三维模型配置，不按角色硬编码；</li><li>外部核查员的&quot;只读&quot;必须落在接口层（写操作一律拒绝并记审计日志），不能只靠前端隐藏按钮。</li></ul>
+<h3 id="s12">5.2 填报-审核-锁定：字段级变更留痕示例（示意，D 级，不含真实数据）</h3>
+<p>锁定后的修改必须先产生变更单记录，审核通过才允许写值——留痕记录本身不可改、只可追加：</p>
+<pre tabindex="0"><code>{
+  &quot;change_id&quot;: &quot;CHG-000001&quot;,
+  &quot;object&quot;: &quot;activity_data&quot;,
+  &quot;record_id&quot;: &quot;AD-000001&quot;,
+  &quot;field&quot;: &quot;quantity&quot;,
+  &quot;old_value&quot;: &quot;（原值占位）&quot;,
+  &quot;new_value&quot;: &quot;（新值占位）&quot;,
+  &quot;unit&quot;: &quot;kWh&quot;,
+  &quot;period&quot;: &quot;2026-01&quot;,
+  &quot;reason_code&quot;: &quot;抄表口径修正&quot;,
+  &quot;operator&quot;: &quot;填报员-工号占位&quot;,
+  &quot;submitted_at&quot;: &quot;2026-03-02T09:30:00+08:00&quot;,
+  &quot;reviewer&quot;: &quot;审核员-工号占位&quot;,
+  &quot;reviewed_at&quot;: &quot;2026-03-03T14:10:00+08:00&quot;,
+  &quot;lock_state_before&quot;: &quot;已锁定&quot;,
+  &quot;lock_state_after&quot;: &quot;变更单通过-重新锁定&quot;,
+  &quot;data_version&quot;: &quot;自增占位&quot;
+}</code></pre>
+<ul><li><strong>留痕四要素</strong>：谁（角色+标识）、何时（带时区时间戳）、改了什么（字段+原值/新值+单位）、为什么（原因码）——四缺一，鉴证时补不出来；</li><li><strong>顺序不可逆</strong>：先变更单、后写值；系统要在写值入口校验&quot;存在已通过的变更单&quot;，否则锁定形同虚设。</li></ul>
 <hr>
-<h2 id="s9">6. 非功能要求与合规</h2>
+<h2 id="s13">6. 非功能要求与合规</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>要求</th></tr></thead><tbody><tr><td>数据安全</td><td>分级分类、加密存储、访问审计</td></tr><tr><td>跨境合规</td><td>数据出境路径（安全评估/标准合同/认证）与数据驻留选项（见 <a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据</a> §5）</td></tr><tr><td>可用性</td><td>申报季高并发（截止前 72 小时）容量预留</td></tr><tr><td>可扩展</td><td>因子库/方法学/报告模板插件化</td></tr><tr><td>可解释</td><td>每个结果可下钻到&quot;公式-参数-原始数据-凭证&quot;四层</td></tr></tbody></table></div>
 <hr>
-<h2 id="s10">7. 需求清单与验收（D 级示例）</h2>
-<h3 id="s11">7.1 需求优先级（MoSCoW 示例）</h3>
+<h2 id="s14">7. 需求清单与验收（D 级示例）</h2>
+<h3 id="s15">7.1 需求优先级（MoSCoW 示例）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>优先级</th><th>需求</th><th>理由</th></tr></thead><tbody><tr><td>Must</td><td>设施级活动数据台账+凭证+锁定</td><td>一切报告的底座</td></tr><tr><td>Must</td><td>电力因子版本化与重算</td><td>清单可比的前提</td></tr><tr><td>Must</td><td>报告导出与证据包</td><td>客户第一交付物</td></tr><tr><td>Should</td><td>供应链问卷与质量评分</td><td>出口客户刚需</td></tr><tr><td>Should</td><td>CBAM 字段导出</td><td>出口合规</td></tr><tr><td>Could</td><td>MACC/情景分析</td><td>管理增值</td></tr><tr><td>Won't（本期）</td><td>碳交易下单、排放权交易撮合</td><td>合规与牌照边界</td></tr></tbody></table></div>
-<h3 id="s12">7.2 验收用例（五条硬指标）</h3>
+<h3 id="s16">7.2 验收用例（五条硬指标）</h3>
 <ol><li><strong>重算一致性</strong>：同一数据、同一配置重算两次结果完全一致（幂等）；</li><li><strong>追溯完整性</strong>：任一报告数字可下钻至凭证，四层链路无断点；</li><li><strong>版本隔离</strong>：因子更新后重算，已锁定报告数字不变；</li><li><strong>权限正确性</strong>：跨组织越权访问返回拒绝且留审计日志；</li><li><strong>导出对账</strong>：报告导出的合计与台账逐项加总一致（残差为零）。</li></ol>
+<h3 id="s17">7.3 验收用例展开：五条硬指标 × 各三步（D 级示例）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>硬指标</th><th>测试步骤</th><th>预期结果</th></tr></thead><tbody><tr><td>幂等重算</td><td>①固定数据集与配置，连续触发两次全量重算；②对两次结果做 canonical 序列化哈希比对；③改一条输入再重算并观察差异</td><td>两次哈希一致；差异仅出现在被改数据关联的记录，且差异报告给出原因</td></tr><tr><td>四层下钻</td><td>①随机抽报告任一合计数；②沿&quot;公式→参数→原始数据→凭证&quot;逐层下钻；③从凭证反向回溯到报告</td><td>四层链路无断点；反向回溯命中同一条记录</td></tr><tr><td>版本隔离</td><td>①锁定某期报告并存快照与哈希基线；②发布新因子版本触发重算；③重新调取已锁定报告</td><td>锁定报告哈希与基线一致；新结果另立版本号且绑定新因子</td></tr><tr><td>权限正确</td><td>①用填报员账号调用配置接口；②用核查员账号尝试写操作；③逐条查审计日志</td><td>全部返回拒绝并留审计日志（账号、时间、对象、动作）</td></tr><tr><td>导出零残差</td><td>①按报告口径导出汇总表；②对台账按同一口径过滤后逐项加总；③比对两套合计</td><td>差值为零；被排除项在导出说明中逐条列明</td></tr></tbody></table></div>
+<ul><li><strong>验收纪律</strong>：五条用例写进交付合同的验收条款，并约定&quot;任一条不过即整期不验收&quot;——功能清单再多，这五条不过关，平台都只是报表工具。</li></ul>
 <hr>
-<h2 id="s13">8. 十个常见坑</h2>
+<h2 id="s18">8. 十个常见坑</h2>
 <ol><li>先做报表后建模型，设施粒度缺失返工；2. 计算规则写死在代码，标准换版全量改；3. 因子库无版本，历史报告不可复现；4. 锁定机制缺失，数据被静默修改；5. 只做填报不做凭证，鉴证时补证据；6. 多租户因子库隔离不清，A 客户用 B 客户因子；7. 忽略跨境数据合规，出口客户无法使用；8. 与 EMS/ERP 的接口边界不清，重复采集；9. 验收只看功能演示不看重算与追溯；10. MVP 铺太大，十八个月上不了线（示例口径）。</li></ol>
 <hr>
-<h2 id="s14">9. 观察点</h2>
+<h2 id="s19">9. 观察点</h2>
 <ol><li>国内产品碳足迹因子数据库的 API 化程度（影响因子库更新自动化）；2. CBAM/披露规则的字段标准化（申报模板会随细则变）；3. 碳数据跨境通道的政策细化；4. 鉴证机构对平台导出证据包的接受度（决定产品形态）；5. 商业碳平台的并购与整合（产品格局变化）。</li></ol>
 <hr>
-<h2 id="s15">10. 来源与口径</h2>
+<h2 id="s20">10. 来源与口径</h2>
 <ul><li>业务模块划分参照商业碳管理平台的公开业务布局（C，仅借鉴结构，不复制功能文案）；</li><li>核算方法引用 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a>、<a href="产品碳足迹与EPD-2026-12.html">产品碳足迹</a> 与 <a href="供应链碳数据与CBAM治理-2026-12.html">供应链碳数据</a>；</li><li>性能与优先级为 D 级示例口径，实际以团队规模与客户结构定。</li></ul>
     </article>
 
@@ -173,12 +222,12 @@
         <a class="related-card" href="供应链碳数据与CBAM治理-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>供应链碳数据与 CBAM 治理：采集、质量与申报链路</b>
-          <span>把供应链碳从'问卷'做成'数据资产'：供应商数据分级（实测/缺省/推算）、TfS 与客户问卷体系、CBAM 申报的设施数据链路（嵌入排放→前体→证书）、数据质量评分与缺口补救、披露与跨境合规、平台六模块与一次采集多处复用；D 级供应链缺口补救算例。</span>
+          <span>把供应链碳从'问卷'做成'数据资产'：供应商数据分级（实测/缺省/推算）、TfS 与客户问卷体系、CBAM 申报的设施数据链路（嵌入排放→前体→证书）、数据质量评分与缺口补救、披露与跨境合规、平台六模块与一次采集多处复用；问卷字段级模板、CDP/EcoVadis/TfS 字段映射、TfS/PACT/Catena-X 交换格式、缺省值误差传导、申报整改时序与治理 RACI；D 级算例两条。</span>
         </a>
         <a class="related-card" href="产品碳足迹与EPD-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>产品碳足迹与 EPD：LCA 工程、因子库与核查</b>
-          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；D 级产品碳足迹算例。</span>
+          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；PCR 差异对照、因子版本漂移重算、电力三口径、Pedigree 数据质量评分与 EPD 核查不符合项清单；D 级产品碳足迹算例。</span>
         </a>
         <a class="related-card" href="园区碳核算与碳管理-2026-12.html">
           <span class="related-type">跨区对照</span>
@@ -188,7 +237,7 @@
         <a class="related-card" href="ESG与可持续披露实操-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>ESG 与可持续披露实操：GRI/ISSB 映射与鉴证</b>
-          <span>可持续披露的实操层：GRI（影响重要性）vs ISSB（财务重要性）vs CSRD/ESRS（双重重要性）三大体系、TCFD 四支柱与气候披露、中国披露规则线（财政部基本准则与交易所指引）、温室气体范围一二三的披露口径、指标映射表与鉴证（有限/合理保证）、常见漂绿风险；D 级披露指标映射算例。</span>
+          <span>可持续披露的实操层：GRI（影响重要性）vs ISSB（财务重要性）vs CSRD/ESRS（双重重要性）三大体系、TCFD 四支柱与气候披露、ISSB S1/S2 逐条要点与过渡期豁免、中国披露规则线（财政部基本准则与交易所指引、2026-04-30 首份报告时点、双重大小）、温室气体范围一二三的披露口径、范围三 15 类筛选矩阵、指标映射表与鉴证（有限/合理保证、五步程序与证据层级）、常见漂绿风险；D 级披露指标映射算例。</span>
         </a>
       </div>
       <p class="related-rest"><b>更多关联</b><a href="碳资产实务-2026-11.html">碳资产实务 2026-11</a><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a><a href="EMS数据接口参考架构-2026-11.html">EMS 数据接口参考架构：设备、调度、市场与计量结算的契约</a></p>
@@ -218,24 +267,29 @@
             <li class="lv3"><a href="#s3">0.2 五个判断</a></li>
             <li class="lv2"><a href="#s4">1. 用户角色与核心场景</a></li>
             <li class="lv2"><a href="#s5">2. 数据模型：三层主干</a></li>
-            <li class="lv2"><a href="#s6">3. 六模块功能架构（与商业平台业务布局对齐）</a></li>
-            <li class="lv2"><a href="#s7">4. 计算引擎：可重算、可追溯</a></li>
-            <li class="lv2"><a href="#s8">5. 工作流、权限与审计</a></li>
-            <li class="lv2"><a href="#s9">6. 非功能要求与合规</a></li>
-            <li class="lv2"><a href="#s10">7. 需求清单与验收（D 级示例）</a></li>
-            <li class="lv3"><a href="#s11">7.1 需求优先级（MoSCoW 示例）</a></li>
-            <li class="lv3"><a href="#s12">7.2 验收用例（五条硬指标）</a></li>
-            <li class="lv2"><a href="#s13">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s14">9. 观察点</a></li>
-            <li class="lv2"><a href="#s15">10. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="4" data-more-label="展开 4 个小节" data-less-label="收起小节">展开 4 个小节</button>
+            <li class="lv3"><a href="#s6">2.1 字段级数据字典（样例，D 级）</a></li>
+            <li class="lv2"><a href="#s7">3. 六模块功能架构（与商业平台业务布局对齐）</a></li>
+            <li class="lv2"><a href="#s8">4. 计算引擎：可重算、可追溯</a></li>
+            <li class="lv3"><a href="#s9">4.1 重算测试设计：两场景的断言写法（D 级示例）</a></li>
+            <li class="lv2"><a href="#s10">5. 工作流、权限与审计</a></li>
+            <li class="lv3"><a href="#s11">5.1 权限矩阵（D 级示例）</a></li>
+            <li class="lv3"><a href="#s12">5.2 填报-审核-锁定：字段级变更留痕示例（示意，D 级，不含真实数据）</a></li>
+            <li class="lv2"><a href="#s13">6. 非功能要求与合规</a></li>
+            <li class="lv2"><a href="#s14">7. 需求清单与验收（D 级示例）</a></li>
+            <li class="lv3"><a href="#s15">7.1 需求优先级（MoSCoW 示例）</a></li>
+            <li class="lv3"><a href="#s16">7.2 验收用例（五条硬指标）</a></li>
+            <li class="lv3"><a href="#s17">7.3 验收用例展开：五条硬指标 × 各三步（D 级示例）</a></li>
+            <li class="lv2"><a href="#s18">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">9. 观察点</a></li>
+            <li class="lv2"><a href="#s20">10. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="9" data-more-label="展开 9 个小节" data-less-label="收起小节">展开 9 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -248,7 +302,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -265,7 +319,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

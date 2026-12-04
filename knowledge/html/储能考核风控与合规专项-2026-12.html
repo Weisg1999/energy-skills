@@ -90,7 +90,7 @@
       <p class="lede">把储能面对的三层考核（现货偏差、两个细则、市场信用）拆成一张地图：SOC 耦合的四类偏差形态、免考与举证、考核成本折算成元/MWh 进报价门槛的清单方法、日课与月度的风控流程、申报真实性与市场力合规红线。</p>
       <p class="hook">储能电力交易（P1）</p>
       <div class="tags"><span class="tag">偏差考核</span><span class="tag">两个细则</span><span class="tag">SOC 耦合</span><span class="tag">考核成本</span><span class="tag">风控</span><span class="tag">合规</span></div>
-      <div class="doc-meta"><span>约 4.4k 字</span><span>阅读约 8 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 7.0k 字</span><span>阅读约 13 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -99,14 +99,14 @@
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 考核地图：谁考、考什么、按什么周期</a></li>
             <li class="lv2"><a href="#s5">2. 现货偏差考核：SOC 耦合的四类形态</a></li>
-            <li class="lv2"><a href="#s9">3. 两个细则：并网运行与辅助服务管理</a></li>
-            <li class="lv2"><a href="#s10">4. 考核成本建模：把考核折成元/MWh</a></li>
-            <li class="lv2"><a href="#s13">5. 风控流程：日课与月度</a></li>
-            <li class="lv2"><a href="#s16">6. 合规红线</a></li>
-            <li class="lv2"><a href="#s17">7. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s20">9. 观察点</a></li>
-            <li class="lv2"><a href="#s21">10. 来源与口径</a></li>
+            <li class="lv2"><a href="#s10">3. 两个细则：并网运行与辅助服务管理</a></li>
+            <li class="lv2"><a href="#s12">4. 考核成本建模：把考核折成元/MWh</a></li>
+            <li class="lv2"><a href="#s15">5. 风控流程：日课与月度</a></li>
+            <li class="lv2"><a href="#s19">6. 合规红线</a></li>
+            <li class="lv2"><a href="#s21">7. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s24">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s25">9. 观察点</a></li>
+            <li class="lv2"><a href="#s26">10. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -129,38 +129,56 @@
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>形态</th><th>链条</th><th>高发场景</th><th>防线</th></tr></thead><tbody><tr><td>充不上 → 放不出</td><td>午间充电申报未成交/被调用挤占 → 晚峰放不出</td><td>负价日抢充、调用与自营冲突</td><td>计划预留 SOC 弹性；成交确认进盘中核查</td></tr><tr><td>降额未申报</td><td>BMS/温控告警降额 → 实际出力低于申报</td><td>高低温告警、空调故障</td><td>降额即改申报（联动 <a href="BMS与储能EMS的状态边界-2026-11.html">BMS 状态边界</a>）</td></tr><tr><td>指令与 SOC 冲突</td><td>指令要求放电但 SOC 不足，或要求充电但 SOC 已满</td><td>辅助服务与现货并行日</td><td>方向能力预校核（同 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务交易</a> 的 SOC 方向检查）</td></tr><tr><td>充放转换爬坡</td><td>跨时段充转放的爬坡时间吃掉首个时段出力</td><td>96 点申报下紧邻反向时段</td><td>时段边界预留爬坡裕度</td></tr></tbody></table></div>
 <h3 id="s8">2.3 免考与举证</h3>
 <ul><li><strong>常见免考情形</strong>：调度指令调整、非自身原因降额、不可抗力、规则允许的设备故障窗口——<strong>举证责任在厂站</strong>。</li><li><strong>证据链三件套</strong>：EMS 秒级/分钟级运行数据、调度指令记录（文本/电话录音）、BMS/PCS 告警与降额日志；三者时间戳一致才有说服力——对时问题本身就是考核风险（NTP/对时口径见 <a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>）。</li><li><strong>申诉时限</strong>：按本省规则（多为若干个工作日内），错过即失去申辩权——把时限倒计时写进日课（见 §5）。</li></ul>
+<h3 id="s9">2.4 偏差处理与免考带的省别口径（导航表）</h3>
+<aside class="note"><p>只收录库内已核到的结算/偏差处理口径；<strong>免考核带宽度与考核单价多数省份未核到原文，一律以本省档案为准（B/C，待核）</strong>，不得跨省套用。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>省份</th><th>已核偏差/结算处理口径</th><th>级别</th></tr></thead><tbody><tr><td>山西</td><td>出清同申报、超限按上限；5 分钟/288 点</td><td>B</td></tr><tr><td>山东</td><td>申报 −80–1,300 与出清 −100–1,500 两段限价不同；储能报量报价</td><td>B/C</td></tr><tr><td>辽宁</td><td>差价结算；日前仅预出清</td><td>A/B</td></tr><tr><td>安徽</td><td>偏差按节点实时价</td><td>A/B</td></tr><tr><td>上海</td><td>偏差按实时价；用户侧偏差收益 20%、系数 1.2（用户侧口径）</td><td>B/C</td></tr><tr><td>吉林</td><td>小时结算，小时价取 4 个 15 分钟均价</td><td>B/C</td></tr><tr><td>江西</td><td>日清月结，电能量/偏差/阻塞分项</td><td>B/C</td></tr><tr><td>湖北</td><td>照付不议、偏差结算</td><td>B/C</td></tr><tr><td>四川</td><td>中长期纯金融对冲，物理电量按现货价</td><td>B</td></tr><tr><td>宁夏</td><td>日清月结、偏差结算（K1/K2/K3 口径）</td><td>C</td></tr><tr><td>北京/天津/河北北网/西藏</td><td>无现货偏差考核；按中长期月度或代购口径</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>免考带的两个用法</strong>：① 申报策略上把它当&quot;免费误差额度&quot;，优先分配给预测最差的时段；② 成本建模上按&quot;超带概率 × 超带幅度 × 考核单价&quot;做期望值（§7.1 算例口径），不按最坏情形。</li><li>两段限价省（如山东申报与出清限价不同）的申报含义：报价可能成交在出清边界而非申报价——价差测算用出清口径，不是申报口径。</li></ul>
 <hr>
-<h2 id="s9">3. 两个细则：并网运行与辅助服务管理</h2>
+<h2 id="s10">3. 两个细则：并网运行与辅助服务管理</h2>
 <ul><li><strong>并网运行管理</strong>：涉网性能考核覆盖 AGC 投入率与可用率、调节精度与响应时间、AVC 与一次调频；储能适用的指标与限值以所在区域现行细则为准（B）。</li><li><strong>辅助服务管理</strong>：提供 AGC/AVC 等服务获补偿，同时因不达标被考核；补偿与考核在同一费用池结算，逐区域规则不同。</li><li><strong>示例量级（D 级，见 <a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 模块</a> 算例口径）</strong>：储能 AGC 可用率约 98%、调节精度 1.00、响应约 3 s 量级——引用前用厂商实测与区域细则原文替换，不跨区域套用。</li><li><strong>与现货的关系</strong>：提供调频占用的容量有现货机会成本（里程与时段分配见 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">储能辅助服务交易</a>）；被细则考核的时段同时可能正在吃现货偏差考核——两层账分开算再合并。</li></ul>
+<h3 id="s11">3.1 两个细则罚则表（区间口径，省别差异待核）</h3>
+<aside class="note"><p>细则考核多为&quot;考核分 × 分值金额&quot;或&quot;时段 × 单价&quot;形态；下表给<strong>门槛形态与已核锚点</strong>，具体单价与限值逐区域版本不同，引用前回区域细则原文与省档案。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>考核对象</th><th>常见门槛形态（区间口径）</th><th>已核锚点</th><th>级别</th></tr></thead><tbody><tr><td>AGC 投运率/可用率</td><td>月度投运率门槛常设档（量级 90%–98%），低于按档扣考核分或费用</td><td>山东 52 号：月度总考核 ≤10%（扣减上限口径）；投运率具体限值待核</td><td>山东 A/B；其余待核</td></tr><tr><td>AGC 调节性能</td><td>速率/精度/响应合成 K 值分档，性能系数封顶</td><td>全国 196 号系数 ≤2；山东 K1/K2/K3=1.3/1.7/1.4</td><td>A（196 号）；A/B（山东）</td></tr><tr><td>计划曲线执行</td><td>计划偏差带（常见 ±1%–±3% 量级），超带按时段计考核</td><td>山东：5 min 计划曲线、±1%</td><td>A/B（山东）；其余待核</td></tr><tr><td>AVC</td><td>投运率 + 电压合格率双门槛，未投运按时段扣减</td><td>库内未逐省核到单价</td><td>待核</td></tr><tr><td>一次调频</td><td>投运率 + 响应合格率考核；储能适用口径逐区域版本不同</td><td>见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a></td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>储能的特殊暴露</strong>：投运率达标但 SOC 贴边导致精度掉档，是&quot;看着在线、照样考核&quot;的高发形态（方向能力检查见 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">辅助服务篇</a> §4.2）。</li><li><strong>用法</strong>：门槛形态决定&quot;哪些时段高危&quot;（投运率类盯月度、性能类盯逐时段），单价决定&quot;高危时段值多少钱&quot;——两类参数与 §4.1 清单合并后按月折算。</li></ul>
 <hr>
-<h2 id="s10">4. 考核成本建模：把考核折成元/MWh</h2>
-<h3 id="s11">4.1 清单</h3>
+<h2 id="s12">4. 考核成本建模：把考核折成元/MWh</h2>
+<h3 id="s13">4.1 清单</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>考核项</th><th>计费方式（常见）</th><th>数据来源</th><th>折算方法</th></tr></thead><tbody><tr><td>现货申报偏差</td><td>超出免考带的偏差电量 × 考核单价</td><td>结算单、EMS 实际出力</td><td>月度考核费 ÷ 月放电量</td></tr><tr><td>AGC/一次调频细则考核</td><td>考核分 × 分值金额（区域口径）</td><td>细则账单</td><td>同上，与偏差账合并</td></tr><tr><td>AVC/电压考核</td><td>考核分或免考核门槛</td><td>细则账单</td><td>同上</td></tr><tr><td>容量电价可用率扣减</td><td>未达可用率按比例/阶梯扣减（如安徽 526 号口径）</td><td>容量电价结算单</td><td>扣减额 ÷ 月放电量</td></tr><tr><td>信用与履约成本</td><td>保函占用、违约金（见 <a href="电力市场风险、信用与结算-2026-11.html">风险信用与结算</a>）</td><td>财务与保证金台账</td><td>资金成本年化摊入</td></tr></tbody></table></div>
-<h3 id="s12">4.2 用法：门槛加成</h3>
+<h3 id="s14">4.2 用法：门槛加成</h3>
 <ul><li>折算结果作为<strong>报价门槛的加项</strong>：门槛 = 充电价/RTE + 退化 + 考核预期（元/MWh），与 <a href="储能现货报价与SOC策略-2026-12.html">报价篇</a> §3 的门槛公式衔接。</li><li><strong>考核预期不是常数</strong>：预测误差大的季节（天气突变、检修密集）、策略激进的时段（抢负价、贴上限报价）取高值；用过去 3 个月滚动账单校准。</li><li><strong>这项加成的战略含义</strong>：考核成本高的场站，相当于全时段价差门槛被系统性抬高——治理考核与优化报价是同一件事。</li></ul>
 <hr>
-<h2 id="s13">5. 风控流程：日课与月度</h2>
-<h3 id="s14">5.1 日课检查项（并入 <a href="储能运营日课与复盘SOP-2026-12.html">运营日课</a>）</h3>
+<h2 id="s15">5. 风控流程：日课与月度</h2>
+<h3 id="s16">5.1 日课检查项（并入 <a href="储能运营日课与复盘SOP-2026-12.html">运营日课</a>）</h3>
 <ul><li>昨日偏差考核预估（申报 vs 实际分时段差）与免考带余量。</li><li>当日降额与方向能力状态（BMS/温控/PCS）。</li><li>申报前双人复核：价格段完整、不越限、SOC 可行。</li><li>申诉时限倒计时（有争议的账单）。</li></ul>
-<h3 id="s15">5.2 月度核对</h3>
+<h3 id="s17">5.2 月度核对</h3>
 <ul><li>细则账单与结算单逐项核对：考核分、单价、电量口径，不按总额入账。</li><li>考核成本折算更新（新的元/MWh 加成进门槛）。</li><li>争议账单归档：证据链、申辩文本、结果——形成可复用的申辩模板。</li></ul>
+<h3 id="s18">5.3 运营风控门槛清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>风险项</th><th>触发阈值/征兆</th><th>发现途径</th><th>处置动作</th><th>责任岗位</th></tr></thead><tbody><tr><td>SOC 申报失败</td><td>申报平台校验不过、截止前无成交回执</td><td>申报回执核查、日课双人复核</td><td>截止前重报或按规则兜底；留痕升级</td><td>值班交易员 → 交易主管</td></tr><tr><td>遥测/遥信断链</td><td>调度侧数据中断、EMS 数据质量告警、对时漂移</td><td>SCADA 链路监测（口径见 <a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>）</td><td>切冗余通道、电话报调度、人工申报补位</td><td>值班运维 → 自动化专责</td></tr><tr><td>AGC 投运率不足</td><td>当月投入率逼近门槛、K 值劣化</td><td>细则月度账单、K 值逐时段监控</td><td>定位 PCS/通信/SOC 管理原因，申辩窗口内举证</td><td>运维经理 → 合规专员</td></tr><tr><td>负价日充电约束</td><td>BMS 低温降额、充电功率受限而申报未改</td><td>BMS 告警联动、当日申报-实际偏差核对</td><td>当天改申报或压缩充电计划</td><td>值班交易员</td></tr><tr><td>检修与注册信息不一致</td><td>检修容量超过注册/申报可用容量、注册资料过期</td><td>月度注册信息核对、检修票与注册容量比对</td><td>更新注册、按规则申请容量变更与免考</td><td>合规专员 → 站长</td></tr><tr><td>中长期分解与实际大幅偏离</td><td>合同分解曲线与实际电量偏差超免考核口径</td><td>月度对账单</td><td>差价结算复核、下月分解调整</td><td>交易主管</td></tr></tbody></table></div>
+<ul><li>通用纪律：<strong>发现即留痕</strong>——时间戳、截图、回执进证据链（§2.3）；处置不了的当天升级，不跨日。</li></ul>
 <hr>
-<h2 id="s16">6. 合规红线</h2>
+<h2 id="s19">6. 合规红线</h2>
 <ul><li><strong>申报真实性</strong>：虚假申报、串通报价、影响出清价格的行为有明确处罚条款（A 级，定位见 <a href="电力市场规则条款库-2026-12.html">规则条款库</a>）；自动化策略的参数设置同样受约束——&quot;算法干的&quot;不豁免运营主体责任。</li><li><strong>市场力</strong>：储能单体规模有限，但聚合与共址可能形成局部集中；行为筛查与合规口径见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>。</li><li><strong>信息披露</strong>：按规则披露注册、运行与结算信息；对外宣传的收益口径与实际结算一致，避免夸大。</li></ul>
+<h3 id="s20">6.1 准入材料有效性季度自查表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>自查项</th><th>查什么</th><th>不合格的后果</th><th>频次/责任</th></tr></thead><tbody><tr><td>市场主体注册</td><td>注册名称、容量、身份（独立/配储）、银行账户与实际一致；变更是否按期更新</td><td>申报无效、结算冻结</td><td>季度/合规专员</td></tr><tr><td>计量点与计量装置</td><td>独立计量与结算户、计量点配置、表计检定有效期</td><td>电量不被确认、按估计值结算</td><td>季度/运维+计量</td></tr><tr><td>调度关系</td><td>调度指令链完整、涉网试验报告在有效期、AGC/AVC 联调记录齐备</td><td>调用资格暂停、细则考核</td><td>季度/运维经理</td></tr><tr><td>细则与规则版本</td><td>区域两个细则新版是否生效、指标与限值口径是否变化</td><td>用旧口径运行被考核</td><td>季度/合规专员</td></tr><tr><td>履约保障</td><td>保函/保证金余额与规则要求匹配、有效期覆盖结算周期</td><td>信用降级、限制交易</td><td>季度/财务+合规</td></tr></tbody></table></div>
+<ul><li>自查结果归档为&quot;季度合规体检报告&quot;，与 §5.2 月度核对共用同一台账；不合格项的处理时限写进下一季度日历。</li><li>时机建议：自查固定在每季度首月第一周，与细则修订窗口（多为年初/年中）错峰，避免新旧版本交替期误判。</li></ul>
 <hr>
-<h2 id="s17">7. 算例（D 级：方法演示）</h2>
-<h3 id="s18">7.1 月度考核 → 门槛折算</h3>
+<h2 id="s21">7. 算例（D 级：方法演示）</h2>
+<h3 id="s22">7.1 月度考核 → 门槛折算</h3>
 <aside class="note"><p>假设：100 MW/200 MWh 独立储能，日一循环、月放电 140.8 × 30 ≈ 4,224 MWh；平均申报偏差率 8%（合成）、免考带 ±5%、超出部分考核单价 500 元/MWh（合成）；AGC 细则考核月度 2 万元（合成）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>偏差超带电量</td><td>4,224 × (8% − 5%)</td><td>约 126.7 MWh</td></tr><tr><td>偏差考核费</td><td>126.7 × 500</td><td>约 6.34 万元/月</td></tr><tr><td>细则考核</td><td>给定</td><td>2.0 万元/月</td></tr><tr><td>合计</td><td>6.34 + 2.0</td><td>约 8.34 万元/月</td></tr><tr><td>折算门槛加成</td><td>83,400 ÷ 4,224</td><td>约 +19.7 元/MWh</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：该月报价门槛应上移约 20 元/MWh——从&quot;充电价/RTE + 退化&quot;变为&quot;充电价/RTE + 退化 + 20&quot;；原本贴门槛的时段被挤出可交易集合，这是考核的真实成本形态。</li><li><strong>敏感性</strong>：偏差率恶化到 10%（超带 5%）→ 考核 10.56 + 2 = 12.56 万元/月 → 门槛 +29.7 元/MWh；考核单价减半 → 加成减半。偏差率是唯一由运营自己控制的变量，治理杠杆最大。</li></ul>
+<h3 id="s23">7.2 门槛加成的季节重估（D 级：续用 §7.1 参数）</h3>
+<aside class="note"><p>沿用月放电 4,224 MWh、考核单价 500 元/MWh（合成）；只演示&quot;偏差率与免考带&quot;两个变量对门槛加成的影响。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景（演示）</th><th>偏差率</th><th>免考带</th><th>偏差考核费（元/月）</th><th>门槛加成（元/MWh）</th></tr></thead><tbody><tr><td>常态月（§7.1 基准）</td><td>8%</td><td>±5%</td><td>约 63,400</td><td>+15.0</td></tr><tr><td>天气突变月</td><td>11%</td><td>±5%</td><td>约 126,700</td><td>+30.0</td></tr><tr><td>免考带收窄月（演示）</td><td>8%</td><td>±3%</td><td>约 105,600</td><td>+25.0</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：免考带收窄 2 个百分点与偏差率恶化 3 个百分点的成本效应同量级——盯免考带的规则修订与盯自身预测质量同样重要；门槛加成应按季节分档进报价，而不是全年一个值。</li></ul>
 <hr>
-<h2 id="s19">8. 十个常见坑</h2>
+<h2 id="s24">8. 十个常见坑</h2>
 <ol><li>把考核当&quot;偶尔的罚款&quot;，不进报价门槛。</li><li>用火电偏差经验管储能，忽略 SOC 传导。</li><li>降额当天不改申报，考核放大。</li><li>证据链时间戳不一致（EMS/调度/BMS 各一套钟）。</li><li>错过申诉时限，放弃申辩权。</li><li>细则账单不逐项核对，按总额入账。</li><li>提供辅助服务的时段不算现货机会成本。</li><li>容量电价可用率只盯月度结果，不看逐日趋势。</li><li>自动化策略无人复核参数，越过合规红线。</li><li>跨省跨区域套用考核单价与免考带。</li></ol>
 <hr>
-<h2 id="s20">9. 观察点</h2>
+<h2 id="s25">9. 观察点</h2>
 <ol><li><strong>现货基本规则正式稿</strong>：偏差考核与储能身份的全国统一条款（截至 2026-12-03 仍为征求意见稿）。</li><li><strong>两个细则区域新版</strong>：储能纳入的口径、考核分值与费用池规则。</li><li><strong>526 号执行（2027-01-01）</strong>：容量电价可用率考核的实际扣减案例。</li><li><strong>各省免考带与考核单价调整</strong>：以 <a href="各省独立储能参与现货规则对照-2026-12.html">对照篇</a> 与本省档案更新为准。</li><li><strong>考核数据披露</strong>：账单颗粒度是否细化到时段，影响折算精度与申辩效率。</li></ol>
 <hr>
-<h2 id="s21">10. 来源与口径</h2>
+<h2 id="s26">10. 来源与口径</h2>
 <ul><li><strong>考核规则与参数</strong>：<a href="各省独立储能参与现货规则对照-2026-12.html">各省独立储能参与现货规则对照</a>、<a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> 与本省档案（A/B）。</li><li><strong>细则公式与示例量级</strong>：<a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环</a>（D 级示例口径）。</li><li>风险、信用与合规框架：<a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> 与 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>。</li><li>本页算例为 D 级合成；考核单价、免考带与细则分值以区域细则原文与本省档案为准。</li></ul>
     </article>
 
@@ -218,27 +236,32 @@
             <li class="lv3"><a href="#s6">2.1 通用框架</a></li>
             <li class="lv3"><a href="#s7">2.2 四类形态与防线</a></li>
             <li class="lv3"><a href="#s8">2.3 免考与举证</a></li>
-            <li class="lv2"><a href="#s9">3. 两个细则：并网运行与辅助服务管理</a></li>
-            <li class="lv2"><a href="#s10">4. 考核成本建模：把考核折成元/MWh</a></li>
-            <li class="lv3"><a href="#s11">4.1 清单</a></li>
-            <li class="lv3"><a href="#s12">4.2 用法：门槛加成</a></li>
-            <li class="lv2"><a href="#s13">5. 风控流程：日课与月度</a></li>
-            <li class="lv3"><a href="#s14">5.1 日课检查项（并入 运营日课）</a></li>
-            <li class="lv3"><a href="#s15">5.2 月度核对</a></li>
-            <li class="lv2"><a href="#s16">6. 合规红线</a></li>
-            <li class="lv2"><a href="#s17">7. 算例（D 级：方法演示）</a></li>
-            <li class="lv3"><a href="#s18">7.1 月度考核 → 门槛折算</a></li>
-            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s20">9. 观察点</a></li>
-            <li class="lv2"><a href="#s21">10. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
+            <li class="lv3"><a href="#s9">2.4 偏差处理与免考带的省别口径（导航表）</a></li>
+            <li class="lv2"><a href="#s10">3. 两个细则：并网运行与辅助服务管理</a></li>
+            <li class="lv3"><a href="#s11">3.1 两个细则罚则表（区间口径，省别差异待核）</a></li>
+            <li class="lv2"><a href="#s12">4. 考核成本建模：把考核折成元/MWh</a></li>
+            <li class="lv3"><a href="#s13">4.1 清单</a></li>
+            <li class="lv3"><a href="#s14">4.2 用法：门槛加成</a></li>
+            <li class="lv2"><a href="#s15">5. 风控流程：日课与月度</a></li>
+            <li class="lv3"><a href="#s16">5.1 日课检查项（并入 运营日课）</a></li>
+            <li class="lv3"><a href="#s17">5.2 月度核对</a></li>
+            <li class="lv3"><a href="#s18">5.3 运营风控门槛清单</a></li>
+            <li class="lv2"><a href="#s19">6. 合规红线</a></li>
+            <li class="lv3"><a href="#s20">6.1 准入材料有效性季度自查表</a></li>
+            <li class="lv2"><a href="#s21">7. 算例（D 级：方法演示）</a></li>
+            <li class="lv3"><a href="#s22">7.1 月度考核 → 门槛折算</a></li>
+            <li class="lv3"><a href="#s23">7.2 门槛加成的季节重估（D 级：续用 §7.1 参数）</a></li>
+            <li class="lv2"><a href="#s24">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s25">9. 观察点</a></li>
+            <li class="lv2"><a href="#s26">10. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="15" data-more-label="展开 15 个小节" data-less-label="收起小节">展开 15 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -251,7 +274,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -268,7 +291,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

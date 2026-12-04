@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>产品碳足迹与 EPD：LCA 工程、因子库与核查 | energy-skills 知识库</title>
-<meta name="description" content="产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；D 级产品碳足迹算例。">
+<meta name="description" content="产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；PCR 差异对照、因子版本漂移重算、电力三口径、Pedigree 数据质量评分与 EPD 核查不符合项清单；D 级产品碳足迹算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -85,10 +85,10 @@
     <header class="doc-head">
       <div class="kicker">12 · CARBON<i>知识模块</i></div>
       <h1 class="doc-title">产品碳足迹与 EPD：LCA 工程、因子库与核查（2026-12）</h1>
-      <p class="lede">产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；D 级产品碳足迹算例。</p>
+      <p class="lede">产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；PCR 差异对照、因子版本漂移重算、电力三口径、Pedigree 数据质量评分与 EPD 核查不符合项清单；D 级产品碳足迹算例。</p>
       <p class="hook">碳市场与碳管理（P2）</p>
-      <div class="tags"><span class="tag">产品碳足迹</span><span class="tag">EPD</span><span class="tag">LCA</span><span class="tag">系统边界</span><span class="tag">分配方法</span><span class="tag">因子库</span><span class="tag">PCR</span><span class="tag">核查</span></div>
-      <div class="doc-meta"><span>约 3.6k 字</span><span>阅读约 6 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">产品碳足迹</span><span class="tag">EPD</span><span class="tag">LCA</span><span class="tag">系统边界</span><span class="tag">分配方法</span><span class="tag">因子库</span><span class="tag">PCR</span><span class="tag">核查</span><span class="tag">Pedigree</span><span class="tag">电力口径</span><span class="tag">因子版本漂移</span></div>
+      <div class="doc-meta"><span>约 7.1k 字</span><span>阅读约 13 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -99,12 +99,12 @@
             <li class="lv2"><a href="#s5">2. 系统边界：三种常见画法</a></li>
             <li class="lv2"><a href="#s6">3. 分配方法：多产品与共工序</a></li>
             <li class="lv2"><a href="#s7">4. 因子库与电力归属</a></li>
-            <li class="lv2"><a href="#s8">5. EPD 与 PCR：对外声明的路径</a></li>
-            <li class="lv2"><a href="#s9">6. 核查与数据质量</a></li>
-            <li class="lv2"><a href="#s10">7. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s11">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s12">9. 观察点</a></li>
-            <li class="lv2"><a href="#s13">10. 来源与口径</a></li>
+            <li class="lv2"><a href="#s10">5. EPD 与 PCR：对外声明的路径</a></li>
+            <li class="lv2"><a href="#s12">6. 核查与数据质量</a></li>
+            <li class="lv2"><a href="#s15">7. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s16">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">9. 观察点</a></li>
+            <li class="lv2"><a href="#s18">10. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -165,26 +165,45 @@
 <hr>
 <h2 id="s7">4. 因子库与电力归属</h2>
 <ul><li><strong>因子库三类</strong>：商业库（ecoinvent 等，需授权）、政府/行业发布库（国内产品碳足迹因子数据库在建，更新状态待核）、企业自建库（实测上游数据，优先级最高）；</li><li><strong>选择顺序</strong>：供应商实测（初级）&gt; 行业平均（次级）&gt; 通用库缺省；<strong>混用必须逐行标注来源与版本</strong>；</li><li><strong>电力因子</strong>：同一产品在中国生产用全国/区域电网因子（官方年度值），出口欧盟用欧盟方法学的电力规则——两套口径分别出具，不互相换算（衔接逻辑同 <a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规</a> §2.2）；</li><li><strong>版本台账</strong>：因子库名 + 版本号 + 发布年 + 适用地理边界，四字段必填。</li></ul>
+<h3 id="s8">4.1 因子库版本漂移：同产品换版重算（D 级：方法演示）</h3>
+<p>全国电力平均排放因子 0.5568 tCO2/MWh（2021 年，A）→ 0.5366（2022 年）→ 0.5306（2023 年，A），三年降幅约 4.7%。沿用 §7 算例参数（LFP 电芯 1 kWh：制造用电 40 kWh，材料与运输合计 41.6 kgCO2e/kWh），看&quot;没跟版本&quot;造成的结果漂移：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>电力因子口径</th><th>制造用电项</th><th>摇篮到大门合计</th><th>相对 2021 口径</th></tr></thead><tbody><tr><td>0.5568（2021 年因子，A）</td><td>40 × 0.5568 = 22.3</td><td>63.9 kgCO2e/kWh</td><td>基准</td></tr><tr><td>0.5306（2023 年因子，A）</td><td>40 × 0.5306 = 21.2</td><td>62.8 kgCO2e/kWh</td><td>−1.0 kgCO2e/kWh（约 −1.6%）</td></tr><tr><td>对照：用电翻倍至 80 kWh</td><td>44.5 vs 42.4</td><td>86.1 vs 84.0</td><td>−2.1 kgCO2e/kWh（约 −2.4%）</td></tr></tbody></table></div>
+<ul><li><strong>算式拆解</strong>：两口径之差 = 用电量 × 因子差 = 40 × 0.0262 ≈ 1.0 kgCO2e/kWh——电力因子每降 0.01，该产品 PCF 就降 0.4；制造用电占比越高，版本漂移越敏感（§0.2 判断 4 的量化版）；</li><li><strong>纪律一</strong>：因子换版是&quot;重算事件&quot;——历史批次按新因子重算后另存新版本，原报告不覆盖；</li><li><strong>纪律二</strong>：报告封面注明&quot;因子库名称+版本+发布年&quot;（§4 台账四字段）——核查员第一批就查这个（见 §6.1）；</li><li><strong>纪律三</strong>：供货合同写明&quot;因子更新后是否重算、差异谁承担&quot;，避免对账扯皮；</li><li><strong>版本切换期对外口径</strong>：客户若持旧版报告对账，出&quot;新旧版本差异说明&quot;而不是静默换数——差异说明本身就是信任资产；</li><li><strong>口径提醒</strong>：官方年度因子用于申报与对账；LCA 数据库的电力数据集因子（含上游）数值更高且不可互换——混用是&quot;因子版本&quot;之外的另一类高频错。</li></ul>
+<h3 id="s9">4.2 电力口径专题：PCF 中电力排放的三种计法</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>计法</th><th>逻辑</th><th>声明与证据要求</th><th>典型用途</th></tr></thead><tbody><tr><td>① 区域/全国平均因子</td><td>用电量 × 官方平均因子，不认绿电属性</td><td>注明因子年份与地理边界（同 §4 口径纪律）</td><td>国内申报、客户问卷基准、组织清单对账</td></tr><tr><td>② 绿证/绿电摊销</td><td>绿电部分按零计，凭已注销凭证扣减</td><td>凭证注销到声明主体名下、期间匹配、不得重复主张（归属唯一性见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §2.1）</td><td>国内范围二 market-based、RE100 类承诺</td></tr><tr><td>③ 供应商特定因子</td><td>供电方实测或合同约定的供电因子</td><td>供电合同+计量数据+覆盖范围与时段说明</td><td>绿电直连、专线供电、分布式自发自用</td></tr></tbody></table></div>
+<ul><li>三种计法结果必然不同：一份报告全产品线只用一种，并在边界声明里写明——混行混用是核查高频不符合项（见 §6.1）；</li><li><strong>出口欧盟要换轨</strong>：电池法规 CF 不认可绿证抵扣（B，见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §6），欧盟口径按其方法学的电力规则另出一套（见 <a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规</a> §2.2）——两套并存，不互相换算；</li><li>计法②的扣减强度由客户/PCR 决定：有的接受凭证全额摊销，有的只认物理直连（计法③）——先问规则再算数；</li><li><strong>组合使用要拆分声明</strong>：例如 70% 电量用计法①、30% 绿电用计法③，必须给出拆分比例与各自证据——&quot;部分绿电&quot;是客户审核最常追问的口径。</li></ul>
 <hr>
-<h2 id="s8">5. EPD 与 PCR：对外声明的路径</h2>
+<h2 id="s10">5. EPD 与 PCR：对外声明的路径</h2>
 <ul><li><strong>EPD（环境产品声明）</strong>：按 PCR（产品种类规则）出具、经第三方核查、在 EPD 平台注册公示的声明文件；建材（水泥/钢材/混凝土）、电池、部分消费品已有成熟 PCR 体系（B）；</li><li><strong>PCR 的作用</strong>：统一功能单位、边界、分配与因子要求——<strong>没有对应 PCR 的产品做 EPD 要先做 PCR 或采用通用规则</strong>；</li><li><strong>碳标签</strong>：在 EPD/PCF 基础上加标识，国内产品碳足迹标识认证试点推进中（B/C，目录与规则待核）；</li><li><strong>对外声明的三个雷</strong>：边界与客户要求不一致、因子版本未注、绿电扣减未注销——任一雷都会在客户审核或核查时被打回。</li></ul>
+<h3 id="s11">5.1 PCR 差异对照：电池 / 光伏组件 / 电力（储能系统）（B/C）</h3>
+<aside class="note"><p>PCR 决定&quot;同一种产品怎么算才可比&quot;。下表是三类产品规则要点的框架对照——体系与方向为 B/C 级；具体条款编号、阈值与现行版本以各 PCR/法规原文为准，未核对处标待核。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>电池（动力/工业）</th><th>光伏组件</th><th>电力/储能系统</th></tr></thead><tbody><tr><td>主导规则体系</td><td>欧盟电池法规 CF 规则（PEF 方法框架，条款待核；见 <a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规</a>）</td><td>EPD 平台光伏行业 PCR 与相关 IEC 指引（B，现行版本待核）</td><td>EPD 平台电力/储能类 PCR（B，现行版本待核）</td></tr><tr><td>声明/功能单位</td><td>每 kWh 电池容量口径（以 Wh 计的细则待核）</td><td>每 Wp 组件或每 kWh 发电量（按现行 PCR，待核）</td><td>每 kWh 放电电量或按循环口径（按现行 PCR，待核）</td></tr><tr><td>系统边界</td><td>摇篮到大门为主，使用与回收阶段按规则处理（待核）</td><td>摇篮到坟墓：含多年发电运行与退役（寿命见下行）</td><td>制造段摇篮到大门 + 运行段充放电损耗（待核）</td></tr><tr><td>边界截断</td><td>主料不允许以&quot;不重要&quot;截断（具体阈值待核）</td><td>按 PCR 截断阈值（1%–5% 量级惯例，C，待核）</td><td>充电电力按 §4.2 三计法之一并写明</td></tr><tr><td>分配方法</td><td>回收料/副产物补偿扣减方向受限（具体条款待核）</td><td>硅料/硅片共生环节按质量或经济价值分配（按 PCR，待核）</td><td>充放电效率与损耗计入边界，通常无多产品分配</td></tr><tr><td>使用寿命假设</td><td>按循环寿命/质保年限设定（数值待核）</td><td>30 年量级为行业惯例（C，以现行 PCR 为准）</td><td>按循环次数与衰减曲线声明（待核）</td></tr><tr><td>数据质量要求</td><td>按规则评级并披露（具体要求待核）</td><td>常要求初级/次级数据逐行标注</td><td>发电侧以计量为主，争议相对少</td></tr></tbody></table></div>
+<ul><li><strong>先锁规则再建模</strong>：同一产品卖两个市场就出两套结果——先算后找规则，返工是必然；</li><li><strong>PCR 换版与因子换版同性质</strong>：都是&quot;重算+重述&quot;事件，切换期两套结果并存放、注明版本号；</li><li><strong>找不到对应 PCR 时</strong>：先用通用 PCR/通用规则出报告，并把&quot;专用 PCR 发布后重算&quot;写进声明有效期条款（平台规则待核）；</li><li><strong>表内&quot;待核&quot;不是占位</strong>：引用任何一格前先取现行文本核对——规则版本错了，整份 PCF 作废。</li></ul>
 <hr>
-<h2 id="s9">6. 核查与数据质量</h2>
+<h2 id="s12">6. 核查与数据质量</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>要求</th><th>常见缺陷</th></tr></thead><tbody><tr><td>完整性</td><td>单元过程清单齐全、截断有据</td><td>漏上游关键材料、漏运输</td></tr><tr><td>一致性</td><td>功能单位/边界/分配/因子版本前后一致</td><td>不同批次用不同库</td></tr><tr><td>准确性</td><td>初级数据占比、计量精度</td><td>全部用缺省值</td></tr><tr><td>可追溯</td><td>每行数据可回到凭证（发票/计量/检测报告）</td><td>台账与报告两张皮</td></tr></tbody></table></div>
 <ul><li><strong>核查准备三件套</strong>：数据台账（逐行带来源）、计算表（公式可复算）、凭证包（按单元过程归档）——核查成本与这三件套的完整度成反比。</li></ul>
+<h3 id="s13">6.1 EPD/PCF 核查不符合项 Top 清单（C 级行业口径的方法归纳）</h3>
+<aside class="note"><p>排序为行业经验的频率印象（C），不是官方统计；前两条通常占核查不符合项的大头（C 级经验）。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>不符合项</th><th>核查员怎么发现</th><th>整改动作</th></tr></thead><tbody><tr><td>边界声明与实际流程不一致</td><td>拿边界清单对照现场工艺走查与物料平衡，逐工序问&quot;这道工序的数据在哪一行&quot;</td><td>修订边界声明与单元过程清单，漏记/错记工序补齐并重算</td></tr><tr><td>因子版本过期</td><td>抽台账因子年份对照因子库现行版本，核对报告封面版本声明</td><td>换现行因子重算重述；建立&quot;因子名+版本+年份&quot;逐行台账（同 §4）</td></tr><tr><td>共生产品分配方法未披露</td><td>对照 PCR 必披露项核对章节，与同行业已公示 EPD 横向比对</td><td>补披露分配准则、比例与来源，并补分配方法敏感性（同 §3）</td></tr><tr><td>数据质量评分缺失</td><td>检查数据质量评估章节与初级/次级数据逐行标注</td><td>按 Pedigree 五维补评分（见 §6.2），低分项改用初级数据</td></tr><tr><td>声明单位错位</td><td>复算功能单位换算链，对照 PCR 单位定义</td><td>统一声明单位重算重述；模板把单位设为必填并做联动校验</td></tr><tr><td>绿电扣减未注销即计入</td><td>查绿证/绿电合同的注销凭证与期间匹配（同 §5 雷三）</td><td>补注销或改按平均因子重算，并在声明中披露口径</td></tr></tbody></table></div>
+<ul><li><strong>用法</strong>：送核查前按此清单做一轮内部预演——每项问&quot;核查员会怎么查我&quot;，预演比整改便宜一个量级；</li><li><strong>整改落点</strong>：不符合项要改到台账与模板（而不是只改当期报告），否则下期核查原样复发。</li></ul>
+<h3 id="s14">6.2 数据质量 Pedigree 矩阵（概念级）</h3>
+<p>五维打分，1 分最好、5 分最差（维度语义为概念级，不同体系对同一维度的定义略有差异）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>评什么</th><th>1 分（好）</th><th>5 分（差）</th></tr></thead><tbody><tr><td>可靠性</td><td>是否基于计量/实测</td><td>连续在线计量</td><td>估算或推测</td></tr><tr><td>完整性</td><td>覆盖的工序/批次比例</td><td>全覆盖</td><td>单批次抽样外推</td></tr><tr><td>时间相关性</td><td>数据年份与声明期的距离</td><td>当年</td><td>5 年以上</td></tr><tr><td>地理相关性</td><td>数据产地与生产地</td><td>同厂/同区域</td><td>跨洲缺省值</td></tr><tr><td>技术相关性</td><td>工艺与声明产品的差距</td><td>同工艺同行</td><td>旧工艺/缺省工艺</td></tr></tbody></table></div>
+<ul><li><strong>综合分</strong>：常见做法是把五维得分做几何平均或平方平均，合成单一数据质量指标（合成公式按所选体系原文，此处只做概念演示）——示例：某行次级数据评（可靠性 2、完整性 2、时间 3、地理 1、技术 1），几何平均 = 12^(1/5) ≈ 1.6（D 级演示）；</li><li><strong>用法</strong>：综合分 ≤2 可留用，2–3 分须标注并对热点项做敏感性，&gt;3 分建议改采初级数据（阈值为 D 级示例口径，非通行标准）；</li><li><strong>快速自查</strong>：把贡献前 80% 排放的数据行挑出来逐行评分——低分行集中在热点上时，结果最容易被质疑；</li><li><strong>与 §6.1 的接口</strong>：Pedigree 是&quot;准确性/可追溯&quot;两维的量化落地——&quot;数据质量评分缺失&quot;这条不符合项补的就是这一层；评分依据与评分人也要留痕，评分本身同样是被核查对象。</li></ul>
 <hr>
-<h2 id="s10">7. 算例（D 级：方法演示）</h2>
+<h2 id="s15">7. 算例（D 级：方法演示）</h2>
 <aside class="note"><p>磷酸铁锂电芯 1 kWh：正极材料 3.2 kg（因子 8.0 kgCO2e/kg）、负极 1.1 kg（5.0）、电解液 1.3 kg（4.0）、结构件 0.8 kg（6.0）、制造用电 40 kWh（电网因子 0.5306）、运输 0.5 kgCO2e（合成值）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果（kgCO2e/kWh）</th></tr></thead><tbody><tr><td>材料合计</td><td>3.2×8 + 1.1×5 + 1.3×4 + 0.8×6</td><td>25.6 + 5.5 + 5.2 + 4.8 = 41.1</td></tr><tr><td>制造用电</td><td>40 × 0.5306</td><td>21.2</td></tr><tr><td>运输</td><td>给定</td><td>0.5</td></tr><tr><td><strong>合计（摇篮到大门）</strong></td><td>41.1 + 21.2 + 0.5</td><td><strong>62.8</strong></td></tr><tr><td>敏感性：工厂绿电 100%</td><td>制造用电按近零</td><td>41.6（降 34%）</td></tr><tr><td>敏感性：正极因子 −20%</td><td>25.6 → 20.5</td><td>57.7（降 8%）</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：制造用电是第二大热点（34%），正极材料是第一热点（41%）——降碳优先序由热点图而非直觉决定；换因子库或分配方法会改变绝对值，但<strong>热点排序通常稳定</strong>，这是产品碳足迹最有决策价值的部分（D 级合成）。</li></ul>
 <hr>
-<h2 id="s11">8. 十个常见坑</h2>
+<h2 id="s16">8. 十个常见坑</h2>
 <ol><li>功能单位不写或写得模糊，结果无法比较；2. 边界与客户/CBAM 要求错配；3. 截断准则不声明；4. 分配方法随批次变；5. 因子库只写&quot;ecoinvent&quot;不写版本；6. 初级/次级数据混用不标注；7. 绿电扣减未注销即计入；8. GWP 版本不注（AR5 vs AR6 甲烷差异大）；9. 台账与报告两张皮，核查时重建数据；10. 把 PCF 结果当 &quot;碳抵消&quot; 依据对外宣称。</li></ol>
 <hr>
-<h2 id="s12">9. 观察点</h2>
+<h2 id="s17">9. 观察点</h2>
 <ol><li>国内产品碳足迹因子数据库发布与更新节奏；2. 产品碳足迹标识认证试点目录扩围；3. 欧盟 PEF/电池 CF 方法学与国内标准的互认进展；4. 行业 PCR 的覆盖扩围（建材/化工/电子）；5. 供应链初级数据采集的行业协议（如 TfS）在国内的采纳。</li></ol>
 <hr>
-<h2 id="s13">10. 来源与口径</h2>
+<h2 id="s18">10. 来源与口径</h2>
 <ul><li><strong>标准</strong>：ISO 14040/14044、ISO 14067、GB/T 24040/24044/24067-2024（A）；GB/T 24067 与 622 号口径见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §6；</li><li>EPD/PCR 体系为行业平台口径（B），逐行业核对现行 PCR 版本；</li><li>本页算例为 D 级合成，只演示方法与热点识别逻辑，不得作为产品声明。</li></ul>
     </article>
 
@@ -209,7 +228,7 @@
         <a class="related-card" href="欧盟电池法规与储能碳足迹-2026-12.html">
           <span class="related-type">跨区对照</span>
           <b>欧盟电池法规与储能碳足迹：从 2023/1542 到出口合规</b>
-          <span>欧盟电池法规（EU）2023/1542 的中国储能出口视角：碳足迹声明与分阶段时点（固定式储能 delegated act 多数待核）、电池护照（2027-02-18）、再生材料比例与尽职调查；与中国产品碳足迹口径（GB/T 24067、622 号）的衔接与绿电归属边界；出口合规清单与 D 级 CF 组成算例。</span>
+          <span>欧盟电池法规（EU）2023/1542 的中国储能出口视角：碳足迹声明与分阶段时点（固定式储能 delegated act 多数待核）、电池护照（2027-02-18）五组字段清单、delegated act 状态跟踪、与 CBAM 的两套账边界、PEF 方法底座与四级供应商数据流（电芯→模组→集成→整机）、再生材料比例与尽职调查；与中国产品碳足迹口径（GB/T 24067、622 号）的衔接与绿电归属边界；出口合规清单、系统集成商补充清单与 D 级 CF 组成算例。</span>
         </a>
       </div>
       <p class="related-rest"><b>更多关联</b><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a><a href="中国碳排放权交易实务-主题笔记.html">全国碳市场与碳资产：配额、MRV、履约与价格（2026-11）</a><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></p>
@@ -241,20 +260,25 @@
             <li class="lv2"><a href="#s5">2. 系统边界：三种常见画法</a></li>
             <li class="lv2"><a href="#s6">3. 分配方法：多产品与共工序</a></li>
             <li class="lv2"><a href="#s7">4. 因子库与电力归属</a></li>
-            <li class="lv2"><a href="#s8">5. EPD 与 PCR：对外声明的路径</a></li>
-            <li class="lv2"><a href="#s9">6. 核查与数据质量</a></li>
-            <li class="lv2"><a href="#s10">7. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s11">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s12">9. 观察点</a></li>
-            <li class="lv2"><a href="#s13">10. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="2" data-more-label="展开 2 个小节" data-less-label="收起小节">展开 2 个小节</button>
+            <li class="lv3"><a href="#s8">4.1 因子库版本漂移：同产品换版重算（D 级：方法演示）</a></li>
+            <li class="lv3"><a href="#s9">4.2 电力口径专题：PCF 中电力排放的三种计法</a></li>
+            <li class="lv2"><a href="#s10">5. EPD 与 PCR：对外声明的路径</a></li>
+            <li class="lv3"><a href="#s11">5.1 PCR 差异对照：电池 / 光伏组件 / 电力（储能系统）（B/C）</a></li>
+            <li class="lv2"><a href="#s12">6. 核查与数据质量</a></li>
+            <li class="lv3"><a href="#s13">6.1 EPD/PCF 核查不符合项 Top 清单（C 级行业口径的方法归纳）</a></li>
+            <li class="lv3"><a href="#s14">6.2 数据质量 Pedigree 矩阵（概念级）</a></li>
+            <li class="lv2"><a href="#s15">7. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s16">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s17">9. 观察点</a></li>
+            <li class="lv2"><a href="#s18">10. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="7" data-more-label="展开 7 个小节" data-less-label="收起小节">展开 7 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -267,7 +291,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -284,7 +308,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

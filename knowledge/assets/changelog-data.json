@@ -4,11 +4,37 @@
   "version": "v2.15",
   "cutoff": "2026-12-02",
   "latest": "2026-12-04",
-  "count": 131,
+  "count": 133,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "增补：预测与气象分区扩容——新增光伏功率预测与预测算法手册，176 模块，版本仍 v2.15",
+          "items": [
+            "<strong>范围与状态</strong>：forecast 分区 5 → 7 篇——新增《光伏功率预测：从辐照到出力》（m-forecast-pv，第 3 篇）与《预测算法手册：从统计到深度学习》（m-forecast-algo，第 6 篇）（均 P2）；AI 与概率预测 3→4、电价预测 4→5、预测误差闭环 5→7 重排；知识模块 174 → 176；版本仍 v2.15（本批随 v2.15 增补发布），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>光伏功率预测</strong>：四段链路（NWP/云物理→辐照→功率转换→场站群汇总）与超短期（15min-4h 云图/天空图像外推+滚动订正）/短期（NWP 主导）双尺度；NWP 辐照 MOS 偏差订正与分天空类型误差特征（D 级精度带：日前 RMSE 装机占比 8-15%、超短期 3-8%，C 级行业经验）；功率转换链（POA、组件温度 -0.3~-0.4%/℃、灰尘 3-8%、clipping、可用率）与&quot;可用/计划/实发&quot;三口径限电修正；两个细则功率预测考核（数字与考核篇一致）与现货申报联动；数据质控（辐照仪漂移/脏污）与分层评价；风电对照（轮毂风速外推/尾流/功率曲线平台段钝感）；100MW 电站晴/多云两日全链 D 级算例；十个坑。",
+            "<strong>预测算法手册（技术向）</strong>：选型地图（数据量×周期×可解释性）；统计基线族（季节朴素/相似日基准纪律、SARIMA 定阶、Holt-Winters、GARCH）；GBDT 特征工程表与&quot;为什么常赢&quot;的诚实分析；深度序列模型（LSTM/GRU、TCN、Transformer 家族 Informer/PatchTST、N-BEATS/N-HiTS）与 DL 优势场景清单；物理+ML 残差学习；概率方法（分位数回归/QRA/conformal 的 exchangeability 弱点）；GNN 时空；无泄漏 stacking 与天型专家；滚动回测与 DM 检验、champion-challenger、点时正确性；同数据集五模型 D 级对照算例；十二坑。落地纪律（泄漏/验证/漂移）一律互链 AI 篇不重复。",
+            "<strong>联动与计数</strong>：config 分区 desc 与 coverage、README 中英（176 个模块/阅读页、forecast 行 7 篇）、INDEX_EN +2 行、更新清单登记（P2 68 → 70）同步；正文 83,141 → 83,703 行（+562）；章节 7,255 → 7,312、表格 2,404 → 2,424、代码/图块 795 → 805；更新记录 132 → 133 条。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（320 个 Markdown）、维护检查全部通过。"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "label": "增补：全库薄模块深化——22 模块补强与《走近虚拟电厂》批注层，174 模块，版本仍 v2.15",
+          "items": [
+            "<strong>范围与状态</strong>：按全库正文密度盘点，对 22 个最薄且高价值模块做实质深化（intl 2、forecast 2、carbon 6、storage-trading 4、工程与合规 3、price 1、foundation 2、教材批注层 1、park 1）；不新增模块，模块 174 不变；版本仍 v2.15（本批随 v2.15 增补发布），数据截止仍 2026-12-02；全部算例 D 级合成。",
+            "<strong>海外两篇</strong>：中东补 NREP 招标轮次表（Sudair 1.04 美分、Al Shuaiba 1.045 美分，B/C）、SPPC 单一买方结构、Barakah 核电与阿联酋光伏锚、1GW 光伏 D 级算例与观察清单；东南亚补越南 DPPA（Decree 80/2024 两路径与 SOM 机制）、过渡电价批次、菲律宾 WESM/GEA-4/RPS/零售开放结构、两国机制对照表。",
+            "<strong>预测两篇</strong>：AI 概率预测补七类泄漏&quot;现象→检测→修复&quot;逐条展开、分位数申报 q* 完整推导与算例、pinball 手算、PICP/PINAW 与可靠性图、PSI/KS 漂移统计量与处置表、场景集接 VaR/ES；负荷预测补驱动分解参数表、气象特征工程表、分层汇总误差对照、CBL 三算法各配 D 级算例与博弈点、反操纵检查清单与考核联动算例。",
+            "<strong>carbon 六篇</strong>：供应链补供应商问卷字段级模板、CDP/EcoVadis/TfS 三问卷映射、TfS/PACT/Catena-X 交换格式、缺省值误差传导 D 级算例、申报整改时序与治理 RACI；ESG 补 ISSB S1/S2 逐条要点、三大交易所指引与财政部准则对照、鉴证五步与证据层级、范围三 15 类筛选矩阵、四口径字段映射；电池法规补护照五组字段清单、CF delegated act 跟踪点、与 CBAM 两套账边界、四级供应商数据流与集成商合规清单；PCF 补因子版本漂移重算、电力三种计法、PCR 差异对照、核查不符合项清单与 Pedigree 矩阵；平台补字段级数据字典、重算断言、权限矩阵、变更留痕与验收测试用例展开；项目开发补前两批六项方法学要点表、PDD 四章模板、监测计划字段表、保守性代入与 NPV 敏感性。",
+            "<strong>储能交易四篇</strong>：收益堆叠补已核参数锚点表、身份/市场双重排他判定树、逐时使用权台账、100MW/400MWh 三成分 D 级算例与收益侵蚀清单；考核风控补省别偏差口径导航、两个细则罚则表、六项运营风控门槛与季度自查 SOP；136 补 13 省竞价结果速览、报价下限推导、转独立决策树与 D 级转独立前后对照；负价手册补国内负价实绩锚、四类情景标准卡、回测方法与长时/短时容量边界。",
+            "<strong>教材批注层</strong>：《走近虚拟电厂》文末新增&quot;2026 对照批注&quot;29 条（不改原文）——357 号与 814 号全国框架、592 个项目/2,042.8 万 kW 口径、93 号结算安排、三件国标、聚合商分层注册与&quot;仍有效/已变化&quot;逐条结论。",
+            "<strong>其余六篇</strong>：电价史补六阶段价格锚点表（1985 集资办电→2026 机制电价）与读史纪律；EMS 接口补四遥点表映射示意、协议选型对照、四表逐日对账与时标质量码约定；并网测试补试验组织流程、AGC/AVC/一次调频判据汇总、储能差异与常见不通过项；市场力补行为筛查阈值速查、加州/ERCOT 机制案例锚、国内申报与串通红线、合规官三层仪表盘；通识 A/B 补市场主体谱系总表、三类流矩阵、改革里程碑时间线与技术参数速查、发到用六步时序、运行概念表与交叉引用矩阵。",
+            "<strong>计数与生成物</strong>：正文 81,388 → 83,141 行（+1,753）；章节 7,149 → 7,255、表格 2,309 → 2,404、代码/图块 788 → 795；更新记录 131 → 132 条；6 个模块台账复核截止日随 cutoff 对齐 2026-12-02。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（318 个 Markdown）、维护检查全部通过。"
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.15 发布：碳相关模块复核与深化 + 内容正确性核查，174 模块",
@@ -1599,6 +1625,32 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "supplement: the forecast section grows — new PV power forecasting and an algorithm handbook, 176 modules, version stays v2.15",
+          "items": [
+            "<strong>Scope and status</strong>: the forecast section grows 5 → 7 notes — new *PV Power Forecasting: From Irradiance to Output* (m-forecast-pv, #3) and *The Forecasting Algorithm Handbook: From Statistics to Deep Learning* (m-forecast-algo, #6) (both P2); AI &amp; probabilistic forecasting 3→4, price-forecast methods 4→5, forecast-error loop 5→7 reordered; knowledge modules 174 → 176; the version stays v2.15 (released as a v2.15 supplement); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>PV power forecasting</strong>: the four-segment chain (NWP/cloud physics → irradiance → power conversion → fleet aggregation) across ultra-short-term (15 min-4 h satellite/sky-image extrapolation with rolling correction) and day-ahead (NWP-led) horizons; MOS bias correction of NWP irradiance with sky-condition error regimes (grade-D accuracy bands: day-ahead RMSE 8-15% of capacity, ultra-short-term 3-8%, industry experience grade C); the conversion chain (POA, cell-temperature −0.3 to −0.4 %/℃, soiling 3-8%, clipping, availability) with the available/declared/actual three-caliber and curtailment correction; the two-rules forecast-accuracy assessment (numbers consistent with the assessment module) and spot bid linkage; data QC and layered evaluation; a wind-power contrast (hub-height extrapolation, wake, flat power-curve insensitivity); a 100 MW two-day full-chain grade-D example; ten pitfalls.",
+            "<strong>The algorithm handbook (technical)</strong>: a model-selection map; statistical baselines (seasonal-naive/similar-day discipline, SARIMA ordering, Holt-Winters, GARCH); GBDT feature engineering with an honest &quot;why it usually wins&quot; analysis; deep sequence models (LSTM/GRU, TCN, the Transformer family Informer/PatchTST, N-BEATS/N-HiTS) with explicit DL-advantage lists; physics + ML residual learning; probabilistic methods (quantile regression, QRA, conformal and its exchangeability weakness); GNN space-time; leakage-safe stacking and weather-regime experts; rolling backtests with DM tests, champion-challenger retraining and point-in-time correctness; a five-model grade-D same-dataset comparison; twelve pitfalls. Operational discipline (leakage, validation, drift) is cross-linked to the AI note rather than repeated.",
+            "<strong>Wiring and counts</strong>: config section desc and coverage, bilingual READMEs (176 modules/reading pages, the forecast row now 7 notes), INDEX_EN +2 rows and the maintenance ledger (P2 68 → 70) synced; body 83,141 → 83,703 lines (+562); sections 7,255 → 7,312, tables 2,404 → 2,424, code/figures 795 → 805; changelog entries 132 → 133.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (320 Markdown files) and the maintenance check all pass."
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "label": "supplement: library-wide thin-module deepening — 22 modules plus a *Approaching VPP* annotation layer, 174 modules, version stays v2.15",
+          "items": [
+            "<strong>Scope and status</strong>: based on a full-library body-density scan, 22 of the thinnest high-value modules were substantively deepened (intl 2, forecast 2, carbon 6, storage-trading 4, engineering/compliance 3, price 1, foundation 2, one book annotation layer, park 1); no modules added, the count stays 174; the version stays v2.15 (released as a v2.15 supplement); data cutoff remains 2026-12-02; all worked examples are synthetic grade D.",
+            "<strong>Two intl modules</strong>: the Saudi/UAE note adds an NREP auction-round table (Sudair 1.04¢/kWh, Al Shuaiba 1.045¢/kWh, B/C), the SPPC single-buyer structure, Barakah nuclear and UAE solar anchors, a grade-D 1GW PV PPA example and a watch list; the Vietnam/Philippines note adds Vietnam's DPPA (Decree 80/2024, two paths and the SOM mechanism), transition-price batches, the Philippines' WESM/GEA-4/RPS/retail-open-access structure and a two-country mechanism comparison table.",
+            "<strong>Two forecast modules</strong>: the AI/probabilistic note adds the seven leakage types each with &quot;symptom → detection → fix&quot;, a full q* derivation with a worked example, hand-computed pinball loss, PICP/PINAW and reliability diagrams, PSI/KS drift statistics with response table, and scenario sets feeding VaR/ES; the load-forecast note adds a driver-decomposition parameter table, weather feature engineering, hierarchical aggregation errors, D-level worked examples for all three CBL baselines with gaming points, an anti-manipulation checklist and assessment-linkage examples.",
+            "<strong>Six carbon modules</strong>: supply-chain adds a field-level supplier questionnaire template, CDP/EcoVadis/TfS mapping, TfS/PACT/Catena-X exchange formats, a default-value error-propagation example, a remediation timeline and a governance RACI; ESG adds ISSB S1/S2 point-by-point tables, the exchange-guideline/MOF-standard comparison, the five-step assurance process with an evidence hierarchy, a 15-category scope-3 screening matrix and four-caliber field mapping; the battery regulation adds a five-group passport field list, CF delegated-act tracking points, the CBAM two-ledger boundary, a four-tier supplier data flow and an integrator compliance checklist; PCF adds factor-version drift recalculation, three electricity accounting methods, PCR differences, top verification non-conformities and the Pedigree matrix; the platform adds a field-level data dictionary, recalculation assertions, a permission matrix, change-log samples and expanded acceptance cases; project development adds a six-methodology essentials table, a PDD four-chapter template, monitoring-plan fields, a conservativeness example and NPV sensitivity.",
+            "<strong>Four storage-trading modules</strong>: revenue stacking adds verified parameter anchors, identity/market exclusivity trees, an hourly usage-rights ledger, a 100MW/400MWh three-revenue grade-D example and a revenue-erosion list; assessment/risk adds province-specific deviation-caliber navigation, the two-rules penalty table, six operating risk gates and a quarterly self-check SOP; the 136 note adds a 13-province auction-result digest, a floor-price derivation, a switch-to-independent decision tree and a grade-D before/after comparison; the negative-price manual adds domestic negative-price performance anchors, four scenario cards, backtesting methods and long/short-duration boundaries.",
+            "<strong>Book annotation layer</strong>: *Approaching Virtual Power Plants* gains a 29-row &quot;2026 annotation&quot; section (original text untouched) — Documents 357/814 national frameworks, the 592-project/20.428GW caliber, Document 93 settlement, three national standards, tiered aggregator registration, with row-by-row &quot;still valid / changed&quot; verdicts.",
+            "<strong>Six more modules</strong>: the electricity-price history adds a six-stage price anchor table (1985 fund-raising power → 2026 mechanism prices) plus reading discipline; the EMS interface adds a four-remote point-map example, protocol selection, four-table daily reconciliation and timestamp/quality-code conventions; grid-connection testing adds test organization, AGC/AVC/primary-frequency-response criteria, storage differences and common failures; market-power adds screening-threshold quick tables, California/ERCOT mechanism case anchors, domestic red lines and a compliance dashboard; Foundation A/B add a market-participant taxonomy, a three-flow matrix, a reform timeline, technical parameter quick tables, a generation-to-consumption sequence and a cross-reference matrix.",
+            "<strong>Counts and artifacts</strong>: body 81,388 → 83,141 lines (+1,753); sections 7,149 → 7,255, tables 2,309 → 2,404, code/figures 788 → 795; changelog entries 131 → 132; six modules' ledger review dates aligned to the 2026-12-02 cutoff.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (318 Markdown files) and the maintenance check all pass."
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "v2.15 release: carbon-module review and deepening plus a correctness check, 174 modules",

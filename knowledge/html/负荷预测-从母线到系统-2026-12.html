@@ -52,8 +52,10 @@
     <ul class="nav-list">
               <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
               <li class="on" aria-current="page"><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
               <li><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
               <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
               <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
     </ul>
     <div class="nav-others">
@@ -84,7 +86,7 @@
       <p class="lede">负荷预测的三层结构（母线/供电区/系统）、驱动分解（基数+气象敏感+日历+结构性增量）、方法谱系（相似日/回归/机器学习/分层汇总）、基数负荷与 CBL 基线、误差考核与申报应用；与母线负荷（D-1 96 点）及供需平衡的接口。方法稳定，算例 D 级。</p>
       <p class="hook">预测与气象（P2）</p>
       <div class="tags"><span class="tag">负荷预测</span><span class="tag">母线负荷</span><span class="tag">CBL 基线</span><span class="tag">相似日</span><span class="tag">分层汇总</span><span class="tag">结构性负荷</span><span class="tag">误差考核</span></div>
-      <div class="doc-meta"><span>约 3.6k 字</span><span>阅读约 7 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 6.8k 字</span><span>阅读约 13 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -92,13 +94,13 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 驱动分解：把负荷拆成可建模的四块</a></li>
-            <li class="lv2"><a href="#s5">2. 方法谱系：从相似日到机器学习</a></li>
-            <li class="lv2"><a href="#s6">3. CBL 基线：反事实负荷的估计</a></li>
-            <li class="lv2"><a href="#s7">4. 考核与申报应用</a></li>
-            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s12">6. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s7">2. 方法谱系：从相似日到机器学习</a></li>
+            <li class="lv2"><a href="#s9">3. CBL 基线：反事实负荷的估计</a></li>
+            <li class="lv2"><a href="#s12">4. 考核与申报应用</a></li>
+            <li class="lv2"><a href="#s17">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s18">6. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">7. 观察点</a></li>
+            <li class="lv2"><a href="#s20">8. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -118,34 +120,57 @@
 日历项：工作日/周末/节假日/调休
 结构性增量：数据中心、充换电、电气化——用单独趋势项或分段基数建模</code></pre>
 <ul><li><strong>β 会漂</strong>：空调保有率、产业结构、电价都会改 β——用滚动窗口（近 1–2 年）重估，不吃全历史；</li><li><strong>湿度与体感</strong>：高温高湿日体感温度比干球更贴制冷负荷；累积效应抬夜间基线（&quot;空调加班到凌晨&quot;）；</li><li><strong>结构性增量单独出列</strong>：把算力/充电负荷混进气象回归，会出现&quot;气温没变负荷涨了&quot;的残差——拆出来单独建模（口径见 <a href="气象与电力交易-2026-11.html">气象模块</a> §2.1.1 三套算力口径）。</li></ul>
+<h3 id="s5">1.1 驱动分解参数表：参数、监控字段与更新频率</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>驱动项</th><th>建模参数</th><th>监控字段</th><th>更新频率</th><th>漂移报警（演示阈值）</th></tr></thead><tbody><tr><td>基数</td><td>工作日/休息日分段基准水平</td><td>夜间基荷（02–04 时均值）、周电量</td><td>周</td><td>夜间基荷连续 2 周同向偏离 &gt; 3%</td></tr><tr><td>气象敏感</td><td>β：近 12–24 个月滚动窗回归系数</td><td>β 估计值、t 检验 p 值、置信区间</td><td>月/季</td><td>p &gt; 0.05（失去显著性）或 β 年变化 &gt; 20% → 重估</td></tr><tr><td>日历</td><td>工作日/节假日/调休哑变量</td><td>官方日历版本号</td><td>年度更新，调休公告即改</td><td>调休日误用工作日模型 → 当日误差尖峰</td></tr><tr><td>结构性增量</td><td>算力、充换电各设独立趋势项/分段基数</td><td>分行业用电量、报装容量、公共充电桩数</td><td>月</td><td>趋势项解释份额下滑 → 检查口径与报装数据</td></tr><tr><td>残差</td><td>分季节残差诊断（偏度、自相关）</td><td>逐日残差、残差自相关系数</td><td>日</td><td>残差偏度/自相关突变 → 查漏掉的结构项</td></tr></tbody></table></div>
+<ul><li><strong>β 的显著性纪律</strong>：每次重估必须带 t 检验（p &lt; 0.05）与置信区间进模型卡；不显著的 β 不进正式预测，宁可退回相似日法；</li><li><strong>报警阈值不是常数</strong>：3%/20% 为 D 级演示值，正式阈值按本地误差分布（如历史残差 P95）标定；</li><li><strong>结构性增量的数据源</strong>：分行业用电月报、报装/充电桩平台数据——口径变化要在时序上做断点标注，否则趋势项把口径跳变当增长学走。</li></ul>
+<h3 id="s6">1.2 气象特征工程表：特征、定义与适用场景</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>特征</th><th>定义</th><th>适用场景</th><th>陷阱</th></tr></thead><tbody><tr><td>CDD/HDD</td><td>制冷/制热度日：CDD = max(0, T−T_base)、HDD = max(0, T_base−T)；基准温度分省标定（18℃ 为常用示例，按当地标定，待核）</td><td>系统/供电区日电量与尖峰</td><td>基准温度照抄外地，拐点错位</td></tr><tr><td>滞后温度/累积度日</td><td>前 1–3 日温度均值、连续 CDD 累计</td><td>连续热浪/寒潮（蓄热累积抬夜基线）</td><td>只用当日温度，尖峰系统性低估</td></tr><tr><td>体感温度</td><td>干球 + 湿度/风速的综合指标</td><td>高温高湿日制冷负荷</td><td>与干球强共线，二选一或正交化</td></tr><tr><td>天气簇（分型）</td><td>按环流/云量/风雨把天气聚成若干型，逐型建模或作分类特征</td><td>光伏净负荷、新能源大发/小发日</td><td>簇数过多时小样本失效</td></tr></tbody></table></div>
+<ul><li><strong>特征不是越多越好</strong>：单母线小样本场景气象特征 3–5 个封顶，防过拟合与共线。</li></ul>
 <hr>
-<h2 id="s5">2. 方法谱系：从相似日到机器学习</h2>
+<h2 id="s7">2. 方法谱系：从相似日到机器学习</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>原理</th><th>适用</th><th>陷阱</th></tr></thead><tbody><tr><td>相似日法</td><td>找日历+气象最相近的历史日，按比例修正</td><td>母线小样本、快速基线</td><td>&quot;相似&quot;定义不含最新趋势时系统性偏差</td></tr><tr><td>多元回归</td><td>驱动分解+最小二乘</td><td>系统级日/月电量与形状</td><td>基数与 β 混估、多重共线</td></tr><tr><td>指数平滑/ARIMA 类</td><td>时序外推</td><td>短期惯性强的平滑负荷</td><td>突变（高温拐点、节假日）钝感</td></tr><tr><td>机器学习（树/神经网络）</td><td>非线性拟合大样本</td><td>系统级 96 点、净负荷</td><td>泄漏（用了未来信息）、模式升级漂移</td></tr><tr><td>分层汇总+协调</td><td>各层独立预测后按比例协调一致</td><td>多层级申报体系</td><td>独立预测相加 ≠ 上层预测</td></tr></tbody></table></div>
 <ul><li><strong>方法选择的经验法则</strong>：样本小（单母线）→ 相似日+人工修正；系统级且有干净历史 → 回归/ML 混合；<strong>任何方法都要留&quot;结构性增量&quot;的修正通道</strong>。</li><li><strong>与电价预测的关系</strong>：负荷预测是电价预测的第一输入特征（方法链见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §3），但两者的评价口径不同（电量 vs 价格分布）。</li></ul>
+<h3 id="s8">2.1 分层汇总误差：自下而上/自上而下/中层协调</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>做法</th><th>误差来源</th><th>适用条件</th></tr></thead><tbody><tr><td>自下而上（母线逐级相加）</td><td>母线同时率漂移、小样本母线噪声大、个别母线数据缺失</td><td>母线量测完整、拓扑稳定</td></tr><tr><td>自上而下（只测系统，按份额分摊）</td><td>分摊系数陈旧、忽略局部气象差异与局部约束</td><td>上层数据质量高、下层只要粗值</td></tr><tr><td>中层协调（middle-out + reconciliation）</td><td>依赖各层误差结构的估计质量，实现复杂</td><td>多层级申报体系（母线 96 点上报场景）</td></tr></tbody></table></div>
+<ul><li><strong>加总一致是申报硬约束</strong>：各层相加 ≠ 上层预测时，按比例协调（proportional reconciliation）是最低成本做法；各层误差协方差已知时用最优协调；</li><li><strong>相加自带误差抵消，但不可依赖</strong>：两条等容量母线各 ±5% 独立误差，相加后系统级相对误差约 ±3.5%（方差相加的 √2 折减，D 级演示）；分布式光伏穿透率上升会悄悄改变同时率、破坏这个抵消——同时率要单列监控；</li><li><strong>锚定层选择</strong>：以数据最可信、样本最长的一层为&quot;锚&quot;，其余层向锚协调——锚选错，全体系一起偏；</li><li><strong>母线级工程做法</strong>：系统预测先出，母线按最近 4 周形状占比分摊，再按各母线最新残差逐条修正——粗但可审计，适合 96 点上报体系冷启动。</li></ul>
 <hr>
-<h2 id="s6">3. CBL 基线：反事实负荷的估计</h2>
+<h2 id="s9">3. CBL 基线：反事实负荷的估计</h2>
 <ul><li><strong>CBL（Customer Baseline Load）</strong>用于 DR/VPP 收益认定：<code>认定响应量 = 基线 − 实际负荷</code>；</li><li><strong>常见方法</strong>：日前 5+3 日（近 5 个工作日均值，按当日因素修正，剔除异常日）、对称日匹配、回归基线；各省口径不一（详见 <a href="虚拟电厂聚合商运营手册-2026-12.html">VPP 聚合商运营手册</a> 的省级基线对照）；</li><li><strong>三个博弈点</strong>：异常日剔除标准（谁说了算）、当日因素修正系数（温度/产能）、事件窗与基线窗的错位；</li><li><strong>与预测的区别</strong>：预测误差由统计精度评价，基线偏差直接变成收益认定争议——<strong>基线的可复核性（数据源、剔除规则、修正公式留痕）比精度更重要</strong>。</li></ul>
+<h3 id="s10">3.1 CBL 三算法：D 级算例与博弈点</h3>
+<p>三算法覆盖大多数省级基线口径的骨架（具体参数分省，省级对照见 <a href="虚拟电厂聚合商运营手册-2026-12.html">VPP 聚合商运营手册</a>）。</p>
+<p><strong>算法一｜10 非事件日均值法</strong>（含事件日剔除规则）</p>
+<ul><li><strong>做法</strong>：取事件日前 10 个同类日（工作日对工作日），剔除其中节假日/调休、温度超出事件日 ±3℃ 带宽、大用户报停日与历史事件日，余下取均值；不足 10 个则向前顺延补足；</li><li>适用：负荷平稳、日历规律强的工商业用户；样本要求低、可复核性最好；</li><li><strong>算例（D 级合成/仅演示口径）</strong>：10 个候选日剔除 2 个（1 个调休、1 个温度超带），余 8 日均值 82.0 MW → 基线 82.0 MW；事件日实测 74.0 MW → 认定响应 8.0 MW；</li><li><strong>博弈点</strong>：申报方在基线窗&quot;养基线&quot;（临时抬高日常负荷等认定）；反方防：基线窗负荷突变监测（环比 +5% 报警）、剔除规则双方留痕、抽验生产/排产数据。</li></ul>
+<p><strong>算法二｜回归基线法</strong>（温度项 + 日历项）</p>
+<ul><li>做法：基线 = a + b×CDD + 日历哑变量，用近 45–60 天非事件日拟合，事件日代入约定温度；</li><li>适用：温度敏感型负荷且历史干净——能把&quot;今天更热&quot;从基线争议中剥出去；</li><li><strong>算例（D 级）</strong>：a = 60 MW、b = 1.5 MW/℃、事件日 CDD = 8 → 基线 = 60 + 1.5×8 = 72.0 MW；</li><li><strong>博弈点</strong>：温度调整系数与事件日温度口径（预报还是实测、哪个站点）直接改基线；反方防：系数在协议里冻结、事件日温度以气象部门实测复核、站点写死。</li></ul>
+<p><strong>算法三｜相似日加权法</strong></p>
+<ul><li>做法：按日历 + 气象相似度选 k 个历史日加权平均，权重随相似度/时近性衰减；</li><li>适用：历史短、刚投运或负荷结构刚变的用户——回归没样本，只能借相似日；</li><li><strong>算例（D 级）</strong>：3 个相似日 80/78/76 MW，权重 0.5/0.3/0.2 → 基线 = 40 + 23.4 + 15.2 = 78.6 MW；</li><li><strong>博弈点</strong>：相似度定义与样本窗长短谁说了算——窗越长基线越&quot;旧&quot;（老负荷结构）、越短越波动；反方防：相似度函数与窗口长度写进协议并锁版本，变更须双方会签。</li></ul>
+<h3 id="s11">3.2 基线反操纵检查清单</h3>
+<ol><li>基线窗负荷突变监测：环比 +5% 报警并要求说明；</li><li>剔除日清单双方签字留痕，剔除比例超 1/3 时重选基线窗（演示规则）；</li><li>温度调整系数锁版本，事件日用第三方实测复核；</li><li>相似日定义与窗口长度写进协议，变更须会签；</li><li>抽查生产/排产数据与负荷曲线一致性；</li><li>首次响应事件前做&quot;基线预审&quot;——未过审不结算。</li></ol>
 <hr>
-<h2 id="s7">4. 考核与申报应用</h2>
-<h3 id="s8">4.1 新能源功率预测考核（监管侧）</h3>
+<h2 id="s12">4. 考核与申报应用</h2>
+<h3 id="s13">4.1 新能源功率预测考核（监管侧）</h3>
 <ul><li>中期 240 h / 短期 72 h / 超短期 15 min–4 h，报送率 100%、分辨率 ≥15 min（A，区域细则）；</li><li>准确率阈值一省一策（湖南风 ≥83%/光 ≥85% 短期等），<strong>偏差基准已从实际值改为可用值</strong>（西北 2025 补充规则）——阈值与公式详见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §1.2/§4。</li></ul>
-<h3 id="s9">4.2 售电与用户侧（商业侧）</h3>
+<h3 id="s14">4.2 售电与用户侧（商业侧）</h3>
 <ul><li>售电公司负荷预测误差 → 偏差考核与采购偏差（批发偏差、月度竞价的曲线责任）；</li><li>长协曲线签订前的负荷形状预测决定&quot;曲线对不对&quot;——总量对而形状错，价差全被吃掉（见 <a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构</a>）；</li><li>大户排产变化是最难预测项——合同里写通知义务（见 <a href="售电与批发用户购电组合-2026-11.html">售电与批发用户购电组合</a>）。</li></ul>
-<h3 id="s10">4.3 储能与调度侧</h3>
+<h3 id="s15">4.3 储能与调度侧</h3>
 <ul><li>储能报价的第一输入是&quot;净负荷形状&quot;（低价谷在哪、尖峰在哪）——负荷预测误差直接改充放电计划（见 <a href="储能现货报价与SOC策略-2026-12.html">储能现货报价</a>）；</li><li>调度侧 D-1 母线负荷 96 点进安全校核与出清边界（见 <a href="电力系统通识-F-运行与调度-2026-11.html">通识 F</a>）。</li></ul>
+<h3 id="s16">4.4 考核联动算例（D 级，口径对齐 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a>）</h3>
+<ul><li><strong>功率预测准确率代入</strong>：区域细则常用口径 准确率 = (1 − RMSE/装机) × 100%（分省公式与阈值一省一策，阈值台账见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §1.2）。装机 100 MW 风电，某日 96 点 RMSE = 8 MW → 准确率 92%，高于 83% 阈值 → 达标免罚；若 RMSE = 18 MW → 82% → 不达标，按细则扣减；</li><li><strong>申报偏差费用映射</strong>：预测误差的费用结构即闭环篇的 Cu/Co（q* = Cu/(Cu+Co)，免考 band 内不罚）。示例（D 级）：申报 100 MW、实际 90 MW，日前 400 元/MWh、实时买回 600 元/MWh：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>免考量</th><th>受罚偏差</th><th>买回成本</th></tr></thead><tbody><tr><td>无 band</td><td>0</td><td>10 MW</td><td>10 × 600 = 6,000 元</td></tr><tr><td>±3% band</td><td>3 MW</td><td>7 MW</td><td>7 × 600 = 4,200 元</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：费用对误差是&quot;跳变&quot;函数——跨过 band 边界或准确率阈值时费用台阶式上升；&quot;把误差从阈值上方压到下方&quot;比&quot;再降 0.5 个百分点平均误差&quot;值钱得多，分位数申报与区间校准（见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2）正是干这件事的；</li><li><strong>方向提醒</strong>：发电侧报功率与售电侧购电的代价结构相反（购电侧预测偏高才挨罚），同一套 q* 逻辑、不同的 Cu/Co 取法——别把两边的申报位置混用；</li><li><strong>口径版本提醒</strong>：准确率阈值、band 宽度、买回价机制都随细则修订变动——任何联动算例先核对当期规则版本与生效日期，旧算例只演示机制不背书数字。</li></ul>
 <hr>
-<h2 id="s11">5. 算例（D 级：方法演示）</h2>
+<h2 id="s17">5. 算例（D 级：方法演示）</h2>
 <aside class="note"><p>系统级日负荷预测：基数 3,000 万 kW；预报最高温 36℃（CDD 基准 18℃ → CDD=18）；β = 120 万 kW/CDD；工作日系数 +2%；结构性增量项 +250 万 kW（算力+充电，单独趋势项）；湿度修正 +80 万 kW（高温高湿日）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>气象项</td><td>120 × 18</td><td>2,160 万 kW</td></tr><tr><td>基数+结构+湿度</td><td>3,000 + 250 + 80</td><td>3,330 万 kW</td></tr><tr><td>日历修正</td><td>× 1.02</td><td>3,396.6 万 kW</td></tr><tr><td>合计</td><td>3,330 + 2,160 = 5,490 → ×1.02</td><td><strong>约 5,600 万 kW</strong></td></tr><tr><td>误差情景</td><td>若 β 低估 20%（累计效应未入模）</td><td>尖峰低估约 430 万 kW</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：尖峰预测的主要风险不在方法而在<strong>驱动拆分</strong>——β 漂移与结构性增量混估时，误差被系统性低估。把四项分开建模并逐项回测，是负荷预测纪律的核心。</li></ul>
 <hr>
-<h2 id="s12">6. 十个常见坑</h2>
+<h2 id="s18">6. 十个常见坑</h2>
 <ol><li>基数与气象敏感项混估，β 漂移被藏进基数；</li><li>只用干球温度，漏湿度与累积效应，尖峰系统性低估；</li><li>结构性增量（算力/充电）混进回归残差；</li><li>分布式光伏净负荷当表观负荷预测；</li><li>母线预测直接相加当地市/系统预测，不做协调；</li><li>相似日法不含最新趋势，高温年连续低估；</li><li>CBL 基线剔除规则不留痕，收益认定起争议；</li><li>节假日/调休日沿用工作日模型；</li><li>负荷预测误差与功率预测考核混为一谈（口径不同）；</li><li>用全年平均精度评价，忽略尖峰时段的加权误差。</li></ol>
 <hr>
-<h2 id="s13">7. 观察点</h2>
+<h2 id="s19">7. 观察点</h2>
 <ol><li>结构性增量的官方口径收敛（中电联/能源局/信通院三套算力口径）；</li><li>各省负荷侧考核细则（售电偏差、母线负荷准确率）的修订；</li><li>分布式光伏净负荷的可观测性（台区透明化进度）；</li><li>CBL 基线算法是否在全国范围标准化（814 号后的认定口径）。</li></ol>
 <hr>
-<h2 id="s14">8. 来源与口径</h2>
+<h2 id="s20">8. 来源与口径</h2>
 <ul><li><strong>方法框架</strong>：负荷预测教材通用内容（B 级）；算力与充换电数据：中电联/国家能源局口径（B，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §2.1.1）；</li><li><strong>考核阈值</strong>：湖南/四川/东北/西北监管办细则（A，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §8.1 来源台账）；</li><li>本页算例为 D 级合成，只演示驱动分解方法。</li></ul>
     </article>
 
@@ -179,7 +204,7 @@
 
     <nav class="pager" aria-label="上下篇">
           <a class="prev" href="气象与电力交易-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</span></a>
-          <a class="next" href="AI与概率预测实务-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">AI 与概率预测实务：从点预测到分位数申报</span></a>
+          <a class="next" href="光伏功率预测-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">光伏功率预测：从辐照到出力</span></a>
     </nav>
 
     <footer class="doc-foot">
@@ -199,24 +224,30 @@
             <li class="lv3"><a href="#s2">0.1 三层结构与汇总方向</a></li>
             <li class="lv3"><a href="#s3">0.2 五个判断</a></li>
             <li class="lv2"><a href="#s4">1. 驱动分解：把负荷拆成可建模的四块</a></li>
-            <li class="lv2"><a href="#s5">2. 方法谱系：从相似日到机器学习</a></li>
-            <li class="lv2"><a href="#s6">3. CBL 基线：反事实负荷的估计</a></li>
-            <li class="lv2"><a href="#s7">4. 考核与申报应用</a></li>
-            <li class="lv3"><a href="#s8">4.1 新能源功率预测考核（监管侧）</a></li>
-            <li class="lv3"><a href="#s9">4.2 售电与用户侧（商业侧）</a></li>
-            <li class="lv3"><a href="#s10">4.3 储能与调度侧</a></li>
-            <li class="lv2"><a href="#s11">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s12">6. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s13">7. 观察点</a></li>
-            <li class="lv2"><a href="#s14">8. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="5" data-more-label="展开 5 个小节" data-less-label="收起小节">展开 5 个小节</button>
+            <li class="lv3"><a href="#s5">1.1 驱动分解参数表：参数、监控字段与更新频率</a></li>
+            <li class="lv3"><a href="#s6">1.2 气象特征工程表：特征、定义与适用场景</a></li>
+            <li class="lv2"><a href="#s7">2. 方法谱系：从相似日到机器学习</a></li>
+            <li class="lv3"><a href="#s8">2.1 分层汇总误差：自下而上/自上而下/中层协调</a></li>
+            <li class="lv2"><a href="#s9">3. CBL 基线：反事实负荷的估计</a></li>
+            <li class="lv3"><a href="#s10">3.1 CBL 三算法：D 级算例与博弈点</a></li>
+            <li class="lv3"><a href="#s11">3.2 基线反操纵检查清单</a></li>
+            <li class="lv2"><a href="#s12">4. 考核与申报应用</a></li>
+            <li class="lv3"><a href="#s13">4.1 新能源功率预测考核（监管侧）</a></li>
+            <li class="lv3"><a href="#s14">4.2 售电与用户侧（商业侧）</a></li>
+            <li class="lv3"><a href="#s15">4.3 储能与调度侧</a></li>
+            <li class="lv3"><a href="#s16">4.4 考核联动算例（D 级，口径对齐 预测误差申报与EMS闭环）</a></li>
+            <li class="lv2"><a href="#s17">5. 算例（D 级：方法演示）</a></li>
+            <li class="lv2"><a href="#s18">6. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">7. 观察点</a></li>
+            <li class="lv2"><a href="#s20">8. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="11" data-more-label="展开 11 个小节" data-less-label="收起小节">展开 11 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="131">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -229,7 +260,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 131 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -246,7 +277,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 131 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
