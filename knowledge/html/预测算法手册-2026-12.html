@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>预测算法手册：从统计到深度学习 | energy-skills 知识库</title>
-<meta name="description" content="面向电力负荷/新能源/价格预测的算法技术手册——统计基线、GBDT 特征工程、深度序列模型、物理订正、概率与场景生成、组合集成与 MLOps，附同数据集 D 级对照算例">
+<meta name="description" content="面向电力负荷/新能源/价格预测的算法技术手册——统计基线、GBDT 特征工程、深度序列模型、物理订正、概率与场景生成、组合集成与 MLOps，附算法数学与实现细节（方程、伪代码、超参区间）与同数据集 D 级对照算例">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -83,27 +83,28 @@
     <header class="doc-head">
       <div class="kicker">03 · FORECAST<i>知识模块</i></div>
       <h1 class="doc-title">预测算法手册：从统计到深度学习（2026-12）</h1>
-      <p class="lede">面向电力负荷/新能源/价格预测的算法技术手册——统计基线、GBDT 特征工程、深度序列模型、物理订正、概率与场景生成、组合集成与 MLOps，附同数据集 D 级对照算例</p>
+      <p class="lede">面向电力负荷/新能源/价格预测的算法技术手册——统计基线、GBDT 特征工程、深度序列模型、物理订正、概率与场景生成、组合集成与 MLOps，附算法数学与实现细节（方程、伪代码、超参区间）与同数据集 D 级对照算例</p>
       <p class="hook">预测与气象（P2）</p>
-      <div class="tags"><span class="tag">GBDT</span><span class="tag">Transformer</span><span class="tag">组合预测</span></div>
-      <div class="doc-meta"><span>约 8.7k 字</span><span>阅读约 16 分钟</span><span>12 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">GBDT</span><span class="tag">Transformer</span><span class="tag">组合预测</span><span class="tag">ARIMA</span><span class="tag">LSTM</span><span class="tag">超参区间</span></div>
+      <div class="doc-meta"><span>约 15.0k 字</span><span>阅读约 27 分钟</span><span>13 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（12）</summary>
+      <summary>本页目录（13）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 选型地图</a></li>
             <li class="lv2"><a href="#s2">1. 统计基线族：先打赢它们再谈模型</a></li>
-            <li class="lv2"><a href="#s7">2. GBDT 族：电力表格数据的主力</a></li>
-            <li class="lv2"><a href="#s12">3. 深度序列模型</a></li>
-            <li class="lv2"><a href="#s16">4. 物理方法与混合：新能源功率预测的标配</a></li>
-            <li class="lv2"><a href="#s17">5. 概率与场景：从点预测到分布</a></li>
-            <li class="lv2"><a href="#s21">6. 时空模型：GNN 何时值得</a></li>
-            <li class="lv2"><a href="#s22">7. 组合与集成</a></li>
-            <li class="lv2"><a href="#s25">8. 评估与 MLOps</a></li>
-            <li class="lv2"><a href="#s29">9. D 级对照算例：同一合成数据集五模型</a></li>
-            <li class="lv2"><a href="#s30">10. 十二个坑</a></li>
-            <li class="lv2"><a href="#s31">11. 来源与口径</a></li>
+            <li class="lv2"><a href="#s10">2. GBDT 族：电力表格数据的主力</a></li>
+            <li class="lv2"><a href="#s16">3. 深度序列模型</a></li>
+            <li class="lv2"><a href="#s21">4. 物理方法与混合：新能源功率预测的标配</a></li>
+            <li class="lv2"><a href="#s22">5. 概率与场景：从点预测到分布</a></li>
+            <li class="lv2"><a href="#s26">6. 时空模型：GNN 何时值得</a></li>
+            <li class="lv2"><a href="#s27">7. 组合与集成</a></li>
+            <li class="lv2"><a href="#s31">8. 评估与 MLOps</a></li>
+            <li class="lv2"><a href="#s35">9a. 算法超参速查总表（跨节汇总）</a></li>
+            <li class="lv2"><a href="#s36">9. D 级对照算例：同一合成数据集五模型</a></li>
+            <li class="lv2"><a href="#s37">10. 十二个坑</a></li>
+            <li class="lv2"><a href="#s38">11. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -138,41 +139,91 @@
     </div>
   </figure>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>三行卡</th><th>内容</th></tr></thead><tbody><tr><td>适用</td><td>单序列、短期惯性主导、外生驱动弱的平滑段</td></tr><tr><td>假设</td><td>线性结构、残差正态同方差、参数时不变</td></tr><tr><td>典型坑</td><td>尖峰/限价截断/机制断点违背假设（电价场景见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §4.3）；过度差分放大噪声；多步递归外推区间快速发散</td></tr></tbody></table></div>
-<h3 id="s5">1.3 Holt-Winters（三参数指数平滑）</h3>
+<h4 id="s5">1.2.1 数学与实现</h4>
+<pre tabindex="0"><code>差分方程：∇y_t = y_t − y_{t−1}（一阶差分去趋势）；∇_s y_t = y_t − y_{t−s}（季节差分去周期）
+ARIMA(p,d,q)：φ(B)·(1−B)^d·y_t = θ(B)·ε_t（常数项省略）；B 为滞后算子，B·y_t = y_{t−1}
+AR 多项式：φ(B) = 1 − φ_1·B − … − φ_p·B^p（φ 为自回归系数）
+MA 多项式：θ(B) = 1 + θ_1·B + … + θ_q·B^q（θ 为滑动平均系数）
+SARIMA(p,d,q)(P,D,Q)_s：左端再乘 Φ(B^s)·(1−B^s)^D，右端再乘 Θ(B^s)（大写为季节项）</code></pre>
+<ul><li><strong>s 的选择</strong>：s 由业务周期决定、不是拟合出来的——小时序列 s=24（日）/168（周），96 点日曲线 s=96/672；先看 ACF 在 lag=s、2s 处有无显著周期峰，再定季节差分阶数 D；</li><li><strong>ACF/PACF 初判</strong>：AR(p) 理论上 PACF 在 p 后截尾、ACF 拖尾，MA(q) 反之——实际序列两者常都拖尾，初判只用于缩小网格（C）；</li><li><strong>定阶流程伪代码</strong>（上方 ①–⑤ 的可执行形式）：</li></ul>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>while ADF 检验不拒绝单位根 且 d ≤ 2: 做一阶差分，d += 1
+若 ACF 在 lag=s、2s 显著成峰 <span class="d-arrow">→</span> 引入季节差分 (1−B^s)^D，D 取 0/1
+for (p,q,P,Q) in 0–2 小网格: 拟合 SARIMA(p,d,q)(P,D,Q)_s，记录 AIC/BIC
+取 AIC 最小组合 <span class="d-arrow">→</span> Ljung-Box 残差白噪声检验 <span class="d-arrow">→</span> 不通过则取次优网格点重验</pre>
+    </div>
+  </figure>
+<ul><li><strong>实现坑</strong>：不同估计口径（状态空间法 vs 条件极大似然）的 AIC 不可跨库比较；小样本网格搜索偏好高阶过拟合，对 p+q+P+Q 总阶数设上限或改用 BIC；差分与季节差分的施加顺序影响系数含义，固定一种顺序写进报告。</li></ul>
+<h3 id="s6">1.3 Holt-Winters（三参数指数平滑）</h3>
 <pre tabindex="0"><code>水平 l_t = α·(y_t − s_{t−L}) + (1−α)·(l_{t−1} + b_{t−1})
 趋势 b_t = β·(l_t − l_{t−1}) + (1−β)·b_{t−1}
 季节 s_t = γ·(y_t − l_t) + (1−γ)·s_{t−L}，L 为周期长度
 加法 vs 乘法：季节幅度随水平放大（夏季尖峰逐年走高）用乘法</code></pre>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>三行卡</th><th>内容</th></tr></thead><tbody><tr><td>适用</td><td>日/周周期明确的日电量、形态平稳系统的短期外推</td></tr><tr><td>假设</td><td>水平/趋势/季节三分量可分解且平滑演化</td></tr><tr><td>典型坑</td><td>标准版不支持双季节（日+周并存），需 TBATS 类扩展（待核：各库实现差异）；对突变与日历事件钝感；初值与阻尼参数敏感</td></tr></tbody></table></div>
-<h3 id="s6">1.4 GARCH 类：波动率建模（价格场景）</h3>
+<h4 id="s7">1.3.1 数学与实现</h4>
+<pre tabindex="0"><code>乘法形式（把加法式中的减号改除号，季节项围绕 1 波动而非围绕 0）：
+水平 l_t = α·(y_t / s_{t−L}) + (1−α)·(l_{t−1} + b_{t−1})
+季节 s_t = γ·(y_t / l_t) + (1−γ)·s_{t−L}</code></pre>
+<ul><li><strong>平滑参数边界</strong>：α、β、γ 理论上取 (0,1) 开区间，库实现常收敛到 [0.0001, 0.9999]——触界即退化：α→0 只认历史水平、γ→0 季节项冻结；搜索起点 0.1–0.3（C，工程惯例）；</li><li><strong>加法 vs 乘法判据</strong>：季节振幅绝对量稳定 → 加法；振幅随水平等比放大（夏季尖峰随基荷同步走高）→ 乘法；拿不准两版都拟，比 AIC 与残差方差稳定性；</li><li><strong>初值纪律</strong>：水平初值取首个周期均值、趋势初值取相邻周期均值之差、季节初值取各周期内对均值离差的均值；不足 3 个完整周期时对初值敏感，多组初值复跑确认收敛到同一解；</li><li><strong>实现坑</strong>：乘法形式要求序列恒正——含零/负值（光伏夜间出力、负电价）直接失效，先平移小常数或改加法并写明口径；多步外推发散优先试阻尼趋势（damped trend，趋势乘衰减系数 φ，φ∈(0,1)）再动平滑参数（待核：各库阻尼参数命名与默认值不一致）。</li></ul>
+<h3 id="s8">1.4 GARCH 类：波动率建模（价格场景）</h3>
 <pre tabindex="0"><code>均值方程：r_t = μ_t + ε_t（先把价格水平学干净）
 条件方差：σ²_t = ω + α·ε²_{t−1} + β·σ²_{t−1}
 上一期大误差 ε² 放大本期方差——波动聚集</code></pre>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>三行卡</th><th>内容</th></tr></thead><tbody><tr><td>适用</td><td>日均价格残差的波动聚类、风险限额与保证金口径的方差预测</td></tr><tr><td>假设</td><td>波动聚集结构平稳；均值方程残差&quot;干净&quot;</td></tr><tr><td>典型坑</td><td>均值方程没学好，GARCH 把趋势当波动；机制切换年参数失稳；预测的是方差不是价格，别拿 σ 直接当价格区间（尾部口径见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §6.5）</td></tr></tbody></table></div>
+<h4 id="s9">1.4.1 数学与实现</h4>
+<pre tabindex="0"><code>条件方差：σ²_t = ω + α·ε²_{t−1} + β·σ²_{t−1}
+平稳性约束：ω &gt; 0，α ≥ 0，β ≥ 0，且 α + β &lt; 1（否则方差无界）
+长期方差：σ²_∞ = ω / (1 − α − β)；α+β 越接近 1，波动记忆越长
+冲击半衰期：ln(0.5) / ln(α+β)（单位 = 采样步长，度量一次冲击衰减一半所需期数）</code></pre>
+<ul><li><strong>拟合纪律</strong>：先对均值方程残差做 ARCH 效应检验（对 ε² 做 Ljung-Box）确认有波动聚集再上 GARCH；库会自动施加 α+β&lt;1，但拟合结果贴着 1（IGARCH 边界）通常不是&quot;波动记忆长&quot;，而是样本里混着机制断点——先分段再估；</li><li><strong>电价上的坑</strong>：允许负价的市场收益率 r_t = Δln(p_t) 无定义，改用相对差分 Δp_t/p_{t−1} 或对价格差分建模并写明口径；尖峰/跳跃使残差厚尾，正态假设低估尾部——残差分布改 t/偏 t（库参数）；GARCH 抓不住跳跃本身，非对称效应（利空比利多波动更大）需 GJR/EARCH 类门槛项（概念级，待核：电力市场跳跃-GARCH 文献结论有分歧，按本地数据检验）；</li><li><strong>实现坑</strong>：拿 σ̂ 拼价格区间（ŷ ± z·σ̂）隐含正态假设，厚尾下实际覆盖跌破名义——区间先校准再交付；多步方差递归外推收敛到长期方差，别把方差预测误当价格预测。</li></ul>
 <hr>
-<h2 id="s7">2. GBDT 族：电力表格数据的主力</h2>
-<h3 id="s8">2.1 特征工程表</h3>
+<h2 id="s10">2. GBDT 族：电力表格数据的主力</h2>
+<h3 id="s11">2.1 特征工程表</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>特征族</th><th>例子</th><th>纪律</th></tr></thead><tbody><tr><td>滞后特征</td><td>y_{t−96×k}（前 1–7 个同类日同时段）、超短期任务用 y_{t−1}</td><td>日前任务只用 D−1 截面可得的滞后，逐时点重算</td></tr><tr><td>滚动统计</td><td>过去 7 日/30 日同时段均值、极值、标准差</td><td>窗口右端点不得越过决策时点（聚合泄漏，见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2 泄漏 5）</td></tr><tr><td>日历/节假日</td><td>星期、节假日、调休，节前/节中/节后分开</td><td>用官方日历版本号，调休公告即改</td></tr><tr><td>气象耦合交互项</td><td>温度×时段、辐照×云量、风速梯度×风向</td><td>气象用 D−1 预报场不用实况（泄漏 3）</td></tr><tr><td>目标编码</td><td>按站点×小时编码目标历史均值</td><td>只在训练折内计算、折外映射——全样本统计即泄漏（本篇 §10 坑 3）</td></tr><tr><td>交互衍生</td><td>净负荷 = 负荷 − 分布式光伏出力估计</td><td>分布式可观测性差时单列不确定项</td></tr></tbody></table></div>
-<h3 id="s9">2.2 类别特征与缺失</h3>
+<h3 id="s12">2.2 类别特征与缺失</h3>
 <ul><li><strong>类别特征</strong>：LightGBM 原生支持类别输入（指定 categorical 列即可）；XGBoost 建议 one-hot 或目标编码，高基数 one-hot 稀疏且慢；</li><li>缺失：GBDT 有缺失分支可&quot;原生吃缺失&quot;，但<strong>缺失本身有业务含义</strong>（通信中断 vs 停机）时，补缺失指示特征而不是默默填均值；</li><li>特征不是越多越好：共线特征让重要性解释失真，单母线小样本特征 10–20 个封顶（B）。</li></ul>
-<h3 id="s10">2.3 调参纪律</h3>
+<h3 id="s13">2.3 调参纪律</h3>
 <pre tabindex="0"><code>优先级 1：学习率（0.01–0.05）× 早停（验证集 MAE/pinball 连续 N 轮不降即停）
 优先级 2：模型容量——num_leaves/max_depth、feature_fraction、bagging_fraction
 优先级 3：正则——lambda_l1/l2、min_data_in_leaf
 操作纪律：一次一改 + 版本号 + 回测报告（规程见 [AI 与概率预测实务](AI与概率预测实务-2026-12.md) §1.3）</code></pre>
-<h3 id="s11">2.4 &quot;GBDT 为什么常赢&quot;：诚实分析</h3>
+<h3 id="s14">2.4 &quot;GBDT 为什么常赢&quot;：诚实分析</h3>
 <ul><li>表格数据的归纳偏置正好匹配：轴平行分裂天然表达&quot;温度过拐点后负荷陡增&quot;这类分段结构，交互自动学出；</li><li>对量纲、单调变换不敏感，样本效率高——几千个日级样本即可稳定训练，同规模 DL 做不到；</li><li>树会<strong>平滑掉尾部</strong>：极端尖峰样本少，贪心分裂的平均化倾向回归均值——尾部重要时改分位数目标（§5）；</li><li><strong>结论（B）</strong>：电力 96 点/日级表格任务上，GBDT + 好特征通常是性价比最高的第一选择；DL 不是默认升级，是特定场景选项（§3.3）。</li></ul>
+<h3 id="s15">2.5 GBDT 数学与实现</h3>
+<pre tabindex="0"><code>目标函数：Obj = Σ_t l(y_t, ŷ_t) + Ω(f)；l 为逐样本损失（平方/MAE/pinball 均可），Ω 为树复杂度罚
+正则项：Ω(f) = γ·T + ½·λ·‖w‖²；T = 叶子数，w = 叶子权重向量，γ 罚&quot;多分裂&quot;、λ 罚&quot;叶权重过大&quot;
+分裂增益：Gain = ½·[ G_L²/(H_L+λ) + G_R²/(H_R+λ) − (G_L+G_R)²/(H_L+H_R+λ) ] − γ
+  G、H = 节点内样本一阶/二阶梯度的和（平方损失时退化为&quot;左右子节点方差下降减叶罚&quot;）；
+  增益不超过 γ 就不分裂——预剪枝直接写进了目标函数
+直方图加速（一句话）：特征值分桶、按桶累计梯度直方图，找分裂从逐样本扫描降为逐桶扫描（C）</code></pre>
+<p>LightGBM 关键超参典型区间（C，工程惯例起点；调参顺序见 §2.3，不重复）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>超参</th><th>典型区间</th><th>作用</th><th>调参优先级</th></tr></thead><tbody><tr><td>learning_rate</td><td>0.01–0.05，配早停</td><td>步长</td><td>1</td></tr><tr><td>num_leaves</td><td>15–127；万级以下样本取 15–31</td><td>单树叶子数上限</td><td>2</td></tr><tr><td>feature_fraction</td><td>0.6–1.0</td><td>列采样</td><td>2</td></tr><tr><td>bagging_fraction + bagging_freq</td><td>0.6–1.0 + 1–7</td><td>行采样</td><td>2</td></tr><tr><td>min_data_in_leaf</td><td>20–200，小样本取高</td><td>叶子最小样本数</td><td>3</td></tr><tr><td>lambda_l1 / lambda_l2</td><td>0–10 / 0–100</td><td>叶权重的 L1/L2 罚</td><td>3</td></tr></tbody></table></div>
+<ul><li>分位数目标（§5.1 的 pinball）在 LightGBM 需自定义目标函数：传一阶梯度 g = −τ（低估，u&gt;0）或 1−τ（高估，u&lt;0），u = y−ŷ；二阶梯度取 1；</li><li><strong>实现坑</strong>：小样本上把类别特征当数值（站点编码 1/2/3 参与阈值比较，分裂出无业务意义的&quot;编码序&quot;）——指定 categorical 或 one-hot；目标编码必须折内计算、折外映射（§10 坑 3）；高基数类别 one-hot 后 feature_fraction 会稀释有效特征，评估看分组重要性。</li></ul>
 <hr>
-<h2 id="s12">3. 深度序列模型</h2>
-<h3 id="s13">3.1 家族与要点</h3>
+<h2 id="s16">3. 深度序列模型</h2>
+<h3 id="s17">3.1 家族与要点</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>家族</th><th>长处</th><th>电力场景</th><th>要点</th></tr></thead><tbody><tr><td>LSTM/GRU</td><td>门控记忆抓长程依赖</td><td>高频超短期、多站点联合建模</td><td>何时值得：高频、多站点、非线性强且样本充足；递归多步误差累积，长周期优先直接多步</td></tr><tr><td>TCN/CNN</td><td>膨胀卷积抓局部模式、训练可并行</td><td>光伏云团分钟级波动、曲线形态</td><td>感受野必须覆盖主周期，否则退化为局部平均</td></tr><tr><td>Transformer 家族</td><td>长序列注意力</td><td>概念级选型（见下）</td><td>长输入窗口 ≠ 更准，注意多步预测口径</td></tr><tr><td>N-BEATS/N-HiTS</td><td>基函数分解（趋势/季节）天然可解释</td><td>系统级日曲线、无外生特征场景</td><td>多层残差块；N-HiTS 分层池化降算力</td></tr></tbody></table></div>
 <ul><li><strong>Transformer 家族概念级</strong>：Informer 用稀疏注意力降长序列算力，Autoformer 把趋势/季节分解嵌进网络并用自相关机制，PatchTST 把序列切 patch 且通道独立——三者都是&quot;长输入 + 直接多步&quot;的工程化路线，选型看本地回测不看论文指标（B/C）。</li></ul>
-<h3 id="s14">3.2 训练工程</h3>
+<h3 id="s18">3.2 训练工程</h3>
 <ul><li><strong>窗口采样</strong>：滑窗样本天然重叠，按&quot;日&quot;分组切分训练/验证，否则相邻样本跨集（分组泄漏，见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2 泄漏 4）；</li><li><strong>归一化</strong>：按站点/通道 z-score，均值方差只从训练窗计算并冻结复用；分位数输出在原尺度做校准；</li><li><strong>早停</strong>：验证损失（MAE/pinball）连续若干 epoch 不降即停，保存验证最优权重而非最后一轮；</li><li><strong>随机种子纪律</strong>：DL 对种子敏感，报告多 seed（≥5）均值±标准差，单 seed 的 0.1 个百分点差异是噪声不是结论。</li></ul>
-<h3 id="s15">3.3 诚实结论：DL 什么时候值得</h3>
+<h3 id="s19">3.3 诚实结论：DL 什么时候值得</h3>
 <ul><li>中小规模表格数据（日级样本在万级以下、特征已工程化）：GBDT 常优于 DL，且训练/解释/维护便宜一个量级（B）；</li><li><strong>DL 优势场景清单</strong>：① 分钟级高频超短期（样本多、时序结构主导）；② 多站点空间联合（配 GNN 或通道化输入，§6）；③ 原始格点/图像输入（云图、雷达回波）；④ 端到端输出多分位的概率预测（§5.2）；</li><li>上 DL 前先确认三件事：GBDT 基线已做、数据量够、算力与运维有人接盘——缺一就别上。</li></ul>
+<h3 id="s20">3.4 LSTM 与 Transformer 数学要点</h3>
+<p>LSTM 三门一态（h 隐状态、c 细胞状态；σ 为 sigmoid 门函数，⊗ 逐元素乘；W、b 为各门参数）：</p>
+<pre tabindex="0"><code>遗忘门 f_t = σ(W_f·[h_{t−1}, x_t] + b_f)        决定旧记忆保留比例
+输入门 i_t = σ(W_i·[h_{t−1}, x_t] + b_i)        候选记忆 c̃_t = tanh(W_c·[h_{t−1}, x_t] + b_c)
+细胞态 c_t = f_t ⊗ c_{t−1} + i_t ⊗ c̃_t          加法写入——长程梯度的&quot;高速公路&quot;
+输出门 o_t = σ(W_o·[h_{t−1}, x_t] + b_o)，h_t = o_t ⊗ tanh(c_t)</code></pre>
+<ul><li><strong>梯度裁剪</strong>：门控治的是梯度&quot;消失&quot;（c_t 的加法路径），治不了&quot;爆炸&quot;——反传时按全局范数裁剪，clip_norm 典型 0.5–5（C）；</li><li><strong>状态重置策略（电力场景）</strong>：按日重置（每日 0 点 h/c 清零——日曲线边界清晰，防止跨日水平漂移被当&quot;记忆&quot;记住，96 点日前任务的默认选择）vs 跨日保留（连续滚动采样省样本、超短期惯性信息可用，但漂移期把旧水平当状态、放大误差）；超短期滚动任务跨点保留，其余默认按日重置（C）；</li><li><strong>缩放点积注意力</strong>：Attention(Q,K,V) = softmax(Q·K^T/√d_k)·V——Q/K/V 为查询/键/值矩阵，除 √d_k 防止 d_k 大时点积方差过大、softmax 饱和致梯度消失；</li><li><strong>patch 化（PatchTST）为何降算力</strong>：长度 L 的序列切成 L/P 个长度 P 的 patch 当 token，注意力复杂度 O(L²) → O((L/P)²)，且一次看整段形态；通道独立（每变量/场站单独编码）再省参数；</li><li><strong>位置编码注入（电力时序）</strong>：注意力无周期先验，日/年周期要显式喂——正弦位置编码之外，把 sin/cos(2π·h/24)（日内时段）、sin/cos(2π·doy/365)（年内日序）、节假日/星期作为输入特征拼接（C）；</li><li><strong>实现坑</strong>：① z-score 均值方差混入验证/测试期信息（§10 坑 10 在 DL 上最高发）；② 训练用真值回填（teacher forcing）、推理用自身预测回填，输入分布不一致致多步递归漂移——用直接多步头或 scheduled sampling 缓解（概念级）；③ 万级以下日样本别堆深度：2 层 + dropout 0.1–0.3（C）先跑通。</li></ul>
 <hr>
-<h2 id="s16">4. 物理方法与混合：新能源功率预测的标配</h2>
+<h2 id="s21">4. 物理方法与混合：新能源功率预测的标配</h2>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -189,8 +240,8 @@
   </figure>
 <ul><li><strong>MOS（模式输出统计订正）</strong>：用&quot;历史预报-对应实况&quot;配对做回归映射，<strong>分季节、分预报时效分别订正</strong>——全局单一订正函数会平均掉各季节的系统偏差；预报模式升级后旧映射失效，订正模型要滚动重估（漂移口径见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §4）；</li><li><strong>残差学习的边界</strong>：f_ML 只该学物理项的<strong>系统性</strong>残差（有自相关、可重复）；把白噪声也学进去就是过拟合——先看残差自相关结构再决定喂给 ML 的特征；</li><li>新能源考核口径（准确率阈值、可用值基准）不在此重复，见 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a> §4.1。</li></ul>
 <hr>
-<h2 id="s17">5. 概率与场景：从点预测到分布</h2>
-<h3 id="s18">5.1 分位数回归与 QRA</h3>
+<h2 id="s22">5. 概率与场景：从点预测到分布</h2>
+<h3 id="s23">5.1 分位数回归与 QRA</h3>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -204,8 +255,8 @@ QRA：多个点模型的样本外预测 <span class="d-arrow">→</span> 训练�
 或：多模型各自输出分位数，逐档（q10/q50/q90…）加权平均，权重用无泄漏验证折估计</pre>
     </div>
   </figure>
-<ul><li>分位数必须单调（q10 ≤ q50 ≤ q90），交叉说明模型或数据有问题；pinball 定义、手算与 PICP/PINAW 区间评价见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2，本页不重复。</li></ul>
-<h3 id="s19">5.2 深度分位数与 Conformal</h3>
+<ul><li>分位数必须单调（q10 ≤ q50 ≤ q90），交叉说明模型或数据有问题；pinball 定义、手算与 PICP/PINAW 区间评价见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2，本页不重复。</li><li><strong>pinball 作为训练损失的梯度性质</strong>（指标篇讲它当评价指标，这里讲它当损失，口径互链 <a href="电价预测方法-2026-11.html">电价预测方法</a> §6.2）：对残差 u = y − ŷ，∂ρ_τ/∂u = τ（u&gt;0 支）或 τ−1（u&lt;0 支）——分段常数只变号，最小化它等价于把 ŷ 推向经验 τ 分位数；正负支惩罚不对称，正是&quot;报低/报高罚则不对称&quot;进损失函数的入口（申报分位选择见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §2.3）；</li><li><strong>非交叉约束处理</strong>：多分位独立训练/多头输出后逐行排序（sorting 后处理）是默认起点——保证单调、实现一行，代价是轻微改动各分位拟合值；训练期加非交叉惩罚项或单调输出层更彻底但工程复杂（概念级，C）；</li><li><strong>QRA 的数学</strong>：q_τ^QRA = Σ_k w_k·q_{τ,k}（k 个成员模型的 τ 分位预测加权平均），权重 w_k 在无泄漏验证折上最小化总 pinball 估计（带非负/归一约束，概念级）；<strong>坑</strong>：各分位档独立估权且不加约束时，权重噪声会放大交叉——同组分位共享一组权重、或组合后再排序兜底，是两个低成本防线。</li></ul>
+<h3 id="s24">5.2 深度分位数与 Conformal</h3>
 <ul><li><strong>MQ-RNN（概念级）</strong>：网络多头部同时输出多分位（pinball 损失），一次训练得整条条件分布；需处理分位交叉（重排序或单调约束）；</li><li><strong>Conformal prediction（概念级，B/C）</strong>：用校准集残差给任意点预测&quot;加带宽&quot;：</li></ul>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
@@ -220,17 +271,24 @@ QRA：多个点模型的样本外预测 <span class="d-arrow">→</span> 训练�
     </div>
   </figure>
 <ul><li><strong>弱点</strong>：覆盖保证依赖 exchangeability（校准集与测试集残差可交换）——负荷/价格漂移下假设被破坏，实际覆盖跌破名义值；对策是自适应 conformal（按近期覆盖滚动调带宽，概念级）+ 分季节分带；</li><li>conformal 的带宽来自<strong>历史残差</strong>，不会比点预测更&quot;懂&quot;新机制——漂移期先修点预测再谈区间。</li></ul>
-<h3 id="s20">5.3 生成式场景（概念级）</h3>
+<p>Split conformal 算法步骤（split conformal，B/C）：</p>
+<pre tabindex="0"><code>① 数据三分：训练集拟合模型；校准集与训练集严格不重叠；测试集最后用
+② 校准残差：对校准集逐点算 r_i = |y_i − ŷ(x_i)|，共 n 个
+③ 取分位：q_α = 有序残差的第 ⌈(n+1)(1−α)⌉ 个（(n+1) 修正在小 n 时不可省）
+④ 预测区间：任意新样本 x 输出 [ŷ(x) − q_α, ŷ(x) + q_α]
+⑤ 验收：测试期实测 PICP 对比名义 1−α（PICP 口径见 [AI 与概率预测实务](AI与概率预测实务-2026-12.md) §2.5）</code></pre>
+<ul><li><strong>假设与失效</strong>：覆盖保证仅要求校准/测试残差可交换（exchangeability）；负荷/价格分布漂移、机制切换破坏可交换性，实际覆盖跌破名义——漂移监控与对策互链 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §4；工程对策：滑窗滚动更新校准集、对近期残差加权、分季节分带；</li><li><strong>实现坑</strong>：校准集太小（n 在百级以下，C）则 q_α 抖动大、区间宽度不稳定；校准样本若被模型拟合过（训练内残差）即泄漏——必须是该模型未见过的折外残差；校准集分布与部署期分布漂移时区间失真，与上条漂移互链不在本页展开。</li></ul>
+<h3 id="s25">5.3 生成式场景（概念级）</h3>
 <ul><li>VAE/扩散模型生成负荷/出力场景曲线（概念级，C）：学曲线联合分布后采样，保时空相关，比独立扰动残差更能保住&quot;全场同低&quot;的联合尾部；</li><li>与残差自助/Copula 的分工、场景集纪律（成员不独立、联合抽样、接风险接口）见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §3，本页不重复；</li><li>生成式对数据量要求高，工程上残差法仍是默认起点（待核：扩散模型在小样本曲线集上的优势证据）。</li></ul>
 <hr>
-<h2 id="s21">6. 时空模型：GNN 何时值得</h2>
+<h2 id="s26">6. 时空模型：GNN 何时值得</h2>
 <ul><li><strong>建图方式</strong>：节点=场站/母线/分区，边=地理距离、电气距离或历史相关图——<strong>图的口径对结果的影响常大于模型选择</strong>（C）；</li><li><strong>何时值得</strong>：空间相关强且一致（台风/寒潮全场同向、区域价差联动）、要泛化到没有历史的新站点（借邻居信息冷启动）；</li><li><strong>何时不值得</strong>：站点间相关弱或单站点任务——通道化输入（多站点拼特征）常已够用，GNN 的参数与数据管道成本换不来收益；</li><li>结论（C）：先用相关性分析证明&quot;空间信息有增量&quot;再上 GNN，上之前留非图基线同表对比。</li></ul>
 <hr>
-<h2 id="s22">7. 组合与集成</h2>
-<h3 id="s23">7.1 三种组合</h3>
+<h2 id="s27">7. 组合与集成</h2>
+<h3 id="s28">7.1 三种组合</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>做法</th><th>权重/结构</th><th>纪律</th></tr></thead><tbody><tr><td>简单平均</td><td>w_k = 1/K</td><td>常难被击败（&quot;组合谜题&quot;，B），先跑它</td></tr><tr><td>逆误差加权</td><td>w_k ∝ 1/MAE_k，滚动窗内归一</td><td>窗口取近 8–12 周，权重和为 1</td></tr><tr><td>stacking</td><td>元学习器（如岭回归）以各模型样本外预测为特征</td><td>元学习器必须用无泄漏验证折的 out-of-fold 预测训练，用训练内拟合值即泄漏（本篇 §10 坑 5）</td></tr></tbody></table></div>
 <ul><li>组合收益来自<strong>误差低相关</strong>：先看候选模型误差相关性，高度相关的模型组合没有增量；权重在训练集上调、在测试集上报 = 调参泄漏；</li><li>组合对象不限于模型族：GBDT + LSTM + 相似日的组合常比任何单一深度架构稳健（B）。</li></ul>
-<h3 id="s24">7.2 按天型切换专家模型</h3>
+<h3 id="s29">7.2 按天型切换专家模型</h3>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -245,11 +303,31 @@ QRA：多个点模型的样本外预测 <span class="d-arrow">→</span> 训练�
     </div>
   </figure>
 <ul><li>专家模型各吃各的天型样本，样本量被切薄——天型数以 3–5 个为上限；</li><li><strong>分型错误会传播</strong>：晴天被误判多云，专家模型的精度优势全部蒸发——分型器自身准确率要单独回测（D 级演示阈值：分型准确率低于 80% 不值得做专家切换，待核：无行业共识，按本地样本标定）。</li></ul>
+<h3 id="s30">7.3 组合权重数学与 out-of-fold 伪代码</h3>
+<pre tabindex="0"><code>逆误差加权：w_i = (1/err_i^p) / Σ_k (1/err_k^p)；err_i = 模型 i 在滚动验证窗的 MAE（或 pinball）
+p=0 退化为简单平均；p=1 温和偏向优者（默认）；p≥2 接近&quot;胜者通吃&quot;</code></pre>
+<ul><li><strong>p 的取值影响</strong>：验证窗短（8–12 周）时 err_i 的抽样噪声与模型间真实差距同量级，p=1 是稳健默认；p 大在&quot;两个模型真实接近&quot;时把重仓押到噪声赢家上，p 小则更接近简单平均、信息损失少（C）；</li><li><strong>stacking 元特征构造（无泄漏折外预测，五步）</strong>：</li></ul>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>① 训练集按时序切 K 折（不打乱；切分与 embargo 纪律互链 [AI 与概率预测实务](AI与概率预测实务-2026-12.md) §1.3）
+② 逐折 k：用第 k 折以外的数据训练各基模型 <span class="d-arrow">→</span> 在第 k 折出预测（折外）
+③ 拼全部折外预测成元特征矩阵 Z（样本数 × 基模型数）——每行都是&quot;没见过该行标签&quot;的预测
+④ 元学习器（常用岭回归；非负约束/权重和为 1 可选）在 (Z, y) 上拟合
+⑤ 上线：全量训练集按同超参重训基模型 <span class="d-arrow">→</span> 对新样本出预测 <span class="d-arrow">→</span> 喂给元学习器</pre>
+    </div>
+  </figure>
+<ul><li><strong>实现坑</strong>：折内训练量与第 ⑤ 步全量重训不一致，基模型预测分布略有偏移，小数据 K 取 5 上下折中；任何一行元特征混入训练内拟合值即 §10 坑 5——stacking 的泄漏在元特征层、不在元学习器层；组合权重本身也是参数，必须折外估计（§10 坑 11）。</li></ul>
 <hr>
-<h2 id="s25">8. 评估与 MLOps</h2>
-<h3 id="s26">8.1 滚动回测与基线纪律</h3>
+<h2 id="s31">8. 评估与 MLOps</h2>
+<h3 id="s32">8.1 滚动回测与基线纪律</h3>
 <ul><li><strong>滚动起点回测</strong>（rolling origin）：训练窗滚动前移、逐期外推，评价看全期分布不看单点——规程与冻结测试集纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.3；</li><li><strong>基线纪律</strong>：每个候选模型与 seasonal naive/相似日同表对比；报告必须写清切分方式、窗口、决策时点、指标口径（回测报告要素见 <a href="电价预测方法-2026-11.html">电价预测方法</a> §5.5）。</li></ul>
-<h3 id="s27">8.2 DM 检验：模型差异是否显著（概念级 + 使用注意）</h3>
+<h3 id="s33">8.2 DM 检验：模型差异是否显著（概念级 + 使用注意）</h3>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -264,19 +342,24 @@ DM 统计量绝对值大或 p &lt; 0.05 <span class="d-arrow">→</span> 拒绝 
     </div>
   </figure>
 <p>使用注意（B/C）：</p>
-<ul><li>损失差序列有自相关，方差估计要 HAC（Newey-West 类）修正，否则 p 值过信；</li><li>显著 ≠ 重要：大样本下 0.01 个百分点的差异也&quot;显著&quot;，须同时报告差异幅度与业务含义；</li><li>多模型两两比较要做多重检验校正，避免&quot;挑到最好&quot;的偏差；市场结构断点期分段检验。</li></ul>
-<h3 id="s28">8.3 再训练与 champion–challenger</h3>
+<ul><li>损失差序列有自相关，方差估计要 HAC（Newey-West 类）修正，否则 p 值过信——HAC 校正思想：Var(mean(d)) 不只用样本方差除 n，还要把 d_t 的滞后自协方差按随滞后衰减的权重累计进估计（概念级）；</li><li>小样本（独立外推起点仅数十个，C）时 DM 的正态近似不可靠，改用 bootstrap/置换检验，或只报损失差均值区间不给 p 值；</li><li>显著 ≠ 重要：大样本下 0.01 个百分点的差异也&quot;显著&quot;，须同时报告差异幅度与业务含义；</li><li>多模型两两比较要做多重检验校正，避免&quot;挑到最好&quot;的偏差；市场结构断点期分段检验。</li></ul>
+<h3 id="s34">8.3 再训练与 champion–challenger</h3>
 <ul><li><strong>再训练节奏</strong>：定时（月/季）+ 触发（漂移报警，PSI/KS 口径见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §4.1）；重训不是天天做——把噪声当漂移会永远追着最近两周跑；</li><li><strong>champion–challenger 制度</strong>：champion 在线服务，challenger 影子运行并行出预测（不进申报），滚动回测与影子期指标同时达标才切换，切换留版本号可回滚（影子运行规程见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.3）；</li><li><strong>特征存储与 point-in-time</strong>：每个特征带&quot;可得时间戳&quot;落库，回测按决策时点重建信息集——这是把泄漏（<a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2）从&quot;靠自觉&quot;变成&quot;靠工程&quot;的解法；</li><li><strong>监控三件套</strong>：输入分布漂移、残差偏差、分位覆盖逐日报表，报警阈值按本地误差分布标定（指标体系互链 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §4）。</li></ul>
 <hr>
-<h2 id="s29">9. D 级对照算例：同一合成数据集五模型</h2>
+<h2 id="s35">9a. 算法超参速查总表（跨节汇总）</h2>
+<aside class="note"><p>汇总各小节区间并去重；区间均为工程惯例搜索起点（C，方法学口径非行业规范），最优值随数据规模平移，以本地滚动回测为准；&quot;优先级&quot;只回答&quot;先调谁&quot;。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>算法（章节）</th><th>关键超参</th><th>典型区间</th><th>调参优先级</th><th>一句话实现坑</th></tr></thead><tbody><tr><td>SARIMA（§1.2）</td><td>d / D</td><td>0–1 / 0–1，s 取业务周期</td><td>s→d→阶数网格</td><td>过度差分放大噪声</td></tr><tr><td>SARIMA（§1.2）</td><td>p,q,P,Q</td><td>0–2 小网格，总阶数设上限</td><td>d 定了再搜</td><td>跨库 AIC 不可比</td></tr><tr><td>Holt-Winters（§1.3）</td><td>α, β, γ</td><td>0.01–0.5，起点 0.1–0.3</td><td>α→γ→β</td><td>乘法要求序列恒正</td></tr><tr><td>GARCH(1,1)（§1.4）</td><td>α+β</td><td>&lt;1 硬约束；拟合贴 1 即查断点</td><td>先均值方程后波动</td><td>σ̂ 直接当区间会被厚尾击穿</td></tr><tr><td>LightGBM（§2.5）</td><td>learning_rate</td><td>0.01–0.05 配早停</td><td>1</td><td>类别特征别当数值</td></tr><tr><td>LightGBM（§2.5）</td><td>num_leaves</td><td>15–127，小样本 15–31</td><td>2</td><td></td></tr><tr><td>LightGBM（§2.5）</td><td>feature/bagging_fraction</td><td>0.6–1.0（bagging_freq 1–7）</td><td>2</td><td></td></tr><tr><td>LightGBM（§2.5）</td><td>min_data_in_leaf</td><td>20–200，小样本取高</td><td>3</td><td></td></tr><tr><td>LightGBM（§2.5）</td><td>lambda_l1/l2</td><td>0–10 / 0–100</td><td>3</td><td></td></tr><tr><td>LSTM（§3.4）</td><td>clip_norm</td><td>0.5–5</td><td>1</td><td>归一化只用训练窗统计</td></tr><tr><td>LSTM（§3.4）</td><td>dropout / 层数</td><td>0.1–0.3 / 2 层起步</td><td>2</td><td>状态默认按日重置</td></tr><tr><td>conformal（§5.2）</td><td>校准集规模 n</td><td>百级起步，越多越稳</td><td>校准质量先于宽度</td><td>校准残差必须折外</td></tr><tr><td>组合（§7.3）</td><td>逆误差指数 p</td><td>0–1，默认 1</td><td>验证窗长度先于 p</td><td>权重必须折外估计</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：本表给搜索起点不是答案；分位数档位（q10/q50/q90）等属任务定义不在此表（§5）；泄漏与验证纪律一律互链 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1。</li></ul>
+<hr>
+<h2 id="s36">9. D 级对照算例：同一合成数据集五模型</h2>
 <aside class="note"><p>设置（D 级合成，仅演示方法链条）：某系统级负荷合成数据集 3 年——日周期 + 周周期 + 温度敏感项（含 β 漂移）+ AR(1) 噪声；96 点日曲线；滚动起点回测 12 周（训练窗每次前移 1 周）；MAE 为日 96 点聚合口径（%），RMSE 与 pinball 以 seasonal naive 为 1 归一便于跨量纲读表。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模型</th><th>MAE（%）</th><th>RMSE（相对）</th><th>pinball q50（相对）</th><th>训练成本</th><th>可解释性</th></tr></thead><tbody><tr><td>seasonal naive（s=96×7）</td><td>3.2</td><td>1.00</td><td>1.00</td><td>无</td><td>高</td></tr><tr><td>OLS（滞后+温度+日历）</td><td>2.6</td><td>0.83</td><td>0.83</td><td>秒级</td><td>高</td></tr><tr><td>LightGBM（§2 特征集）</td><td>2.2</td><td>0.71</td><td>0.71</td><td>分钟级</td><td>中</td></tr><tr><td>LSTM（2 层，5 seed 均值）</td><td>2.3</td><td>0.76</td><td>0.76</td><td>小时级（GPU）</td><td>低</td></tr><tr><td>组合（naive+OLS+LGBM 逆误差加权）</td><td>2.1</td><td>0.69</td><td>0.69</td><td>近似最贵单模型</td><td>中</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：① 全部模型打赢 naive，OLS 的增量说明特征有信息；② LightGBM 优于 LSTM——合成集是中小规模表格结构，与 §3.3 诚实结论一致；③ 组合再降约 5%，收益来自误差低相关（D 级演示）；</li><li><strong>数字为 D 级演示，非公开基准</strong>：换数据集、换切分、换特征集结论都可能反转，本表只演示&quot;同数据集对照 + 基线同表&quot;的报告格式，不得作为精度承诺。</li></ul>
 <hr>
-<h2 id="s30">10. 十二个坑</h2>
+<h2 id="s37">10. 十二个坑</h2>
 <ol><li><strong>在随机切分上报告精度</strong>：时序数据随机五折是泄漏回测，先改滚动起点（<a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2 泄漏 2）；</li><li><strong>只用一个 seed 报深度模型结果</strong>：单 seed 差异是噪声，≥5 seed 报均值±标准差；</li><li><strong>目标编码用全样本统计</strong>：编码均值含验证期目标信息，按训练折内计算 + 折外映射；</li><li><strong>拿测试集调参/选特征</strong>：测试集只许用一次，调参在验证折，最终评审才动冻结测试集；</li><li><strong>stacking 元学习器用训练内拟合值训练</strong>：基模型对训练样本&quot;背过答案&quot;，元学习器学到假相关，必须用 out-of-fold 预测；</li><li><strong>把 pinball 当 MAE 比</strong>：q50 的 pinball ≈ MAE 的一半，不同分位/不同口径的 pinball 不可直接比大小，先对齐口径；</li><li><strong>DL 小数据硬上</strong>：万级以下日样本上 DL 大概率输给 GBDT，还多花一个量级的成本；</li><li><strong>只调超参不修特征</strong>：精度瓶颈九成在特征与信息集，网格搜索救不了错漏的特征；</li><li><strong>递归多步不回测多步口径</strong>：96 点日前任务用递归外推、却按逐点一步预测回测，误差被系统性低估；</li><li><strong>归一化统计量含验证期</strong>：z-score 的均值方差跨折计算，测试期信息经均值渗进训练；</li><li><strong>组合权重在训练集上调</strong>：权重也是参数，必须在无泄漏验证折估计、测试集只做最终评价；</li><li><strong>换数据就换模型名，不留基线同表</strong>：没有 seasonal naive 对照行的精度报告没有信息量。</li></ol>
 <hr>
-<h2 id="s31">11. 来源与口径</h2>
+<h2 id="s38">11. 来源与口径</h2>
 <ul><li><strong>算法族原理</strong>：时间序列与统计学习教材通用内容（B 级）；Transformer/N-BEATS/GNN 家族要点为文献级常识（B/C，概念级）；</li><li><strong>落地纪律（泄漏/验证/漂移/分位数申报）</strong>：全部互链 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> 与 <a href="电价预测方法-2026-11.html">电价预测方法</a>，本页不重复；</li><li>本页算例为 D 级合成，只演示对照方法与报告格式，不得作为精度承诺或选型定论。</li></ul>
     </article>
 
@@ -301,7 +384,7 @@ DM 统计量绝对值大或 p &lt; 0.05 <span class="d-arrow">→</span> 拒绝 
         <a class="related-card" href="光伏功率预测-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>光伏功率预测：从辐照到出力</b>
-          <span>光伏功率预测的辐照到出力全链：NWP 与云图到辐照、辐照到功率转换（温度/灰尘/clipping）、超短期与短期分层、损耗与限电修正、两个细则考核与申报联动，附 100 MW 电站两日全链 D 级算例与风电对照。</span>
+          <span>光伏功率预测的辐照到出力全链：NWP 与云图到辐照、辐照到功率转换（温度/灰尘/clipping）、超短期与短期分层、损耗与限电修正、两个细则考核与申报联动，附 100 MW 电站两日全链 D 级算例与风电对照；技术细节层含太阳几何与 AM、辐照分解与 POA 三档模型、组件温度四式、PVWatts 与 clipping 判定、MOS/分位数映射订正、光流外推与晴空指数分层误差，公式均带工程坑与落地对照表。</span>
         </a>
       </div>
       <p class="related-rest"><b>更多关联</b><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></p>
@@ -330,41 +413,45 @@ DM 统计量绝对值大或 p &lt; 0.05 <span class="d-arrow">→</span> 拒绝 
             <li class="lv2"><a href="#s2">1. 统计基线族：先打赢它们再谈模型</a></li>
             <li class="lv3"><a href="#s3">1.1 季节性朴素与相似日</a></li>
             <li class="lv3"><a href="#s4">1.2 ARIMA / SARIMA：定阶与季节差分步骤</a></li>
-            <li class="lv3"><a href="#s5">1.3 Holt-Winters（三参数指数平滑）</a></li>
-            <li class="lv3"><a href="#s6">1.4 GARCH 类：波动率建模（价格场景）</a></li>
-            <li class="lv2"><a href="#s7">2. GBDT 族：电力表格数据的主力</a></li>
-            <li class="lv3"><a href="#s8">2.1 特征工程表</a></li>
-            <li class="lv3"><a href="#s9">2.2 类别特征与缺失</a></li>
-            <li class="lv3"><a href="#s10">2.3 调参纪律</a></li>
-            <li class="lv3"><a href="#s11">2.4 "GBDT 为什么常赢"：诚实分析</a></li>
-            <li class="lv2"><a href="#s12">3. 深度序列模型</a></li>
-            <li class="lv3"><a href="#s13">3.1 家族与要点</a></li>
-            <li class="lv3"><a href="#s14">3.2 训练工程</a></li>
-            <li class="lv3"><a href="#s15">3.3 诚实结论：DL 什么时候值得</a></li>
-            <li class="lv2"><a href="#s16">4. 物理方法与混合：新能源功率预测的标配</a></li>
-            <li class="lv2"><a href="#s17">5. 概率与场景：从点预测到分布</a></li>
-            <li class="lv3"><a href="#s18">5.1 分位数回归与 QRA</a></li>
-            <li class="lv3"><a href="#s19">5.2 深度分位数与 Conformal</a></li>
-            <li class="lv3"><a href="#s20">5.3 生成式场景（概念级）</a></li>
-            <li class="lv2"><a href="#s21">6. 时空模型：GNN 何时值得</a></li>
-            <li class="lv2"><a href="#s22">7. 组合与集成</a></li>
-            <li class="lv3"><a href="#s23">7.1 三种组合</a></li>
-            <li class="lv3"><a href="#s24">7.2 按天型切换专家模型</a></li>
-            <li class="lv2"><a href="#s25">8. 评估与 MLOps</a></li>
-            <li class="lv3"><a href="#s26">8.1 滚动回测与基线纪律</a></li>
-            <li class="lv3"><a href="#s27">8.2 DM 检验：模型差异是否显著（概念级 + 使用注意）</a></li>
-            <li class="lv3"><a href="#s28">8.3 再训练与 champion–challenger</a></li>
-            <li class="lv2"><a href="#s29">9. D 级对照算例：同一合成数据集五模型</a></li>
-            <li class="lv2"><a href="#s30">10. 十二个坑</a></li>
-            <li class="lv2"><a href="#s31">11. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="19" data-more-label="展开 19 个小节" data-less-label="收起小节">展开 19 个小节</button>
+            <li class="lv3"><a href="#s6">1.3 Holt-Winters（三参数指数平滑）</a></li>
+            <li class="lv3"><a href="#s8">1.4 GARCH 类：波动率建模（价格场景）</a></li>
+            <li class="lv2"><a href="#s10">2. GBDT 族：电力表格数据的主力</a></li>
+            <li class="lv3"><a href="#s11">2.1 特征工程表</a></li>
+            <li class="lv3"><a href="#s12">2.2 类别特征与缺失</a></li>
+            <li class="lv3"><a href="#s13">2.3 调参纪律</a></li>
+            <li class="lv3"><a href="#s14">2.4 "GBDT 为什么常赢"：诚实分析</a></li>
+            <li class="lv3"><a href="#s15">2.5 GBDT 数学与实现</a></li>
+            <li class="lv2"><a href="#s16">3. 深度序列模型</a></li>
+            <li class="lv3"><a href="#s17">3.1 家族与要点</a></li>
+            <li class="lv3"><a href="#s18">3.2 训练工程</a></li>
+            <li class="lv3"><a href="#s19">3.3 诚实结论：DL 什么时候值得</a></li>
+            <li class="lv3"><a href="#s20">3.4 LSTM 与 Transformer 数学要点</a></li>
+            <li class="lv2"><a href="#s21">4. 物理方法与混合：新能源功率预测的标配</a></li>
+            <li class="lv2"><a href="#s22">5. 概率与场景：从点预测到分布</a></li>
+            <li class="lv3"><a href="#s23">5.1 分位数回归与 QRA</a></li>
+            <li class="lv3"><a href="#s24">5.2 深度分位数与 Conformal</a></li>
+            <li class="lv3"><a href="#s25">5.3 生成式场景（概念级）</a></li>
+            <li class="lv2"><a href="#s26">6. 时空模型：GNN 何时值得</a></li>
+            <li class="lv2"><a href="#s27">7. 组合与集成</a></li>
+            <li class="lv3"><a href="#s28">7.1 三种组合</a></li>
+            <li class="lv3"><a href="#s29">7.2 按天型切换专家模型</a></li>
+            <li class="lv3"><a href="#s30">7.3 组合权重数学与 out-of-fold 伪代码</a></li>
+            <li class="lv2"><a href="#s31">8. 评估与 MLOps</a></li>
+            <li class="lv3"><a href="#s32">8.1 滚动回测与基线纪律</a></li>
+            <li class="lv3"><a href="#s33">8.2 DM 检验：模型差异是否显著（概念级 + 使用注意）</a></li>
+            <li class="lv3"><a href="#s34">8.3 再训练与 champion–challenger</a></li>
+            <li class="lv2"><a href="#s35">9a. 算法超参速查总表（跨节汇总）</a></li>
+            <li class="lv2"><a href="#s36">9. D 级对照算例：同一合成数据集五模型</a></li>
+            <li class="lv2"><a href="#s37">10. 十二个坑</a></li>
+            <li class="lv2"><a href="#s38">11. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="22" data-more-label="展开 22 个小节" data-less-label="收起小节">展开 22 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="133">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="134">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.15</span>
@@ -377,7 +464,7 @@ DM 统计量绝对值大或 p &lt; 0.05 <span class="d-arrow">→</span> 拒绝 
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 133 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 134 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -394,7 +481,7 @@ DM 统计量绝对值大或 p &lt; 0.05 <span class="d-arrow">→</span> 拒绝 
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 133 条记录</span>
+        <span data-changelog-meta>v2.15 · 2026-12-02 · 134 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

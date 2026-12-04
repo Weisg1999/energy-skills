@@ -4,11 +4,22 @@
   "version": "v2.15",
   "cutoff": "2026-12-02",
   "latest": "2026-12-04",
-  "count": 133,
+  "count": 134,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "增补：预测两篇补技术细节层——光伏模型公式与算法数学，174→176 模块不变，版本仍 v2.15",
+          "items": [
+            "<strong>范围与状态</strong>：对 12-04 新增的预测两篇做技术细节加深，不新增模块；版本仍 v2.15，数据截止仍 2026-12-02；演示数字全部 D 级合成。",
+            "<strong>光伏功率预测（200→317 行）</strong>：补太阳几何（时角/赤纬/高度角与大气质量、Kasten–Young 修正）；GHI 闭合式与 DNI 反推（DISC/DIRINT/Perez 对照）；POA 转换（Rb 几何因子、各向同性/HDKR/Perez 三档天空模型、低角度截断、albedo 项）；组件温度四式对照（NOCT/Sandia/Faiman/Pvsyst，D 级演示同输入极差 10.8℃≈装机 3.8%）；PVWatts 效率链与单二极管取舍、clipping 判定式；MOS 订正落地（线性加/乘、分位数映射五步、分型系数表与滚动窗口）；光流法三步；nRMSE+晴空指数分层指标；每式配工程坑与&quot;公式→输入字段→典型数据源&quot;落地表（数据源互链气象篇）。",
+            "<strong>预测算法手册（237→357 行）</strong>：补 ARIMA/SARIMA 差分与多项式、ADF→网格定阶流程伪代码；GARCH(1,1) 方程与平稳性条件 α+β&lt;1；Holt-Winters 三方程与乘法选择；GBDT 目标函数与分裂增益、LightGBM 超参区间表与调参顺序；LSTM 三门一态、梯度裁剪与状态按日重置 vs 跨日保留；注意力缩放与 PatchTST patch 化、日/年周期位置编码注入；pinball 训练损失梯度性质（与指标篇互链）与非交叉处理；split conformal 五步伪代码与漂移失效说明；QRA 加权；逆误差组合 p 取值与 out-of-fold 五步；DM 检验 HAC 思想；新增跨节&quot;算法×超参×默认区间×调参优先级&quot;速查总表。",
+            "<strong>计数与生成物</strong>：正文 83,703 → 84,009 行（+306）；章节 7,312 → 7,327、表格 2,424 → 2,432、代码/图块 805 → 822；更新记录 133 → 134 条。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（320 个 Markdown）、维护检查全部通过。"
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "增补：预测与气象分区扩容——新增光伏功率预测与预测算法手册，176 模块，版本仍 v2.15",
@@ -1625,6 +1636,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-04",
+          "label": "supplement: technical depth added to the two new forecasting notes — PV model formulas and algorithm mathematics, module count unchanged, version stays v2.15",
+          "items": [
+            "<strong>Scope and status</strong>: technical deepening of the two forecasting notes added on 2026-12-04; no modules added; the version stays v2.15; data cutoff remains 2026-12-02; all demonstration numbers are synthetic grade D.",
+            "<strong>PV power forecasting (200→317 lines)</strong>: adds solar geometry (hour angle/declination/elevation, air mass with the Kasten–Young correction); the GHI closure equation and DNI retrieval (DISC/DIRINT/Perez compared); POA conversion (the Rb geometric factor, isotropic/HDKR/Perez sky-model tiers, low-sun clipping, the albedo term); four cell-temperature models compared (NOCT/Sandia/Faiman/Pvsyst, with a grade-D demo showing a 10.8 ℃ spread ≈ 3.8% of capacity on identical inputs); the PVWatts efficiency chain versus the single-diode circuit and a clipping criterion; MOS correction in practice (additive/multiplicative linear, five-step quantile mapping, sky-type correction-coefficient tables with rolling windows); optical flow in three steps; nRMSE with clear-sky-index stratification; every formula carries an engineering pitfall and a &quot;formula → input field → typical data source&quot; landing table cross-linked to the weather note.",
+            "<strong>The algorithm handbook (237→357 lines)</strong>: adds ARIMA/SARIMA differencing and polynomials with an ADF→grid ordering workflow pseudocode; the GARCH(1,1) system with the α+β&lt;1 stationarity condition; the three Holt-Winters equations and the multiplicative choice; the GBDT objective and split-gain with a LightGBM hyperparameter band table and tuning order; the LSTM gate equations, gradient clipping and per-day versus carried-over state; attention scaling, PatchTST patching and daily/annual positional encoding; the pinball training loss (cross-linked to the metrics note) and non-crossing handling; a five-step split-conformal pseudocode with its drift-failure note; QRA weighting; inverse-error combination and the p choice plus a five-step out-of-fold stacking routine; the DM test's HAC idea; and a cross-section &quot;algorithm × hyperparameter × default band × tuning priority&quot; quick table.",
+            "<strong>Counts and artifacts</strong>: body 83,703 → 84,009 lines (+306); sections 7,312 → 7,327, tables 2,424 → 2,432, code/figures 805 → 822; changelog entries 133 → 134.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (320 Markdown files) and the maintenance check all pass."
+          ]
+        },
         {
           "date": "2026-12-04",
           "label": "supplement: the forecast section grows — new PV power forecasting and an algorithm handbook, 176 modules, version stays v2.15",
