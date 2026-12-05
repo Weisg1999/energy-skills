@@ -4,11 +4,20 @@
   "version": "v2.16",
   "cutoff": "2026-12-05",
   "latest": "2026-12-05",
-  "count": 136,
+  "count": 137,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-05",
+          "label": "v2.16 发布后修订：README/徽章计数补齐 + 一致性自动断言，版本仍 v2.16",
+          "items": [
+            "<strong>修复</strong>：v2.16 发布时只改了 README 顶部文字，两个 SVG 徽章实际文字仍为 modules 165 / cutoff 2026-12-02；README 中英目录结构行仍写 165、页脚仍为 2026-12-02，<code>guides/README.md</code> 两处计数也停在 165。现统一为 178 / 2026-12-05，徽章宽度随文字重排，中英同步。",
+            "<strong>防复发</strong>：<code>scripts/check-consistency.mjs</code> 新增发布面断言——README 中英与 guides 的模块计数、README 正文行数与截止日、CHANGELOG 与最新模块 cutoff、三个 SVG 徽章的 aria-label 与可见文字，任一不一致即校验失败。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性（322 个 Markdown）、维护检查全部通过；模块 178、正文 84,783 行不变。"
+          ]
+        },
         {
           "date": "2026-12-05",
           "label": "v2.16 发布：预测分区成型——风电、经济价值与三处加章，178 模块",
@@ -1659,6 +1668,15 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-05",
+          "label": "post-v2.16 fix: README/badge counts completed plus an automatic consistency assertion, version stays v2.16",
+          "items": [
+            "<strong>Fix</strong>: the v2.16 release updated only the README header text; the two SVG badges still rendered modules 165 / cutoff 2026-12-02, the bilingual README directory rows still said 165, the footers still said 2026-12-02, and both counts in <code>guides/README.md</code> were also stale at 165. All are now 178 / 2026-12-05, with badge widths re-laid out for the text; Chinese and English synced.",
+            "<strong>Prevention</strong>: <code>scripts/check-consistency.mjs</code> now asserts the release surface — module counts in both READMEs and guides, README body-line count and cutoff, CHANGELOG versus the latest module cutoff, and the aria-label plus visible text of the three SVG badges; any drift fails the check.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency (322 Markdown files) and the maintenance check all pass; modules 178 and body 84,783 lines unchanged."
+          ]
+        },
         {
           "date": "2026-12-05",
           "label": "v2.16 release: the forecast section takes shape — wind, economic value and three added sections, 178 modules",

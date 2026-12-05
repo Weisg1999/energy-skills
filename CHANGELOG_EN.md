@@ -2,6 +2,12 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.16**, data cutoff **2026-12-05**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-05 (post-v2.16 fix: README/badge counts completed plus an automatic consistency assertion, version stays v2.16)
+
+- **Fix**: the v2.16 release updated only the README header text; the two SVG badges still rendered modules 165 / cutoff 2026-12-02, the bilingual README directory rows still said 165, the footers still said 2026-12-02, and both counts in `guides/README.md` were also stale at 165. All are now 178 / 2026-12-05, with badge widths re-laid out for the text; Chinese and English synced.
+- **Prevention**: `scripts/check-consistency.mjs` now asserts the release surface — module counts in both READMEs and guides, README body-line count and cutoff, CHANGELOG versus the latest module cutoff, and the aria-label plus visible text of the three SVG badges; any drift fails the check.
+- **Checks**: build, build `--check`, consistency (322 Markdown files) and the maintenance check all pass; modules 178 and body 84,783 lines unchanged.
+
 ### 2026-12-05 (v2.16 release: the forecast section takes shape — wind, economic value and three added sections, 178 modules)
 
 - **Scope and status**: consolidates the 2026-12-04/05 forecasting work: forecast grows 5 → 9 notes (new PV forecasting, the algorithm handbook, wind forecasting and the economic value of forecasting), the first two gain technical-depth passes (PV model equations, algorithm mathematics), and three sections are added (hierarchical reconciliation, extreme-weather stress tests, inflow forecasting); also includes the library-wide thin-module deepening (22 modules) and the *Approaching VPP* annotation layer. Released as v2.16, moving the site from v2.15 to v2.16 (24 SKILLs, bilingual READMEs/CHANGELOGs, the consistency assertion, the version badge and the changelog dialog); data cutoff moves to 2026-12-05; all worked examples are synthetic grade D.

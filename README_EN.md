@@ -154,7 +154,7 @@ As of **2026-12-02**: Document No. 814 has been issued; the 2026 spot-market bas
 | Directory | Responsibility |
 |---|---|
 | `skills/` | 12 skills, Python tools, self-tests and 32 instance packs |
-| `knowledge/` | 165 knowledge modules, source data, templates and generated artifacts |
+| `knowledge/` | 178 knowledge modules, source data, templates and generated artifacts |
 | `scripts/` | Build, credibility, link, version and maintenance checks |
 | `.github/workflows/` | Consistency checks, Pages deployment and scheduled maintenance |
 | `更新清单.md` | P0 monthly, P1 quarterly, P2 semi-annual, P3 annual and event-driven reviews |
@@ -185,5 +185,5 @@ For corrections, include the module link, official source and document number. N
 
 <p align="center">
   <strong>If this repository helps you, please Star it or share it with colleagues in power trading, storage investment and VPPs.</strong><br>
-  <sub>Last updated 2026-12-02 · <a href="#energy-skills">Back to top</a></sub>
+  <sub>Last updated 2026-12-05 · <a href="#energy-skills">Back to top</a></sub>
 </p>

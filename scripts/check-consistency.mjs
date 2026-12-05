@@ -92,6 +92,57 @@ for (const file of versioned) {
   }
 }
 
+// 3b. Release-facing counts and badges must match the actual knowledge base.
+{
+  const knowledgeDir = join(root, 'knowledge');
+  const moduleFiles = readdirSync(knowledgeDir).filter((f) => f.endsWith('.md'));
+  const moduleCount = moduleFiles.length;
+  let bodyLines = 0;
+  let latestCutoff = '';
+  for (const f of moduleFiles) {
+    const raw = read(join(knowledgeDir, f));
+    const normalized = raw.replace(/\r\n?/g, '\n');
+    const end = normalized.indexOf('\n---\n', 4);
+    const body = end === -1 ? normalized : normalized.slice(end + 5);
+    bodyLines += body ? ((body.match(/\n/g) || []).length + (body.endsWith('\n') ? 0 : 1)) : 0;
+    const cutoff = normalized.slice(4, end === -1 ? 0 : end).match(/^cutoff:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+    if (cutoff && cutoff > latestCutoff) latestCutoff = cutoff;
+  }
+  const changelog = read(join(root, 'CHANGELOG.md'));
+  const siteCutoff = /当前版本 \*\*v[\d.]+\*\*，数据截止 \*\*(\d{4}-\d{2}-\d{2})\*\*/.exec(changelog)?.[1];
+
+  for (const name of ['README.md', 'README_EN.md', 'guides/README.md']) {
+    const file = join(root, name);
+    const text = read(file);
+    const staleModule = text.match(/(\d+)\s*(?:个知识模块|knowledge modules|个模块)/g) ?? [];
+    for (const hit of staleModule) {
+      const n = Number(hit.match(/\d+/)[0]);
+      if (n !== moduleCount && n !== 12) fail(file, 1, `stale module count ${n} (actual ${moduleCount}) in "${hit}"`);
+    }
+    if (name !== 'guides/README.md') {
+      const line = text.match(/(?:当前版本|Current version)[^\n]*/)?.[0] ?? '';
+      const lineLines = Number(line.match(/([\d,]+)\s*(?:行|body lines)/)?.[1].replace(/,/g, ''));
+      if (lineLines !== bodyLines) fail(file, 1, `stale body-line count ${lineLines} (actual ${bodyLines})`);
+      if (!line.includes(siteCutoff)) fail(file, 1, `version line cutoff != CHANGELOG ${siteCutoff}`);
+    }
+  }
+  if (siteCutoff !== latestCutoff) fail(join(root, 'CHANGELOG.md'), 3, `site cutoff ${siteCutoff} != latest module cutoff ${latestCutoff}`);
+
+  const badges = [
+    ['badge-modules.svg', 'modules', String(moduleCount)],
+    ['badge-cutoff.svg', 'data cutoff', siteCutoff],
+    ['badge-version.svg', 'version', /当前版本 \*\*(v[\d.]+)\*\*/.exec(changelog)?.[1]],
+  ];
+  for (const [svg, label, value] of badges) {
+    const file = join(knowledgeDir, 'assets', svg);
+    const text = read(file);
+    const aria = new RegExp(`aria-label="${label.replace(' ', ' ')} ${value}"`);
+    if (!aria.test(text)) fail(file, 1, `badge aria-label should be "${label} ${value}"`);
+    const texts = [...text.matchAll(/>([^<>]+)<\/text>/g)].map((m) => m[1]);
+    if (!texts.includes(value)) fail(file, 1, `badge visible text should contain "${value}", found ${JSON.stringify(texts)}`);
+  }
+}
+
 // 4. Key numbers must appear in both the Chinese and English skill of the same domain.
 const parity = [
   { name: 'VPP projects', cn: /470 个/, en: /470 (VPP )?projects/ },

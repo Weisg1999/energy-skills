@@ -154,7 +154,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 | 目录 | 职责 |
 |---|---|
 | `skills/` | 12 份技能、Python 工具、自测与 32 个实例包 |
-| `knowledge/` | 165 个知识模块、数据源、模板与生成物 |
+| `knowledge/` | 178 个知识模块、数据源、模板与生成物 |
 | `scripts/` | 构建、可信度、链接、版本与维护校验 |
 | `.github/workflows/` | 一致性检查、Pages 发布与定期维护 |
 | `更新清单.md` | P0 月度、P1 季度、P2 半年、P3 年度及事件驱动复核 |
@@ -185,5 +185,5 @@ node scripts/check-maintenance.mjs --check
 
 <p align="center">
   <strong>如果这个仓库对你有帮助，欢迎 Star 或分享给电力交易、储能投决与 VPP 同事。</strong><br>
-  <sub>最后更新于 2026-12-02 · <a href="#energy-skills">回到顶部</a></sub>
+  <sub>最后更新于 2026-12-05 · <a href="#energy-skills">回到顶部</a></sub>
 </p>
