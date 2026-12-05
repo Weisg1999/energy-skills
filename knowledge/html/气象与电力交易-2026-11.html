@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>气象与电力交易（2026 版）：数据源、四条转换链与天气风险 | energy-skills 知识库</title>
-<meta name="description" content="气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同。">
+<meta name="description" content="气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同；并给出台风、寒潮、高温、沙尘的 NWP 偏差检查与压力测试方法。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -53,10 +53,12 @@
               <li class="on" aria-current="page"><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
               <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
               <li><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
+              <li><a href="风电功率预测-2026-12.html">风电功率预测：从风速廓线到爬坡事件</a></li>
               <li><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
               <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
               <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
               <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+              <li><a href="预测的经济价值-2026-12.html">预测的经济价值：精度提升值多少钱</a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">其他分类</div>
@@ -83,10 +85,10 @@
     <header class="doc-head">
       <div class="kicker">03 · FORECAST<i>知识模块</i></div>
       <h1 class="doc-title">气象与电力交易：数据源、四条转换链与天气风险（2026-11）</h1>
-      <p class="lede">气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同。</p>
+      <p class="lede">气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同；并给出台风、寒潮、高温、沙尘的 NWP 偏差检查与压力测试方法。</p>
       <p class="hook">2026-11 · 四条转换链 / 天气风险 / 取数口径</p>
-      <div class="tags"><span class="tag">气象</span><span class="tag">数值天气预报</span><span class="tag">负荷预测</span><span class="tag">功率预测考核</span><span class="tag">度日</span><span class="tag">集合预报</span><span class="tag">天气衍生品</span><span class="tag">基差风险</span><span class="tag">极端天气</span></div>
-      <div class="doc-meta"><span>约 16.9k 字</span><span>阅读约 28 分钟</span><span>12 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">气象</span><span class="tag">数值天气预报</span><span class="tag">负荷预测</span><span class="tag">功率预测考核</span><span class="tag">度日</span><span class="tag">集合预报</span><span class="tag">天气衍生品</span><span class="tag">基差风险</span><span class="tag">极端天气</span><span class="tag">NWP偏差</span><span class="tag">压力测试</span></div>
+      <div class="doc-meta"><span>约 18.6k 字</span><span>阅读约 32 分钟</span><span>12 节</span><span>数据截止 2026-12-05</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -98,17 +100,17 @@
             <li class="lv2"><a href="#s15">3. 气象 → 现货价格形状</a></li>
             <li class="lv2"><a href="#s17">4. 误差归因、考核与偏差责任</a></li>
             <li class="lv2"><a href="#s18">5. 极端天气与保供</a></li>
-            <li class="lv2"><a href="#s19">6. 天气风险与合约</a></li>
-            <li class="lv2"><a href="#s23">7. D 级合成算例（五组，仅演示方法）</a></li>
-            <li class="lv2"><a href="#s24">8. 查证入口、观察清单与待核项</a></li>
-            <li class="lv2"><a href="#s27">速查</a></li>
-            <li class="lv2"><a href="#s28">与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s29">更新记录</a></li>
+            <li class="lv2"><a href="#s20">6. 天气风险与合约</a></li>
+            <li class="lv2"><a href="#s24">7. D 级合成算例（五组，仅演示方法）</a></li>
+            <li class="lv2"><a href="#s25">8. 查证入口、观察清单与待核项</a></li>
+            <li class="lv2"><a href="#s28">速查</a></li>
+            <li class="lv2"><a href="#s29">与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s30">更新记录</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-12-02｜定位：横向专题（cross 第 7 篇），补齐&quot;气象&quot;这一上游输入变量，不是第 14 个分区、也不是第 10 个技能。</p><p>适用边界：本页只写<strong>气象如何变成电力交易里的量与风险</strong>，不写天气预报本身、不训练数值模式、不重复预测评价指标。预测方法论、概率预测、误差指标与「预测→报价」接口见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §4 与 <code>spot-bidding-quant</code> 技能 §3–§5；本页只加指针。</p><p>用途：回答&quot;气象数据从哪来、怎么取数&quot;&quot;温度/风速/辐照/降水各怎么变成电量&quot;&quot;为什么晴天也可能报不准&quot;&quot;偏差考核算谁的&quot;&quot;天气风险能不能对冲&quot;五类问题。</p><p>内容纪律：数字带时点 + 口径 + A/B/C/D 级别；A＝政府/监管/交易所正式文件，B＝官方媒体转述权威测算与官方数据文档，C＝行业/媒体/典型参数，D＝本库合成算例。未拿到正式全文的写「待核实」，不用邻省或全国均值填空。<strong>气候变化是长期治理议题（见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>），与本页的短中期交易气象不是同一口径，不合并。</strong></p></aside>
+<aside class="note note-head"><p>数据截止：2026-12-05｜定位：横向专题（cross 第 7 篇），补齐&quot;气象&quot;这一上游输入变量，不是第 14 个分区、也不是第 10 个技能。</p><p>适用边界：本页只写<strong>气象如何变成电力交易里的量与风险</strong>，不写天气预报本身、不训练数值模式、不重复预测评价指标。预测方法论、概率预测、误差指标与「预测→报价」接口见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §4 与 <code>spot-bidding-quant</code> 技能 §3–§5；本页只加指针。</p><p>用途：回答&quot;气象数据从哪来、怎么取数&quot;&quot;温度/风速/辐照/降水各怎么变成电量&quot;&quot;为什么晴天也可能报不准&quot;&quot;偏差考核算谁的&quot;&quot;天气风险能不能对冲&quot;五类问题。</p><p>内容纪律：数字带时点 + 口径 + A/B/C/D 级别；A＝政府/监管/交易所正式文件，B＝官方媒体转述权威测算与官方数据文档，C＝行业/媒体/典型参数，D＝本库合成算例。未拿到正式全文的写「待核实」，不用邻省或全国均值填空。<strong>气候变化是长期治理议题（见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a>），与本页的短中期交易气象不是同一口径，不合并。</strong></p></aside>
 <hr>
 <h2 id="s1">0. 一页看懂：气象不直接定价，四个中介变量才定价</h2>
 <h3 id="s2">0.1 十条结论</h3>
@@ -167,17 +169,27 @@
 <h2 id="s18">5. 极端天气与保供</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事件</th><th>影响链</th><th>交易侧动作</th><th>口径与级别</th></tr></thead><tbody><tr><td>台风</td><td>风电切出、线路跳闸、沿海负荷转移</td><td>按保供预案、跨区互济、机组待命</td><td>CMA-TYM 9 km / 120 h 台风路径预报（A/B）</td></tr><tr><td>覆冰凝冻</td><td>风机结冰、线路覆冰、可用容量下降</td><td>可用功率重报、特殊模型</td><td>山西征求意见稿列为特殊灾害（A（草案））</td></tr><tr><td>沙尘、雷雨</td><td>光伏辐照骤降、组件污损</td><td>超短期重报、偏差归因</td><td>同上，待核正式文</td></tr><tr><td>高温干旱</td><td>负荷冲高 + 水电来水偏枯 + 设备降额</td><td>一省一策保供、需求响应、跨区购电</td><td>2026-07-14 全国负荷 15.51 亿 kW 创新高（B）</td></tr><tr><td>低温雨雪</td><td>采暖负荷、燃气与电采暖耦合</td><td>中长期补库、容量与保供联动</td><td>省级待核实</td></tr></tbody></table></div>
 <ul><li>2026 年迎峰度夏，国家能源局口径为&quot;<strong>一省一策</strong>&quot;，并强调煤电兜底、气电/抽蓄/储能灵活调用与 VPP 资源（B，上证报）。</li><li>跨区互济实例：2026-08 北京负荷创 3,026 万 kW 新高期间，青海（2,900 万 kWh）与黑龙江（1,800 万 kWh）&quot;风光打捆&quot;绿电<strong>合计 4,700 万 kWh</strong> 进京（B，澎湃转新华社）。这是气象冲击下的市场侧缓冲，不是气象预测。</li><li><strong>保供优先级会覆盖价格信号</strong>：极端时段的价格、考核与免责要按保供预案单独看，不能把尖峰价直接当作可套利机会。</li></ul>
+<h3 id="s19">5.1 极端天气下的 NWP 偏差规律与压力测试</h3>
+<aside class="note"><p>下表是<strong>偏差排查假设</strong>，不是经统一样本验证的统计结论，也不给出“某类天气必然偏多少”的数字。每次过程都要用本场站、本模式版本的“预报—实况”配对复核；模式升级后旧规律可能失效。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>天气</th><th>NWP 常见偏差方向</th><th>级别</th><th>电力链核查重点</th></tr></thead><tbody><tr><td>台风</td><td>路径、强度、风圈范围、登陆时间及风雨区不对称性；近岸快速增强/减弱可能把握不足</td><td>B/C；具体方向与幅度经验待核</td><td>不能只看场站是否在“台风眼”附近；按相对路径逐时查轮毂风速、切出与重启、线路跳闸和负荷转移</td></tr><tr><td>寒潮</td><td>锋面过境 timing、冷高压强度、降温幅度、雨雪相态及风速；过境早晚可错置晚峰</td><td>B/C；经验待核</td><td>同时查逐时温度、湿度、风速与降水相态，而非只比较日均温；核对采暖负荷、风机结冰和线路覆冰风险</td></tr><tr><td>高温</td><td>副高/大陆高压范围、下沉增温、云量与湿度、最高/最低温度极值；夜间低温和连续累积效应也需单独检查</td><td>B/C；极值偏差方向经验待核</td><td>不只查日最高温，还查夜间温度与持续天数；重算降温负荷、光伏组件温度降额及水电/设备降额</td></tr><tr><td>沙尘</td><td>起沙与传输范围、强度、抵达时间，以及模式对气溶胶/云的区分；沉降结束后组件污损仍可能持续</td><td>B/C；经验待核</td><td>区分“辐照输入偏少”和“组件积灰/转换损失”；查场站群同步骤降与事后恢复曲线，不能把污损都算作 NWP 误差</td></tr></tbody></table></div>
+<p><strong>压力测试五步法（扰动数值均为 D 级演示，不是预报误差分位或预警阈值）</strong>：</p>
+<pre tabindex="0"><code>基准 NWP/集合成员 → 施加气象扰动 → 重跑负荷/风光/来水与可用率转换链
+→ 形成净负荷、联络线与价格情景 → 评估申报偏差、收益、SOC/库容与备用缺口</code></pre>
+<ol><li><strong>固定基准与版本</strong>：记录 <code>issue_time</code>、预报时效、模式版本和场站清单；基准与扰动共用同一转换模型，避免把模型差异混进压力测试。</li><li><strong>单因子扰动</strong>：温度整体及分时段 ±2～5℃，并单独测试夜间低温和高温持续天数；风速用若干增减情景并走完整功率曲线，云量/辐照按晴、多云、阴及沙尘衰减设置情景；台风测试相对基准路径左右偏移、登陆时间前后移动的平行路径。以上步长仅用于演示，正式范围应由本地历史误差与预警情景标定。</li><li><strong>组合而非只做温和单点</strong>：设置“高温 + 高湿 + 无风”“寒潮 + 锋面晚到 + 风机结冰”“台风路径偏移 + 沿海风电切出”等组合；同区域场站要共享同一天气扰动，不能各自独立随机，否则会低估全场同低和备用同时紧张的尾部。</li><li><strong>重算市场与调度结果</strong>：由扰动后的负荷、新能源、来水和设备可用率重算净负荷及价格情景，再评估申报量、偏差考核、保证金、储能 SOC/水电库容、可调负荷和备用；备用要看缺额出现的时段、持续时长、爬坡与能量，不只看日峰值。</li><li><strong>形成动作与复盘闭环</strong>：预先约定“偏差带扩大到何值、备用缺口持续多久”时转入保守申报、留足 SOC/库容、追加采购或启动应急协同；过程后用实况重跑转换链，区分气象输入、转换模型和规则/行为误差（§4）。</li></ol>
+<p>结果记录至少包含以下字段（模板，不含真实阈值）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>记录项</th><th>要回答的问题</th></tr></thead><tbody><tr><td>情景编号与扰动路径</td><td>相对基准改了哪些气象变量、改在哪些时段和区域</td></tr><tr><td>负荷/新能源/可用率结果</td><td>偏差是否同向叠加，哪个时段净负荷爬坡最陡</td></tr><tr><td>价格与申报结果</td><td>各情景下采购、申报量、偏差费用或保证金如何变化</td></tr><tr><td>备用与能量裕度</td><td>缺口多少、持续多久，SOC/库容能否支撑，是否需要追加机组或需求响应</td></tr><tr><td>触发动作与责任人</td><td>达到何种本地标定条件时切换保守方案，谁复核、谁执行</td></tr></tbody></table></div>
+<ul><li>压力测试回答的是“<strong>若预报错到某幅度，方案是否仍可执行</strong>”；没有历史误差分布时，不得给扰动情景编造发生概率。</li><li>场景生成与时空相关性纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §3；极端日仓位、SOC 与双人复核动作见 <a href="负价与高波动情景交易手册-2026-12.html">负价与高波动情景交易手册</a> §5 和 §5.1。保供、免责与调度指令仍优先于交易收益。</li></ul>
 <hr>
-<h2 id="s19">6. 天气风险与合约</h2>
-<h3 id="s20">6.1 场内工具（A/B，CME 官方规格）</h3>
+<h2 id="s20">6. 天气风险与合约</h2>
+<h3 id="s21">6.1 场内工具（A/B，CME 官方规格）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>合约</th><th>合约单位</th><th>tick</th><th>基准</th><th>结算</th><th>挂牌</th></tr></thead><tbody><tr><td>美国 HDD 月度 / 季节 strip</td><td>20 index points</td><td><strong>USD 20/点</strong></td><td>65°F＝18℃</td><td>现金结算</td><td>HDD：11–3 月 + 10/4 月；季节 strip 如 11–3 月</td></tr><tr><td>美国 CDD 月度</td><td>20 index points</td><td><strong>USD 20/点</strong></td><td>65°F＝18℃</td><td>现金结算</td><td>4–10 月中的月度合约</td></tr><tr><td>欧洲 HDD</td><td>20 index points</td><td><strong>EUR 20/点</strong></td><td>18℃</td><td>现金结算</td><td>月度 / 季节</td></tr><tr><td>东京 CAT</td><td>20 index points</td><td><strong>JPY 2,500/点</strong></td><td>累计平均气温</td><td>现金结算</td><td>月度 / 季节</td></tr></tbody></table></div>
 <aside class="note"><p>交易终止在合约月后第 2 个工作日 09:00 CT；HDD 季节 strip 仅挂一个 11–3 月合约（A，CME 规格页）。<strong>tick 的单位与币种是这类工具最容易写错的地方</strong>，工具 <code>weather.py</code> 故意不给默认值。</p></aside>
-<h3 id="s21">6.2 三个结构性限制（B/C）</h3>
+<h3 id="s22">6.2 三个结构性限制（B/C）</h3>
 <ul><li><strong>参数化赔付</strong>：按指数赔付，不要求证明实际损失，因此<strong>基差风险</strong>与生俱来——参考站与真实暴露区不一致（机场站比郊区暖 2°F 就会让对冲失准）。</li><li><strong>定价没有现货锚</strong>：天气不可交易，没有可套用的远期曲线，只能靠几十年站点历史 + 季节气候信号 + 中期预报估分布；两周之后预报技巧迅速衰减，季节合约主要按气候统计定价。</li><li><strong>流动性薄</strong>：成交集中在少数基准城市与峰季，价差宽、提前平仓难；定制风险（如某县降雨看跌）通常走 OTC，带交易对手风险。</li></ul>
-<h3 id="s22">6.3 国内可落地的替代路径（口径提示）</h3>
+<h3 id="s23">6.3 国内可落地的替代路径（口径提示）</h3>
 <ul><li><strong>国内场内天气/电力工具现状</strong>：广期所 2026-05-27 发布「粤港澳大湾区、长三角气温指数（系列）」，2026-11-04 公告应用场景代表性方案（A，<a href="https://www.gfex.com.cn/" target="_blank" rel="noopener">广期所官网</a>）。这是<strong>指数，不是可交易期货合约</strong>；电力期货/期权截至 2026-11-12 仍未上市，且 2026-11 广州市金融局答复明确「电力期货目前已非广州期货交易所研发品种」（A）。本节只作方法参照，不得写成&quot;国内可对冲&quot;；政策信号的落地反复与工具归属见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §14。</li><li>实际可用的是<strong>合约条款</strong>：PPA 的出力保证 / 最低发电量、来水保证、气象年景调整机制、偏差分担与上限、不可抗力定义、保险（营业中断/财产险）。</li><li><strong>条款要写清</strong>：参考站点或数据源、指数定义与基准温度、数据缺失与站点迁移的处理、单期与累计赔付上限、与偏差考核的抵扣关系。缺任何一项，天气条款在争议时都难以执行。</li><li>与绿证、机制电量的边界见 <a href="跨国PPA与绿证-2026-11.html">跨国 PPA 与绿证</a> 与 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证-CCER-CBAM 衔接</a>；天气条款不改变环境权益归属。</li></ul>
 <hr>
-<h2 id="s23">7. D 级合成算例（五组，仅演示方法）</h2>
+<h2 id="s24">7. D 级合成算例（五组，仅演示方法）</h2>
 <aside class="note"><p>以下全部为<strong>合成数据（D 级）</strong>，与真实市场、真实场站无关，不构成投资建议。每组结果都由 <code>skills/spot-bidding-quant/tools/weather.py</code> 复算并由 <code>selftest.py</code> 断言锁定；改数字必须同时改代码与本文。</p></aside>
 <p><strong>算例 1：度日与温度敏感负荷（合成）</strong></p>
 <p>输入：3 天日均气温 32 / 35 / 29℃，CDD 基准 18℃；基数负荷 1,000 MW，β＝12 MW/CDD，湿度附加 30 MW。</p>
@@ -200,17 +212,17 @@
 <p>赔付 <code>= (1850−1800) × 20 × 10 = USD 10,000</code>；若设赔付上限 8,000 则实得 <strong>8,000</strong>。若对冲方实际暴露区 HDD 为 1,790，则<strong>基差 60 点</strong>——指数赚了 50 点，实际暴露却比行权指数还冷，赔付与真实损失方向可能不一致。</p>
 <p>要点：参数化工具的赔付按指数，不按损失；写条款前先确认参考站与实际暴露的一致性。</p>
 <hr>
-<h2 id="s24">8. 查证入口、观察清单与待核项</h2>
-<h3 id="s25">8.1 来源台账</h3>
+<h2 id="s25">8. 查证入口、观察清单与待核项</h2>
+<h3 id="s26">8.1 来源台账</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>来源</th><th>用途</th><th>级别</th></tr></thead><tbody><tr><td><a href="https://www.cma.gov.cn/ztbd/2024zt/20240517/2024051706/202405/t20240524_6288309.html" target="_blank" rel="noopener">中国气象局：CMA-GFS V4.0 12.5 km</a></td><td>全球模式分辨率与自主模式体系</td><td>A</td></tr><tr><td><a href="https://www.cma.gov.cn/2011xwzx/2011xqxkj/2011xkjdt/202608/t20260824_8000456.html" target="_blank" rel="noopener">中国气象局：CMA-MESO / CMA-TYM 2026 版本</a></td><td>1 km / 逐小时 / 72 h、台风 9 km / 120 h</td><td>A/B</td></tr><tr><td><a href="https://news.cctv.cn/2026/07/16/ARTIGZn8jNCh8tJ6r8mAiI6V260716.shtml" target="_blank" rel="noopener">央视网：高温与空调负荷（2026-07-16）</a></td><td>每升 1℃ +4,000–5,000 万 kW、空调占比 &gt;40%、江苏云遮挡波动</td><td>B</td></tr><tr><td><a href="https://www.cnstock.com/commonDetail/745454" target="_blank" rel="noopener">上证报：2026 负荷新高与空调占比</a></td><td>15.51 亿 kW、空调接近 30%、中电联年度报告</td><td>B</td></tr><tr><td><a href="https://www.thepaper.cn/newsDetail_forward_33819834" target="_blank" rel="noopener">澎湃转新华社：北京峰值与跨区互济</a></td><td>3,026 万 kW、空调 &gt;47%、4,700 万 kWh 绿电进京</td><td>B</td></tr><tr><td><a href="https://hunb.nea.gov.cn/attfiles/d597b75a-df7b-4d30-8715-aeaf52a5c5f7.pdf" target="_blank" rel="noopener">湖南监管办：功率预测考核细则 PDF</a></td><td>240 h / 72 h / 15 min–4 h、准确率阈值、考核电量公式</td><td>A</td></tr><tr><td><a href="https://scb.nea.gov.cn/dtyw/tzgg/202403/P020240301582216887470.pdf" target="_blank" rel="noopener">四川监管办：两个细则 PDF</a></td><td>超短期第 4 小时 87% / 90% 口径</td><td>A</td></tr><tr><td><a href="https://xbj.nea.gov.cn/dtyw/tzgg/202501/P020250102625885391109.pdf" target="_blank" rel="noopener">西北监管局：2025 补充规则 PDF</a></td><td>偏差改用可用值、取消现货试点区别对待、上传率 &gt;95%</td><td>A</td></tr><tr><td><a href="https://dbj.nea.gov.cn/xxgk/zcfg/202409/P020240906435880871995.pdf" target="_blank" rel="noopener">东北监管局：并网运行实施细则 PDF</a></td><td>三类预测报送率 100%、15 min 分辨率</td><td>A</td></tr><tr><td><a href="https://sxb.nea.gov.cn/UploadFiles/2022/85681658803739767_3100d30a-27ef-47a8-978c-b060234e7e12.pdf" target="_blank" rel="noopener">山西监管办：特殊灾害天气模型（征求意见稿）</a></td><td>覆冰凝冻/降雪/沙尘/雷雨特殊模型</td><td>A（草案）</td></tr><tr><td><a href="https://www.cmegroup.com/markets/weather/hdd/houston-hdd-nov-seasonal-strip_contract_specifications.html" target="_blank" rel="noopener">CME HDD 季节 strip 合约规格</a></td><td>20 index points、USD 20/点、现金结算；本地自动访问返回 000（连接层屏蔽，非 404），按 CME Rulebook 405 核对</td><td>A</td></tr><tr><td><a href="https://www.cmegroup.com/markets/weather/cdd/chicago-cdd-monthly.contractSpecs.html" target="_blank" rel="noopener">CME CDD 月度合约规格</a></td><td>月度挂牌与终止交易时点；本地自动访问返回 000（连接层屏蔽，非 404），按 CME Rulebook 403 核对</td><td>A</td></tr><tr><td><a href="https://docs.metacentrum.cz/en/docs/related/collgs/era5" target="_blank" rel="noopener">Copernicus ERA5 数据文档镜像</a></td><td>0.25° / 逐小时 / ERA5-Land 0.1°</td><td>B</td></tr><tr><td><a href="https://m.gmw.cn/toutiao/2026-07/31/content_38920964.htm" target="_blank" rel="noopener">光明网：算电双向赋能（中电联 2026 主题日）</a></td><td>2026 上半年互联网数据服务/充换电用电量、三产增量 59.3%、国家能源局算力用电 1,700 亿 kWh</td><td>B</td></tr><tr><td><a href="https://news.cctv.cn/2026/09/16/ARTIlpLCA9E3Fi7dYZKtvZ5T260916.shtml" target="_blank" rel="noopener">央视网：数字能源新型负荷（2026-09-16）</a></td><td>互联网数据服务超 600 亿 kWh、智算 245 万 PFLOPS、2030 预测 8,000 亿 kWh</td><td>B</td></tr><tr><td><a href="https://m.cnstock.com/commonDetail/747004" target="_blank" rel="noopener">上证报：2026 用电结构与新业态</a></td><td>上半年三产 9,916 亿 kWh/+8.0%、两业态增速 56.9%/44.0%</td><td>B</td></tr><tr><td><a href="https://m.cnfin.com/dz-lb/zixun/20260922/4473668_1.html" target="_blank" rel="noopener">新华财经：中电联算力中心用电指数</a></td><td>2026-08 指数 300.9、同比 +22.8%、制冷散热季节性</td><td>B</td></tr><tr><td><a href="https://www.cnenergynews.cn/article/4TOL0YTxWhg" target="_blank" rel="noopener">中国能源网：算力用电三套口径辨析</a></td><td>中电联/国家能源局/信通院口径不可比、2030 预测分歧</td><td>B/C</td></tr><tr><td><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></td><td>预测评价指标、概率预测、报价接口（本页不重复）</td><td>B</td></tr><tr><td><a href="省级市场状态表-2026-11.html">省级市场状态表</a></td><td>33 省电源结构与规则差异</td><td>B</td></tr></tbody></table></div>
-<h3 id="s26">8.2 观察清单</h3>
+<h3 id="s27">8.2 观察清单</h3>
 <ul><li>各省功率预测准确率阈值、考核公式与免责条款的现行版本（本页只核到湖南、四川、西北、东北与山西征求意见稿）。</li><li>山西&quot;特殊灾害天气模型&quot;是否正式印发、文号与施行日。</li><li>CMA 集合预报业务的成员数、产品清单与分发口径（当前待核实，本页刻意未写数字）。</li><li>国内是否出现场内天气指数工具，以及电力企业使用天气衍生品/保险的公开案例（待核实）。</li><li>2027 年丰枯分期、来水保证条款与水电省现货规则的衔接。</li><li>ERA5T 与 ERA5 最终版切换对回测结论的影响，以及场站实测数据的长期可得性。</li><li>极端天气下的偏差考核免责在各省现货细则中的写法。</li></ul>
 <hr>
-<h2 id="s27">速查</h2>
+<h2 id="s28">速查</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>要回答的问题</th><th>先看哪一节</th></tr></thead><tbody><tr><td>气象数据从哪来、怎么取</td><td>§1.1–§1.3</td></tr><tr><td>气温/风速/辐照/降水怎么变成电量</td><td>§2.1–§2.4</td></tr><tr><td>为什么晴天也会报不准</td><td>§2.3、§4</td></tr><tr><td>净负荷与价格形状</td><td>§3</td></tr><tr><td>偏差算谁的、能不能免责</td><td>§4</td></tr><tr><td>台风/覆冰/高温怎么影响交易</td><td>§5</td></tr><tr><td>天气风险能不能对冲</td><td>§6</td></tr><tr><td>有没有可复算的算例</td><td>§7 与 <code>tools/weather.py</code></td></tr></tbody></table></div>
-<h2 id="s28">与技能和其他笔记的分工</h2>
+<h2 id="s29">与技能和其他笔记的分工</h2>
 <ul><li><strong>不新增分区、不新增技能</strong>：气象是横向输入变量，不是一类市场或一类作业角色。本页放 <code>cross</code> 第 7 篇；预测方法论仍归 <code>spot-bidding-quant</code> 技能与 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价</a>。</li><li><strong>零依赖工具</strong>：<code>skills/spot-bidding-quant/tools/weather.py</code> 提供度日、风功率曲线、空气密度订正、组件温度、集合分位数、不对称罚则申报量与天气指数赔付；断言并入该技能现有 <code>selftest.py</code>，CI 的 9 条自测不变。</li><li><strong>不与气候变化合并</strong>：长期气候治理、排放因子与碳价见 <a href="碳管理-从零通往碳中和-主题笔记.html">碳管理</a> 与 <a href="碳资产实务-2026-11.html">碳资产实务</a>。</li><li><strong>价格归因的接口</strong>：气象只提供负荷/新能源的物理量；把天气异常转成价格贡献，用 <a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>，本页不重复因子分解。</li><li><strong>省级差异只留指针</strong>：丰枯、台风、覆冰、来水等省别口径见 <a href="四川电力市场-2026-11.html">四川</a>、<a href="湖北电力市场-2026-11.html">湖北</a>、<a href="海南电力市场-2026-11.html">海南</a> 与 <a href="省级市场状态表-2026-11.html">省级市场状态表</a>，本页不复制省份规则。</li></ul>
-<h2 id="s29">更新记录</h2>
+<h2 id="s30">更新记录</h2>
 <ul><li>2026-11-12：新建。补齐气象数据源与取数口径、四条转换链、价格形状、误差归因与考核、极端天气保供、天气风险合约；新增零依赖 <code>weather.py</code> 与 5 组 D 级合成算例并与 <code>selftest.py</code> 双向锁定。</li><li>2026-12-03：深化。新增 §1.4 AI 气象的四点边界与采购建议（B/C 级常识口径，标注须按当年官方评测重验）、§3.1 储能交易员的天气日历（通用季节规律，B/C）；cutoff 2026-11-12 → 2026-12-02。</li></ul>
     </article>
 
@@ -278,28 +290,29 @@
             <li class="lv3"><a href="#s16">3.1 储能交易员的天气日历（通用季节规律，B/C 级）</a></li>
             <li class="lv2"><a href="#s17">4. 误差归因、考核与偏差责任</a></li>
             <li class="lv2"><a href="#s18">5. 极端天气与保供</a></li>
-            <li class="lv2"><a href="#s19">6. 天气风险与合约</a></li>
-            <li class="lv3"><a href="#s20">6.1 场内工具（A/B，CME 官方规格）</a></li>
-            <li class="lv3"><a href="#s21">6.2 三个结构性限制（B/C）</a></li>
-            <li class="lv3"><a href="#s22">6.3 国内可落地的替代路径（口径提示）</a></li>
-            <li class="lv2"><a href="#s23">7. D 级合成算例（五组，仅演示方法）</a></li>
-            <li class="lv2"><a href="#s24">8. 查证入口、观察清单与待核项</a></li>
-            <li class="lv3"><a href="#s25">8.1 来源台账</a></li>
-            <li class="lv3"><a href="#s26">8.2 观察清单</a></li>
-            <li class="lv2"><a href="#s27">速查</a></li>
-            <li class="lv2"><a href="#s28">与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s29">更新记录</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="17" data-more-label="展开 17 个小节" data-less-label="收起小节">展开 17 个小节</button>
+            <li class="lv3"><a href="#s19">5.1 极端天气下的 NWP 偏差规律与压力测试</a></li>
+            <li class="lv2"><a href="#s20">6. 天气风险与合约</a></li>
+            <li class="lv3"><a href="#s21">6.1 场内工具（A/B，CME 官方规格）</a></li>
+            <li class="lv3"><a href="#s22">6.2 三个结构性限制（B/C）</a></li>
+            <li class="lv3"><a href="#s23">6.3 国内可落地的替代路径（口径提示）</a></li>
+            <li class="lv2"><a href="#s24">7. D 级合成算例（五组，仅演示方法）</a></li>
+            <li class="lv2"><a href="#s25">8. 查证入口、观察清单与待核项</a></li>
+            <li class="lv3"><a href="#s26">8.1 来源台账</a></li>
+            <li class="lv3"><a href="#s27">8.2 观察清单</a></li>
+            <li class="lv2"><a href="#s28">速查</a></li>
+            <li class="lv2"><a href="#s29">与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s30">更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="18" data-more-label="展开 18 个小节" data-less-label="收起小节">展开 18 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.15" data-cutoff="2026-12-02" data-latest="2026-12-04" data-count="134">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.15）" title="查看更新记录（当前 v2.15）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-05" data-latest="2026-12-05" data-count="136">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.15</span>
+    <span class="cl-badge-ver">v2.16</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -308,8 +321,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.15</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.15 · 数据截止 2026-12-02 · 134 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-05 · 136 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -326,7 +339,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.15 · 2026-12-02 · 134 条记录</span>
+        <span data-changelog-meta>v2.16 · 2026-12-05 · 136 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>风电功率预测：从风速廓线到爬坡事件 | energy-skills 知识库</title>
+<meta name="description" content="风速廓线与轮毂高度外推、NWP 订正与尾流、空气密度与功率曲线、爬坡事件识别、切出/台风/覆冰工况、陆上海上与场群汇聚、两个细则考核联动，附 100 MW 风场 D 级算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="forecast" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">03 · FORECAST</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">风电功率预测：从风速廓线到爬坡事件</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../风电功率预测-2026-12.md">.md 源文件<small>knowledge/风电功率预测-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">03 · FORECAST</div>
+    <h2 class="nav-cat"><a href="../index.html#forecast">预测与气象</a></h2>
+    <ul class="nav-list">
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
+              <li class="on" aria-current="page"><a href="风电功率预测-2026-12.html">风电功率预测：从风速廓线到爬坡事件</a></li>
+              <li><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
+              <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+              <li><a href="预测的经济价值-2026-12.html">预测的经济价值：精度提升值多少钱</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">03 · FORECAST<i>知识模块</i></div>
+      <h1 class="doc-title">风电功率预测：从风速廓线到爬坡事件（2026-12）</h1>
+      <p class="lede">风速廓线与轮毂高度外推、NWP 订正与尾流、空气密度与功率曲线、爬坡事件识别、切出/台风/覆冰工况、陆上海上与场群汇聚、两个细则考核联动，附 100 MW 风场 D 级算例。</p>
+      <p class="hook">预测与气象（P2）</p>
+      <div class="tags"><span class="tag">风速廓线</span><span class="tag">爬坡事件</span><span class="tag">功率曲线</span></div>
+      <div class="doc-meta"><span>约 12.4k 字</span><span>阅读约 25 分钟</span><span>11 节</span><span>数据截止 2026-12-05</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（11）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s3">1. 时间尺度与链路：NWP → 轮毂风 → 功率曲线 → 场群</a></li>
+            <li class="lv2"><a href="#s6">2. 风：从 NWP 到轮毂高度</a></li>
+            <li class="lv2"><a href="#s12">3. 尾流与场群汇聚</a></li>
+            <li class="lv2"><a href="#s16">4. 功率转换：密度、功率曲线与运行状态</a></li>
+            <li class="lv2"><a href="#s20">5. 爬坡事件：定义、识别、预测与交易动作</a></li>
+            <li class="lv2"><a href="#s24">6. 极端工况：切出、台风、覆冰、强对流与海上差异</a></li>
+            <li class="lv2"><a href="#s25">7. 考核与申报：口径一致、引用而不重推</a></li>
+            <li class="lv2"><a href="#s28">8. D 级算例：100 MW 风场两日逐 4 小时演示</a></li>
+            <li class="lv2"><a href="#s29">9. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s30">10. 观察点与待核项</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页讲<strong>风功率预测特有的物理链与事件层</strong>——轮毂高度风、尾流、密度与功率曲线、爬坡、切出/台风/覆冰、场群汇聚及考核联动。NWP 数据源与取数契约见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a>，概率预测、泄漏纪律与场景生成见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>，误差费用化、申报分位与预测服务采购见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>。</p><p>用途：回答“为什么 10 m 风不能直接推功率、风速误差何时被放大、爬坡怎么判、台风/覆冰日怎么处理、场群误差为何会抵消、考核口径以哪份文件为准”六类问题。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ol><li><strong>风电预测的第一座桥是高度</strong>：NWP 的 10 m 风不是轮毂风；同一个格点，切变、稳定度、地形与粗糙度都会改变轮毂高度风速。</li><li><strong>第二座桥是风场而不是单机</strong>：风向决定尾流路径，尾流决定“同样的自由流风、不同的全场功率”；不能把单机功率曲线直接乘装机。</li><li><strong>第三座桥是非线性功率曲线</strong>：爬升段放大风速误差，额定平台段对风速误差钝感，切出附近又可能出现跳变。</li><li><strong>平均误差会掩盖事件风险</strong>：冷锋、气旋、台风与强对流造成的大幅爬坡，才是备用、申报与交易最关心的尾部；必须另做事件评价。</li><li><strong>考核基准与异常状态要先分清</strong>：限电、检修、故障、气象停机和预测系统故障不是同一类标签；免考要按当地规则申请并举证。</li></ol>
+<h3 id="s2">0.1 风电与光伏预测的五点本质差异</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>光伏</th><th>风电</th><th>预测含义</th></tr></thead><tbody><tr><td>驱动变量</td><td>辐照、云量、组件温度</td><td>风速、风向、空气密度、湍流</td><td>风的矢量性与风向转折使误差更难用单一标量订正</td></tr><tr><td>边界层与高度转换</td><td>主要是阵列面几何转换</td><td>从近地面到轮毂高度的廓线外推</td><td>稳定度、低空急流和复杂地形可造成系统性高度误差</td></tr><tr><td>非线性区段</td><td>近似单值转换，另有温度与 clipping</td><td>切入—额定曲线、额定平台、切出跳变</td><td>误差随工作区段变化，不能全时段用同一个风速—功率斜率</td></tr><tr><td>空间相关</td><td>云团移动造成区域性同步波动</td><td>天气系统、地形与尾流共同作用</td><td>场群平滑与“同日同升同降”并存，相关结构需按天气型估计</td></tr><tr><td>极端工况</td><td>云骤变、积雪、沙尘、高温</td><td>台风切出、覆冰、强对流、沙尘暴、极端湍流</td><td>风电有安全停机与恢复滞后，预测必须接入机组状态和预警</td></tr></tbody></table></div>
+<ul><li>光伏侧的辐照分解、云图外推、温度模型与 clipping 见 <a href="光伏功率预测-2026-12.html">光伏功率预测</a>；共性的评价分层、漂移监控、概率申报和采购验收，本页只互链，不重复展开。</li><li><strong>精度相对关系</strong>：同等尺度下风电通常更难、误差带往往更高（C 级行业经验），但不能据此给任何风场写死精度承诺，须以本场同口径回测为准。</li></ul>
+<hr>
+<h2 id="s3">1. 时间尺度与链路：NWP → 轮毂风 → 功率曲线 → 场群</h2>
+<h3 id="s4">1.1 时间尺度与用途</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>尺度</th><th>常见覆盖</th><th>主导信息</th><th>主要用途</th></tr></thead><tbody><tr><td>超短期</td><td>未来 15 min–4 h，滚动更新</td><td>实时测风、机舱风速、激光雷达、近期实发与 NWP 短时效融合</td><td>AGC/滚动计划、日内偏差管理、爬坡预警</td></tr><tr><td>短期</td><td>次日 0 时起 72 h</td><td>NWP 风速/风向、阵风和天气系统 + 统计订正</td><td>日前申报、检修与开机安排、现货报量报价</td></tr><tr><td>中期</td><td>次日 0 时起 240 h 的报送框架；月度交易另看更长尺度</td><td>大尺度环流、集合预报、气候趋势与投产/检修计划</td><td>中期电量平衡、中长期合约与燃料/备用安排</td></tr></tbody></table></div>
+<ul><li>上述 240 h / 72 h / 15 min–4 h 与不低于 15 min 分辨率的报送口径，沿用 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §1.2 和 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §10.1，不在此另造标准。</li><li>月度、季度电量预测与逐日功率预测不是同一问题：前者更依赖风气候、可用率和限电率，不能把日前模型的逐日结果简单累加后不做偏差校正。</li></ul>
+<h3 id="s5">1.2 单场与场群链路</h3>
+<pre tabindex="0"><code>NWP 格点风/温/压/湿 + 实测
+  → 空间插值、高度外推、风向与稳定度订正
+  → 自由流轮毂风速/风向（或逐机位点风）
+  → 尾流、地形加速、湍流与机舱传递函数
+  → 空气密度修正后的单机/分区功率
+  → 可用率、检修、覆冰、限电等状态处理
+  → 全场可用功率与申报曲线
+  → 多场站加权、相关结构与同时爬坡 → 场群汇聚预测</code></pre>
+<ul><li><strong>逐段留痕</strong>：保存 <code>issue_time</code>、<code>valid_time</code>、预报时效、NWP 名称与版本、高度、插值方法、廓线参数、订正系数和机组状态；字段契约见气象篇 §1.3。</li><li><strong>不要跨层偷误差</strong>：轮毂风偏误、尾流偏误和功率曲线偏误的改进手段不同。只看最终 RMSE，容易把风向错误误判成“模型拟合不足”。</li><li><strong>时间平均要对齐</strong>：NWP 的瞬时值、三小时平均或累积量，与 SCADA 的 15 min 平均不是同一统计量；插值到 96 点前必须明确时间窗和时区。</li></ul>
+<hr>
+<h2 id="s6">2. 风：从 NWP 到轮毂高度</h2>
+<h3 id="s7">2.1 风速廓线：幂律与对数律</h3>
+<pre tabindex="0"><code>幂律：v(z) = v_ref × (z / z_ref)^α
+对数律：v(z) = (u* / κ) × [ln(z / z0) − ψ(z / L)]</code></pre>
+<ul><li><strong>符号</strong>：<code>v(z)</code> 为高度 <code>z</code> 的平均风速；<code>z_ref</code> 为参考高度；<code>α</code> 为风切变指数；<code>u*</code> 为摩擦速度；<code>κ</code> 为卡曼常数（常用约 0.4，B）；<code>z0</code> 为粗糙度长度；<code>L</code> 为莫宁—奥布霍夫长度；<code>ψ</code> 为稳定度修正项（B，边界层方法学）。</li><li><strong>幂律是工程近似</strong>：只需两层风即可估算 <code>α = ln(v2/v1) / ln(z2/z1)</code>，适合资料较少时外推；但它不能显式描述稳定度、低空急流和复杂地形。</li><li><strong>对数律有物理含义但不等于任意地形都成立</strong>：均匀下垫面、近中性条件下更适用；山区、海岸过渡带、林缘和建筑群附近需用实测廓线或进一步的流场模型。</li><li><strong>α 的常见量级</strong>：陆上约 0.1–0.3、近海平坦海面常更低，仅可作为初步筛查的 C 级范围；实际值可能因层结、风向和地形远超此范围，必须用本场测风数据标定（待核逐场分风向、分季节取值）。</li></ul>
+<h3 id="s8">2.2 α 的日变化与稳定度</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层结状态</th><th>常见廓线特征</th><th>对预测的影响</th></tr></thead><tbody><tr><td>不稳定/强混合</td><td>上下层风速差较小，α 常偏小</td><td>只用夜间 α 会高估白天轮毂风</td></tr><tr><td>稳定夜间</td><td>切变增强，α 常偏大，可能伴低空急流</td><td>10 m 外推容易低估轮毂风；急流高度和强度难捕捉</td></tr><tr><td>中性大风</td><td>廓线较接近对数律，风向随高度偏转相对可处理</td><td>仍需区分 roughness 与风向扇区</td></tr><tr><td>复杂地形/强对流</td><td>廓线可能非单调，出现急流、背风波或强阵风</td><td>单一 α 失效，应改用多层实测或分区模型</td></tr></tbody></table></div>
+<ul><li>上表是常见物理图像，不是固定换算表；云量、季节、下垫面和天气系统都会改变它。</li><li>优先按“季节 × 时刻 × 风向扇区 × 稳定度代理”估计 α；稳定度可用温差、风速、莫宁—奥布霍夫长度或 NWP 边界层参数，资料不足时不要伪造精确分类。</li><li><strong>风向也随高度变化</strong>：不能把 10 m 风向直接当作轮毂风向；风向偏差会进一步转成尾流偏差。</li></ul>
+<h3 id="s9">2.3 NWP 10 m/100 m 风的使用注意</h3>
+<ol><li><strong>优先使用模式真实存在的近轮毂高度层</strong>：若有 100 m 或相邻标准层输出，可减少从 10 m 外推的误差，但仍需做格点到机位的空间与局地订正。</li><li><strong>10 m 风只能作下限信息</strong>：直接用固定 α 把 10 m 抬到轮毂高度，相当于把天气、稳定度和地形影响压成一个常数；α 漂移会直接变成功率偏差。</li><li><strong>不要线性插值两个高度后当作真实廓线</strong>：应按幂律/对数律或模式垂直层计算，并检查边界层高度；不同模式的高度定义和输出瞬时/平均口径可能不同。</li><li><strong>格点风不是机位风</strong>：山脊加速、峡管效应、海陆风和湖泊效应需要降尺度或统计订正；最近格点不必然最好，应比较多个邻点及其风向投影。</li><li><strong>模式升级要断点管理</strong>：历史训练尽量使用同版本 hindcast；换模式、换分辨率或换高度层要重估订正系数并保留切换记录（与气象篇 §1.3 一致）。</li></ol>
+<h3 id="s10">2.4 MOS 与分区分季节订正</h3>
+<pre tabindex="0"><code>风速加法：v_adj = v_raw + b_g
+风速比例：v_adj = k_g × v_raw
+矢量订正：分别处理 u、v 分量，再合成风速与风向</code></pre>
+<ul><li><code>g</code> 表示分组：季节、月份、风向扇区、昼夜、天气型或稳定度；<code>b_g</code>、<code>k_g</code> 由历史同版本预报与本站实测估计（B，方法学）。</li><li>风速非负且右偏，大风/小风误差结构不同；分位数映射可用于分布校正，但<strong>不要对每个时效、每个格点独立映射后再拼接</strong>，否则可能破坏锋面过境的时间连续性与爬坡形态。</li><li>风向宜按扇区或矢量处理；仅对风速做 MOS、不同时修正风向，会把尾流方向错误留到功率段。</li><li>系数应锁版本、滚动重估并做分层回测；通用漂移监控、分位数映射和防泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> 与 <a href="光伏功率预测-2026-12.html">光伏功率预测</a> §2.2，本页不重复推导。</li></ul>
+<h3 id="s11">2.5 测风塔、激光雷达与机舱风速计</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>观测源</th><th>优势</th><th>主要质控与局限</th></tr></thead><tbody><tr><td>测风塔</td><td>多层风速风向，适合拟合廓线</td><td>传感器漂移、结冰、塔影、雷击与维护；高度和起重臂方向要核对</td></tr><tr><td>地面/机舱激光雷达</td><td>可测轮毂高度及多层风，部署灵活</td><td>气溶胶与降水影响信号质量；需检查信噪比、载噪比、缺测和波束遮挡</td></tr><tr><td>机舱风速计</td><td>覆盖全、实时性好、成本低</td><td>位于叶轮后方，受旋转尾流和机舱外形扰动，不能直接当自由流风速</td></tr><tr><td>SCADA 功率与状态</td><td>可反推全场响应、识别限电和停机</td><td>功率已混入密度、尾流、控制与可用率，不能当纯风速标签</td></tr></tbody></table></div>
+<ul><li><strong>质控最小集</strong>：时间戳与对时、单位和高度、越界/恒定值、风向跳变、缺测与冻结、塔影扇区、雷达信号质量、机组检修/限电状态；异常值剔除规则要留痕。</li><li><strong>机舱传递函数（NTF）</strong>：</li></ul>
+<pre tabindex="0"><code>v_free = f_NTF(v_nac, θ, ρ, state, ...)</code></pre>
+<p>  其中 <code>v_nac</code> 为机舱风速，<code>θ</code> 为相对风向或机舱朝向，<code>ρ</code> 为空气密度，<code>state</code> 为运行/停机状态；<code>f_NTF</code> 通常按风向扇区和功率/运行区间分箱标定（B/C，方法学）。</p>
+<ul><li>NTF 应由同期测风塔或激光雷达的自由流风与机舱观测拟合，不能直接套用其他机型；机型、控制策略、叶轮改装或传感器更换后需重新验证（待核逐机 NTF 与适用扇区）。</li><li>超短期可用实测残差滚动修正，但锋面转折时“最近误差”不代表未来；传感器异常时应自动降级到 NWP 并标注，而不是把错误风吹进模型。</li></ul>
+<hr>
+<h2 id="s12">3. 尾流与场群汇聚</h2>
+<h3 id="s13">3.1 Jensen/PARK 概念与公式</h3>
+<pre tabindex="0"><code>尾流直径：D_w(x) = D_r + 2 k x
+速度亏损：δ = [1 − sqrt(1 − C_t)] × (D_r / D_w)^2
+尾流风速：v_w = v_free × (1 − δ)</code></pre>
+<ul><li><strong>符号</strong>：<code>D_r</code> 为风轮直径；<code>x</code> 为上游机组到下游机组的流向距离；<code>k</code> 为尾流衰减常数；<code>C_t</code> 为推力系数；<code>δ</code> 为相对速度亏损；<code>v_free</code> 为未受该尾流影响的自由流风速（B，Jensen 类运动学尾流模型）。</li><li><strong>PARK 可理解为这一思路的工程化场群模型</strong>：按风向确定上下游关系，计算机组间尾流覆盖与叠加，再把各机风速送入功率曲线；具体版本、部分尾流重叠和 <code>C_t</code> 随风速变化的处理以所用软件为准（待核版本与参数）。</li><li>多尾流叠加常用平方和等近似：</li></ul>
+<pre tabindex="0"><code>δ_total ≈ sqrt(Σ δ_i²)</code></pre>
+<p>  但不同模型可能采用线性叠加、能量叠加或更复杂的湍流扩散方法；不能把这一式当唯一标准。</p>
+<h3 id="s14">3.2 风向扇区与预测落地</h3>
+<ul><li>风向决定哪些机组处于尾流中；风向预报偏一个扇区，尾流组合就可能明显改变。应按风向扇区建立“自由流风 → 全场功率”的映射，并单独评估风向转折日。</li><li>尾流还受湍流强度、稳定度、机组间距、叶轮直径、偏航控制和运行状态影响；夜间稳定层结下尾流可能恢复更慢（C，具体幅度待核）。</li><li><strong>预测系统至少应区分</strong>：自由流风、逐机/分区尾流风、实际开机组合、限电与检修。若只用一个整场等效功率曲线，也要按风向和季节重标，而不是永久使用一组参数。</li><li>海上大型集群还可能出现<strong>集群级尾流</strong>和中尺度辐合，不能只累加相邻机组尾流；海上资源与尾流口径见 <a href="海上风电-2026-12.html">海上风电</a> §1.1，本页不另给损失数字。</li></ul>
+<h3 id="s15">3.3 场群汇聚的平滑效应</h3>
+<pre tabindex="0"><code>P_F(t) = Σ_i P_i(t)
+Var(P_F) = Σ_i Σ_j Cov(P_i, P_j)
+ρ_ij = Cov(P_i, P_j) / (σ_i σ_j)
+分散度示例：D_F = σ_F / Σ_i σ_i</code></pre>
+<ul><li><code>P_F</code> 为场群总功率，<code>Cov</code> 为协方差，<code>ρ_ij</code> 为场站 <code>i/j</code> 的功率相关系数，<code>σ</code> 为标准差；<code>D_F</code> 越小，相对波动越分散（B，统计方法）。</li><li><strong>估计方法</strong>：按同一天气型、风向、季节和预报时效计算相关矩阵；再用历史序列或场景集模拟场群总波动与同时爬坡。不能用全年一个相关系数概括所有天气。</li><li><strong>平滑不是保证</strong>：大范围冷锋、气旋或台风外围可让多个场站同向变化；局地热对流、地形和海陆风则可能降低相关。应同时看“总误差下降”和“极端同时爬坡”两件事。</li><li>对交易而言，场群预测还要按并网点、电价节点和考核主体分组；电气汇总边界与集控数据架构见 <a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a>。</li></ul>
+<hr>
+<h2 id="s16">4. 功率转换：密度、功率曲线与运行状态</h2>
+<h3 id="s17">4.1 空气密度修正</h3>
+<pre tabindex="0"><code>ρ = p / (R_d × T_v)
+简化关系：在低于额定、Cp 与控制近似不变时，P ∝ ρ × v³
+等效风速：v_0 ≈ v × (ρ / ρ_0)^(1/3)</code></pre>
+<ul><li><code>p</code> 为气压（Pa），<code>T_v</code> 为虚温（K），<code>R_d</code> 为干空气气体常数（约 287 J/(kg·K)，B）；<code>ρ_0</code> 为功率曲线参考密度，<code>v_0</code> 为换算到参考密度的等效风速。</li><li>低温、高气压通常对应较高密度；同一风速下空气密度越大，气动功率越高。高海拔、季节转换和寒潮前后尤其要检查密度项。</li><li><code>v_0</code> 法只适用于其推导假设和厂家允许范围；额定段由恒功率/变桨控制限制，不能继续按 <code>ρ</code> 或 <code>v³</code> 放大。优先使用厂家提供的密度修正曲线或控制仿真。</li><li>若采购的 NWP 已直接输出功率，必须确认服务商是否已做密度、尾流和可用率修正；重复乘密度系数会造成双算。</li></ul>
+<h3 id="s18">4.2 功率曲线四区段与误差放大</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>区段</th><th>近似行为</th><th>对风速误差的敏感性</th></tr></thead><tbody><tr><td>低于切入 <code>v_ci</code></td><td>停机或待风，功率近零</td><td>小，但切入附近可能出现启停跳变</td></tr><tr><td>切入至额定 <code>v_ci–v_r</code></td><td>功率随风速快速上升，实际曲线通常不是直线</td><td>大；风速误差经斜率放大，且湍流/风向会改变平均响应</td></tr><tr><td>额定至切出前 <code>v_r–v_co</code></td><td>变桨控制维持额定功率</td><td>平台段对风速误差相对钝感，但密度、降额和可用率仍影响上限</td></tr><tr><td>达到/超过切出 <code>v_co</code></td><td>保护性停机或逐步降载，恢复另有逻辑</td><td>极大；切出时点、阵风与回差可造成大幅功率突变</td></tr></tbody></table></div>
+<pre tabindex="0"><code>一阶近似：ΔP ≈ (dP/dv) × Δv
+理想化直线段：dP/dv ≈ P_r / (v_r − v_ci)</code></pre>
+<ul><li><code>P_r</code> 为额定功率，<code>v_ci</code>、<code>v_r</code>、<code>v_co</code> 分别为切入、额定、切出风速；真实机组以厂家曲线和现场实测为准。</li><li><strong>D 级定量演示</strong>：设 100 MW 全场等效曲线取 <code>v_ci = 3 m/s</code>、<code>v_r = 12 m/s</code>，爬升段理想线性，则斜率约 <code>100/9 = 11.1 MW/(m/s)</code>。实际风速 8 m/s 时功率约 55.6 MW；若预测风速高 1 m/s，预测功率约 66.7 MW，点误差约 11.1 MW。</li><li>同例在 13 m/s 的额定平台，若预测为 12 或 13 m/s，功率都可能接近 100 MW，1 m/s 的风速误差几乎不改变功率；到了 25 m/s 附近，是否触发切出又比 1 m/s 的连续误差更关键。以上仅解释机理，不是任何真实机型的参数。</li></ul>
+<h3 id="s19">4.3 限电、检修、可用率与叶片状态</h3>
+<ul><li><strong>限电</strong>：调度指令、通道受限或场站主动限功率会压低实发；它不是风资源消失。训练标签与评价基准必须按当地“可用值/实际值”规则处理，不能自行把全部限电时段加回。</li><li><strong>检修与故障</strong>：应按机组、时段和原因扣减可用容量；计划检修、非停、通信中断和电网原因分开编码。预测模型可输出“资源可发”与“考虑不可用后的可申报能力”两条曲线，避免混用。</li><li><strong>覆冰</strong>：叶片覆冰会改变翼型、降低升力并增加振动，可能造成功率低于同风速正常曲线；测风传感器也可能同时结冰，形成“风速看似正常、功率却偏低”的假象。</li><li><strong>叶片污染</strong>：昆虫、灰尘、盐雾和油污造成的粗糙度增加通常是缓慢过程，降雨或清洗后可能部分恢复；应在密度、尾流和状态修正后，用同风速段残差监控，而不是直接并入长期 NWP 偏差。</li><li><strong>限电与故障造成的突变不是爬坡事件</strong>：事件识别应优先在可用功率或经状态标注的序列上进行，否则会把调度操作误判为气象爬坡。</li></ul>
+<hr>
+<h2 id="s20">5. 爬坡事件：定义、识别、预测与交易动作</h2>
+<h3 id="s21">5.1 定义与阈值设定</h3>
+<pre tabindex="0"><code>功率变化：ΔP_τ(t) = P(t + τ) − P(t)
+滑动窗极值差：R_L(t) = max[P(s)] − min[P(s)]，s ∈ [t, t + L]
+归一化变化率：r_τ(t) = |ΔP_τ(t)| / (C × τ_h)</code></pre>
+<ul><li><code>τ</code> 为点对点变化窗，<code>L</code> 为事件搜索窗，<code>C</code> 为与考核/交易一致的装机或可用容量，<code>τ_h</code> 为以小时计的窗长；<code>r_τ</code> 的单位可写成容量比例/小时。</li><li><strong>阈值不能照抄他省</strong>：先选业务窗 <code>τ</code>（如 15 min、1 h、4 h，按调度响应、交易时段和储能能力确定），再选触发标准。常用两类定标：容量比例阈值 <code>aC</code>，或历史同期 <code>|ΔP_τ|</code> 的高分位 <code>q_{1−p}</code>；也可叠加“持续时间、事件幅度、预测概率、价格影响”。</li><li><code>a</code>、<code>p</code>、<code>q</code> 都不是本篇给出的标准值。应按季节、昼夜、风向和上/下坡分别统计，并用历史事件复核漏报与误报；阈值变更要版本化。</li><li>一次事件应记录开始、达到极值、结束、最大上/下坡速率和持续时间；滑动窗极值差适合找事件包络，点对点差分适合算速率，两者不能互相替代。</li></ul>
+<h3 id="s22">5.2 识别算法与预测方法</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层次</th><th>方法</th><th>检查重点</th></tr></thead><tbody><tr><td>实况识别</td><td>差分、滑动窗极值、变点检测、状态码过滤</td><td>时间分辨率、缺测、限电/停机造成的假爬坡</td></tr><tr><td>短期预测</td><td>锋面、气旋、冷高压、低空急流、台风路径 + NWP 风速/风向情景</td><td>天气系统到达时间、风向转折和多模式一致性</td></tr><tr><td>统计/ML 分类</td><td>以 NWP 变量、历史爬坡、稳定度、场站状态为特征，输出事件概率或幅度分位</td><td>滚动验证、类别不平衡、训练窗泄漏和概率校准</td></tr><tr><td>场群预测</td><td>多场站同时越过阈值的比例、相关矩阵与场景集</td><td>同一次天气过程的同步性，而非只看单站事件数</td></tr></tbody></table></div>
+<ul><li>事件评价除 RMSE 外，至少给出命中率 <code>POD = TP/(TP+FN)</code>、误报率 <code>FAR = FP/(TP+FP)</code>、临界成功指数 <code>CSI = TP/(TP+FP+FN)</code>，以及起报时间偏差和幅度误差；阈值与匹配窗要预先冻结。</li><li>集合预报的价值在于给出“锋面早到/晚到、路径偏北/偏南”的情景，而不是把多模式平均成一条平滑曲线后丢掉爬坡。场景生成与分位数方法见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §3。</li></ul>
+<h3 id="s23">5.3 预警分级与交易动作</h3>
+<ul><li>可按“发生概率 × 功率幅度 × 持续时间 × 价格/备用影响”设置内部关注、预警、执行三级；名称和阈值由企业自定，不对应任何官方预警等级。</li><li><strong>关注级</strong>：复核 NWP 版本、台风/锋面路径和测风数据，检查模型是否进入错误分型；<strong>预警级</strong>：交易、场站和集控双人复核，更新分位数与场群同时爬坡情景；<strong>执行级</strong>：按预案调整申报、储能裕度和备用请求，安全停机优先于抢发电量。</li><li>大风爬坡常与低价/负价、寒潮晚峰或价格尖峰同时出现，具体报价和 SOC 纪律见 <a href="负价与高波动情景交易手册-2026-12.html">负价与高波动情景交易手册</a> §5；最优申报分位与偏差费用化见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>。</li></ul>
+<hr>
+<h2 id="s24">6. 极端工况：切出、台风、覆冰、强对流与海上差异</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>工况</th><th>预测难点</th><th>数据与处置要点</th></tr></thead><tbody><tr><td>大风切出</td><td>平均风与阵风共同触发，切出风速、降载策略和重启回线因机型而异</td><td>接入机组状态与告警，区分“风资源仍强”与“安全停机”；重启时间不要按对称曲线假设</td></tr><tr><td>台风/气旋</td><td>路径、强度、外围大风和风向切换敏感，局地地形与海陆差异大</td><td>跟踪权威气象预警和多模式路径情景；预留停机/恢复窗口，不以单一路径点做确定性申报</td></tr><tr><td>覆冰</td><td>叶片与测风传感器同时受影响，增长和消融滞后于气温</td><td>结合温度、湿度、降水、叶片状态和功率残差识别；保存气象证明与处置记录</td></tr><tr><td>强对流/飑线/沙尘暴</td><td>尺度小、移速快、阵风强，NWP 生消与到达时间误差大</td><td>雷达、卫星、闪电和实时测风融合；优先预警突发上/下坡与设备保护</td></tr><tr><td>海上台风与盐雾</td><td>台风路径、巨浪和海况叠加；盐雾腐蚀、叶片污染和可达性影响可用率</td><td>与 <a href="海上风电-2026-12.html">海上风电</a> 的保险、施工和运维口径一致；维护窗口、船舶与备件限制单列</td></tr></tbody></table></div>
+<ul><li><strong>切出回线</strong>：停机后通常不会在风速刚低于切出值时立即重启，而要等待更低风速和持续时间，具体由厂家控制策略决定（待核逐机型切出/重启阈值与延时）。</li><li>台风期间应把“气象预测误差”“安全停机”“电网限电”“设备故障”分别记录。不可抗力能否免考、需要哪些证明，按 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §8 执行，不能仅凭“有台风”自动豁免。</li><li>海上运维受海况、船舶、母港和距离约束，不能直接套用陆上的故障恢复时长；海上可用率目标与 O&amp;M 差异见海上风电篇 §7，本页不另设数字。</li></ul>
+<hr>
+<h2 id="s25">7. 考核与申报：口径一致、引用而不重推</h2>
+<h3 id="s26">7.1 短期、超短期与免考</h3>
+<ul><li><strong>准确率骨架不在这里重推</strong>：短期常见骨架为 <code>1 − RMSE/装机容量</code>，但分母、统计时段、档位与考核电量因省而异；原文口径和山东 2026 的 8 档细化见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> §10.1。</li><li><strong>阈值只作样本</strong>：湖南口径风电短期 ≥83%、超短期 ≥87%、中期第 10 日 ≥70%；四川超短期第 4 小时 ≥87%（A，省级细则样本，见 <a href="气象与电力交易-2026-11.html">气象与电力交易</a> §0.1/§1.2）。不得把这些数字写成全国统一门槛。</li><li><strong>可用值不是全国统一替换</strong>：西北补充规则把预测曲线偏差比较改为预测值与可用值，并调整出力受限时段处理；其他区域须查现行原文。使用实发、可用值或开机容量前，先确认本省定义。</li><li><strong>常见免考证据</strong>：电网检修/通道中断、调度指令或限电、经批准的检修试验、不可抗力、预测系统故障等；是否属于免考、是否需提前报备及申请时限，以两个细则篇 §8 和本省条款为准。免考通常要主动申请，不自动生效。</li><li><strong>红线</strong>：瞒报、篡改或虚假上报预测数据不是普通精度问题；山东 2026 对此明确不设考核比例系数和上限（A，仅山东口径，见两个细则篇 §8.3）。</li></ul>
+<h3 id="s27">7.2 现货报量与偏差管理</h3>
+<ul><li>日前报量以短期预测为基础，日内滚动以超短期和最新状态修正；量基准必须与市场结算、考核基准一致，不能把“资源可发”“扣除检修后的可报能力”和“调度限电后的实发”混为一谈。</li><li>点预测均值不必然是最优申报。少报、多报罚则不对称时，应由偏差成本与预测分布确定分位数；<code>Cu/Co</code>、免考 band 和储能跟踪见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>。</li><li>偏差复盘按“气象—高度—尾流—密度/曲线—状态—申报—通信”分解，并保留 NWP 版本和上报快照；能证明某时段是电网原因或不可抗力，不等于可以省略日常预测改进。</li><li>预测服务商的 SLA、分层精度、事件表现、影子运行、数据归属和切换条款，统一引用闭环篇的采购章节；本页只补充风电场必须验收的分风向、分工作区段和爬坡事件指标。</li></ul>
+<hr>
+<h2 id="s28">8. D 级算例：100 MW 风场两日逐 4 小时演示</h2>
+<aside class="note"><p><strong>全部为 D 级合成数据，仅演示算法，不代表真实风场或精度承诺。</strong> 设额定容量 100 MW，切入 3 m/s、额定 12 m/s、切出 25 m/s；3–12 m/s 段按 <code>P = 100 × (v−3)/9</code>，12–25 m/s 为 100 MW，低于 3 m/s 为 0。表中“风”为已做高度、密度、尾流和可用率处理的等效轮毂风速，“功”为可用功率；无限电、无检修、无切出。预测与实测使用同一条简化曲线。爬坡阈值人为取 <code>|ΔP| ≥ 25 MW/4 h</code>，仅为演示，不是标准。平稳日 00:00 为表列首点、无前一时刻，故 ΔP 记“—”；冷锋日 00:00 的 ΔP 相对<strong>前一日平稳日 20:00</strong>（跨日连续计算），其余各行相对上一表点；表中 0.1 MW 级差异为四舍五入。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期/时刻</th><th>风速 实/预 (m/s)</th><th>功率 实/预 (MW)</th><th>ΔP 实/预 (MW)</th><th>爬坡判定（实/预）</th><th>偏差 实−预 (MW)</th></tr></thead><tbody><tr><td>平稳日 00:00</td><td>6.0 / 6.2</td><td>33.3 / 35.6</td><td>— / —</td><td>无 / 无</td><td>−2.3</td></tr><tr><td>平稳日 04:00</td><td>6.5 / 6.4</td><td>38.9 / 37.8</td><td>+5.6 / +2.2</td><td>无 / 无</td><td>+1.1</td></tr><tr><td>平稳日 08:00</td><td>7.0 / 7.1</td><td>44.4 / 45.6</td><td>+5.5 / +7.8</td><td>无 / 无</td><td>−1.2</td></tr><tr><td>平稳日 12:00</td><td>7.8 / 7.6</td><td>53.3 / 51.1</td><td>+8.9 / +5.5</td><td>无 / 无</td><td>+2.2</td></tr><tr><td>平稳日 16:00</td><td>7.2 / 7.4</td><td>46.7 / 48.9</td><td>−6.6 / −2.2</td><td>无 / 无</td><td>−2.2</td></tr><tr><td>平稳日 20:00</td><td>6.4 / 6.6</td><td>37.8 / 40.0</td><td>−8.9 / −8.9</td><td>无 / 无</td><td>−2.2</td></tr><tr><td>冷锋日 00:00</td><td>7.0 / 7.2</td><td>44.4 / 46.7</td><td>+6.6 / +6.7</td><td>无 / 无</td><td>−2.3</td></tr><tr><td>冷锋日 04:00</td><td>8.5 / 8.0</td><td>61.1 / 55.6</td><td>+16.7 / +8.9</td><td>无 / 无</td><td>+5.5</td></tr><tr><td>冷锋日 08:00</td><td>11.0 / 9.5</td><td>88.9 / 72.2</td><td>+27.8 / +16.6</td><td>上坡 / 未报</td><td>+16.7</td></tr><tr><td>冷锋日 12:00</td><td>14.0 / 12.0</td><td>100.0 / 100.0</td><td>+11.1 / +27.8</td><td>无 / 延迟上坡</td><td>0.0</td></tr><tr><td>冷锋日 16:00</td><td>13.0 / 11.0</td><td>100.0 / 88.9</td><td>0.0 / −11.1</td><td>无 / 无</td><td>+11.1</td></tr><tr><td>冷锋日 20:00</td><td>9.0 / 10.5</td><td>66.7 / 83.3</td><td>−33.3 / −5.6</td><td>下坡 / 漏报</td><td>−16.6</td></tr></tbody></table></div>
+<ul><li><strong>手算示例</strong>：冷锋日 08:00 实测 <code>P = 100 × (11.0−3)/9 = 88.9 MW</code>；预测风速 9.5 m/s 对应 72.2 MW，偏差为 <code>88.9−72.2 = +16.7 MW</code>。</li><li><strong>事件读法</strong>：实际在 04–08 时越过 25 MW/4 h 的上坡阈值，预测到 08–12 时才越过，表现为<strong>起报偏晚约一个表列间隔</strong>；20 时实际下坡 33.3 MW，而预测仅下降 5.6 MW，属于幅度漏报。</li><li><strong>平台读法</strong>：12 时实测风速已超过额定风速，但功率仍为 100 MW；此时继续增大风速不会线性增大功率。反之，若预测把 14 m/s 报成 11 m/s，就会在 16 时产生 11.1 MW 的低估。</li><li><strong>偏差读法</strong>：按这 6 个 4 h 点计算，平稳日偏差平方均值开根约 1.9 MW，冷锋日约 10.9 MW（D 级手算，四舍五入）；冷锋日误差主要来自锋面到达时间和下坡幅度，而不是“全天平均风速略偏”。</li><li><strong>考核边界</strong>：上述点数、时间分辨率和容量归一均不满足正式考核统计要求，不能把 1.9% 或 10.9% 当作本省准确率；正式结果必须用规定时段、规定分辨率和考核基准重算。4 h 端点差分还会漏掉表点之间的分钟级爬坡。</li></ul>
+<hr>
+<h2 id="s29">9. 十个常见坑</h2>
+<ol><li>直接拿 NWP 10 m 风乘一个固定 α 当轮毂风，忽略昼夜稳定度、风向扇区和低空急流。</li><li>有 100 m 模式层却不用，或把不同高度、不同时间平均口径的风直接拼接。</li><li>只订正风速不订正风向；尾流方向错了，功率曲线算得再细也会错。</li><li>把机舱风速计当自由流风速，不做 NTF 和扇区标定；传感器结冰或机舱遮挡时尤其危险。</li><li>用单机厂家功率曲线直接乘全场装机，忽略尾流、地形、湍流、偏航和开机组合。</li><li>不做空气密度修正，或在额定段机械使用 <code>P ∝ ρ</code>、<code>P ∝ v³</code>，甚至与服务商修正重复计算。</li><li>把限电、检修、故障和气象切出全部混成“预测误差”，训练标签与考核可用值口径错位。</li><li>爬坡阈值、时间窗和容量分母照搬他省或他场，也不区分上坡、下坡与调度操作造成的假事件。</li><li>只看全年 RMSE，不按天气型、风向、功率区段和爬坡事件分层；平均达标掩盖冷锋日漏报。</li><li>台风日假设切出与重启沿同一条曲线对称发生，或仅凭“有台风”就认为免考自动成立。</li></ol>
+<hr>
+<h2 id="s30">10. 观察点与待核项</h2>
+<h3 id="s31">10.1 观察点</h3>
+<ol><li>省级考核是否进一步采用可用值、分时段或事件型评价，以及跨省规则差异是否扩大。</li><li>集合预报、AI 气象与雷达/测风融合能否改善锋面到达时间和同时爬坡，而不只是降低全年平均 RMSE。</li><li>大型陆上基地与海上集群尾流、场群级聚合模型的业务化进展；场群平滑在极端同步事件中的失效条件。</li><li>现货负价、偏差费用和储能配置如何改变爬坡预警后的申报动作；评价指标是否从准确率扩展到经济价值。</li></ol>
+<h3 id="s32">10.2 待核项（7 类，落地前必须回到本场与现行原文）</h3>
+<ol><li>本场各风向扇区、季节和稳定度下的 α、粗糙度与廓线非单调情况。</li><li>逐机型 NTF、推力曲线、切出/重启阈值与延时，以及密度修正的厂家允许方法。</li><li>Jensen/PARK 或其他尾流软件的具体版本、参数、部分重叠与多尾流叠加方式。</li><li>当地考核的分母、统计点、可用值定义、免考证据和申请时限。</li><li>本场爬坡业务窗、容量阈值、历史分位与事件匹配规则；不得把本页 D 级 25 MW/4 h 拿去申报。</li><li>覆冰、叶片污染、盐雾和沙尘暴的本地频次，以及传感器失效与功率异常的区分规则。</li><li>海上项目的集群尾流、台风路径、维护窗口与可用率口径，需与项目实测和海上风电篇的项目档案核对。</li></ol>
+<h3 id="s33">10.3 来源与级别声明</h3>
+<ul><li>风速廓线、Jensen 类尾流、密度与功率曲线、统计汇聚和事件评价：通用气象/风电工程方法学（B）；具体参数、行业经验范围和本地适用性为 C 或待核。</li><li>考核阈值、免考与山东 2026 口径：以 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a> 引用的区域/省级正式文件为准（A/B）；本页不新增任何文号或阈值。</li><li>第 8 节与全部示例数字均为 <strong>D 级合成</strong>，只用于检查“风速—功率—爬坡—偏差”链路。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="光伏功率预测-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>光伏功率预测：从辐照到出力</b>
+          <span>光伏功率预测的辐照到出力全链：NWP 与云图到辐照、辐照到功率转换（温度/灰尘/clipping）、超短期与短期分层、损耗与限电修正、两个细则考核与申报联动，附 100 MW 电站两日全链 D 级算例与风电对照；技术细节层含太阳几何与 AM、辐照分解与 POA 三档模型、组件温度四式、PVWatts 与 clipping 判定、MOS/分位数映射订正、光流外推与晴空指数分层误差，公式均带工程坑与落地对照表。</span>
+        </a>
+        <a class="related-card" href="AI与概率预测实务-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>AI 与概率预测实务：从点预测到分位数申报</b>
+          <span>预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。</span>
+        </a>
+        <a class="related-card" href="预测的经济价值-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>预测的经济价值：精度提升值多少钱</b>
+          <span>把 ΔRMSE 翻译成偏差费用、考核、报价与储能收益：价值传导链、分主体边际价值公式、精度-价值非线性、数据质控/MOS/模型升级/滚动频次的优先级矩阵、影子运行与 A/B 归因，附新能源场站/售电/储能三个 D 级算例。</span>
+        </a>
+        <a class="related-card" href="气象与电力交易-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>气象与电力交易（2026 版）：数据源、四条转换链与天气风险</b>
+          <span>气象不直接定价，而是通过负荷、风光出力、来水与设备可用率四个中介进入出清；2026 年夏季全国平均气温每升 1℃ 带动负荷上涨 4,000–5,000 万 kW，空调降温负荷占比接近 30%、部分省份超 40%；功率预测已是有报送率与准确率考核的法定义务；CME 度日期货按 20 index points、US $20/点现金结算，欧洲与东京的 tick 不同；并给出台风、寒潮、高温、沙尘的 NWP 偏差检查与压力测试方法。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a><a href="海上风电-2026-12.html">海上风电：资源、送出、机制电价与投决</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="光伏功率预测-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">光伏功率预测：从辐照到出力</span></a>
+          <a class="next" href="AI与概率预测实务-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">AI 与概率预测实务：从点预测到分位数申报</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../风电功率预测-2026-12.md">knowledge/风电功率预测-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 风电与光伏预测的五点本质差异</a></li>
+            <li class="lv2"><a href="#s3">1. 时间尺度与链路：NWP → 轮毂风 → 功率曲线 → 场群</a></li>
+            <li class="lv3"><a href="#s4">1.1 时间尺度与用途</a></li>
+            <li class="lv3"><a href="#s5">1.2 单场与场群链路</a></li>
+            <li class="lv2"><a href="#s6">2. 风：从 NWP 到轮毂高度</a></li>
+            <li class="lv3"><a href="#s7">2.1 风速廓线：幂律与对数律</a></li>
+            <li class="lv3"><a href="#s8">2.2 α 的日变化与稳定度</a></li>
+            <li class="lv3"><a href="#s9">2.3 NWP 10 m/100 m 风的使用注意</a></li>
+            <li class="lv3"><a href="#s10">2.4 MOS 与分区分季节订正</a></li>
+            <li class="lv3"><a href="#s11">2.5 测风塔、激光雷达与机舱风速计</a></li>
+            <li class="lv2"><a href="#s12">3. 尾流与场群汇聚</a></li>
+            <li class="lv3"><a href="#s13">3.1 Jensen/PARK 概念与公式</a></li>
+            <li class="lv3"><a href="#s14">3.2 风向扇区与预测落地</a></li>
+            <li class="lv3"><a href="#s15">3.3 场群汇聚的平滑效应</a></li>
+            <li class="lv2"><a href="#s16">4. 功率转换：密度、功率曲线与运行状态</a></li>
+            <li class="lv3"><a href="#s17">4.1 空气密度修正</a></li>
+            <li class="lv3"><a href="#s18">4.2 功率曲线四区段与误差放大</a></li>
+            <li class="lv3"><a href="#s19">4.3 限电、检修、可用率与叶片状态</a></li>
+            <li class="lv2"><a href="#s20">5. 爬坡事件：定义、识别、预测与交易动作</a></li>
+            <li class="lv3"><a href="#s21">5.1 定义与阈值设定</a></li>
+            <li class="lv3"><a href="#s22">5.2 识别算法与预测方法</a></li>
+            <li class="lv3"><a href="#s23">5.3 预警分级与交易动作</a></li>
+            <li class="lv2"><a href="#s24">6. 极端工况：切出、台风、覆冰、强对流与海上差异</a></li>
+            <li class="lv2"><a href="#s25">7. 考核与申报：口径一致、引用而不重推</a></li>
+            <li class="lv3"><a href="#s26">7.1 短期、超短期与免考</a></li>
+            <li class="lv3"><a href="#s27">7.2 现货报量与偏差管理</a></li>
+            <li class="lv2"><a href="#s28">8. D 级算例：100 MW 风场两日逐 4 小时演示</a></li>
+            <li class="lv2"><a href="#s29">9. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s30">10. 观察点与待核项</a></li>
+            <li class="lv3"><a href="#s31">10.1 观察点</a></li>
+            <li class="lv3"><a href="#s32">10.2 待核项（7 类，落地前必须回到本场与现行原文）</a></li>
+            <li class="lv3"><a href="#s33">10.3 来源与级别声明</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="22" data-more-label="展开 22 个小节" data-less-label="收起小节">展开 22 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-05" data-latest="2026-12-05" data-count="136">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-05 · 136 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.16 · 2026-12-05 · 136 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

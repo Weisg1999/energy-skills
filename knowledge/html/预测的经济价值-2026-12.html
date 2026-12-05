@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>预测的经济价值：精度提升值多少钱 | energy-skills 知识库</title>
+<meta name="description" content="把 ΔRMSE 翻译成偏差费用、考核、报价与储能收益：价值传导链、分主体边际价值公式、精度-价值非线性、数据质控/MOS/模型升级/滚动频次的优先级矩阵、影子运行与 A/B 归因，附新能源场站/售电/储能三个 D 级算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="forecast" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">03 · FORECAST</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">预测的经济价值：精度提升值多少钱</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../预测的经济价值-2026-12.md">.md 源文件<small>knowledge/预测的经济价值-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">03 · FORECAST</div>
+    <h2 class="nav-cat"><a href="../index.html#forecast">预测与气象</a></h2>
+    <ul class="nav-list">
+              <li><a href="气象与电力交易-2026-11.html">气象与电力交易（2026 版）：数据源、四条转换链与天气风险</a></li>
+              <li><a href="负荷预测-从母线到系统-2026-12.html">负荷预测：从母线到系统</a></li>
+              <li><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a></li>
+              <li><a href="风电功率预测-2026-12.html">风电功率预测：从风速廓线到爬坡事件</a></li>
+              <li><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></li>
+              <li><a href="电价预测方法-2026-11.html">电价预测方法：从结构、统计到概率预测（2026-11）</a></li>
+              <li><a href="预测算法手册-2026-12.html">预测算法手册：从统计到深度学习</a></li>
+              <li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</a></li>
+              <li class="on" aria-current="page"><a href="预测的经济价值-2026-12.html">预测的经济价值：精度提升值多少钱</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">03 · FORECAST<i>知识模块</i></div>
+      <h1 class="doc-title">预测的经济价值：精度提升值多少钱（2026-12）</h1>
+      <p class="lede">把 ΔRMSE 翻译成偏差费用、考核、报价与储能收益：价值传导链、分主体边际价值公式、精度-价值非线性、数据质控/MOS/模型升级/滚动频次的优先级矩阵、影子运行与 A/B 归因，附新能源场站/售电/储能三个 D 级算例。</p>
+      <p class="hook">预测与气象（P2）</p>
+      <div class="tags"><span class="tag">预测价值</span><span class="tag">偏差成本</span><span class="tag">影子运行</span></div>
+      <div class="doc-meta"><span>约 8.3k 字</span><span>阅读约 16 分钟</span><span>10 节</span><span>数据截止 2026-12-05</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 价值传导链：从气象误差到现金流</a></li>
+            <li class="lv2"><a href="#s3">2. 通用计算框架：同一序列上回放两套策略</a></li>
+            <li class="lv2"><a href="#s8">3. 分主体：边际价值公式与 D 级算例</a></li>
+            <li class="lv2"><a href="#s12">4. 精度—价值非线性：看决策改变率，而非平均 RMSE</a></li>
+            <li class="lv2"><a href="#s14">5. 投入优先级矩阵：没有绝对排序，只有条件排序</a></li>
+            <li class="lv2"><a href="#s15">6. 影子运行与归因：证明“是预测带来的钱”</a></li>
+            <li class="lv2"><a href="#s18">7. 预测改进立项书模板</a></li>
+            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s20">9. 待核与来源</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>适用边界：本页只回答“预测改进值多少钱、先投哪里、如何证明”，不重复预测算法与报价推导。误差→申报→储能闭环见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a>，价格预测方法见 <a href="电价预测方法-2026-11.html">电价预测方法</a>，分层评价与漂移见 <a href="AI与概率预测实务-2026-12.html">AI与概率预测实务</a>，储能现金流口径见 <a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a>。</p><p>数字声明：三个金额算例均为 <strong>D 级合成/仅演示口径</strong>；省级偏差免考 band、考核单价和实时结算系数不编造，实际以项目所在省现行规则与结算单为准（待核）。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<ul><li><strong>精度不等于价值</strong>：RMSE 下降只说明误差分布变窄；只有它改变了申报量、报价、开机、SOC 或采购量，并经结算体现，才产生经济价值。</li><li><strong>价值的近似恒等式</strong>：</li></ul>
+<pre tabindex="0"><code>预测改进价值 ≈ 决策改变次数 × 每次改变的平均损益（各项损益带符号相加）</code></pre>
+<p>  决策改变可能亏钱，因此不能只数“改了多少次”；要看每次改变相对原决策的<strong>反事实净损益</strong>。</p>
+<ul><li><strong>同精度不同价</strong>：1 MW 误差在负价午间、尖峰晚峰和免考 band 内的代价完全不同；年均 RMSE 无法直接乘一个“罚款单价”。</li><li><strong>先修数据，再谈模型</strong>：若缺测、时标、限电标签和计量倍率未理清，复杂模型只是更快地拟合脏数据；条件合适时，MOS 分层订正和提高滚动频次常比换深度模型更快见效。</li><li><strong>报告两个数</strong>：统计上的 <code>ΔRMSE</code> 与经营上的 <code>ΔValue</code>，并同时给出验证窗口、配对置信区间、投入成本和止损线。</li></ul>
+<hr>
+<h2 id="s2">1. 价值传导链：从气象误差到现金流</h2>
+<pre tabindex="0"><code>气象/输入误差 → 功率、负荷或价格预测 → 申报/报价/采购/调度决策
+             → 实际出力、负荷与价格实现 → 偏差、考核、辅助服务与储能执行
+             → 结算现金流 → 误差分布、阈值与策略反馈</code></pre>
+<p>链条上有三个“放大器/衰减器”：决策阈值决定是否行动，市场规则决定偏差如何计价，资产约束决定纠正动作能否执行。预测精度只是第一环。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>价值类型</th><th>典型实现</th><th>必须扣除或对照的项目</th></tr></thead><tbody><tr><td>电量价值</td><td>减少实时买回/卖出价差、偏差考核、零售采购偏差</td><td>免考 band、已有储能调节、中长期合约、考核返还</td></tr><tr><td>价格价值</td><td>报对高价/低价时段与方向，优化报价、充放电和采购时点</td><td>中标率、报价对出清价的影响、交易费、风险限额</td></tr><tr><td>可靠性价值</td><td>减少备用预留、非计划停机、检修冲突和极端事件损失</td><td>安全约束、备用不可挪用、避免损失的真实反事实</td></tr></tbody></table></div>
+<p>可靠性价值最容易被重复计算：少留的备用若仍须保留，就没有现金释放；避免的停机损失若没有对应停电事件与可执行处置，只能算风险指标，不能直接计入确定收益。</p>
+<hr>
+<h2 id="s3">2. 通用计算框架：同一序列上回放两套策略</h2>
+<h3 id="s4">2.1 基线、改进与反事实</h3>
+<p>基线 <code>B</code> 是当前实际使用的预测及决策流程，改进 <code>N</code> 是新预测接同一决策器。两者必须在<strong>同一价格、实际出力/负荷、设备可用率、合约与天气序列</strong>上回放，并保持初始 SOC、检修状态、风险限额和信息截止时间一致。</p>
+<pre tabindex="0"><code>Π = Σ_t [能量销售 + 辅助服务 + 其他收入
+         − 购电/充电成本 − 偏差费用 − 考核费用
+         − 储能退化 − 交易费用 − 机会成本]
+ΔValue = Π_N − Π_B = Σ_t (C_B,t − C_N,t)</code></pre>
+<p>其中 <code>C = −Π</code> 为净成本；因此 <code>Σ(C_B−C_N)</code> 对应用户口径的“成本节约”，对发电侧也可写成“净利润增量”。机会成本包括储能用于偏差跟踪后放弃的套利/调频收益，不能把不同市场收入简单相加。</p>
+<h3 id="s5">2.2 回放六步</h3>
+<ol><li><strong>冻结信息集</strong>：每个时点只使用当时已发布的天气预报、实测、价格和规则版本；保存数据修订版本。</li><li><strong>固定决策接口</strong>：申报截止、报价分位、滚动频率、SOC 约束和风险限额保持一致；若新预测同时改了策略，要另设“新策略+旧预测”组，分离预测与策略贡献。</li><li><strong>逐时段模拟</strong>：按省级规则计算日前、实时、免考 band、考核与不平衡资金，不能只用月度均价近似。</li><li><strong>计入物理约束</strong>：储能 RTE、功率/容量、退化、可用率，以及机组爬坡、检修和限电都要进入执行层。</li><li><strong>配对汇总</strong>：按同一交易日比较 <code>Π_N−Π_B</code>，再按天气、峰谷、价格极端程度和月份分层。</li><li><strong>扣除实施成本</strong>：接口改造、算力、运维、服务费、切换与培训费用另列，不能混在运行损益里。</li></ol>
+<h3 id="s6">2.3 “完美预测”只作上限</h3>
+<pre tabindex="0"><code>V_perfect = Π_perfect − Π_B</code></pre>
+<p><code>Π_perfect</code> 通常假设事先知道实际出力、负荷或价格，还可能忽略市场冲击与执行时延，因此只是理论上限，不是可实现收益，更不能作为供应商分成基数。还应区分“完美电量预测但价格未知”和“完美价格预测”，二者对应不同决策，不可混用。</p>
+<h3 id="s7">2.4 边际价值分解</h3>
+<p>比较相邻两个预测版本时，可把增量拆成可核对的五项，避免把策略改善误记为模型改善：</p>
+<pre tabindex="0"><code>ΔValue = 偏差费用节约 + 报价/采购毛利增量 + 可靠性/备用释放
+         − 新增退化与交易费用 − 新增机会成本</code></pre>
+<ul><li>前两项用结算与成交记录核对，后两项必须有调度执行和资产约束证据；</li><li>若新预测同时改变了风险限额或报价策略，应增加“旧预测+新策略”“新预测+旧策略”两组；</li><li>月度结算可能滞后，回测损益与真实现金流要分栏，不能把未结算金额当作已实现收益。</li></ul>
+<hr>
+<h2 id="s8">3. 分主体：边际价值公式与 D 级算例</h2>
+<h3 id="s9">3.1 新能源场站：偏差考核 + 现货偏离</h3>
+<p>在固定申报规则下，可用下式把预测误差粗译为结算偏差：</p>
+<pre tabindex="0"><code>σ_dev ≈ k · σ_f</code></pre>
+<p><code>σ_f</code> 是预测误差标准差（常以 RMSE 近似，无偏时成立），<code>σ_dev</code> 是进入结算前的有效偏差标准差；<code>k</code> 为 <strong>D 级/经验系数</strong>，受滚动更新、空间汇总、限电标签、EMS/储能吸收和结算时段平均影响。<code>k</code> 不是普适常数：独立小误差在聚合时可能近似按 <code>1/√N</code> 缩减，但误差相关、系统性偏差或时段错配时 <code>k</code> 可能接近甚至大于 1，必须用本站“预测误差—实际结算偏差”配对回归估计。</p>
+<p>若偏差对称、均值为零、band 为 <code>b</code>，<strong>双侧</strong> band 外绝对偏差的期望可近似为：</p>
+<pre tabindex="0"><code>E[|ε|−b]_+ = 2[σ_dev·φ(b/σ_dev) − b·(1−Φ(b/σ_dev))]</code></pre>
+<p><code>φ</code>、<code>Φ</code> 为标准正态密度与累积分布；该式已包含正、负两侧，单侧（如只算少报）应除以 2。band 内不代表收益为零，只是不按偏差罚则计价。真实误差厚尾、有偏且买卖价不对称时，应直接用历史残差和省级结算器逐时段计算。</p>
+<p><strong>D 级算例假设</strong>：100 MW 场站，小时级、8760 h；<code>nRMSE=RMSE/装机</code>，由 12% 降至 9%，即 <code>σ_f=12→9 MW</code>；取 <code>k=0.6</code>，故 <code>σ_dev=7.2→5.4 MW</code>；固定 <code>b=3 MW</code>（仅为演示，不是某省 band）；误差正态、零均值；有效偏差净成本 <code>λ_dev=300 或 600 元/MWh</code>（含实时价差与考核的综合假设，不是省级罚款单价）；为简化，shortfall 与 surplus 的 band 外电量均按同一 λ 计买回成本或机会成本，真实项目应分别取 <code>Co</code>、<code>Cu</code>；不计储能与中长期持仓变化。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th style="text-align:right">基线</th><th style="text-align:right">改进</th></tr></thead><tbody><tr><td>预测 RMSE</td><td style="text-align:right">12 MW</td><td style="text-align:right">9 MW</td></tr><tr><td>有效偏差 σ_dev</td><td style="text-align:right">7.2 MW</td><td style="text-align:right">5.4 MW</td></tr><tr><td>band 外平均绝对偏差</td><td style="text-align:right">3.236 MW</td><td style="text-align:right">1.957 MW</td></tr><tr><td>年化 band 外绝对电量（1 h/段）</td><td style="text-align:right">约 28,350 MWh</td><td style="text-align:right">约 17,140 MWh</td></tr><tr><td>偏差净成本，λ=300 元/MWh</td><td style="text-align:right">约 850.5 万元/年</td><td style="text-align:right">约 514.2 万元/年</td></tr><tr><td>偏差净成本，λ=600 元/MWh</td><td style="text-align:right">约 1,701 万元/年</td><td style="text-align:right">约 1,028.4 万元/年</td></tr></tbody></table></div>
+<pre tabindex="0"><code>ΔE_dev ≈ 11,210 MWh/年
+ΔValue ≈ λ_dev × ΔE_dev ≈ 336 万元/年（λ=300）
+                         ≈ 672 万元/年（λ=600）</code></pre>
+<p><strong>读法</strong>：这是筛选级年化，不是结算预测；它假设所有时段适用同一 λ、同一 band 和正态残差。实际要区分 shortfall/surplus、免考额度、考核上限、限电与检修免考，并用真实日前申报重放。若场站已有储能，应扣除其吞吐、退化和套利机会成本，口径与 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> §5 一致。</p>
+<h3 id="s10">3.2 售电公司：批发采购偏差 + 零售联动</h3>
+<p>售电侧的代价结构与发电侧相反：负荷低估需要现货补购，高估可能低价回售或承担中长期持仓偏差。组合聚合后通常先抵消用户间误差，因此应评估<strong>组合净负荷</strong>而非单户平均 MAPE。</p>
+<pre tabindex="0"><code>ΔC_buy ≈ λ_retail · (E|ε_base| − E|ε_new|) · H</code></pre>
+<p>这里 <code>ε</code> 为组合净负荷误差，<code>H=8760 h</code>；<code>λ_retail</code> 为补购/回售的<strong>综合结算价差</strong>（元/MWh），不含另行按考核电量计的罚款——若存在独立考核费用，应再加一项&quot;考核电量×考核单价&quot;，不能都塞进 λ。仅在无 band、零均值正态、线性计价时，<code>E|ε|=σ√(2/π)</code>；若有免考 band，应改用 §3.1 的 band 外口径。若零售合同含电价联动或偏差传导条款，售电公司只承担未传导部分：</p>
+<pre tabindex="0"><code>ΔValue_retained = ΔC_buy × 自担比例</code></pre>
+<p><strong>D 级算例假设</strong>：组合年用电量 1 TWh，平均负荷约 114.16 MW；负荷 nRMSE 按平均负荷归一（见闭环篇 §8.5），由 4% 降至 3%；<code>k=1</code>、无 band、正态零均值；<code>λ_retail=100 或 300 元/MWh</code>；自担比例 50%；不考虑日前采购策略优化与需量管理。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th style="text-align:right">基线</th><th style="text-align:right">改进</th></tr></thead><tbody><tr><td>误差标准差</td><td style="text-align:right">4.57 MW</td><td style="text-align:right">3.42 MW</td></tr><tr><td>平均绝对误差</td><td style="text-align:right">3.643 MW</td><td style="text-align:right">2.732 MW</td></tr><tr><td>年化绝对偏差电量</td><td style="text-align:right">约 31,915 MWh</td><td style="text-align:right">约 23,937 MWh</td></tr><tr><td>偏差电量减少</td><td style="text-align:right">—</td><td style="text-align:right">约 7,979 MWh/年</td></tr><tr><td>批发侧成本节约</td><td style="text-align:right">—</td><td style="text-align:right">约 79.8/239.4 万元/年（λ=100/300）</td></tr><tr><td>售电公司留存价值（自担 50%）</td><td style="text-align:right">—</td><td style="text-align:right"><strong>约 39.9/119.7 万元/年</strong></td></tr></tbody></table></div>
+<p><strong>读法</strong>：若零售套餐已把偏差成本全额传导，预测改进对售电公司的直接价值可能很小，但对客户续约、报价竞争力和信用风险仍有间接价值；这些不能无证据地折算成确定现金。负荷预测方法与层级评价见 <a href="负荷预测-从母线到系统-2026-12.html">负荷预测</a>。</p>
+<h3 id="s11">3.3 储能：套利与 SOC 计划的阈值跃迁</h3>
+<p>价格、负荷或新能源预测改善，只有改变充放电时段、SOC 预留或市场分配时才产生价值。储能有 RTE、退化和容量互斥，不能按“多猜对一个价格点 × 全部容量”估算。</p>
+<p>对一个简化的“低价充、高价放”日循环，每放电 1 MWh 的净边际利润为：</p>
+<pre tabindex="0"><code>m = P_dis − P_ch/RTE − d − f</code></pre>
+<p><code>P_dis</code>、<code>P_ch</code> 为放/充电价，<code>d</code> 为按放电量计的退化成本，<code>f</code> 为交易及其他变动费用；只有 <code>m&gt;0</code> 且 SOC、功率和合同允许时才值得执行。预测把 <code>P_dis</code> 从阈值一侧移到另一侧，才会产生“从零到一”的决策价值。</p>
+<p><strong>D 级算例假设</strong>：100 MW/400 MWh 储能，RTE=88%，<code>P_ch=250 元/MWh</code>、<code>P_dis=380 元/MWh</code>、<code>d=50 元/MWh</code>、<code>f=2 元/MWh</code>；改进后的预测使每年 12 个原本误判为“不划算”的日子改为执行，每日放电 300 MWh，且不挤占辅助服务和容量义务。</p>
+<pre tabindex="0"><code>m = 380 − 250/0.88 − 50 − 2 ≈ 43.91 元/MWh
+ΔValue ≈ 12 日 × 300 MWh/日 × 43.91 元/MWh ≈ 15.8 万元/年</code></pre>
+<p><strong>读法</strong>：若两天的价格都明显高于阈值，预测更准但决策不变，价值为零；若价格低于盈亏平衡阈值，再乐观的预测也不应触发交易。上述 15.8 万元只表示“越过交易阈值”的增量，不包含更优选时、减少偏差跟踪或降低 SOC 风险，也不是储能全部预测价值。完整回测须按 <a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a> §3–§6 计入充电成本、RTE、退化、捕获率及收入叠加冲突。</p>
+<hr>
+<h2 id="s12">4. 精度—价值非线性：看决策改变率，而非平均 RMSE</h2>
+<p>市场决策充满阈值：免考 band、newsvendor 临界分位、机组启停价格、储能盈亏平衡价差、备用容量红线。误差小幅改善若未跨过阈值，可能完全不改变行动；反之，一次极端日的方向修正可能覆盖全年收益。</p>
+<pre tabindex="0"><code>决策改变率 DCR = 发生决策变化的时段数 / 全部决策时段数
+加权 DCR = Σ_t w_t·1[决策_B,t ≠ 决策_N,t] / Σ_t w_t</code></pre>
+<p><code>w_t</code> 可用结算电量、风险敞口或潜在损益权重。DCR 是<strong>价值先行指标</strong>，不是价值本身：必须再配“每次改变的净损益”，并区分有利改变与有害改变。建议同时看：</p>
+<ul><li>决策改变次数、方向与翻转后实际盈亏；</li><li>价值最高的 5 天/10 天贡献占比，以及剔除这些日后的稳健价值；</li><li>高价、负价、爬坡、限电和极端天气层的误差与 DCR；</li><li>平均 RMSE、分层 RMSE/MAE、MBE 和概率预测的 Pinball/CRPS，防止只盯决策而忽略模型健康。</li></ul>
+<p>若全年价值集中在少数高波动日，验证窗口就必须覆盖足够多此类事件；普通工作日占主导的测试集会给出“稳定但无用”的结论。</p>
+<h3 id="s13">4.1 一个阈值的算术</h3>
+<p>设某时段只有当预测价格高于 <code>P*</code> 时才放电，基线与改进预测分别为 <code>P_B</code>、<code>P_N</code>：</p>
+<pre tabindex="0"><code>仅当 (P_B − P*) 与 (P_N − P*) 异号，决策才发生翻转；
+该时段的增量价值 = 翻转后执行量 × 扣除 RTE、退化和费用后的净价差。</code></pre>
+<p>因此，在阈值附近降低误差最值钱，在远离阈值的时段提高精度几乎不改变现金。可按“距阈值距离”给样本分组，优先评估临界时段的预测质量，而不是对所有小时等权求 RMSE。阈值本身也随 SOC、合约持仓和辅助服务机会成本变化，回测中必须逐日重算。</p>
+<hr>
+<h2 id="s14">5. 投入优先级矩阵：没有绝对排序，只有条件排序</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>措施</th><th>成本</th><th>见效速度</th><th>适用条件</th><th>失败风险</th></tr></thead><tbody><tr><td>数据质控、站点补测、状态/限电标签</td><td>低—中</td><td>数周至数月</td><td>缺测、时标漂移、倍率异常、气象代表性差、标签缺失</td><td>插值掩盖问题；补测点选址不当；只修历史不修实时链路</td></tr><tr><td>MOS/分层订正与偏差校准</td><td>低—中</td><td>数周</td><td>存在稳定系统性偏差，且有近期足够样本</td><td>天气机制变化后失效；分层过细、样本不足；把限电误当气象误差</td></tr><tr><td>提高滚动频次/更新延迟</td><td>中</td><td>数周至数月</td><td>日内实测可用、决策窗口更短、EMS/交易系统能接收新预测</td><td>接口不稳定、频繁改单增加费用与振荡；只提高频率不提高质量</td></tr><tr><td>更换模型/增加特征/重新训练</td><td>中—高</td><td>数月</td><td>数据链路可信，残差仍有可解释的非线性或特征缺口</td><td>泄漏、过拟合、版本不可追溯；新模型在极端天气退化</td></tr><tr><td>复杂深度学习/大模型升级</td><td>高</td><td>数季度</td><td>多场站大数据、专业 MLOps、稳定算力与持续标注</td><td>小样本不划算、漂移与维护成本高、黑箱难以审计</td></tr></tbody></table></div>
+<p><strong>条件式结论</strong>：数据不可信时先做质控；偏差稳定时先做 MOS；决策总是“慢半拍”且日内信息有价值时先改频次；这些瓶颈排除后，再比较模型升级。若基线策略本身已很优、band 很宽或储能已吸收大部分偏差，即使 RMSE 明显下降，也可能不值得增加算法投入。</p>
+<hr>
+<h2 id="s15">6. 影子运行与归因：证明“是预测带来的钱”</h2>
+<h3 id="s16">6.1 双轨原则</h3>
+<p>新预测先影子运行，旧预测继续参与真实申报。两组必须使用<strong>同一信息截止时间、同一场站与计量数据、同一申报规则、同一决策器和同一结算口径</strong>；新模型不得使用目标时刻之后的天气、实测、限电修订或结算数据。</p>
+<p>若不能对同一场站同时执行两套申报，可采用“影子决策回放”：两套预测分别生成假想申报，再用相同实际价格与结算规则计算反事实损益。跨场站做 live A/B 时，要按容量、资源区、天气和合约持仓配对，不能直接把不同场站收益差当作预测效果。</p>
+<h3 id="s17">6.2 统计与敏感性</h3>
+<ul><li>以<strong>交易日为配对单位</strong>计算每日损益差，使用按日/周分块的 bootstrap 或配对区间，避免把相邻 15 分钟当作独立样本。</li><li>按天气、月份、峰谷、价格区间和限电状态分层，报告每层样本数与价值置信区间。</li><li>同时报告剔除价格最高/最低 1%、5% 极端日后的结果；可以做敏感性剔除，但不能悄悄删除不利日期。</li><li>检查预测版本、天气预报发布时间、数据延迟和规则版本，保留可复现的输入快照。</li><li>供应商 SLA 与按价值分成的边界沿用 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> §7：nRMSE、及时率和完整率是质量门槛，不等于经济价值；按价值付费须事先冻结基线、分成窗口、归因方法、上限和审计权。</li></ul>
+<p>按价值分成只适合归因清晰、基线稳定且可结算的场景。交易员临时改单、策略调整、设备故障和价格行情都可能盖过预测贡献；不能把改进后的全部利润归给预测供应商，也不能在价值为负时仍按“精度提升”发奖。</p>
+<hr>
+<h2 id="s18">7. 预测改进立项书模板</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>要写清的内容</th></tr></thead><tbody><tr><td>问题与基线指标</td><td>场站/组合、预测对象、 horizon、分母口径；当前 RMSE/MAE/MBE、DCR、偏差电量与净成本</td></tr><tr><td>决策接口</td><td>谁在何时使用预测，改变哪个申报量、报价、采购量或 SOC；信息截止与执行延迟</td></tr><tr><td>价值假设</td><td>哪类决策、哪些天气/价格日、通过哪项费用或收入产生价值；给出公式与 λ、k、自担比例等参数</td></tr><tr><td>对照与归因</td><td>基线策略、冻结测试集、影子期、是否同时改策略、配对分层与 bootstrap 方法</td></tr><tr><td>验证窗口</td><td>至少覆盖的月份、极端天气与高价格波动事件；样本不足时延长而非硬下结论</td></tr><tr><td>成本与 ROI</td><td>采购/开发、接口、算力、运维、切换和培训；<code>ROI=(ΔValue−年化投入)/年化投入</code></td></tr><tr><td>止损条件</td><td>连续滚动回测无正增益、极端天气退化、延迟/完整率不达标、实际价值低于运维成本时停止或回滚</td></tr><tr><td>治理与退出</td><td>模型版本、数据归属、审计日志、漂移报警、旧接口保留、回滚与数据导出</td></tr></tbody></table></div>
+<p>立项时把“精度目标”和“价值目标”分开：例如“RMSE 降 1 个百分点”只是技术里程碑，“经同一结算器回放的年化净收益增量覆盖年化投入”才是投资决策依据。</p>
+<hr>
+<h2 id="s19">8. 十个常见坑</h2>
+<ol><li>用测试集价格或修订后的实测天气回测，造成前视偏差，上线后价值消失。</li><li>把偏差考核罚款当作全部价值，漏掉实时价差、 surplus 折价、交易费、退化和机会成本。</li><li>忽略免考 band 与现有储能，理论偏差电量很大，实际可节约金额很小。</li><li>基线策略本身已接近最优，或交易员会人工纠偏，新预测没有额外决策空间。</li><li>用年均 RMSE 乘单一罚款单价，忽略峰谷价格、厚尾误差和非线性考核。</li><li>只看平均提升，掩盖少数极端日的巨大正/负贡献，也不报告剔除极端日后的稳健性。</li><li>把“决策改变次数”当收益，未区分有利翻转与有害翻转。</li><li>同时更换预测、报价策略和交易员，盈利后无法归因，亏损后也无法定位。</li><li>把完美预测上限当作可实现收益，并据此承诺 ROI 或供应商分成。</li><li>只算首年软件费，不计数据治理、接口改造、漂移监控、运维和退出成本。</li></ol>
+<hr>
+<h2 id="s20">9. 待核与来源</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>本页处理</th><th>下一步查证</th></tr></thead><tbody><tr><td>各省免考 band、偏差公式、考核单价与返还</td><td>不写具体数值；算例统一标 D 级</td><td>项目所在省现行现货结算细则、并网考核规则与真实结算单</td></tr><tr><td><code>k</code>、有效 <code>λ</code>、零售自担比例</td><td>明确列为合成/经验参数</td><td>用本站预测、申报、计量和结算数据配对回算</td></tr><tr><td>储能退化、RTE、交易费与机会成本</td><td>仅作演示假设</td><td>按合同、电池数据和实际市场席位替换</td></tr><tr><td>价值归因显著性</td><td>给出配对/分层方法，未声称统计显著</td><td>足够长的影子窗口、极端日样本与分块 bootstrap</td></tr></tbody></table></div>
+<p>本页未引入新的外部市场价格或省级政策数字；方法口径来自库内 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> §3–§7、<a href="电价预测方法-2026-11.html">电价预测方法</a> §7.3 与 §8、<a href="AI与概率预测实务-2026-12.html">AI与概率预测实务</a> §4–§6、<a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a> §3–§6。所有金额、斜率、比例、价格与天数均为合成假设，不构成投资或报价建议。</p>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="预测误差申报与EMS闭环-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</b>
+          <span>把预测分布、日前申报、储能调度与偏差结算缝成闭环；newsvendor 最优分位数报价、免考 band、储能把偏差罚单转退化成本；并补功率预测服务采购（SLA、分天气/分时段考核、影子运行、切换与数据归属）与负荷预测/用户基线（层级、驱动因素、评价、基线操纵），附 loop.py 可复现算例。</span>
+        </a>
+        <a class="related-card" href="AI与概率预测实务-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>AI 与概率预测实务：从点预测到分位数申报</b>
+          <span>预测的现代化操作层：机器学习/深度学习在负荷与功率预测中的落地要点（特征、泄漏、滚动验证）、AI 气象模型的边界、概率预测与分位数申报（不对称罚则下的最优分位）、场景集生成与风险管理接口；全部算例 D 级并与 weather.py/量化工具口径衔接。</span>
+        </a>
+        <a class="related-card" href="电价预测方法-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电价预测方法：从结构、统计到概率预测（2026-11）</b>
+          <span>把电价预测拆成对象、信息集、结构法、统计法、机器学习、概率预测与经济价值六层，讲清数据泄漏、滚动验证、分位数报价与 MAE/MAPE 陷阱，并附一个零依赖可复现的 D 级合成算例。</span>
+        </a>
+        <a class="related-card" href="风电功率预测-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>风电功率预测：从风速廓线到爬坡事件</b>
+          <span>风速廓线与轮毂高度外推、NWP 订正与尾流、空气密度与功率曲线、爬坡事件识别、切出/台风/覆冰工况、陆上海上与场群汇聚、两个细则考核联动，附 100 MW 风场 D 级算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="光伏功率预测-2026-12.html">光伏功率预测：从辐照到出力</a><a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源（2026 版）：从 5 分钟价格到 15 年现金流</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="预测误差申报与EMS闭环-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">预测误差→申报→EMS 闭环：newsvendor 报价与储能偏差跟踪</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../预测的经济价值-2026-12.md">knowledge/预测的经济价值-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s2">1. 价值传导链：从气象误差到现金流</a></li>
+            <li class="lv2"><a href="#s3">2. 通用计算框架：同一序列上回放两套策略</a></li>
+            <li class="lv3"><a href="#s4">2.1 基线、改进与反事实</a></li>
+            <li class="lv3"><a href="#s5">2.2 回放六步</a></li>
+            <li class="lv3"><a href="#s6">2.3 “完美预测”只作上限</a></li>
+            <li class="lv3"><a href="#s7">2.4 边际价值分解</a></li>
+            <li class="lv2"><a href="#s8">3. 分主体：边际价值公式与 D 级算例</a></li>
+            <li class="lv3"><a href="#s9">3.1 新能源场站：偏差考核 + 现货偏离</a></li>
+            <li class="lv3"><a href="#s10">3.2 售电公司：批发采购偏差 + 零售联动</a></li>
+            <li class="lv3"><a href="#s11">3.3 储能：套利与 SOC 计划的阈值跃迁</a></li>
+            <li class="lv2"><a href="#s12">4. 精度—价值非线性：看决策改变率，而非平均 RMSE</a></li>
+            <li class="lv3"><a href="#s13">4.1 一个阈值的算术</a></li>
+            <li class="lv2"><a href="#s14">5. 投入优先级矩阵：没有绝对排序，只有条件排序</a></li>
+            <li class="lv2"><a href="#s15">6. 影子运行与归因：证明“是预测带来的钱”</a></li>
+            <li class="lv3"><a href="#s16">6.1 双轨原则</a></li>
+            <li class="lv3"><a href="#s17">6.2 统计与敏感性</a></li>
+            <li class="lv2"><a href="#s18">7. 预测改进立项书模板</a></li>
+            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s20">9. 待核与来源</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-05" data-latest="2026-12-05" data-count="136">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-05 · 136 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.16 · 2026-12-05 · 136 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
