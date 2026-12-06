@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力系统通识 D · 新角色与现货市场 | energy-skills 知识库</title>
-<meta name="description" content="现货、高比例风光、储能/构网型、VPP 与系统成本，用 2026 年装机与市场数据解释新角色如何改变系统运行。">
+<meta name="description" content="市场全景、交易日时序、鸭子曲线、账单拆解、售电风险、储能与 VPP 收益栈、绿电碳边界及主体责任，用 2026 年数据和 D 级算例解释新角色与系统成本。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -87,10 +87,10 @@
     <header class="doc-head">
       <div class="kicker">01 · BASE<i>主题笔记</i></div>
       <h1 class="doc-title">电力系统通识 D · 新角色：现货市场与风光储怎么改变电力系统</h1>
-      <p class="lede">现货、高比例风光、储能/构网型、VPP 与系统成本，用 2026 年装机与市场数据解释新角色如何改变系统运行。</p>
+      <p class="lede">市场全景、交易日时序、鸭子曲线、账单拆解、售电风险、储能与 VPP 收益栈、绿电碳边界及主体责任，用 2026 年数据和 D 级算例解释新角色与系统成本。</p>
       <p class="hook">风光储怎么改变电力系统</p>
       <div class="tags"><span class="tag">边际定价</span><span class="tag">负电价</span><span class="tag">2026 装机</span></div>
-      <div class="doc-meta"><span>约 5.4k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 14.7k 字</span><span>阅读约 29 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -98,14 +98,14 @@
       <ol>
             <li class="lv2"><a href="#s1">1. 三个变化，改变了整个系统</a></li>
             <li class="lv2"><a href="#s2">2. 现货市场如何改变系统运行</a></li>
-            <li class="lv2"><a href="#s7">3. 高比例风光带来的四个技术问题</a></li>
-            <li class="lv2"><a href="#s12">4. 储能：从"配件"到"独立主体"</a></li>
-            <li class="lv2"><a href="#s16">5. 需求侧：虚拟电厂、车网互动与绿电直连</a></li>
-            <li class="lv2"><a href="#s20">6. 系统成本：新能源越便宜，系统越贵？</a></li>
-            <li class="lv2"><a href="#s21">7. 新角色速查表</a></li>
-            <li class="lv2"><a href="#s22">8. 2026-2027 观察清单</a></li>
-            <li class="lv2"><a href="#s23">9. 六个常见误解</a></li>
-            <li class="lv2"><a href="#s24">10. 来源</a></li>
+            <li class="lv2"><a href="#s11">3. 高比例风光带来的四个技术问题</a></li>
+            <li class="lv2"><a href="#s16">4. 储能：从"配件"到"独立主体"</a></li>
+            <li class="lv2"><a href="#s21">5. 需求侧：虚拟电厂、车网互动与绿电直连</a></li>
+            <li class="lv2"><a href="#s26">6. 系统成本：新能源越便宜，系统越贵？</a></li>
+            <li class="lv2"><a href="#s29">7. 新角色速查表</a></li>
+            <li class="lv2"><a href="#s31">8. 2026-2027 观察清单</a></li>
+            <li class="lv2"><a href="#s32">9. 六个常见误解</a></li>
+            <li class="lv2"><a href="#s34">10. 来源</a></li>
       </ol>
     </details>
 
@@ -131,60 +131,95 @@
 <p>2015 年后，中长期合同在集中式市场里只用于结算、不物理执行：合约电量按合约价与现货价的差额结算。所以：</p>
 <ul><li>合约覆盖率高的机组，更希望自己被调度（报价贴近成本）；</li><li>纯现货敞口的机组，更愿意赌高价时段。</li></ul>
 <p>这条机制是《现货报价量化专家》第 1.3 节&quot;合约覆盖改变报价动机&quot;的来源。</p>
+<h3 id="s7">2.5 市场体系全景：不同交易叠加在同一度电上</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>市场</th><th>交易什么、何时交易</th><th>谁参与</th><th>价格怎么形成</th><th>与用户电费的关系</th></tr></thead><tbody><tr><td>中长期</td><td>年、月、旬/周、多日及日滚动的电量与曲线，可拆成差价合约</td><td>发电、售电、批发用户及符合条件的新型主体</td><td>双边协商、集中竞价、挂牌；形成合约价与曲线</td><td>锁定大部分电能量成本；差价盈亏改变电能量账单，但不覆盖输配、基金等科目</td></tr><tr><td>日前现货</td><td>D-1 组织 D 日分时电量、次日机组组合与计划</td><td>发电、售电、用户、储能等，准入逐省不同</td><td>报价与负荷预测进入 SCUC/SCED，形成系统、分区或节点价</td><td>决定日前中标电量的电能量价格，并影响零售联动与偏差基准</td></tr><tr><td>实时现货</td><td>D 日内滚动调整实际出力、负荷与联络线偏差</td><td>调度机构及可实时申报/被调用的主体</td><td>按最新系统状态短时出清，价格反映实时平衡、阻塞与爬坡约束</td><td>实际与日前计划的偏差按规则结算；用户即使不直接报价也可能通过零售联动承担</td></tr><tr><td>辅助服务</td><td>调频、备用、爬坡等调节能力或实际调节电量；现货连续运行区不再另设独立调峰市场</td><td>火电、水电、抽蓄、储能、VPP 等</td><td>固定补偿、市场化竞价或“容量 + 里程/电量”，性能与可用率影响所得</td><td>相关费用常进入系统运行费并由用户分摊；不是用户购买的额外一度电</td></tr><tr><td>容量机制</td><td>顶峰可用容量或可靠能力，按年、月或规则周期认定</td><td>煤电、部分气电/抽蓄、符合清单的独立储能等</td><td>政府核定容量电价、补偿或容量竞价；不等于电量价格</td><td>通过容量电价、系统运行费或相关分摊进入账单；与用户侧基本电费是两本账</td></tr><tr><td>绿电绿证</td><td>绿电合同的电能量与环境价值，或单独的绿证；年、月及更短周期均可</td><td>新能源、售电、用户、聚合商</td><td>绿电交易形成电能量价与环境价值，绿证单独成交价由供需形成</td><td>绿电溢价或绿证费用通常由自愿买方承担；不是所有用户的统一加价</td></tr><tr><td>省间与区域市场</td><td>跨省跨区中长期、现货、绿电及区域统一出清；多年、年、月、日前和日内</td><td>送受端电网、发电、售电、用户及区域内主体</td><td>双方协商、集中竞价或区域统一出清，叠加通道能力、输电价、线损与省间衔接</td><td>影响受端购电成本、联络线计划与省内边界；落地价不能只看出清价，见<a href="省间与跨区交易-2026-11.html">省间与跨区交易</a></td></tr></tbody></table></div>
+<p>它们不是“建了现货就取消中长期”的替代关系，而是<strong>中长期锁风险、日前排计划、实时纠偏差、辅助服务保平衡、容量机制保可用、绿电绿证交易环境属性</strong>。同一主体可同时参加多个品种，但同一 MW、同一时段和同一环境权益不能重复售卖；详见<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>。</p>
+<h3 id="s8">2.6 一个交易日的完整时序</h3>
+<aside class="note"><p>下表把 D 日与 D 日前、D 日后的动作压在一张“24 小时 + 前后延伸”的示意表中；钟点、提前期、时段长度和结算顺序均以本省规则为准。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>示意时间</th><th>谁做什么</th><th>形成什么</th><th>价格与偏差从哪里来</th></tr></thead><tbody><tr><td>D-若干日至 D-2</td><td>交易中心组织年/月/月内交易；发电、售电和用户调整持仓与曲线</td><td>中长期合同、曲线及通道计划</td><td>成交合同价；预测偏差开始形成未来现货敞口</td></tr><tr><td>D-1 上午至申报截止</td><td>发电、售电、储能、VPP 和用户更新负荷、新能源、SOC 与检修预测，提交量价或曲线</td><td>日前申报、可用容量与边界条件</td><td>预测误差、报价和可用容量共同影响供给曲线</td></tr><tr><td>D-1 下午至晚间</td><td>交易机构与调度做安全校核、SCUC/SCED，发布日前出清和计划</td><td>日前价、中标曲线、机组组合与联络线计划</td><td>边际能量、阻塞、网损、备用和启停约束共同形成价格；中标量不等于实际用量</td></tr><tr><td>D 日 00:00—06:00</td><td>调度执行夜间计划；储能、用户和聚合商按负荷与 SOC 调整，值班员处理设备异常</td><td>夜间发用电、充电和联络线实际曲线</td><td>夜间负荷、风电与机组最小出力偏离预测，实时价可能低于日前</td></tr><tr><td>D 日 06:00—10:00</td><td>早峰爬坡，跟踪负荷和新能源预测；可调资源执行放电、减产或转移</td><td>早峰执行曲线、调节指令与偏差</td><td>爬坡紧张、机组非停或负荷超预期可推高实时价</td></tr><tr><td>D 日 10:00—15:00</td><td>光伏爬坡与回落，储能和可调负荷按规则消纳午间富余电力</td><td>午间充电、用电、限发及实时平衡结果</td><td>新能源超预期、阻塞和下调困难可形成低价或负价，预测偏差同时累积</td></tr><tr><td>D 日 15:00—24:00</td><td>光伏退出、晚峰爬坡；资源保留或释放 SOC，调度滚动平衡，聚合商监控执行</td><td>晚峰放电、削峰、调用和实际关口曲线</td><td>晚峰稀缺、备用与爬坡约束可放大价格；日前未覆盖的敞口在此时尤其昂贵</td></tr><tr><td>D 日日内滚动</td><td>最新天气、故障和负荷进入滚动出清；可申报主体调整头寸，EMS 修正 SOC 与负荷</td><td>实时价、实时中标/调用与偏差电量</td><td>实时价不等于日前价；同一小时的合同、日前、实时和考核分别记账</td></tr><tr><td>D+1 至 D+若干日</td><td>计量采集、基线认定、数据确认、交易机构出具结算依据，电网企业收付</td><td>电量底码、偏差、考核、补偿与结算单</td><td>表计时标、倍率、基线和实际执行差异会改变账面结果</td></tr><tr><td>月末及后续退补</td><td>对账、开票、信用与保证金复核、零售账单和收益分成，处理争议与跨月退补</td><td>月度账单、差异桥、复盘与补退</td><td>中长期差价、现货、分摊、考核和零售条款最终合并；不能只用月均价解释</td></tr></tbody></table></div>
+<p>简化地说，电能量结算可理解为“<strong>中长期差价 + 日前计划 + 实时偏差 + 补偿/考核/分摊</strong>”的组合，但全电量差价、日前与实时的具体公式逐省不同，必须先确认结算参考点和合同曲线，见<a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核</a>。</p>
+<h3 id="s9">2.7 新能源“报量不报价”、机制电价与捕获价</h3>
+<ul><li><strong>报量不报价不等于不申报</strong>：价格接受者通常申报预测出力、可用容量或规则要求的曲线，由市场出清决定其量；可报价主体则把“愿意以什么价格发多少”分段报入。近零边际成本使新能源在竞争性时段倾向低价，但实际报价还受预测、考核和结算规则影响。</li><li><strong>预测偏差是真实成本</strong>：申报曲线与实际出力不一致时，偏差可能按实时价、偏差回收或考核处理；预测越准、聚合越分散、可调节资源越多，偏差成本通常越可控。</li><li><strong>136 号后的“全部入市”不等于“全部电量按现货价结算”</strong>：新能源进入中长期、现货等市场，机制电价只覆盖规则认定的机制电量；机制外电量更直接承受市场价，不能把“入市”理解成所有电量都进入实时现货。</li><li><strong>机制电价改变报价动机，但不制造统一的“零价策略”</strong>：机制电量按市场参考价与机制电价进行双向差价结算时，现货低价可能触发补付、高价可能触发回收；合约覆盖、考核基准、限电与绿电收益都会改变实际激励。</li><li><strong>捕获价、负荷加权价和简单均价是三个口径</strong>：捕获价通常指新能源场站或组合实际结算收入与对应上网电量之比，须注明是否含中长期差价、机制结算和补偿；负荷加权价按用户各时段用电量加权，反映买方曲线成本；简单平均价给每个时段相同权重。光伏集中在中午发电，其捕获价可能明显低于晚峰负荷加权价，月度复盘见<a href="电力市场月度监测与复盘-2026-11.html">电力市场月度监测与复盘</a>。</li></ul>
+<h3 id="s10">2.8 高比例新能源日的价格形态：鸭子曲线</h3>
+<aside class="note"><p>下表为 <strong>D 级合成的 24 时段示意</strong>，不对应任何省份、日期或限价，也不是报价预测；负价只有在市场规则允许且结算口径一致时才会出现。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">合成价（元/MWh）</th><th>典型系统状态</th><th>储能 / 可调负荷动作示例</th></tr></thead><tbody><tr><td>00:00</td><td style="text-align:right">220</td><td>夜间负荷较低</td><td>检查 SOC，不宜为等待中午而错过所有可行窗口</td></tr><tr><td>01:00</td><td style="text-align:right">200</td><td>供给宽松</td><td>可按计划小幅充电，同时保留调度与需量裕度</td></tr><tr><td>02:00</td><td style="text-align:right">180</td><td>风电可能增强</td><td>跟踪实时价，不把日前价当成最终成交价</td></tr><tr><td>03:00</td><td style="text-align:right">160</td><td>低谷</td><td>在功率、SOC 和需量约束内安排充电</td></tr><tr><td>04:00</td><td style="text-align:right">150</td><td>低谷</td><td>检查早峰放电所需能量与备用容量</td></tr><tr><td>05:00</td><td style="text-align:right">170</td><td>负荷开始回升</td><td>停止追低，准备早峰策略</td></tr><tr><td>06:00</td><td style="text-align:right">230</td><td>早高峰爬坡</td><td>可放电或转移可中断负荷，避免抬高关口需量</td></tr><tr><td>07:00</td><td style="text-align:right">330</td><td>早峰、光伏尚未完全发力</td><td>按 SOC 与后续晚峰机会分配放电</td></tr><tr><td>08:00</td><td style="text-align:right">300</td><td>负荷仍高、光伏上行</td><td>减少高价购电，保留部分能量至晚峰</td></tr><tr><td>09:00</td><td style="text-align:right">180</td><td>光伏快速爬坡</td><td>停止放电，评估午间充电空间</td></tr><tr><td>10:00</td><td style="text-align:right">80</td><td>净负荷下降</td><td>准备充电，但先核对并网上限和变压器负荷</td></tr><tr><td>11:00</td><td style="text-align:right">20</td><td>光伏大发</td><td>按预测逐步充电，避免所有资源同时挤在一个小时</td></tr><tr><td>12:00</td><td style="text-align:right">-80</td><td>中午深谷，可能负价</td><td>在规则允许且设备可行时充电；负价收入还要看结算方向</td></tr><tr><td>13:00</td><td style="text-align:right">-120</td><td>过剩与下调困难</td><td>充电、增加可转移负荷；不得忽略需量与设备安全</td></tr><tr><td>14:00</td><td style="text-align:right">-60</td><td>光伏仍高、负荷缓升</td><td>完成主要充电，预留晚峰放电空间</td></tr><tr><td>15:00</td><td style="text-align:right">40</td><td>价格修复</td><td>停止低效充电，校核 SOC 与晚峰缺口</td></tr><tr><td>16:00</td><td style="text-align:right">180</td><td>光伏回落、净负荷上升</td><td>进入保供状态，可调负荷准备削峰</td></tr><tr><td>17:00</td><td style="text-align:right">350</td><td>晚峰开始、爬坡紧张</td><td>放电、削减可转移负荷，保留必要备用</td></tr><tr><td>18:00</td><td style="text-align:right">620</td><td>晚峰与新能源退出叠加</td><td>按指令和合同执行，不超 SOC/功率边界</td></tr><tr><td>19:00</td><td style="text-align:right">780</td><td>当日紧张时段</td><td>优先兑现高峰价值，同时守住需量和应急裕度</td></tr><tr><td>20:00</td><td style="text-align:right">650</td><td>晚峰仍高</td><td>优化剩余能量，避免在尖峰末端提前放空</td></tr><tr><td>21:00</td><td style="text-align:right">450</td><td>负荷回落</td><td>退出高价策略，检查调用与偏差记录</td></tr><tr><td>22:00</td><td style="text-align:right">320</td><td>价格下行</td><td>恢复 SOC 前先比较次日预期与循环成本</td></tr><tr><td>23:00</td><td style="text-align:right">260</td><td>回归夜间宽松</td><td>对账、复盘并更新次日预测，不机械复制今日曲线</td></tr></tbody></table></div>
+<p>这就是常见的“<strong>鸭子曲线</strong>”：中午光伏把净负荷和价格压深，傍晚光伏退出后负荷与价格快速抬升。阴雨天、无风日或来水偏枯时，新能源供给减少，价格中枢和晚峰稀缺风险可能回升；反之，大风、晴朗与外送受限叠加时，深谷和负价可能更多。储能的动作不是简单“最低价充满、最高价放完”，还要同时考虑效率、衰减、需量、辅助服务占用和 SOC 路径。</p>
 <hr>
-<h2 id="s7">3. 高比例风光带来的四个技术问题</h2>
-<h3 id="s8">3.1 出力波动与预测误差</h3>
+<h2 id="s11">3. 高比例风光带来的四个技术问题</h2>
+<h3 id="s12">3.1 出力波动与预测误差</h3>
 <p>风电出力由风速决定，光伏由辐照与云量决定，两者都难以精确预测。预测误差在现货里直接变成偏差结算或考核——这是新能源&quot;报量不报价&quot;时最现实的成本。</p>
-<h3 id="s9">3.2 惯量下降</h3>
+<h3 id="s13">3.2 惯量下降</h3>
 <p>同步发电机转子有惯性，能在扰动瞬间&quot;顶住&quot;频率。风光通过逆变器并网，<strong>不提供天然惯量</strong>。新能源占比越高，频率变化越快，对一次调频与快速备用的要求越高。</p>
-<h3 id="s10">3.3 调频与调压资源紧张</h3>
+<h3 id="s14">3.3 调频与调压资源紧张</h3>
 <p>风光不参与或很少参与调频；煤电低负荷运行时调频能力也下降。于是调频资源变贵，储能、虚拟电厂的价值上升。</p>
-<h3 id="s11">3.4 宽频振荡与次同步振荡</h3>
+<h3 id="s15">3.4 宽频振荡与次同步振荡</h3>
 <p>大量电力电子设备并网后，可能出现传统稳定分析覆盖不到的高频/低频振荡问题（宽频振荡）。这是工程界近年的热点，也是&quot;构网型&quot;技术被提出的背景之一。</p>
 <p><strong>消纳问题</strong>：以上四个问题叠加，就表现为弃风弃光。弃电不是&quot;电多了用不掉&quot;这么简单，而是<strong>灵活性资源不足 + 外送通道受限 + 价格信号不到位</strong>的综合结果。</p>
 <hr>
-<h2 id="s12">4. 储能：从&quot;配件&quot;到&quot;独立主体&quot;</h2>
-<h3 id="s13">4.1 两种并网方式</h3>
+<h2 id="s16">4. 储能：从&quot;配件&quot;到&quot;独立主体&quot;</h2>
+<h3 id="s17">4.1 两种并网方式</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类型</th><th>原理</th><th>特点</th></tr></thead><tbody><tr><td>跟网型（grid-following）</td><td>跟随电网电压相位注入电流</td><td>技术成熟、成本低；弱电网下稳定性差</td></tr><tr><td>构网型（grid-forming）</td><td>主动建立电压与频率参考</td><td>可提供惯量与电压支撑；成本高、控制复杂</td></tr></tbody></table></div>
 <p>构网型储能的政策推动，本质是<strong>用储能补上新能源缺失的惯量</strong>。</p>
-<h3 id="s14">4.2 四种收入来源</h3>
+<h3 id="s18">4.2 四种收入来源</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>来源</th><th>说明</th><th>关键参数</th></tr></thead><tbody><tr><td>现货套利</td><td>低价充、高价放</td><td>峰谷价差、循环次数、效率</td></tr><tr><td>辅助服务</td><td>调频、备用</td><td>调用频次、性能考核</td></tr><tr><td>容量补偿</td><td>按可用容量获得固定补偿</td><td>补偿标准、可用率</td></tr><tr><td>用户侧价值</td><td>需量管理、峰谷套利、备用</td><td>需量电价、停电损失</td></tr></tbody></table></div>
 <p><strong>套利门槛</strong>（《现货报价量化专家》第 8 章的结论）：价差必须覆盖&quot;循环成本 ÷ 往返效率&quot;。以循环成本 60 元/MWh、效率 88% 为例，门槛约 68.2 元/MWh——价差低于这个数，充放一次就是亏的。</p>
-<h3 id="s15">4.3 为什么储能&quot;看着火、赚钱难&quot;</h3>
+<h3 id="s19">4.3 为什么储能&quot;看着火、赚钱难&quot;</h3>
 <ul><li>现货价差在新能源高占比省份反而不稳定（中午深谷、傍晚尖峰），对预测要求高；</li><li>容量补偿标准逐省不同，且随政策调整；</li><li>辅助服务市场盘子有限，调用次数不可控；</li><li>电池衰减与安全成本常被低估。</li></ul>
 <p><strong>2026 年运行参照</strong>：截至 2025 年底，全国新型储能装机 <strong>1.36 亿 kW</strong>，较&quot;十三五&quot;末增长超 40 倍；<strong>2026-10 已达 1.53 亿 kW / 3.96 亿 kWh</strong>（A，年度复盘口径）；2026 年 1-9 月等效利用小时 <strong>915 h</strong>（同比 +10 h）。&quot;十五五&quot;顶层目标已由 1565 号给出：<strong>2030 年 3 亿 kW、平均时长 3 h 左右</strong>（A，能源局答记者问）。装机增长快、利用小时仍低，&quot;有装机、没调用&quot;是收益模型的第一道风险。</p>
+<h3 id="s20">4.4 收益栈：先定身份与排他，再谈叠加</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收益项</th><th>能否与其他收益共存</th><th>主要冲突 / 核算纪律</th></tr></thead><tbody><tr><td>现货套利</td><td>可与部分容量、需量管理在不同时段共存</td><td>充电付电费、放电得收入；同一 MW、同一时段不能重复申报或重复计收入</td></tr><tr><td>调频、备用、爬坡</td><td>可与现货按时段或容量切换，部分省份允许现货 + 调频</td><td>预留功率与 SOC 会放弃套利；调用不确定，性能不达标还会扣减</td></tr><tr><td>容量电价 / 可靠容量补偿</td><td>与现货、辅助服务通常是部分兼容，具体看可用率和调用义务</td><td>按折算容量与可用率考核；不是所有用户侧或配储项目都有资格</td></tr><tr><td>容量租赁</td><td>租赁期内，已租出容量的使用权通常归承租方</td><td>出租方不能再把同一容量自营套利或重复出租；能否同时享容量电价逐省、逐合同确认</td></tr><tr><td>需求响应补偿</td><td>可作为独立项目收入；与现货、辅助服务同场竞用时存在排他</td><td>调用占用功率、电量和基线；同一响应量不得在多个项目重复申报、重复领取</td></tr><tr><td>需量管理</td><td>与现货套利可能自然同时发生：同一次放电既降低购电电费，也可能削减月度最大需量</td><td>只有放电覆盖关口需量峰值、且计费方式允许或申报值可调整时才形成需量节省；充电也可能抬高需量</td></tr><tr><td>动态增容、备电与停电损失避免</td><td>更像避免的资本开支或风险损失，不等于现金收入</td><td>备电要求常驻 SOC，与满仓套利冲突；货币化须有扩容计划或停电损失证据</td></tr></tbody></table></div>
+<p>判断顺序可以写成：<strong>先确认项目身份和市场资格 → 再切分租赁、容量义务与可用功率 → 把每小时分给现货/辅助服务/DR/备电 → 最后扣充电成本、退化、考核和分摊</strong>。因此，收益堆叠不是把各行的年收入相加；具体判定树见<a href="储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.html">储能收益堆叠实操</a>，品种与费用口径见<a href="国内辅助服务市场-2026-12.html">国内辅助服务市场</a>，用户侧需量与充电约束见<a href="工商业储能实务-2026-12.html">工商业储能实务</a>。</p>
 <hr>
-<h2 id="s16">5. 需求侧：虚拟电厂、车网互动与绿电直连</h2>
-<h3 id="s17">5.1 虚拟电厂（VPP）</h3>
+<h2 id="s21">5. 需求侧：虚拟电厂、车网互动与绿电直连</h2>
+<h3 id="s22">5.1 虚拟电厂（VPP）</h3>
 <p>把分散的可调负荷、分布式电源、储能聚合起来，作为一个整体参与市场。357 号文（2025-04-11）把它确立为新市场主体，目标是 2027 年调节能力 2000 万 kW 以上、2030 年 5000 万 kW 以上。截至 2025 年底，全国 VPP <strong>470 个项目、实测最大调节能力 1,685 万 kW</strong>（A）；<strong>2026-06 已增至 592 个项目、最大调节能力 2,042.8 万 kW</strong>（A，814 号答记者问口径）；2026 年媒体所称&quot;1.2 亿 kW&quot;是接入/聚合容量口径（C），不能当作可调能力。<strong>2026-12-01 印发的 814 号指引把入市操作首次成体系</strong>：聚合单元分直控型/小时响应型/日前响应型、原则上 ≥1 MW/连续 ≥1 h、一资源一运营商、售电资质与履约保障、同一出清节点上下网分别计量（A，细则见 <a href="虚拟电厂聚合商运营手册-2026-12.html">VPP 聚合商运营手册</a>）。</p>
 <p>需要区分三种形态（《虚拟电厂专家》第 2 章）：</p>
 <ol><li><strong>邀约型</strong>：政府或电网发起，给补贴，目前主流；</li><li><strong>市场型</strong>：直接报量报价参与现货或辅助服务；</li><li><strong>自主调度型</strong>：跨空间聚合优化，尚在探索。</li></ol>
 <p><strong>它不是&quot;概念&quot;</strong>，但也不是&quot;躺赚&quot;：收益最终要通过售电公司或用户账单传导，2026 年零售侧普遍亏损时，VPP 的分成空间会被压缩。</p>
-<h3 id="s18">5.2 车网互动（V2G）</h3>
+<h3 id="s23">5.2 车网互动（V2G）</h3>
 <p>电动车电池在停驶时向电网放电。技术上可行，经济性取决于：</p>
 <ul><li>放电补偿标准（各地差异大）；</li><li>电池衰减成本；</li><li>用户参与意愿与充电桩能力。</li></ul>
 <p>目前多为试点，规模化仍需时间。</p>
-<h3 id="s19">5.3 绿电直连与算电协同</h3>
+<h3 id="s24">5.3 绿电直连与算电协同</h3>
 <ul><li><strong>绿电直连</strong>：新能源电站通过专线直接向用户供电，绕过公共电网的部分环节，适合数据中心、出口型企业。政策依据是《关于有序推动绿电直连发展有关事项的通知》（发改能源〔2025〕650号）；</li><li><strong>算电协同</strong>：数据中心负荷可时移，与新能源出力、电价信号联动，是&quot;可调负荷&quot;最典型的场景之一。</li></ul>
 <p>这两者是 2025-2026 年的政策热点，规则细节仍在完善，<strong>具体准入与结算方式要查最新文件</strong>。</p>
+<h3 id="s25">5.4 售电公司的一天：批发采购、零售承诺与信用</h3>
+<p>售电公司不是“低买高卖”的简单中间商，而是把分散用户的负荷聚合成批发头寸，再用零售合同分配价格、曲线和偏差风险。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时点</th><th>主要动作</th><th>风险信号</th></tr></thead><tbody><tr><td>年度 / 月度窗口</td><td>预测客户电量与曲线，购买中长期，确定零售套餐成本锚</td><td>总量签约达标但高价时段覆盖不足；合同曲线与客户曲线错配</td></tr><tr><td>D-1</td><td>更新次日 96 点或更细负荷，补买/卖出月内、日滚动头寸，审核用户申报</td><td>预测偏差、市场流动性不足、临近日无法按公告价成交</td></tr><tr><td>D 日</td><td>监控实际负荷、现货价格、用户停产与空调负荷，处理异常和信用预警</td><td>现货暴涨、用户超用、偏差扩大；零售固定价与批发成本倒挂</td></tr><tr><td>结算日 / 月末</td><td>核对中长期差价、日前、实时、偏差回收、系统运行费和用户账单</td><td>另担费用或跨月退补未传导，坏账、保证金不足与现金流紧张</td></tr></tbody></table></div>
+<ul><li><strong>固定价套餐</strong>：售电公司承担批发价上涨和用户超预期用电的主要风险；若没有足够中长期覆盖，现货尖峰可能造成批零倒挂。</li><li><strong>市场价 / 联动价套餐</strong>：批发价格和曲线风险更多传给用户，售电公司主要承担偏差、信用、服务和条款约定的浮动价风险；但“联动”不等于用户账单只随一个均价变化。</li><li><strong>信用是交易能力的一部分</strong>：保证金、保函、授信和追缴机制决定能否继续持仓与申报；用户违约或售电公司自身信用恶化，都可能触发限仓、追加担保或退出。</li><li><strong>批零倒挂</strong>指批发采购与履约成本高于零售电能量收入，不等于到户账单中的输配、基金等科目亏损。分析时先统一比较范围，再拆采购、偏差、信用、获客和系统成本，见<a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合</a>。</li></ul>
 <hr>
-<h2 id="s20">6. 系统成本：新能源越便宜，系统越贵？</h2>
+<h2 id="s26">6. 系统成本：新能源越便宜，系统越贵？</h2>
 <p>这是一个反直觉但很重要的结论。</p>
 <p>新能源的<strong>电量成本</strong>很低（边际成本接近零），但它带来三类额外成本：</p>
 <ol><li><strong>调节成本</strong>：需要煤电深度调峰、储能、需求响应来平衡；</li><li><strong>备用与容量成本</strong>：风光&quot;靠天吃饭&quot;，必须保留可调容量顶峰；</li><li><strong>网络成本</strong>：新能源多在偏远地区，需要加强电网与外送通道。</li></ol>
 <p>这些成本最终体现为：<strong>辅助服务费用、容量电价、系统运行费</strong>。</p>
 <p>2026 年 Q1-Q3 全国平均系统运行费约 <strong>0.068 元/kWh</strong>，同比约 <strong>+93%</strong>（省别差异极大，引用须注明省份与月份）。叠加现货价格下行，直接导致售电公司批零倒挂、批量退出。这说明：<strong>电能量价格便宜，不等于用户电价便宜</strong>。</p>
+<h3 id="s27">6.1 账单拆解：现货价只是电能量科目的一部分</h3>
+<p>工商业账单通常由以下几类组成；是否单列、按电量还是按容量计、哪些费用进入力调基数，均逐省不同。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>科目</th><th>计费基础与含义</th><th>常见误区</th></tr></thead><tbody><tr><td>电能量：中长期</td><td>合同电量、曲线、合同价及差价结算</td><td>把年度合约当成物理上必须执行的同一度电，或忽略曲线与参考点</td></tr><tr><td>电能量：现货及偏差</td><td>日前、实时、偏差回收和零售联动等净额</td><td>只看日前均价，忽略实时偏差、曲线和跨月退补</td></tr><tr><td>输配电价</td><td>通常按电压等级和电量计，可能含两部制安排</td><td>把它与系统运行费混为一谈，或在含税价上重复加税</td></tr><tr><td>系统运行费及辅助服务分摊</td><td>容量、辅助服务、不平衡资金等，多数按电量分摊，具体构成逐省不同</td><td>认为辅助服务只由发电厂承担，或把全国均值当本省账单标准</td></tr><tr><td>政府性基金及附加</td><td>按电量和适用政策逐项计算，减免范围依用户类别而定</td><td>用一个固定数概括所有基金，忽略减免与退补</td></tr><tr><td>基本电费：容量 / 需量</td><td>按变压器容量（kVA）或最大需量（kW）及省级电价计</td><td>把 kW 当 kWh；认为合同需量申报越低越省，忽略 105% 规则与 40% 下限</td></tr><tr><td>力调电费及其他</td><td>按功率因数和本省基数奖惩；另有高可靠性、备用费、退补等可能科目</td><td>用瞬时功率因数代替月抄见电量计算，或漏计双电源等费用</td></tr><tr><td>峰谷分时</td><td>通过各时段电量、电能量价格或零售套餐系数体现，不是天然的独立附加费</td><td>以为取消政府固定分时表就是取消一切峰谷价格；入市与代理购电通道规则不同</td></tr></tbody></table></div>
+<p><strong>D 级合成账单算例</strong>：假设某工商业用户月用电 <strong>100 万 kWh</strong>、月最大需量 <strong>2,000 kW</strong>，按实际最大需量计费且不触发超需惩罚；以下费率除特别说明外均为演示值，不对应任何省份、月份或真实合同。为简化差价计算，假设全月现货结算参考价统一为 0.30 元/kWh、中长期合同电量 80 万 kWh、合约价 0.45 元/kWh，且只计买方正向差价；真实账单须按分时曲线、合同约定和结算参考点逐时段计算。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算（全部为 D 级演示参数）</th><th style="text-align:right">金额（元）</th></tr></thead><tbody><tr><td>现货电能量（全量示意）</td><td>1,000,000 kWh × 0.30 元/kWh</td><td style="text-align:right">300,000</td></tr><tr><td>中长期差价净支出</td><td>800,000 kWh ×（0.45 − 0.30）元/kWh</td><td style="text-align:right">120,000</td></tr><tr><td>输配电费</td><td>1,000,000 kWh × 0.15 元/kWh</td><td style="text-align:right">150,000</td></tr><tr><td>系统运行费</td><td>1,000,000 kWh × 0.068 元/kWh；取库内 2026 年 Q1—Q3 全国均值作量级演示，不代表本省</td><td style="text-align:right">68,000</td></tr><tr><td>政府性基金及附加</td><td>1,000,000 kWh × 0.02 元/kWh</td><td style="text-align:right">20,000</td></tr><tr><td>基本电费（实际需量）</td><td>2,000 kW × 40 元/kW·月</td><td style="text-align:right">80,000</td></tr><tr><td>力调、高可靠性及退补</td><td>假设本月均为 0；实际可能为正、为负或跨月补退</td><td style="text-align:right">0</td></tr><tr><td><strong>合计 / 折合度电</strong></td><td>738,000 元 ÷ 1,000,000 kWh</td><td style="text-align:right"><strong>738,000 / 0.738 元/kWh</strong></td></tr></tbody></table></div>
+<p>本例电能量合计 420,000 元，占账单约 <strong>56.9%</strong>；其余约 <strong>43.1%</strong> 来自输配、系统运行、基金和基本电费。实际复算方法、105%/40% 与力调口径见<a href="中国电价现行政策与查证-2026-11.html">中国电价现行政策与查证</a>和<a href="中国电价制度谱系-2026-11.html">中国电价制度谱系</a>。</p>
+<p>再做一个 <strong>D 级敏感性演示</strong>：若下月上述 <strong>20 万 kWh</strong> 净现货敞口的采购价下降 0.10 元/kWh，电能量可少 20,000 元；若系统运行费同时增加 0.02 元/kWh，就增加 20,000 元，最大需量再增 100 kW 还会增加 4,000 元。在其他条件不变时，账单反而增加 <strong>4,000 元</strong>。所以“现货降价”只说明一个价格变量，不等于账单下降。</p>
+<h3 id="s28">6.2 绿电、绿证与碳：四条路径不能混算</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>路径</th><th>一句话对照</th><th>凭证与边界</th></tr></thead><tbody><tr><td>绿电交易</td><td>电能量与环境价值通过省内或省间合同一起采购</td><td>合同、结算单及绿证确权安排；具体证电联动以规则为准</td></tr><tr><td>单独买绿证</td><td>只购买可再生能源电量的环境属性，不改变物理供电路径</td><td>须核销到主张主体；1 张绿证对应 1,000 kWh，同一电量不能重复主张</td></tr><tr><td>绿电直连</td><td>新能源通过专线向用户供电，物理关系更直接</td><td>仍需核对接入、输配/系统费用、计量和环境属性归属</td></tr><tr><td>自发自用</td><td>用户自建分布式并优先自用</td><td>以计量记录和可取得的绿证为依据；合同要约定环境属性归谁</td></tr></tbody></table></div>
+<p>绿证支持的是<strong>范围二绿电消费声明、RE100 或 ESG 等用途</strong>，不是一吨减排量，不能抵国内碳配额清缴，也不能当作碳中和抵消工具。CBAM 不认可用绿证核减产品隐含排放，欧盟电池法规碳足迹也有类似边界；出口企业因此要“绿电消费账”和“产品碳足迹账”双轨准备。企业仍购买绿电，通常是为了范围二核算、客户与出口供应链要求、RE100 承诺及长期用能安排，而不是为了让绿证替代碳抵消。详见<a href="绿电交易与绿证市场实务-2026-12.html">绿电交易与绿证市场实务</a>和<a href="碳资产实务-2026-11.html">碳资产实务 §6A</a>。</p>
 <hr>
-<h2 id="s21">7. 新角色速查表</h2>
+<h2 id="s29">7. 新角色速查表</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>角色</th><th>提供什么</th><th>主要收入</th><th>主要风险</th></tr></thead><tbody><tr><td>新能源电站</td><td>低边际成本电量</td><td>市场电价 + 机制电价（136 号文）</td><td>预测偏差、消纳、机制电价退坡</td></tr><tr><td>储能</td><td>调节、顶峰、惯量</td><td>现货套利 + 辅助服务 + 容量补偿</td><td>价差收窄、调用不足、衰减</td></tr><tr><td>虚拟电厂</td><td>聚合可调负荷</td><td>需求响应补贴 + 现货/辅助服务分成</td><td>零售侧传导不畅、用户流失</td></tr><tr><td>售电公司</td><td>购电与零售服务</td><td>批零价差 + 服务费</td><td>批零倒挂、偏差考核、用户违约</td></tr><tr><td>大用户</td><td>可调负荷、绿电需求</td><td>成本节约、绿证与碳资产</td><td>偏差考核、合同条款风险</td></tr><tr><td>电网企业</td><td>输配与系统服务</td><td>输配电价 + 系统运行费</td><td>投资监管、安全责任</td></tr></tbody></table></div>
+<h3 id="s30">7.1 新角色的共性准入与责任</h3>
+<p>下表只写通用环节，<strong>注册门槛、容量下限、测试时长、保函比例、偏差免考带和退出窗口均逐省、逐品种待核</strong>，不能把一国字号指引当成全省操作细则。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>角色</th><th>注册与代理</th><th>计量与数据</th><th>履约、偏差与退出的共性责任</th></tr></thead><tbody><tr><td>储能</td><td>按独立、配储或聚合身份注册；身份变更可能需重新备案、测试和结算确认</td><td>充放电分别计量，关口、站内与 PCS 数据可映射；SOC 和可用容量可上报</td><td>承担可用率、响应/计划偏差与考核；容量或租赁义务未清、合同和结算未完成时不能随意退出</td></tr><tr><td>VPP / 聚合商</td><td>按 VPP—聚合单元—资源分层注册；一资源一运营商，参与电能量通常需售电资质与履约保障</td><td>上下网分别计量、不可互抵；基线由负荷管理中心等有权机构确定，运营商不能自算</td><td>对申报、调用执行、基线与考核负责；退出要释放资源、处理未结合同并完成清算，见<a href="虚拟电厂聚合商运营手册-2026-12.html">运营手册</a></td></tr><tr><td>售电公司</td><td>完成市场注册、零售合同与信用安排；代理关系和用户范围须可核验</td><td>获取用户关口电量与曲线，保证账单、合同和结算户号对应</td><td>承担批发持仓、组合偏差、用户坏账和追加担保责任；退出涉及用户转移、保证金与跨月退补</td></tr><tr><td>分布式光伏</td><td>先有备案、并网与购售电通道，再决定直接注册、售电代理或聚合；身份与结算方式一致</td><td>发电、上网、下网和关口表分开，时标与倍率可追溯；上下网不可净电量互抵</td><td>预测与出力偏差按直接、代理或聚合合同归属；退出或换聚合商须处理合同周期、注册变更和绿证归属，见<a href="分布式光伏入市-2026-12.html">分布式光伏入市</a></td></tr><tr><td>大用户</td><td>选择批发、零售或代理通道；批发直入还需满足当地准入、信用和交易能力要求</td><td>关口表和分时曲线是偏差、需量与账单的共同依据</td><td>批发用户承担签约、曲线和偏差责任，零售用户按套餐分担；退出受合同期、注册变更和清算窗口约束</td></tr></tbody></table></div>
 <hr>
-<h2 id="s22">8. 2026-2027 观察清单</h2>
+<h2 id="s31">8. 2026-2027 观察清单</h2>
 <ul><li><strong>现货新规定稿</strong>：2026-10-19 征求意见稿，拟 2027-01-01 施行，关注新能源、储能、VPP 的联合报价条款；</li><li><strong>136 号文机制电价的退坡节奏</strong>：各省竞价结果与执行年限；</li><li><strong>容量电价扩围</strong>：独立储能、虚拟电厂是否能获得容量补偿；</li><li><strong>系统运行费的分摊规则</strong>：是否从&quot;按电量&quot;转向&quot;按容量/按峰荷&quot;；</li><li><strong>南方区域市场的跨省结算</strong>：2026-10-24 转正后的价差、阻塞盈余分配；</li><li><strong>绿电直连与算电协同</strong>的准入细则；</li><li><strong>1565 号执行</strong>：&quot;十五五&quot;储能方案（2030 年 3 亿 kW/3 h）的年度分解与地方承接；</li><li><strong>世界系统形态对照</strong>：中国&quot;大同步+大直流&quot;与海外多区耦合的差异如何影响跨省交易，见 <a href="世界电力系统速览-2026-12.html">世界电力系统速览</a>。</li></ul>
 <hr>
-<h2 id="s23">9. 六个常见误解</h2>
+<h2 id="s32">9. 六个常见误解</h2>
 <ol><li><strong>&quot;新能源便宜，所以电价会一直降&quot;</strong>——电量成本降，系统成本升；用户侧电价取决于两者之和。</li><li><strong>&quot;储能靠峰谷套利就能回本&quot;</strong>——价差要覆盖循环成本与效率损失，多数省份的价差并不稳定。</li><li><strong>&quot;虚拟电厂就是需求响应换了个名字&quot;</strong>——需求响应是&quot;临时减少用电&quot;，VPP 是&quot;常态化参与市场&quot;，主体资格、结算方式都不同。</li><li><strong>&quot;负电价说明电太多，应该少建新能源&quot;</strong>——负电价更多说明灵活性不足与通道受限，解法是储能、需求响应与外送，而不是停建。</li><li><strong>&quot;构网型储能只是营销词&quot;</strong>——它对应真实的惯量与电压支撑需求，弱电网地区尤其明显。</li><li><strong>&quot;容量电价是补贴&quot;</strong>——它是成本回收机制，补偿的是&quot;顶峰能力&quot;这种市场本身难以定价的服务。</li></ol>
+<h3 id="s33">9.1 自测题（8 道，附答案要点）</h3>
+<ol><li><strong>中长期、现货、辅助服务和容量机制为什么不是互相替代？</strong> 答案要点：分别处理价格风险与曲线、短期能量平衡与偏差、调节能力/电量、顶峰可用性；同一资源可参与，但同一 MW、时段和权益不能重复售卖。</li><li><strong>D-1 中标后，为什么 D 日实际用电和日前中标量仍可能不同？差价在哪里产生？</strong> 答案要点：负荷、新能源、故障和指令会改变实际曲线；实时滚动平衡处理偏差，中长期按合同曲线和参考点差价结算，另有考核、补偿与分摊。</li><li><strong>“新能源全部入市”是否意味着全部电量都按实时现货价结算？捕获价与负荷加权价有何不同？</strong> 答案要点：不是；中长期和机制电量仍按各自规则结算。捕获价是主体实际收入除以其电量，负荷加权价按用户各时段用电量加权，简单均价则给各时段相同权重。</li><li><strong>用本节账单算例说明：为什么现货均价下降，到户电费仍可能上升？</strong> 答案要点：本例合计 738,000 元、0.738 元/kWh；电能量之外还有输配、系统运行、基金和基本电费。现货只作用于部分电量，其他科目、需量、偏差和退补可能反向变化。</li><li><strong>固定价与市场价零售套餐中，售电公司的风险有何不同？</strong> 答案要点：固定价下售电公司承担更多批发涨价、负荷超预期和批零倒挂风险；联动价把更多价格与曲线风险传给用户，但售电公司仍有偏差、信用、坏账和保证金风险。</li><li><strong>储能拿到容量租赁后，还能否把同一容量拿去做现货和调频？需量节省是否必然存在？</strong> 答案要点：租赁期内使用权通常归承租方，不能重复自营；其他收入也受 MW、SOC 和时段排他。需量节省只在放电覆盖关口峰值且计费/申报规则允许时成立，充电还可能抬高需量。</li><li><strong>为什么企业买了绿证，仍不能用它抵消碳配额或核减 CBAM 隐含排放？</strong> 答案要点：绿证是电量口径的绿色消费凭证，不是吨级减排量，且须核销、避免重复主张；CBAM 与欧盟电池法规有各自核算和证据要求，不认可绿证的这种抵扣。</li><li><strong>VPP、分布式光伏和大用户进入市场前，为什么都要先核对计量、代理排他和退出安排？</strong> 答案要点：计量与基线决定电量、偏差和考核归属；一资源一运营商及合同周期防止重复聚合；退出涉及未结偏差、租赁/容量义务、保证金、用户转移和绿证归属。</li></ol>
 <hr>
-<h2 id="s24">10. 来源</h2>
+<h2 id="s34">10. 来源</h2>
 <ul><li>现货机制：《电力现货市场101问》《电力现货市场实务》；1217 号文与 2026-10-19 征求意见稿（A 级）；</li><li>新能源入市：发改价格〔2025〕136 号文及各省承接方案（A 级）；</li><li><strong>虚拟电厂</strong>：发改能源〔2025〕357 号文、GB/T 47241-2026（A 级）；规模数据取国家能源局 2026-08 口径；</li><li><strong>储能与构网型</strong>：国家能源局新型储能相关文件、电科院技术报告（A/B 级）；2025 年底 1.36 亿 kW 取《2025 年度中国电力市场发展报告》，2026 年 1-9 月 915 h 取国家能源局统计；</li><li><strong>装机与电量</strong>：国家能源局 2026-10-26 发布的 1-9 月全国电力统计数据（41.3 亿 kW、煤电发电量 49.1%）；光伏超煤电取 2026-09-01 发布的截至 7 月底数据；</li><li>系统成本与零售：各省交易中心公告、行业媒体报道（B/C 级，数字须注省份与月份）；</li><li>与报价、收益测算的衔接：《现货报价量化专家》第 6、8、9 章；《虚拟电厂专家》第 8、9 章。</li></ul>
 <p><strong>待核实</strong>：系统运行费同比涨幅的省别口径；构网型储能的并网技术要求（标准号与版本）；绿电直连的准入条件与结算规则；2026 年全年装机、煤电发电量占比与新型储能利用小时的最终统计。</p>
     </article>
@@ -251,32 +286,42 @@
             <li class="lv3"><a href="#s4">2.2 节点与分区电价：阻塞有了价格</a></li>
             <li class="lv3"><a href="#s5">2.3 负电价：不是故障，是信号</a></li>
             <li class="lv3"><a href="#s6">2.4 中长期合约变成差价合约</a></li>
-            <li class="lv2"><a href="#s7">3. 高比例风光带来的四个技术问题</a></li>
-            <li class="lv3"><a href="#s8">3.1 出力波动与预测误差</a></li>
-            <li class="lv3"><a href="#s9">3.2 惯量下降</a></li>
-            <li class="lv3"><a href="#s10">3.3 调频与调压资源紧张</a></li>
-            <li class="lv3"><a href="#s11">3.4 宽频振荡与次同步振荡</a></li>
-            <li class="lv2"><a href="#s12">4. 储能：从"配件"到"独立主体"</a></li>
-            <li class="lv3"><a href="#s13">4.1 两种并网方式</a></li>
-            <li class="lv3"><a href="#s14">4.2 四种收入来源</a></li>
-            <li class="lv3"><a href="#s15">4.3 为什么储能"看着火、赚钱难"</a></li>
-            <li class="lv2"><a href="#s16">5. 需求侧：虚拟电厂、车网互动与绿电直连</a></li>
-            <li class="lv3"><a href="#s17">5.1 虚拟电厂（VPP）</a></li>
-            <li class="lv3"><a href="#s18">5.2 车网互动（V2G）</a></li>
-            <li class="lv3"><a href="#s19">5.3 绿电直连与算电协同</a></li>
-            <li class="lv2"><a href="#s20">6. 系统成本：新能源越便宜，系统越贵？</a></li>
-            <li class="lv2"><a href="#s21">7. 新角色速查表</a></li>
-            <li class="lv2"><a href="#s22">8. 2026-2027 观察清单</a></li>
-            <li class="lv2"><a href="#s23">9. 六个常见误解</a></li>
-            <li class="lv2"><a href="#s24">10. 来源</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="14" data-more-label="展开 14 个小节" data-less-label="收起小节">展开 14 个小节</button>
+            <li class="lv3"><a href="#s7">2.5 市场体系全景：不同交易叠加在同一度电上</a></li>
+            <li class="lv3"><a href="#s8">2.6 一个交易日的完整时序</a></li>
+            <li class="lv3"><a href="#s9">2.7 新能源“报量不报价”、机制电价与捕获价</a></li>
+            <li class="lv3"><a href="#s10">2.8 高比例新能源日的价格形态：鸭子曲线</a></li>
+            <li class="lv2"><a href="#s11">3. 高比例风光带来的四个技术问题</a></li>
+            <li class="lv3"><a href="#s12">3.1 出力波动与预测误差</a></li>
+            <li class="lv3"><a href="#s13">3.2 惯量下降</a></li>
+            <li class="lv3"><a href="#s14">3.3 调频与调压资源紧张</a></li>
+            <li class="lv3"><a href="#s15">3.4 宽频振荡与次同步振荡</a></li>
+            <li class="lv2"><a href="#s16">4. 储能：从"配件"到"独立主体"</a></li>
+            <li class="lv3"><a href="#s17">4.1 两种并网方式</a></li>
+            <li class="lv3"><a href="#s18">4.2 四种收入来源</a></li>
+            <li class="lv3"><a href="#s19">4.3 为什么储能"看着火、赚钱难"</a></li>
+            <li class="lv3"><a href="#s20">4.4 收益栈：先定身份与排他，再谈叠加</a></li>
+            <li class="lv2"><a href="#s21">5. 需求侧：虚拟电厂、车网互动与绿电直连</a></li>
+            <li class="lv3"><a href="#s22">5.1 虚拟电厂（VPP）</a></li>
+            <li class="lv3"><a href="#s23">5.2 车网互动（V2G）</a></li>
+            <li class="lv3"><a href="#s24">5.3 绿电直连与算电协同</a></li>
+            <li class="lv3"><a href="#s25">5.4 售电公司的一天：批发采购、零售承诺与信用</a></li>
+            <li class="lv2"><a href="#s26">6. 系统成本：新能源越便宜，系统越贵？</a></li>
+            <li class="lv3"><a href="#s27">6.1 账单拆解：现货价只是电能量科目的一部分</a></li>
+            <li class="lv3"><a href="#s28">6.2 绿电、绿证与碳：四条路径不能混算</a></li>
+            <li class="lv2"><a href="#s29">7. 新角色速查表</a></li>
+            <li class="lv3"><a href="#s30">7.1 新角色的共性准入与责任</a></li>
+            <li class="lv2"><a href="#s31">8. 2026-2027 观察清单</a></li>
+            <li class="lv2"><a href="#s32">9. 六个常见误解</a></li>
+            <li class="lv3"><a href="#s33">9.1 自测题（8 道，附答案要点）</a></li>
+            <li class="lv2"><a href="#s34">10. 来源</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="24" data-more-label="展开 24 个小节" data-less-label="收起小节">展开 24 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="141">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="142">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.17</span>
@@ -289,7 +334,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 141 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 142 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -306,7 +351,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.17 · 2026-12-07 · 141 条记录</span>
+        <span data-changelog-meta>v2.17 · 2026-12-07 · 142 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

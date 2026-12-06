@@ -2,6 +2,13 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.17**, data cutoff **2026-12-07**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-07 (supplement: general-foundation notes A–D deepened, +617 body lines, version stays v2.17)
+
+- **Scope**: A *Landscape and Participants* adds governance levels and an issue-routing table, internal grid organisation, six contract/agreement types, the market-participant lifecycle, a day in the life of six roles, a career/skills map and 5 self-tests; B *Generation, Transmission, Distribution, Transformation and Use* adds the energy-conversion chain, synchronous machines and n=60f/p, transformers and switchgear, lines/cables and the Ferranti effect, reactive-power intuition, metering boundaries, reliability indices, three hand-calculation examples and 8 self-tests; C *Reform History* adds the pre-reform background, an assessment of Document 5's four goals, the six Document 9 supporting documents matrix, transmission/distribution tariff regulatory periods, spot-market expansion batches, six provincial pathways, international references, unfinished issues and 8 self-tests; D *New Roles and Spot Markets* adds the six-market landscape, a trading-day timeline, renewable bidding and capture prices, a bill breakdown with a grade-D example, retailer risk, revenue exclusivity, a 24-hour duck curve, green-power/certificate/carbon boundaries, access responsibilities and 8 self-tests.
+- **Discipline**: all original content is retained (line-sequence comparison shows zero deletions/edits in B/C/D; A only updates the reading guide and summary); every hand calculation and bill example was recomputed; the tariff document numbers newly cited in C (742/1347/2711/2269/897/100 etc.) could not be verified against originals and are explicitly downgraded to "unverified leads, not grade-A evidence".
+- **Counts**: body 88,037 → 88,654 lines (+617); sections 7,720 → 7,764; tables 2,578 → 2,603; index chunks 7,920 → 7,958; modules remain 186; changelog entries 141 → 142.
+- **Checks**: build, build `--check`, consistency and maintenance checks all pass.
+
 ### 2026-12-07 (v2.17 release: skill routing, 101 Q&A annotations, sectioned search index, India/Brazil parameters, 186 modules)
 
 - **Scope**: releases the four 2026-12-07 improvements (routing across 22 bilingual SKILLs, annotation layers for 101 Q&A A/B/C, search-index schema 2, verified India/Brazil parameters) together with the Document 1123 status fix; the site moves v2.16 → v2.17 (24 SKILLs, bilingual READMEs/CHANGELOGs, consistency assertion, version badge and changelog dialog), with data cutoff 2026-12-07.
