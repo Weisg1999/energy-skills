@@ -143,6 +143,37 @@ for (const file of versioned) {
   }
 }
 
+// 3c. (section, order) must be unique and continuous within each section.
+{
+  const knowledgeDir = join(root, 'knowledge');
+  const moduleFiles = readdirSync(knowledgeDir).filter((f) => f.endsWith('.md'));
+  const seen = new Map();
+  for (const f of moduleFiles) {
+    const normalized = read(join(knowledgeDir, f)).replace(/\r\n?/g, '\n');
+    const end = normalized.indexOf('\n---\n', 4);
+    const fm = end === -1 ? '' : normalized.slice(4, end);
+    const sec = fm.match(/^section:\s*(\S+)/m)?.[1];
+    const ord = fm.match(/^order:\s*(\d+)/m)?.[1];
+    if (!sec || !ord) continue;
+    const key = `${sec}#${ord}`;
+    if (!seen.has(key)) seen.set(key, []);
+    seen.get(key).push(f);
+  }
+  const bySection = new Map();
+  for (const [key, list] of seen) {
+    if (list.length > 1) fail(join(knowledgeDir, list[0]), 1, `duplicate order ${key}: ${list.join(' | ')}`);
+    const [sec, ord] = key.split('#');
+    if (!bySection.has(sec)) bySection.set(sec, []);
+    bySection.get(sec).push(Number(ord));
+  }
+  for (const [sec, orders] of bySection) {
+    const max = Math.max(...orders);
+    const missing = [];
+    for (let i = 1; i <= max; i += 1) if (!orders.includes(i)) missing.push(i);
+    if (missing.length) fail(join(knowledgeDir, 'INDEX_EN-2026-11.md'), 1, `section ${sec} has gaps in order: ${missing.join(',')}`);
+  }
+}
+
 // 4. Key numbers must appear in both the Chinese and English skill of the same domain.
 const parity = [
   { name: 'VPP projects', cn: /470 个/, en: /470 (VPP )?projects/ },

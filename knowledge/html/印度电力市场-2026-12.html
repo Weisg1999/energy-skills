@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>印度电力市场：IEX、RTM、容量市场与储能 | energy-skills 知识库</title>
+<meta name="description" content="印度电力市场的双层结构（IEX 交易所日前/实时与 DISCOM 长协）、RTM 与实时市场、容量市场与储能采购、辅助服务与偏差机制、购电方结构与信用风险，附 D 级价格与套利算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="intl" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">05 · GLOBAL</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">印度电力市场：IEX、RTM、容量市场与储能</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../印度电力市场-2026-12.md">.md 源文件<small>knowledge/印度电力市场-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">05 · GLOBAL</div>
+    <h2 class="nav-cat"><a href="../index.html#intl">海外市场</a></h2>
+    <ul class="nav-list">
+              <li><a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场（2026 版）</a></li>
+              <li><a href="德国电力市场-2026-11.html">德国电力市场（2026 版）</a></li>
+              <li><a href="英国电力市场-2026-11.html">英国电力市场（2026 版）</a></li>
+              <li><a href="意大利电力市场-2026-11.html">意大利电力市场（2026 版）</a></li>
+              <li><a href="西班牙电力市场-2026-11.html">西班牙电力市场（2026 版）</a></li>
+              <li><a href="荷兰电力市场-2026-11.html">荷兰电力市场（2026 版）</a></li>
+              <li><a href="波兰电力市场-2026-11.html">波兰电力市场（2026 版）</a></li>
+              <li><a href="比利时与北欧电力市场-2026-11.html">比利时与北欧电力市场（2026 版）</a></li>
+              <li><a href="法国电力市场-2026-11.html">法国电力市场（2026 版）：核电、ARENH 退场与容量机制</a></li>
+              <li><a href="美国电力市场-2026-11.html">美国电力市场（2026 版）：ERCOT / PJM / CAISO</a></li>
+              <li><a href="日本电力市场-2026-11.html">日本电力市场（2026 版）：现货、容量市场与 LTDA</a></li>
+              <li><a href="海外储能业务-2026-11.html">海外储能业务：十一市场大储与工商储（2026 版）</a></li>
+              <li><a href="韩国电力市场-2026-12.html">韩国电力市场：KPX、容量市场与 REC</a></li>
+              <li><a href="东南亚电力市场-越南与菲律宾-2026-12.html">东南亚电力市场：越南与菲律宾</a></li>
+              <li><a href="中东电力市场-沙特与阿联酋-2026-12.html">中东电力市场：沙特与阿联酋</a></li>
+              <li class="on" aria-current="page"><a href="印度电力市场-2026-12.html">印度电力市场：IEX、RTM、容量市场与储能</a></li>
+              <li><a href="巴西电力市场-2026-12.html">巴西电力市场：CCEE、PLD 与水电主导的价格形成</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">05 · GLOBAL<i>知识模块</i></div>
+      <h1 class="doc-title">印度电力市场：IEX、RTM、容量市场与储能（2026-12）</h1>
+      <p class="lede">印度电力市场的双层结构（IEX 交易所日前/实时与 DISCOM 长协）、RTM 与实时市场、容量市场与储能采购、辅助服务与偏差机制、购电方结构与信用风险，附 D 级价格与套利算例。</p>
+      <p class="hook">海外市场（P1）</p>
+      <div class="tags"><span class="tag">IEX</span><span class="tag">RTM</span><span class="tag">容量市场</span></div>
+      <div class="doc-meta"><span>约 11.7k 字</span><span>阅读约 21 分钟</span><span>11 节</span><span>数据截止 2026-12-06</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（11）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s6">1. 市场结构与监管</a></li>
+            <li class="lv2"><a href="#s12">2. 交易所现货：DAM 与 RTM</a></li>
+            <li class="lv2"><a href="#s17">3. 长协与购电结构</a></li>
+            <li class="lv2"><a href="#s22">4. 辅助服务与偏差</a></li>
+            <li class="lv2"><a href="#s25">5. 容量与储能采购</a></li>
+            <li class="lv2"><a href="#s28">6. 可再生能源与绿证</a></li>
+            <li class="lv2"><a href="#s32">7. 交易与投资视角</a></li>
+            <li class="lv2"><a href="#s37">8. D 级合成算例（方法演示，非报价/可研/投资建议）</a></li>
+            <li class="lv2"><a href="#s40">9. 十个坑</a></li>
+            <li class="lv2"><a href="#s41">10. 待核与来源声明</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-06｜定位：知识模块（intl，第 16 篇）</p><p>适用边界：覆盖印度的联邦制监管结构（CERC 与 SERC）、输电开放接入与 ISTS 输电费、IEX 与 PXIL 交易所的日前（DAM）与实时（RTM）市场、DISCOM 主导的长协购电结构、偏差结算（DSM）与辅助服务、容量与储能采购、可再生能源配额（RPO）与 REC、绿电交易。<strong>印度规则细节（时段粒度、限价、偏差费率、容量市场轮次、REC 条款）本篇一律标 B/C 或「待核」，未写数值处禁止自行补数</strong>；规则以《Electricity Act 2003》、CERC 各项条例与命令、电力部（MoP）规则、IEX/PXIL 市场规则原文为准。</p><p>用途：回答「印度市场怎么分层、现货怎么出清、储能靠什么拿钱、DISCOM 信用怎么看、中国主体怎么进场」五类问题。本文是结构与口径整理，不构成法律、税务或投资意见；<strong>本页不替代印度当地法律/税务意见</strong>。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 印度市场结构一图</h3>
+<figure class="tree-diagram" aria-label="印度电力市场（联邦制，两级监管）结构图">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构图 · STRUCTURE</span>
+        <span class="diagram-meta">6 个一级分支</span>
+      </span>
+      <span class="tree-root-title">印度电力市场（联邦制，两级监管）</span>
+
+    </figcaption>
+    <div class="tree-grid"><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">01</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">发电</span>
+        <span class="tree-node-detail">中央发电企业（如 NTPC）+ 邦发电企业 + IPP + 可再生开发商</span>
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">02</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">输电</span>
+        <span class="tree-node-detail">POWERGRID（跨邦 ISTS）+ 邦输电公司（STS）+ 配电（DISCOM）</span>
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">03</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">调度</span>
+        <span class="tree-node-detail">NLDC / RLDC（GRID-India）+ 邦 SLDC</span>
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">04</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">交易所</span>
+        <span class="tree-node-detail">IEX 与 PXIL（DAM、RTM、TAM、GDAM/GTAM）</span>
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">05</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">监管</span>
+        <span class="tree-node-detail">CERC（中央）+ SERC（邦）+ CEA（规划与技术）+ MoP（政策）</span>
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">06</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">购电</span>
+        <span class="tree-node-detail">DISCOM 长协为主 + 开放接入大用户 + 持牌交易商</span>
+      </span>
+    </div>
+
+  </article></div>
+
+  </figure>
+<h3 id="s3">0.2 双层市场：两套价格并存</h3>
+<ul><li><strong>第一层（电量主体）</strong>：长期 PPA（多为 25 年量级，B）覆盖绝大部分电量，价格由竞争性竞价或受监管成本加成确定，含燃料成本传导条款。</li><li><strong>第二层（增量与偏差）</strong>：交易所现货（IEX/PXIL 的 DAM 与 RTM）解决增量采购、日内调整与实时偏差，成交量占比远小于长协（占比数值待核）。</li><li><strong>并存的后果</strong>：同一时段长协价与现货价可以差数倍；采购组合（长协 + 现货 + 跨邦 + 自备）决定真实成本，也决定发电侧与储能的真实收入。中国是「中长期 + 现货 + 辅助服务」在同一省内分层，印度是「长协 + 交易所现货」两套价格并行，且监管权在中央与邦之间切分。</li></ul>
+<h3 id="s4">0.3 与中国的关键差异</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国</th><th>印度</th></tr></thead><tbody><tr><td>监管层级</td><td>国家能源局 + 省级主管部门</td><td>CERC（中央）+ SERC（邦），条例分立不通用</td></tr><tr><td>购电主导</td><td>电网企业、售电公司</td><td>DISCOM（配电与零售一体，邦级）</td></tr><tr><td>市场分层</td><td>中长期 + 现货 + 辅助服务</td><td>长协 PPA + 交易所现货双层并存</td></tr><tr><td>现货载体</td><td>省级现货市场</td><td>交易所统一平台（是否设分区输电约束待核）</td></tr><tr><td>输电</td><td>国网/南网</td><td>POWERGRID（跨邦 ISTS）+ 邦输电公司</td></tr><tr><td>容量机制</td><td>容量电价 / 容量市场试点</td><td>无成熟集中容量市场；储能收入以采购合同为主（待核）</td></tr><tr><td>绿电</td><td>绿证、绿电交易、消纳责任</td><td>RPO 义务 + REC + 交易所绿电产品</td></tr><tr><td>偏差</td><td>两个细则 + 偏差考核</td><td>DSM（偏差结算机制），与频率挂钩</td></tr></tbody></table></div>
+<h3 id="s5">0.4 一句话记住</h3>
+<p><strong>印度是「DISCOM 长协托底 + 交易所现货补差」的双层市场；储能的机会主要来自采购合同、辅助服务与偏差修正，而不是单纯的现货价差。</strong></p>
+<hr>
+<h2 id="s6">1. 市场结构与监管</h2>
+<h3 id="s7">1.1 两级监管与机构分工</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机构</th><th>职责</th><th>级别</th></tr></thead><tbody><tr><td>MoP（电力部）</td><td>电力法修订、国家政策、RPO、绿电开放接入规则</td><td>B</td></tr><tr><td>CERC（中央电力监管委员会）</td><td>中央监管：输电电价、ISTS 费用、交易所与交易商许可、DSM 与辅助服务条例</td><td>B</td></tr><tr><td>SERC（邦电力监管委员会）</td><td>邦监管：配电电价、邦内输电、发电许可、邦内市场规则</td><td>B</td></tr><tr><td>CEA（中央电力局）</td><td>规划、并网导则、技术标准、资源充裕度与装机统计</td><td>B</td></tr><tr><td>GRID-India（原 POSOCO）与 SLDC</td><td>NLDC/RLDC 与邦调度、计划、偏差结算执行、辅助服务调用</td><td>B</td></tr><tr><td>POWERGRID</td><td>跨邦输电系统（ISTS）运营</td><td>B</td></tr><tr><td>IEX / PXIL</td><td>交易所：日前、实时、期限与绿电产品</td><td>B</td></tr><tr><td>SECI / NTPC</td><td>中央采购与发电平台，可再生与储能招标、PPA 签约</td><td>B</td></tr><tr><td>DISCOM</td><td>邦配电与零售主体，主要购电方</td><td>B</td></tr></tbody></table></div>
+<h3 id="s8">1.2 规则层级</h3>
+<ul><li><strong>法律</strong>：《Electricity Act 2003》（B）是骨架，确立输电开放接入、竞争性采购、许可制度与消费者保护。</li><li><strong>条例</strong>：CERC 的输电电价、开放接入、DSM、辅助服务、REC、交易许可等条例，以及各邦 SERC 条例；两类条例不通用。</li><li><strong>规则与命令</strong>：MoP 规则（含绿电开放接入规则等）、CERC 命令、IEX/PXIL 市场规则。</li><li><strong>合同与纪律</strong>：PPA、输电服务协议（TSA）、并网协议、交易商代理合同、储能容量/租赁合同；本篇不写条款编号与生效日，引用前必须回官方原文核对版本（待核）。</li></ul>
+<h3 id="s9">1.3 输电开放接入与 ISTS 输电费</h3>
+<ul><li><strong>开放接入是法定权利</strong>：发电商与大用户可跨邦购售电（EA 2003 框架，B）；跨邦输送走 ISTS。</li><li><strong>输电费用</strong>：按接入点（PoC）方法分摊，费率、损耗与结算周期以 CERC 输电电价条例为准（参数待核）；可再生能源与储能是否享有 ISTS 费用豁免或优惠，政策多次调整，适用范围、期限与条件（待核）。</li><li><strong>阻塞与跨区价差</strong>：印度为全国同步电网（2013–2014 年南部并入后实现，B/C，见<a href="世界电力系统速览-2026-12.html">世界电力系统速览</a>）；阻塞表现为断面约束，交易所价格是否、如何反映阻塞（待核）。</li><li><strong>跨区交易成本清单</strong>：ISTS 输电费 + 网损 + 偏差成本 + 交易所费用 + 保证金占用；算「到手价」时五项都要扣。</li></ul>
+<h3 id="s10">1.4 购电主体与交易商</h3>
+<ul><li><strong>DISCOM</strong>：邦配电与零售主体，承担交叉补贴与普遍服务义务，是长协与现货的主要买方。</li><li><strong>大用户与交易商</strong>：工业大用户经开放接入直接与发电商或持牌交易商签约，绕开 DISCOM 零售；交易商可代理购售电并承担偏差与结算责任（费用与责任边界待核）。</li><li><strong>发电侧</strong>：中央与邦发电企业、IPP、可再生开发商；可再生多经 SECI/NTPC 集中招标后转签 PPA。</li><li><strong>储能与聚合</strong>：储能参与通道见 §4–§5；聚合商身份、资格与计量要求（待核）。</li></ul>
+<h3 id="s11">1.5 自建同口径快照（印度未纳入十一市场口径）</h3>
+<aside class="note"><p>印度不在<a href="海外市场同口径快照与投决日历-2026-11.html">《海外市场同口径快照与投决日历》</a>的十一市场表内，本表为本篇自建，<strong>不回填该模块</strong>；横向比较前先读该文 §1.1 的七列口径定义。空缺是结论，不是缺陷。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>列</th><th>本篇口径</th><th>值</th><th>级别/状态</th></tr></thead><tbody><tr><td>装机</td><td>全国总装机（含所有电源）</td><td>具体数值待核（CEA 统计口径）</td><td>待核</td></tr><tr><td>储能存量/管线</td><td>在运、在建、招标规模分开计</td><td>待核</td><td>待核</td></tr><tr><td>年度均价</td><td>IEX DAM 年度均价（须注明是否含 RTM、是否加权）</td><td>待核</td><td>待核</td></tr><tr><td>负价小时</td><td>日前市场负价小时数</td><td>待核（是否允许负价本身待核）</td><td>待核</td></tr><tr><td>捕获率</td><td>技术捕获价 ÷ 基荷均价</td><td>待核</td><td>待核</td></tr><tr><td>并网排队</td><td>申请/许可/在建状态 + 典型时长</td><td>待核</td><td>待核</td></tr><tr><td>降额因子</td><td>容量或储能采购的折算比例</td><td>待核</td><td>待核</td></tr></tbody></table></div>
+<hr>
+<h2 id="s12">2. 交易所现货：DAM 与 RTM</h2>
+<h3 id="s13">2.1 商品与时间窗</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>市场</th><th>交易标的</th><th>时间窗</th><th>粒度</th><th>级别</th></tr></thead><tbody><tr><td>DAM（日前）</td><td>次日全日时段</td><td>报价窗口与出清时点待核</td><td>15 分钟时段（规则口径 B/待核）</td><td>B/待核</td></tr><tr><td>RTM（实时）</td><td>临近交付时段</td><td>交付前关闸时间待核</td><td>15 分钟时段（待核）</td><td>B/待核</td></tr><tr><td>TAM（期限）</td><td>未来时段/周/月产品</td><td>按产品设定（待核）</td><td>按产品</td><td>C</td></tr><tr><td>GDAM / GTAM（绿电）</td><td>绿电日前与期限产品</td><td>按产品设定（待核）</td><td>按产品</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>DAM 与 RTM 的分工</strong>：DAM 形成次日计划，RTM 在交付前修正日前计划与实时供需的偏差；同一时段可能先在 DAM 出清、再在 RTM 调整；实时偏差的结算由 DSM 承担（见 §4.1），DSM 不是 RTM。</li><li><strong>两家交易所并存</strong>：IEX 与 PXIL；市场耦合（market coupling）的推进状态、适用范围与时间表（待核）。</li><li><strong>时段粒度纪律</strong>：印度现货以 15 分钟为调度/结算粒度的口径被广泛使用（B），但条文表述、是否全产品统一、是否随改革调整（待核）；<strong>建模前必须回 IEX 市场规则与 CERC 条例核对，不能直接用小时模型</strong>。</li></ul>
+<h3 id="s14">2.2 报价、出清与结算</h3>
+<ul><li><strong>报价</strong>：买卖双方按时段提交价格—数量报价；报价段数、修改窗口与重报限制（待核）。</li><li><strong>出清</strong>：以统一出清价口径为主，是否设置分区或区域输电约束（待核）；成交受可用输电能力与报价约束。</li><li><strong>结算</strong>：按成交电量与出清价结算，叠加输电费用、网损、交易所费用、保证金与偏差结算；交易所对参与方的保证金/信用要求与追缴规则（待核）。</li><li><strong>纪律</strong>：不能用「现货价 × 全部电量」算收入；必须扣输电费、网损、偏差与考核，并区分 DAM 成交与 RTM 成交。</li></ul>
+<h3 id="s15">2.3 限价与负价</h3>
+<ul><li><strong>存在价格上限/下限机制</strong>：具体数值、适用产品与调整频率（待核）；本篇不写限价数值，引用前必须查 IEX 市场规则与 CERC 命令原文，情景分析用区间而非单点。</li><li><strong>是否允许负电价</strong>：允许范围、适用产品与生效时点（待核）；若不允许，光伏过剩时段的价格下限会抬高充电成本、压缩套利上限。</li><li><strong>对储能的意义</strong>：上限压低稀缺时段的放电收益，下限抬高充电成本；两端限价共同决定价差分布形态，与欧洲负价模型不能直接互换。</li></ul>
+<h3 id="s16">2.4 现货之外的替代通道</h3>
+<ul><li><strong>期限与双边</strong>：TAM 产品、跨邦双边合同、交易商撮合可锁价，但流动性与对手方信用需单独评估。</li><li><strong>绿电产品与对照入口</strong>：GDAM/GTAM 等绿电产品的设计、成交与属性归属见 §6.3；竞价与结算细节的写法见<a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场</a>，亚洲成熟市场对照见<a href="日本电力市场-2026-11.html">日本电力市场</a>与<a href="韩国电力市场-2026-12.html">韩国电力市场</a>。</li></ul>
+<hr>
+<h2 id="s17">3. 长协与购电结构</h2>
+<h3 id="s18">3.1 DISCOM 长协 PPA</h3>
+<ul><li><strong>电量主体是长协</strong>：多为 25 年量级 PPA，采用容量费 + 电量费两部制（B）；价格来源为竞争性竞价（Case-1/Case-2 类）与受监管机组成本加成并存，两类机制的成本构成与调价逻辑不同。</li><li><strong>采购组合与交叉补贴</strong>：DISCOM 实际成本 = 长协 + 交易所现货 + 跨邦购电 + 自备与可再生，组合比例因邦而异（具体比例待核）；居民与农业电价长期低于成本、工业与商业用户承担更多（B/C），这直接影响大用户走开放接入的意愿。</li></ul>
+<h3 id="s19">3.2 燃料成本传导</h3>
+<ul><li><strong>煤电主导</strong>：燃料成本传导依赖煤炭联动机制、进口煤比例与运价；传导条款、频率与上限（待核）。</li><li><strong>DISCOM 侧调整机制</strong>：部分邦设有燃料与购电成本调整（FPPCA 类）机制，触发条件、幅度上限与审批流程（待核）。</li><li><strong>传导不完全的后果</strong>：成本缺口由发电企业或 DISCOM 承担，历史上形成欠费与财务压力（B/C）。</li></ul>
+<h3 id="s20">3.3 购电成本倒挂与欠费风险</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>风险</th><th>表现</th><th>对交易/投资的含义</th><th>级别</th></tr></thead><tbody><tr><td>购电成本倒挂</td><td>零售电价低于购电成本，含 AT&amp;C 损失</td><td>DISCOM 现金流承压，付款周期拉长</td><td>B/C</td></tr><tr><td>欠费与逾期</td><td>对发电企业应付款拖欠</td><td>项目 IRR 需按回款周期与坏账打折</td><td>B/C</td></tr><tr><td>政策干预</td><td>补贴、电价冻结、追溯调整</td><td>合同需写调价、补偿与终止条款</td><td>C</td></tr><tr><td>汇率</td><td>进口燃料与设备以美元计价</td><td>卢比贬值放大成本与回款缺口</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：把 DISCOM 当「主权信用」直接套国别风险溢价是常见错误；要按邦、按主体做尽调，并核对付款担保结构。</li></ul>
+<h3 id="s21">3.4 交易商、代理购电与开放接入</h3>
+<ul><li><strong>交易商代理与大用户直购</strong>：交易商代理购电、承担偏差与结算，费用结构、偏差责任与争议处理按合同约定（条款细节待核）；开放接入大用户直接与发电商或交易商签约，需承担输电费、偏差与计量责任。合规要点包括交易许可、计量口径、偏差责任划分与反市场滥用要求（待核），风险与信用口径见<a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>。</li></ul>
+<hr>
+<h2 id="s22">4. 辅助服务与偏差</h2>
+<h3 id="s23">4.1 偏差结算机制（DSM）</h3>
+<ul><li><strong>DSM 是印度版偏差结算</strong>：计划与实绩的偏差按偏差费率结算，并与系统频率挂钩（B）；现行条例版本、频率带划分、偏差费率、免责与考核门槛（待核）。</li><li><strong>对储能与可再生</strong>：预测误差直接变成偏差成本；储能可用于修正偏差，但必须与套利做机会成本比较。</li><li><strong>纪律</strong>：DSM 费率与频带是政策参数，随版本调整；不能引用旧参数做长期模型。</li></ul>
+<h3 id="s24">4.2 辅助服务框架、频率响应与储能通道</h3>
+<ul><li><strong>商品结构</strong>：CERC 辅助服务条例框架下有二次/三次备用与快速响应类商品，名称、参数与采购方式（待核）。</li><li><strong>付费方式</strong>：按可用容量与实际调用能量分别付费的口径（待核）；考核与调用规则同样待核。</li><li><strong>储能通道</strong>：储能可作为辅助服务提供者参与，资格门槛、持续时长、遥测与计量要求（待核）；抽蓄、水电与火电的成本结构不同，报价策略不同。</li><li><strong>FRAS、频率响应与纪律</strong>：快速响应类服务的全称、口径与适用范围（待核），储能是主要候选资源；一次频率响应的义务、测试与考核（待核）。不要把「频率响应义务」与「辅助服务市场收入」混为一谈——前者是并网要求，后者是付费商品；横向对照见<a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>。</li></ul>
+<hr>
+<h2 id="s25">5. 容量与储能采购</h2>
+<h3 id="s26">5.1 容量机制现状</h3>
+<ul><li><strong>没有成熟的集中容量市场</strong>：印度可靠性主要靠长协容量费、充裕度规划与采购招标，而不是 PJM/英国式集中容量拍卖（判断 B/C）；容量市场设计是否推进、如何设计、适用范围与时间表（待核），<strong>不得写成已有容量市场出清价</strong>。</li><li><strong>储能容量收入来源</strong>：主要是采购合同（固定容量费或租赁费）加可用率考核，而不是集中容量市场年金；与其他市场容量机制的口径差异见<a href="容量机制横向对照-2026-11.html">容量机制横向对照</a>。</li><li><strong>规划与充裕度</strong>：CEA 的规划与资源充裕度框架是容量充裕性的主要抓手（细则待核）。</li></ul>
+<h3 id="s27">5.2 储能采购通道与抽蓄、长时储能定位</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>通道</th><th>结构</th><th>计价/付费</th><th>关键风险</th><th>级别</th></tr></thead><tbody><tr><td>集中招标（SECI/NTPC/邦）</td><td>长期容量采购或租赁</td><td>中标价或容量费（逐轮待核）</td><td>招标节奏、交付罚则、可用率</td><td>B/C</td></tr><tr><td>可行性缺口资金（VGF 类）</td><td>资本补贴</td><td>按项目（待核）</td><td>资格、拨付节奏、退坡</td><td>C</td></tr><tr><td>双边 PPA / tolling</td><td>与买方签容量或能量</td><td>合同价</td><td>对手方信用、期限、退出</td><td>B</td></tr><tr><td>辅助服务、偏差修正与交易所套利</td><td>条例/市场收入</td><td>价差或按规则付费（待核）</td><td>限价、输电费、资格、考核</td><td>B/C</td></tr></tbody></table></div>
+<ul><li><strong>轮次与结果不写</strong>：印度储能招标的轮次、中标规模与价格<strong>本篇一律不写</strong>（待核）；引用前必须回 SECI、NTPC、相关邦电力公司与 MoP 的官方公示。</li><li><strong>储能义务类政策</strong>：能量存储义务（ESO）与配储要求的比例、义务主体与生效时点（待核）；不要用讨论稿当现行规则。</li><li><strong>抽蓄</strong>：定位为调峰与储能双重角色，投资主体多为中央/邦企业与 IPP；审批、土地与工期是主要约束（B/C）。</li><li><strong>长时储能与纪律</strong>：长时储能更多由电网规划与集中采购驱动，而不是现货价差驱动，小时数要求与容量费结构（待核）；不要把「储能规划目标」当「储能装机」，招标规模不等于投运规模。投决口径见<a href="海外储能业务-2026-11.html">海外储能业务</a> §14。</li></ul>
+<hr>
+<h2 id="s28">6. 可再生能源与绿证</h2>
+<h3 id="s29">6.1 RPO 与 REC</h3>
+<ul><li><strong>RPO</strong>：可再生能源购电义务，义务主体与年度比例由政策设定（具体比例与豁免待核）。</li><li><strong>REC</strong>：可再生能源证书，按发电量核发，单位与折算口径（待核）；用于 RPO 履约与自愿市场；价格随供需与政策波动（待核），不能用固定值写进长期模型。</li><li><strong>边界</strong>：与中国绿证、欧盟 GO 不互认，属性归属与跨境衔接见<a href="绿证-CCER-CBAM衔接-2026-11.html">绿证-CCER-CBAM衔接</a>与<a href="跨国PPA与绿证-2026-11.html">跨国PPA与绿证</a>。</li></ul>
+<h3 id="s30">6.2 消纳与弃电</h3>
+<ul><li><strong>高占比邦的过剩风险与价格形态</strong>：风光高占比地区午间过剩与弃电/限电风险上升（B/C），绿电走廊与跨邦送出是主要缓解手段；弃电量与弃电率口径本篇不写（待核），引用前需区分「弃电」「限电」与「负价」。是否允许负价会直接改变过剩时段的收益形态（见 §2.3），负价情景的交易方法见<a href="负价与高波动情景交易手册-2026-12.html">负价与高波动情景交易手册</a>。</li></ul>
+<h3 id="s31">6.3 绿电交易与买方需求</h3>
+<ul><li><strong>产品化与合同纪律</strong>：交易所绿电产品（GDAM/GTAM 等）与绿电开放接入规则并行，具体规则、门槛与成交口径（待核）；买方以出口制造业与有 RE100/碳足迹要求的企业为主，绿电溢价与证书价格分开定价。绿电属性、REC 归属与是否随电量转移必须写进合同；只买证书不等于获得物理绿电。</li></ul>
+<hr>
+<h2 id="s32">7. 交易与投资视角</h2>
+<h3 id="s33">7.1 能签什么合同</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>合同类型</th><th>对手方</th><th>计价方式</th><th>主要风险</th></tr></thead><tbody><tr><td>长协 PPA</td><td>DISCOM / SECI / NTPC</td><td>容量费 + 电量费</td><td>信用、期限、调价与追溯</td></tr><tr><td>跨邦双边</td><td>发电商 / 大用户 / 交易商</td><td>协商价</td><td>输电费、阻塞、偏差</td></tr><tr><td>交易所现货</td><td>IEX / PXIL</td><td>出清价</td><td>限价、波动、保证金</td></tr><tr><td>辅助服务</td><td>系统运营方</td><td>容量/能量（待核）</td><td>资格、考核、调用</td></tr><tr><td>储能容量 / tolling</td><td>采购方 / 开发商</td><td>容量费或租赁费</td><td>可用率、交付罚则</td></tr><tr><td>绿电 / REC</td><td>企业买方 / 交易所</td><td>绿电溢价或证书价</td><td>属性归属、履约</td></tr></tbody></table></div>
+<h3 id="s34">7.2 对手方信用怎么评</h3>
+<ul><li><strong>DISCOM</strong>：看邦财政支持、历史付款记录、AT&amp;C 损失、监管电价调整机制，以及是否有付款担保（信用证、托管账户等）；同一邦内不同 DISCOM 的付款表现可能差异很大。</li><li><strong>中央平台</strong>：SECI/NTPC 信用相对更好，但仍需逐份合同确认担保与付款结构（B）。</li><li><strong>企业买方、交易商与纪律</strong>：企业看经营与汇率敞口、合同可转让性与终止补偿；交易商看许可范围、保证金、履约能力与争议史。不要用「国家信用」一句话替代主体级尽调。</li></ul>
+<h3 id="s35">7.3 价格风险在哪</h3>
+<ul><li><strong>现货侧</strong>：限价、15 分钟粒度（待核）、偏差、输电费与网损。</li><li><strong>长协侧</strong>：燃料传导、调价机制与追溯调整、合同变更与提前终止。</li><li><strong>汇率与政策侧</strong>：设备与燃料的美元成本对卢比收入；RPO/REC 规则、ISTS 费用豁免、储能采购政策与补贴退坡。</li><li><strong>建模要求</strong>：长协、现货、辅助服务、绿证分四本账建，不做单一价格曲线；收入与成本同币种、同粒度。</li></ul>
+<h3 id="s36">7.4 进入门槛与合规清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>负责/依据</th><th>级别</th></tr></thead><tbody><tr><td>本地主体 / 项目公司</td><td>公司法、外资准入政策</td><td>B</td></tr><tr><td>外资审查</td><td>外资政策（自动路径与审批路径；电力是否属敏感行业待核）</td><td>B/待核</td></tr><tr><td>发电 / 交易许可</td><td>CERC 与 SERC 条例</td><td>B</td></tr><tr><td>并网、输电服务与计量</td><td>CEA 导则、接入流程、ISTS 输电服务协议、计量粒度（部分待核）</td><td>B/C</td></tr><tr><td>交易所会员</td><td>IEX / PXIL 会员资格与保证金</td><td>B</td></tr><tr><td>偏差与调度</td><td>DSM 条例、RLDC/SLDC 计划要求</td><td>B</td></tr><tr><td>税务</td><td>所得税、GST、预提税与转让定价（待核）</td><td>C</td></tr><tr><td>土地与环境</td><td>邦土地取得与环境影响审批</td><td>C</td></tr></tbody></table></div>
+<ul><li><strong>纪律</strong>：<strong>本页不替代印度当地法律/税务意见</strong>；外资审查、许可、税务与土地要求以官方与本地专业顾问为准；并网合规的横向框架见<a href="海外并网与合规-2026-11.html">海外并网与合规</a>。</li></ul>
+<hr>
+<h2 id="s37">8. D 级合成算例（方法演示，非报价/可研/投资建议）</h2>
+<aside class="note"><p>以下全部为合成假设（D 级），用于演示计算方法；印度实际价格、限价、输电费、偏差费率与招标价格以官方公告为准。</p></aside>
+<h3 id="s38">8.1 日前/实时价差套利示意（含费用与风险敞口）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th>假设（合成，D）</th></tr></thead><tbody><tr><td>储能规模</td><td>100 MW / 200 MWh（可用 190 MWh）</td></tr><tr><td>AC 侧往返效率</td><td>85%</td></tr><tr><td>循环</td><td>1 次/日 × 300 日</td></tr><tr><td>充电价（DAM 低谷）</td><td>2.0 卢比/kWh</td></tr><tr><td>放电价（RTM 高峰）</td><td>6.0 卢比/kWh</td></tr><tr><td>输电费、网损、交易所费用与保证金合计</td><td>0.6 卢比/kWh（充电侧）</td></tr><tr><td>偏差成本</td><td>0.2 卢比/kWh（按放电量计）</td></tr></tbody></table></div>
+<pre tabindex="0"><code>年放电量 = 190 MWh × 300 = 57,000 MWh
+年充电量 = 57,000 ÷ 0.85 = 67,059 MWh
+放电收入 = 57,000 MWh × 6,000 卢比/MWh = 3.420 亿卢比
+充电成本 = 67,059 MWh × (2,000 + 600) 卢比/MWh = 1.744 亿卢比
+偏差成本 = 57,000 MWh × 200 卢比/MWh = 0.114 亿卢比
+年毛利   = 3.420 − 1.744 − 0.114 = 1.562 亿卢比</code></pre>
+<ul><li><strong>价差敏感性</strong>：若放电价差从 4.0 卢比/kWh 压到 2.0 卢比/kWh，放电收入降至 2.280 亿卢比，毛利降至约 0.422 亿卢比。</li><li><strong>风险敞口</strong>：限价上限削掉尖峰收益、限价下限抬高充电成本（数值待核）；RTM 关闸时间与 15 分钟粒度决定能否抓到尖峰；输电费与偏差可能吃掉毛利；未计 CAPEX、退化、运维、税费、汇率与可用率考核。</li><li><strong>读法</strong>：单靠现货价差难以覆盖 CAPEX，必须叠加采购合同、辅助服务与偏差修正收入。</li></ul>
+<h3 id="s39">8.2 容量/储能采购现金流示意</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th>假设（合成，D）</th></tr></thead><tbody><tr><td>储能规模</td><td>100 MW / 400 MWh</td></tr><tr><td>容量费</td><td>6,000 卢比/kW·年</td></tr><tr><td>可用率考核 / 实际可用率</td><td>95% / 92%，未达标按比例扣减</td></tr><tr><td>套利与辅助服务收入</td><td>0.60 亿卢比/年</td></tr><tr><td>年运维</td><td>0.25 亿卢比/年</td></tr><tr><td>CAPEX</td><td>55 亿卢比（示意）</td></tr></tbody></table></div>
+<pre tabindex="0"><code>容量收入   = 100,000 kW × 6,000 卢比/kW·年 = 6.00 亿卢比
+考核扣减   = 6.00 × (95% − 92%) ÷ 95% ≈ 0.19 亿卢比
+容量净收入 = 6.00 − 0.19 = 5.81 亿卢比
+年收入     = 5.81 + 0.60 = 6.41 亿卢比
+EBITDA     = 6.41 − 0.25 = 6.16 亿卢比
+静态回收期 = 55 ÷ 6.16 ≈ 8.9 年</code></pre>
+<ul><li><strong>主变量是容量费与可用率</strong>：可用率掉 5 个百分点、容量费降 20%，回收期会显著拉长；未计融资、税费、退化、增容与交付罚则。</li><li><strong>读法</strong>：在印度，储能的可融资现金流主要来自采购合同与考核条款，而不是现货价差；合同条款（可用率定义、扣减比例、交付期限）比价格曲线更决定 IRR。</li></ul>
+<hr>
+<h2 id="s40">9. 十个坑</h2>
+<ol><li><strong>把印度当「单一买方市场」或「完全现货市场」</strong>：它是 DISCOM 长协托底 + 交易所现货补差的双层结构。</li><li><strong>用一条价格曲线算全部收入</strong>：长协、现货、辅助服务、绿证是四本账，不能合并成一个「市场价」。</li><li><strong>按小时建模</strong>：印度现货以 15 分钟为粒度的口径为 B 级、条文待核；用小时模型会错算价差与偏差。</li><li><strong>把 DSM 当 RTM</strong>：实时市场收入与偏差结算成本是两回事；偏差费率是政策参数。</li><li><strong>写死限价与负价规则</strong>：限价数值与是否允许负价均待核，必须用区间情景。</li><li><strong>把 DISCOM 当主权信用</strong>：要按邦、按主体做付款历史与担保结构尽调。</li><li><strong>把「容量市场」当已运行的集中拍卖</strong>：印度没有成熟集中容量市场；设计进展待核。</li><li><strong>编造储能招标轮次、中标量与价格</strong>：一律回 SECI/NTPC/邦电力公司与 MoP 官方公示。</li><li><strong>忽略 ISTS 输电费、网损与阻塞</strong>：跨邦价差看起来赚，扣完五项成本可能不赚。</li><li><strong>把 RPO/REC 当固定补贴或写死价格</strong>：比例与价格都是政策/市场变量；绿电属性与 REC 归属必须写进合同。</li></ol>
+<hr>
+<h2 id="s41">10. 待核与来源声明</h2>
+<h3 id="s42">10.1 待核清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>待核项</th><th>为什么待核</th><th>复核入口</th></tr></thead><tbody><tr><td>时段粒度、限价上下限与负价</td><td>粒度口径为 B；限价数值与负价适用范围未核</td><td>IEX/PXIL 市场规则、CERC 命令</td></tr><tr><td>DSM 版本、频率带与偏差费率</td><td>版本多次修订，参数为政策变量</td><td>CERC DSM 条例与命令</td></tr><tr><td>辅助服务商品、FRAS 口径、资格与付费</td><td>名称与参数未核</td><td>CERC 辅助服务条例</td></tr><tr><td>容量机制设计进展</td><td>不得写成已有出清价</td><td>MoP、CERC 公告</td></tr><tr><td>储能采购轮次、VGF 与储能义务参数</td><td>轮次与结果一律不写</td><td>SECI、NTPC、邦电力公司、MoP</td></tr><tr><td>RPO 比例、REC 单位与价格</td><td>逐年调整，条款与价格未核</td><td>MoP 通知、CERC REC 条例</td></tr><tr><td>ISTS 费用与豁免范围</td><td>政策多次调整</td><td>CERC 输电电价条例与命令</td></tr><tr><td>外资准入、许可、税务与土地</td><td>电力是否属敏感行业未核</td><td>印度外资政策、DPIIT、本地顾问</td></tr><tr><td>装机、储能存量、均价、负价小时、捕获率、排队、降额</td><td>未取得可引用同口径数据</td><td>CEA、交易所、GRID-India 统计</td></tr></tbody></table></div>
+<h3 id="s43">10.2 来源入口</h3>
+<aside class="note"><p>以下为查证入口，<strong>本篇未逐项实测可达性</strong>，链接与数字以官网最新版本为准；未能稳定访问的页面只作线索。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>来源</th><th>用途</th><th>级别</th><th>链接/状态</th></tr></thead><tbody><tr><td>IEX / PXIL</td><td>DAM、RTM、TAM、GDAM/GTAM 规则与价格</td><td>A（规则入口）；数据待核</td><td><a href="https://www.iexindia.com/" target="_blank" rel="noopener">https://www.iexindia.com/</a> 、https://www.pxil.com/</td></tr><tr><td>CERC</td><td>条例、命令、输电电价、DSM、辅助服务、REC</td><td>A</td><td><a href="https://cercind.gov.in/" target="_blank" rel="noopener">https://cercind.gov.in/</a></td></tr><tr><td>MoP（电力部）</td><td>电力法、规则、RPO、绿电开放接入</td><td>A</td><td><a href="https://powermin.gov.in/" target="_blank" rel="noopener">https://powermin.gov.in/</a></td></tr><tr><td>CEA</td><td>规划、并网导则、资源充裕度、装机统计</td><td>A</td><td><a href="https://cea.nic.in/" target="_blank" rel="noopener">https://cea.nic.in/</a></td></tr><tr><td>GRID-India 与 POWERGRID</td><td>调度、偏差结算执行、辅助服务；ISTS 输电</td><td>B</td><td><a href="https://posoco.in/" target="_blank" rel="noopener">https://posoco.in/</a> 、https://www.powergrid.in/</td></tr><tr><td>SECI / NTPC</td><td>可再生与储能采购招标</td><td>B</td><td><a href="https://www.seci.co.in/" target="_blank" rel="noopener">https://www.seci.co.in/</a></td></tr><tr><td>印度法律原文库</td><td>Electricity Act 2003 与规则</td><td>A</td><td><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">https://www.indiacode.nic.in/</a></td></tr><tr><td>IEA · India</td><td>政策与结构背景</td><td>A/B</td><td><a href="https://www.iea.org/countries/india" target="_blank" rel="noopener">https://www.iea.org/countries/india</a></td></tr></tbody></table></div>
+<h3 id="s44">10.3 口径提醒与库内分工</h3>
+<ul><li><strong>级别、粒度与价格</strong>：A 官方一手、B 官方转引或多源一致、C 行业/媒体口径（只能做量级判断）、D 合成示意；「待核」＝本篇未取得可引用原文，不得用推测值补齐。按 15 分钟口径建模前必须回 IEX 市场规则与 CERC 条例核对；本篇不写任何限价、偏差费率、容量费、招标价与 REC 价格数值。</li><li><strong>容量与绿证</strong>：印度没有成熟集中容量市场，储能容量收入以采购合同与可用率考核为主，不要套用 PJM/英国/日本模型；RPO/REC 与中国绿证、欧盟 GO 不互认。</li><li><strong>法律/税务</strong>：本页不替代印度当地法律/税务意见；外资审查、许可、土地与税务以官方与本地专业顾问为准。</li><li><strong>分工</strong>：亚洲成熟市场对照看<a href="日本电力市场-2026-11.html">日本电力市场</a>与<a href="韩国电力市场-2026-12.html">韩国电力市场</a>；竞价结算写法看<a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚 NEM 电力市场</a>；新兴市场进入路径看<a href="东南亚电力市场-越南与菲律宾-2026-12.html">东南亚电力市场-越南与菲律宾</a>；容量与辅助服务横向看<a href="容量机制横向对照-2026-11.html">容量机制横向对照</a>与<a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>；储能投决看<a href="海外储能业务-2026-11.html">海外储能业务</a>；同口径横向比较看<a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历</a>（印度为本文自建单列，不回填）。</li></ul>
+<h3 id="s45">更新记录</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>2026-12-06</td><td>首版：新增印度电力市场模块；覆盖两级监管与 ISTS、IEX/PXIL 的 DAM 与 RTM、DISCOM 长协与燃料传导、DSM 与辅助服务、容量与储能采购通道、RPO/REC 与绿电、交易投资视角，附两个 D 级合成算例、十个坑与待核清单；印度未纳入十一市场快照，本篇自建同口径单列并全部标待核</td></tr></tbody></table></div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>5</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="韩国电力市场-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>韩国电力市场：KPX、容量市场与 REC</b>
+          <span>韩国电力市场的结构、日前/实时市场、容量市场、可再生能源配额与 REC、储能与 VPP、零售电价和 K-ETS；面向中国设备商与投资方的进入路径与风险清单。</span>
+        </a>
+        <a class="related-card" href="日本电力市场-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>日本电力市场（2026 版）：现货、容量市场与 LTDA</b>
+          <span>JEPX 30 分钟现货、容量市场、需给调整市场与长期脱碳电源拍卖；储能收益、并网排队、外为法与中资进入路径。</span>
+        </a>
+        <a class="related-card" href="澳大利亚NEM电力市场-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>澳大利亚 NEM 电力市场（2026 版）</b>
+          <span>五个区域、5 分钟出清与结算、FCAS、价格上限与 CPT、MLF/IRLF、CfD/CIS 与储能进入路径。</span>
+        </a>
+        <a class="related-card" href="海外储能业务-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>海外储能业务：十一市场大储与工商储（2026 版）</b>
+          <span>澳、德、英、法、意、西、荷、波、比·北欧、美、日十一市场的收益堆叠、准入并网、电网费、合同融资与投决口径。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="中东电力市场-沙特与阿联酋-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">中东电力市场：沙特与阿联酋</span></a>
+          <a class="next" href="巴西电力市场-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">巴西电力市场：CCEE、PLD 与水电主导的价格形成</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../印度电力市场-2026-12.md">knowledge/印度电力市场-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 印度市场结构一图</a></li>
+            <li class="lv3"><a href="#s3">0.2 双层市场：两套价格并存</a></li>
+            <li class="lv3"><a href="#s4">0.3 与中国的关键差异</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话记住</a></li>
+            <li class="lv2"><a href="#s6">1. 市场结构与监管</a></li>
+            <li class="lv3"><a href="#s7">1.1 两级监管与机构分工</a></li>
+            <li class="lv3"><a href="#s8">1.2 规则层级</a></li>
+            <li class="lv3"><a href="#s9">1.3 输电开放接入与 ISTS 输电费</a></li>
+            <li class="lv3"><a href="#s10">1.4 购电主体与交易商</a></li>
+            <li class="lv3"><a href="#s11">1.5 自建同口径快照（印度未纳入十一市场口径）</a></li>
+            <li class="lv2"><a href="#s12">2. 交易所现货：DAM 与 RTM</a></li>
+            <li class="lv3"><a href="#s13">2.1 商品与时间窗</a></li>
+            <li class="lv3"><a href="#s14">2.2 报价、出清与结算</a></li>
+            <li class="lv3"><a href="#s15">2.3 限价与负价</a></li>
+            <li class="lv3"><a href="#s16">2.4 现货之外的替代通道</a></li>
+            <li class="lv2"><a href="#s17">3. 长协与购电结构</a></li>
+            <li class="lv3"><a href="#s18">3.1 DISCOM 长协 PPA</a></li>
+            <li class="lv3"><a href="#s19">3.2 燃料成本传导</a></li>
+            <li class="lv3"><a href="#s20">3.3 购电成本倒挂与欠费风险</a></li>
+            <li class="lv3"><a href="#s21">3.4 交易商、代理购电与开放接入</a></li>
+            <li class="lv2"><a href="#s22">4. 辅助服务与偏差</a></li>
+            <li class="lv3"><a href="#s23">4.1 偏差结算机制（DSM）</a></li>
+            <li class="lv3"><a href="#s24">4.2 辅助服务框架、频率响应与储能通道</a></li>
+            <li class="lv2"><a href="#s25">5. 容量与储能采购</a></li>
+            <li class="lv3"><a href="#s26">5.1 容量机制现状</a></li>
+            <li class="lv3"><a href="#s27">5.2 储能采购通道与抽蓄、长时储能定位</a></li>
+            <li class="lv2"><a href="#s28">6. 可再生能源与绿证</a></li>
+            <li class="lv3"><a href="#s29">6.1 RPO 与 REC</a></li>
+            <li class="lv3"><a href="#s30">6.2 消纳与弃电</a></li>
+            <li class="lv3"><a href="#s31">6.3 绿电交易与买方需求</a></li>
+            <li class="lv2"><a href="#s32">7. 交易与投资视角</a></li>
+            <li class="lv3"><a href="#s33">7.1 能签什么合同</a></li>
+            <li class="lv3"><a href="#s34">7.2 对手方信用怎么评</a></li>
+            <li class="lv3"><a href="#s35">7.3 价格风险在哪</a></li>
+            <li class="lv3"><a href="#s36">7.4 进入门槛与合规清单</a></li>
+            <li class="lv2"><a href="#s37">8. D 级合成算例（方法演示，非报价/可研/投资建议）</a></li>
+            <li class="lv3"><a href="#s38">8.1 日前/实时价差套利示意（含费用与风险敞口）</a></li>
+            <li class="lv3"><a href="#s39">8.2 容量/储能采购现金流示意</a></li>
+            <li class="lv2"><a href="#s40">9. 十个坑</a></li>
+            <li class="lv2"><a href="#s41">10. 待核与来源声明</a></li>
+            <li class="lv3"><a href="#s42">10.1 待核清单</a></li>
+            <li class="lv3"><a href="#s43">10.2 来源入口</a></li>
+            <li class="lv3"><a href="#s44">10.3 口径提醒与库内分工</a></li>
+            <li class="lv3"><a href="#s45">更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="34" data-more-label="展开 34 个小节" data-less-label="收起小节">展开 34 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-06" data-latest="2026-12-06" data-count="138">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-06 · 138 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.16 · 2026-12-06 · 138 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

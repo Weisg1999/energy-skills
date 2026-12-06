@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>国内辅助服务市场：品种、定价、分摊与各省差异 | energy-skills 知识库</title>
+<meta name="description" content="调频/备用/调峰/爬坡/转动惯量/黑启动六类品种的定价与调用逻辑、费用分摊与考核、各省规则差异与转正进度、主体准入与聚合通道，附 D 级收益与分摊算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="cross" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">06 · CROSS</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">国内辅助服务市场：品种、定价、分摊与各省差异</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../国内辅助服务市场-2026-12.md">.md 源文件<small>knowledge/国内辅助服务市场-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">06 · CROSS</div>
+    <h2 class="nav-cat"><a href="../index.html#cross">横向专题</a></h2>
+    <ul class="nav-list">
+              <li><a href="海外并网与合规-2026-11.html">海外并网与合规手册（2026 版）：从 grid code 到电池护照</a></li>
+              <li><a href="容量机制横向对照-2026-11.html">容量机制横向对照（2026 版）：年金、拍卖、双向 CfD 与战略储备</a></li>
+              <li><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</a></li>
+              <li class="on" aria-current="page"><a href="国内辅助服务市场-2026-12.html">国内辅助服务市场：品种、定价、分摊与各省差异</a></li>
+              <li><a href="跨国PPA与绿证-2026-11.html">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</a></li>
+              <li><a href="电力衍生品与对冲-2026-11.html">电力衍生品与对冲：远期、期货、期权与掉期</a></li>
+              <li><a href="燃料与电力交易-2026-11.html">燃料与电力交易（2026 版）：一次能源、边际成本与报价</a></li>
+              <li><a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历（2026 版）：十一市场、七列口径、五张工单</a></li>
+              <li><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需：从摇摆方程到低惯量系统</a></li>
+              <li><a href="配电网灵活性市场与DSO-TSO协同-2026-11.html">配电网灵活性市场与 DSO-TSO 协同：从局部阻塞到可交易灵活性</a></li>
+              <li><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></li>
+              <li><a href="合成案例复盘库-2026-11.html">合成案例复盘库：十个交易台决策复盘</a></li>
+              <li><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></li>
+              <li><a href="数据中心与算力负荷-2026-11.html">数据中心与算力负荷：PUE、容需量、绿电直连与 24/7 CFE（2026-11）</a></li>
+              <li><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a></li>
+              <li><a href="核电参与电力市场-2026-12.html">核电参与电力市场：基荷价值、机制电价与延寿投资</a></li>
+              <li><a href="南方区域电力市场-2026-12.html">南方区域电力市场：1+N+5X、区域现货与五省区衔接</a></li>
+              <li><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a></li>
+              <li><a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规与储能碳足迹：从 2023/1542 到出口合规</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">06 · CROSS<i>知识模块</i></div>
+      <h1 class="doc-title">国内辅助服务市场：品种、定价、分摊与各省差异（2026-12）</h1>
+      <p class="lede">调频/备用/调峰/爬坡/转动惯量/黑启动六类品种的定价与调用逻辑、费用分摊与考核、各省规则差异与转正进度、主体准入与聚合通道，附 D 级收益与分摊算例。</p>
+      <p class="hook">横向专题（P1）</p>
+      <div class="tags"><span class="tag">调频里程</span><span class="tag">备用补偿</span><span class="tag">费用分摊</span></div>
+      <div class="doc-meta"><span>约 14.4k 字</span><span>阅读约 27 分钟</span><span>11 节</span><span>数据截止 2026-12-06</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（11）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 品种逐条展开</a></li>
+            <li class="lv2"><a href="#s12">2. 定价与结算</a></li>
+            <li class="lv2"><a href="#s18">3. 费用分摊</a></li>
+            <li class="lv2"><a href="#s23">4. 各省差异与转正进度</a></li>
+            <li class="lv2"><a href="#s26">5. 主体准入与聚合</a></li>
+            <li class="lv2"><a href="#s29">6. 与现货、容量、考核的关系</a></li>
+            <li class="lv2"><a href="#s33">7. 两个 D 级合成算例（仅演示方法）</a></li>
+            <li class="lv2"><a href="#s36">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s37">9. 待核与来源声明</a></li>
+            <li class="lv2"><a href="#s41">更新记录</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-06｜定位：知识库模块（横向专题·国内机制全景）</p><p>适用边界：本文讲<strong>国内</strong>辅助服务的品种、定价、结算、分摊与各省差异；海外机制（FCR/aFRR/mFRR、FCAS、BM、EPRX）只互链不重复，见 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>。调频 K 值实测、里程预测与逐时分配见 <a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">储能辅助服务交易</a>；考核公式、罚则与免考见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>。</p><p>用途：回答&quot;国内有哪几类辅助服务、分别怎么定价、钱从哪来分给谁、考核怎么扣、各省差在哪、谁能参与、聚合商怎么进&quot;七类问题。</p><p>来源分级：<strong>A</strong> 国家/省级正式文件与国家标准；<strong>B</strong> 交易中心、电网企业、监管机构解读与行业统计；<strong>C</strong> 行业媒体、研报、企业口径；<strong>D</strong> 本文基于公开参数的合成测算。全文算例均为 D 级合成，不对应任何真实项目或省份，不得外推为项目收益。</p><p>纪律：国家文件给品种与上限框架，<strong>省级细则给限价、考核系数与分摊比例</strong>；规则以省为准，不得跨省套用；征求意见稿一律标&quot;草案&quot;，不得当现行规则引用。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 六类品种一张总表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>品种</th><th>触发场景</th><th>定价方式</th><th>调用主体</th><th>典型提供者</th><th>结算周期</th></tr></thead><tbody><tr><td>调频（AGC / 二次调频）</td><td>频率偏离额定值，需连续小幅调节</td><td>容量补偿 + 里程（按性能系数折算）</td><td>调度主站 AGC 指令</td><td>独立储能、火电、水电、抽蓄、直控型 VPP</td><td>逐时段出清，按日或按月结算（逐省待核）</td></tr><tr><td>备用（旋转 / 非旋转 / 事故）</td><td>机组或线路故障后的容量缺口</td><td>以容量补偿为主，调用电量另计（待核）</td><td>调度机构</td><td>火电、水电、抽蓄、储能</td><td>按月（待核）</td></tr><tr><td>调峰</td><td>净负荷峰谷差大，需深度压出力或启停</td><td>阶梯定价与启停补偿（逐省待核）；现货连续运行区不再运行调峰市场</td><td>调度机构</td><td>火电深度调峰、抽蓄、储能</td><td>按日或按月（待核）</td></tr><tr><td>爬坡</td><td>净负荷快速变化（新能源高占比）</td><td>容量或里程（411 号已列品种，省级规则待核）</td><td>调度机构</td><td>储能、燃机、水电、直控型 VPP</td><td>逐时段（待核）</td></tr><tr><td>转动惯量 / 一次调频</td><td>扰动后频率跌落（RoCoF 与最低点）</td><td>多为并网义务 + 考核；有偿补偿仅少数省</td><td>频率越死区自动动作，参数报调度备案</td><td>同步机、构网型储能</td><td>考核按月，补偿按月（待核）</td></tr><tr><td>黑启动</td><td>系统全黑后的恢复</td><td>合同制或固定补偿，试验与实际调用另计（待核）</td><td>调度机构</td><td>抽蓄、水电、构网型储能、具备条件的火电</td><td>按次或按年（待核）</td></tr></tbody></table></div>
+<h3 id="s3">0.2 收入的本质：一个乘法，不是一个价格</h3>
+<pre tabindex="0"><code>辅助服务收入 = 可调用性 × 性能 × 价格 − 考核扣减 − 分摊费用
+可调用性     = 中标容量 × 可用率 × 持续时间能力（受 SOC 与能量约束）
+性能         = 速率 / 精度 / 响应时间合成的系数（K 值类）
+价格         = 容量价 + 里程价 + 调用电量价（三段计价，逐省不同）</code></pre>
+<ul><li><strong>三项任一为 0，收入就是 0</strong>：报了容量但不可用、可用但性能掉档、性能好但没中标，都拿不到钱；净额还要再扣考核与分摊两笔——净收益 = 电能量收益 + 辅助服务补偿 − 考核费用 − 分摊费用 + 返还费用。</li><li><strong>机会成本在乘法之外</strong>：预留 1 MW 做辅助服务就少 1 MW 做现货套利；分配单位是&quot;小时 × MW&quot;，不是&quot;要不要参加&quot;。</li></ul>
+<h3 id="s4">0.3 四个判断</h3>
+<ol><li><strong>国家文件定品种，省级细则定价格</strong>：411 号给调峰、调频、备用、爬坡的品种框架，196 号给性能系数 ≤2 与里程价 ≤0.015 元/kW 的上限；限价、考核系数、分摊比例都在省级细则（A）。</li><li><strong>调频是&quot;容量 + 里程&quot;双层收入</strong>，性能系数是放大器；<strong>调峰是过渡品种</strong>，411 号明确现货连续运行区调峰市场不再运行（A）。</li><li><strong>一次调频、无功、黑启动多为义务或合同</strong>，不是可交易收入；<strong>备用收入看调用概率</strong>，容量补偿买的是&quot;被叫到的资格&quot;（B）。</li><li><strong>考核与补偿是两本账</strong>（按不合格扣 vs 按超额贡献给），<strong>分摊还会改变净额</strong>：独立储能是否参与分摊区域差异大，南方 2026-08 修订稿拟改为按上网电量参与（草案）；<strong>聚合通道已打开但省级细则待核</strong>，814 号的单单元 ≥1 MW/≥1 h 是下限，不是经济规模（A）。</li></ol>
+<hr>
+<h2 id="s5">1. 品种逐条展开</h2>
+<h3 id="s6">1.1 调频（AGC / 二次调频）</h3>
+<p><strong>结构：容量 + 里程，按效果付费</strong></p>
+<pre tabindex="0"><code>调频收入（时段） = 容量补偿 + 里程收入 × 性能系数
+容量补偿 = 中标容量 × 容量价（元/MW·时段）
+里程收入 = 实际调节里程 × 里程价（元/MW）
+里程     = Σ|Δ出力|（调节路径的绝对行程，不是净电量）</code></pre>
+<ul><li><strong>里程不是净电量，性能系数是放大器</strong>：AGC 指令来回摆动，收入看的不是&quot;发了多少电&quot;而是&quot;跟了多少路&quot;；速率、精度、响应时间三项的合成方式逐省不同，储能通常上浮，但 SOC 贴边导致的&quot;跟不动&quot;会立刻打掉精度项。</li></ul>
+<p><strong>K 值、门槛与价格（已核口径）</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项</th><th>已核口径</th><th>级别</th></tr></thead><tbody><tr><td>分项公式与上限</td><td>K1 = v / v_N（速率）、K2 = 2 − ΔP / ΔP_allow（精度）、K3 = 2 − t / t_N（响应时间），Kp = K1 × K2 × K3；分项常见上限 2、下限 0.1，综合性能系数原则不超过 2（发改价格〔2024〕196号）</td><td>A/B</td></tr><tr><td>山东储能基准</td><td>K1 = 1.3、K2 = 1.7、K3 = 1.4；低于基准才扣，不是低于 1 才扣（鲁监能市场规〔2026〕52号）</td><td>A/B</td></tr><tr><td>山东储能门槛</td><td>响应时间 ≤15 s、调节时间 ≤20 s、精度 ≤0.5 MW 或 1% 容量（取大值）；计划曲线每 5 min 一条、偏差 ±1%（最小 ±1 MW）</td><td>A/B</td></tr><tr><td>火电与水电标准</td><td>标准响应时间 60 s / 20 s；精度 1% Pn；标准速率按炉型 1.0%–2.0% Pn/min，燃气 4.0% Pn/min，水电 10% Pn/min</td><td>B</td></tr><tr><td>里程价上限</td><td>不超过 0.015 元/kW（15 元/MW），是上限框架不是报价（196 号）</td><td>A</td></tr><tr><td>华北与山西日补偿</td><td>日补偿 = D × [ln(Kp)+1] × Y_AGC；D 为日调节深度；Y_AGC 火电常见 10 元/MW、水电 5 元/MW；Kp &lt; e⁻¹ 时补偿为 0</td><td>B</td></tr><tr><td>容量价量级</td><td>库内示意 10 元/MW·h，仅演示量级，非任何省份</td><td>D</td></tr><tr><td>K 值分布与省级限价</td><td>多数省份 K 在 0.5–2 区间（C）；安徽、甘肃 2026 修订版只核到文号层级，限价未逐项取到</td><td>C / 待核</td></tr></tbody></table></div>
+<ul><li><strong>上限不是价格</strong>：196 号的 0.015 元/kW 是补偿单价上限，实际结算价由省级出清或细则决定；常见失分点是可用率不足（通信中断、控制回路故障未报备）、速率不达标（锅炉蓄热不足、辅机受限）、精度差（死区过大、指令刷新慢）、响应慢（扫描周期、通信延时）、参数未实测或擅自变更、把&quot;投运&quot;当&quot;合格&quot;。</li></ul>
+<h3 id="s7">1.2 备用（旋转 / 非旋转 / 事故）</h3>
+<ul><li><strong>分工与补偿</strong>：旋转备用由在运机组提供，非旋转备用由可快速启动的停运机组或储能提供，事故备用针对机组或线路故障后的容量缺口（响应与持续时间要求逐省待核）；补偿以容量为主，为&quot;被调用的资格&quot;付费，调用电量是否单列、按什么价计逐省待核；411 号已把备用列为市场化品种（A）。</li></ul>
+<pre tabindex="0"><code>备用期望收入 = 容量价 × 中标容量 × 可用率 × 中标小时
+             + 调用电量 × 电量价 × 触发概率</code></pre>
+<ul><li><strong>与现货价差、SOC 的关系</strong>：预留的机会成本等于该 MW 在现货的期望毛利，调用多发生在紧张时段、恰好也是现货高价时段，&quot;补偿 vs 机会成本&quot;的差值才是决策依据；上调备用要留充电空间、下调备用要留放电空间，连续调用后的恢复期间可能失去资格。</li><li><strong>已核省级线索</strong>：山东&quot;调频、备用、爬坡&quot;、甘肃&quot;调频、备用，先电能量后调频&quot;、广东&quot;调频、备用，现货+调频叠加&quot;（B）；补偿标准与限价逐省待核。</li></ul>
+<h3 id="s8">1.3 调峰</h3>
+<ul><li><strong>定位与口径</strong>：调峰解决净负荷峰谷差，靠深度压出力或启停实现，是现货市场建立前的过渡品种；411 号明确现货连续运行区调峰市场不再运行（A），库内&quot;调峰终将被现货实时市场吸收&quot;的判断已兑现。提供者以火电深度调峰为主，另有抽蓄、水电与储能；水电与抽蓄的灵活性价值按&quot;辅助服务容量/调用量&quot;计价，与电量价值、容量价值分三本账算。</li><li><strong>与现货峰谷套利的关系</strong>：调峰补偿与现货价差定价的是同一物理需求；现货连续运行后这部分价值由实时价格出清，独立的调峰补偿会逐步收缩。</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>计价方式</th><th>做法</th><th>库内状态</th></tr></thead><tbody><tr><td>阶梯定价</td><td>按压出力深度分档，越深单价越高</td><td>档位与单价逐省待核</td></tr><tr><td>启停补偿</td><td>按启停次数或按容量补偿启停成本</td><td>标准逐省待核</td></tr><tr><td>与现货融合</td><td>调峰需求并入现货出清，不再单列</td><td>山西：现货与调峰融合，全国首创熔断机制（B）</td></tr></tbody></table></div>
+<h3 id="s9">1.4 爬坡</h3>
+<ul><li><strong>品种地位与采购对象</strong>：411 号已把爬坡列为辅助服务品种（A）；新能源高占比下净负荷在早晚高峰的快速变化使&quot;爬坡能力&quot;成为独立需求。它买的是向上与向下的变化能力，与传统备用（容量缺口）和能量（电量）都不同，海外对应物可对照 CAISO FRP。</li><li><strong>定价</strong>：容量或里程，逐时段出清；省级是否设独立爬坡品种、限价与准入测试<strong>待核</strong>。</li><li><strong>储能适配度高但有边界</strong>：分钟级大功率是储能优势，但持续时间由 SOC 与能量决定；&quot;容量 ≠ 能量&quot;，30 MW 调频容量持续 15 min 需要 7.5 MWh（未计效率）。</li></ul>
+<h3 id="s10">1.5 转动惯量与一次调频</h3>
+<ul><li><strong>物理分工</strong>：惯量负责最初几秒，一次调频负责几秒到几十秒，AGC 负责几十秒到十几分钟，备用与爬坡负责十几分钟到几小时；任一时间尺度缺位，频率都会出问题（<a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>）。</li><li><strong>一次调频多为义务 + 考核，不是市场收入</strong>：死区、调差率、响应滞后、上升时间、调节时间、电量贡献指数都是考核项（GB/T 40595-2021、GB/T 30370-2013 是技术底线，区域细则可更严）。</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>地区</th><th>有偿一次调频的已核口径</th><th>级别</th></tr></thead><tbody><tr><td>山西</td><td>2025 年修订版两个细则新增有偿一次调频补偿，按月确定所需有偿一次调频容量（文号待核实）</td><td>B</td></tr><tr><td>华北</td><td>2026 征求意见稿：大扰动（频差 &gt;0.06 Hz）下动作合格且电量贡献指数 &gt;100%，才给有偿补偿</td><td>草案</td></tr><tr><td>山东</td><td>一次调频按容量与贡献补偿，标准与机组类型相关，以现行细则为准</td><td>A/B</td></tr><tr><td>南方</td><td>合格率 100% 基准、月度封顶 0.5%；动作合格判定为实际贡献电量达理论值 70% 及以上（循环流化床等机组 35%）</td><td>B</td></tr></tbody></table></div>
+<ul><li><strong>惯量与构网型</strong>：惯量响应、快速无功支撑是 2026 年的新探索，并网运行考核里已出现&quot;容量 × 时间/次&quot;的考核口径（B/草案），是否单列为可交易品种<strong>待核</strong>。同步机的惯量是物理自带的，构网型储能靠变流器控制&quot;造&quot;出来，需要电压源特性、3 倍过流 10 s、弱网或孤网下能黑启动并稳定带负荷三项实测（GB/T 47968-2026 于 2026-11-01 实施，B）；2026 年一季度新增并网构网型容量占比约 19.2%（行业统计，B）。没有专门认证与实测，&quot;软件里写一个下垂系数&quot;不等于构网。</li></ul>
+<h3 id="s11">1.6 黑启动</h3>
+<ul><li><strong>资格</strong>：需具备自启动与孤网带负荷能力，并通过年度试验；未完成年度试验或实际黑启动失败按次或按容量考核（B）。</li><li><strong>2026 年的方向变化</strong>：国家能源局综合司 2026-09-30《电力并网运行管理规定（征求意见稿）》把黑启动从&quot;考核&quot;改为&quot;日常管理&quot;，强调日常维护、定期试验、不能提供服务时及时汇报——<strong>草案，未生效</strong>。</li><li><strong>补偿与提供者</strong>：以合同制或固定补偿为主，试验与实际调用是否单独计价、按次还是按容量<strong>待核</strong>，把黑启动当成可复制的稳定收入项是常见误判；提供者为抽蓄、水电、构网型储能与具备条件的火电，储能侧通常把&quot;黑启动/恢复&quot;写成降级状态机的一个状态。</li></ul>
+<hr>
+<h2 id="s12">2. 定价与结算</h2>
+<h3 id="s13">2.1 固定补偿 vs 市场竞价</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>价格怎么来</th><th>库内已核样本</th><th>要点</th></tr></thead><tbody><tr><td>细则固定补偿</td><td>按容量、贡献或深度给固定标准</td><td>华北与山西日补偿公式（B）；山西有偿一次调频（B）；山东 AVC 补偿门槛 98%/98%（A）</td><td>门槛与封顶决定能不能拿、拿多少</td></tr><tr><td>市场竞价出清</td><td>容量、里程按出清价结算</td><td>山东里程上限 0.015 元/kW、系数上限 2（A/B）；广东现货+调频叠加（B）</td><td>报价要覆盖机会成本与考核风险</td></tr><tr><td>混合</td><td>容量段固定或竞价 + 里程段按效果</td><td>196 号：调频费用 = 出清价格 × 调频里程 × 性能系数（A）</td><td>两段出清与结算相互独立</td></tr></tbody></table></div>
+<ul><li><strong>补偿门槛 ≠ 考核门槛</strong>：山东 AVC 补偿要求投运率、调节合格率均 ≥98%，而考核合格线是 98%/96%/90%；达不到补偿门槛不一定被考核，但拿不到补偿（A/B）。</li></ul>
+<h3 id="s14">2.2 三段计价与单位纪律</h3>
+<pre tabindex="0"><code>容量段：中标容量 × 容量价（元/MW·时段 或 元/MW·月）
+里程段：实际里程 × 里程价（元/MW）× 性能系数
+电量段：调用电量 × 电量价（元/MWh）——是否单列逐省待核</code></pre>
+<ul><li><strong>单位不能混</strong>：容量按元/MW·h 或元/MW·月，里程按元/MW，电量按元/MWh；电价谱系里辅助服务费记为元/MW·h、元/MW·月（<a href="中国电价制度谱系-2026-11.html">中国电价制度谱系</a>）。</li><li><strong>三段不能重复计</strong>：同一 MW、同一小时只计一次收入——调频里程、现货电量、租赁对价三者不得重复。</li></ul>
+<h3 id="s15">2.3 限价与价格上限</h3>
+<ul><li><strong>国家层面只有上限框架</strong>：196 号给调频性能系数 ≤2、里程价 ≤0.015 元/kW（A）；回答&quot;这个省调频多少钱&quot;不能只引 196 号，省级限价表尚未逐省核到。</li><li><strong>草案里的新公式只能当方向</strong>：南方 2026-08 征求意见稿、华东 2026 征求意见稿把 AGC 调节容量写成 <code>min(标准调节速率 × 5 分钟, 容量 × 20%)</code>——草案，不是现行结算规则。</li></ul>
+<h3 id="s16">2.4 性能考核扣减</h3>
+<ul><li><strong>口径不能对冲，封顶决定最坏情况</strong>：考核按&quot;不合格&quot;扣、补偿按&quot;超额贡献&quot;给，口径不同不能简单相抵（B）；常见单项封顶为一次调频 0.5%–1%、AVC 0.5%–2%、AGC 10%、月度总考核 10%，没有封顶的条款最危险；报满容量而 K 掉档，往往不如报八成稳住 K。</li><li><strong>山东 2026 独立储能的口径（A/B）</strong>：AGC 月可用率合格线 96%、可用率考核系数 α_KA = 0.1、性能分项系数 α_K1/K2/K3 = 0.5、月度 AGC 总考核 ≤ 当月上网电量 10%；AVC 封顶 2%；一次调频封顶 1%；能量可用率 &lt;80% 按偏差比例、&lt;60% 加倍；SOC 偏差 &lt;10% 合格、日合格率 90%、SOC &lt;10% 或 &gt;90% 免考；未按期投运 AGC 按当月上网电量 1%/次；涉网参数变更 3 个月未整改按 0.5%/月。</li></ul>
+<h3 id="s17">2.5 结算周期与偏差处理</h3>
+<ul><li><strong>时限与流程</strong>：976 号管计量、结算周期、核对（第 5/8/10 个工作日）、异议（15/5 个工作日）与追退补，省级可以更严（A）；两个细则的月度流程是考核结果公示 → 场站核对 → 规定期限内提异议 → 调度复核 → 仍有争议向能源监管派出机构申诉（B）。</li><li><strong>聚合主体的结算链与偏差</strong>：调用 → 负荷管理中心取数与定基线 → 确认调节效果 → 交易机构出结算依据 → 电网企业收付 → 运营商与客户分成（示例时点 D+1 / D+3 / D+5 / D+7 至 D+10）；辅助服务调用造成的现货偏差、应急调用后的补偿机制均<strong>省级细则待核</strong>，合同要写清&quot;应急调用不算违约&quot;。</li></ul>
+<hr>
+<h2 id="s18">3. 费用分摊</h2>
+<h3 id="s19">3.1 三个层次</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层次</th><th>谁承担</th><th>库内已核口径</th><th>级别</th></tr></thead><tbody><tr><td>主体层</td><td>发电侧按上网电量；独立储能是否参与分摊区域差异大</td><td>南方 2026-08 征求意见稿：独立储能改为按上网电量参与并网运行考核费用返还与辅助服务补偿分摊</td><td>草案</td></tr><tr><td>费用池层</td><td>考核费用与辅助服务补偿、分摊、返还联动</td><td>原则收支平衡、专款专用；2026 征求意见稿要求惩罚资金向相关主体分享、不得形成资金池</td><td>A / 草案</td></tr><tr><td>用户层</td><td>计入系统运行费，由用户分摊</td><td>系统运行费含容量电价、辅助服务费用、不平衡资金等；多数按电量分摊，列示方式各省不同</td><td>A/B</td></tr></tbody></table></div>
+<ul><li><strong>净收益要把三层都算进去</strong>：只算补偿不扣考核与分摊，会系统性高估储能与 VPP 的收益（B）。</li></ul>
+<h3 id="s20">3.2 按电量分摊 vs 按责任分摊</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>做法</th><th>优点</th><th>问题</th></tr></thead><tbody><tr><td>按电量</td><td>每 kWh 分摊相同单价</td><td>简单、可核对、账单可解释</td><td>不反映峰荷责任与波动责任</td></tr><tr><td>按容量或峰荷责任</td><td>按最大负荷或峰荷时段分摊</td><td>反映容量责任</td><td>需要归因数据，争议大</td></tr><tr><td>混合</td><td>容量类按容量、能量类按电量</td><td>兼顾可执行性与因果</td><td>口径复杂，跨省不可比</td></tr></tbody></table></div>
+<ul><li><strong>辅助服务成本难以精确归集，分摊方法争议大</strong>；没有一种分摊方法绝对公平，关键是让用户能理解、能响应、能验证。</li></ul>
+<h3 id="s21">3.3 用户侧分摊口径</h3>
+<ul><li><strong>系统运行费单列与待核项</strong>：2024 年起部分省份在工商业用户电价中单列系统运行费，2026 年逐步扩大范围（A/B），它不是输配电价、电能量价格下降不等于到户电价下降；省级样本是云南煤电容量电费按外送与省内电量等比例分摊、省内部分由全体工商业用户按月用电量比例分摊（A，<a href="云南电力市场-2026-11.html">云南电力市场</a>）。辅助服务费用在系统运行费中的占比、分摊分母是全社会还是工商业用电量、居民与农业是否参与，库内 0.068 元/kWh 的分省构成尚未拆解（<a href="中国电价现行政策与查证-2026-11.html">中国电价现行政策与查证</a>）。</li></ul>
+<h3 id="s22">3.4 跨省与区域分摊</h3>
+<ul><li><strong>区域层已有辅助服务与分摊科目</strong>：南方区域市场 2026-10-24 正式运行（发改办体改〔2026〕715号），区域层品种包括调频、备用、调峰、无功，分摊与返还科目包括不平衡资金、优先发电、辅助服务、政策补贴（B/C，<a href="南方区域电力市场-2026-12.html">南方区域电力市场</a>）。</li><li><strong>区域正式运行 ≠ 省内现货转正</strong>：南方五省区的省内现货、辅助服务细则与偏差分摊各自推进，区域结算细则与省内衔接安排<strong>仍未闭环</strong>；跨省调用的付费与分摊责任同样<strong>待核</strong>，不要用&quot;全国统一规则&quot;替代区域与省级文件。</li></ul>
+<hr>
+<h2 id="s23">4. 各省差异与转正进度</h2>
+<h3 id="s24">4.1 差异表（只写库内已核口径；未列省份一律待核）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>地区</th><th>品种是否入市</th><th>定价方式</th><th>限价与关键参数</th><th>主体范围</th><th>级别</th></tr></thead><tbody><tr><td>全国框架</td><td>调峰、调频、备用、爬坡（411 号）</td><td>市场化提供并获取收益</td><td>196 号：性能系数 ≤2、里程价 ≤0.015 元/kW（上限框架）</td><td>含新型经营主体</td><td>A</td></tr><tr><td>山东</td><td>调频、备用、爬坡</td><td>容量 + 里程，按效果</td><td>储能 AGC 基准 K1/K2/K3 = 1.3/1.7/1.4；计划曲线 5 min、±1%；月度总考核 ≤10%；里程上限 0.015 元/kW、系数上限 2</td><td>储能、火电、新能源；VPP 条款先模拟运行</td><td>A/B（52 号，2026-09-30 印发、2026-10-01 施行）</td></tr><tr><td>福建</td><td>辅助服务细则已发布</td><td>细则定价（细则原文待逐条核）</td><td>待核</td><td>储能、VPP 纳入市场主体；VPP 可参与中长期、现货、辅助服务</td><td>A/B（2026-04-03）</td></tr><tr><td>山西</td><td>现货与调峰融合</td><td>融合出清 + 熔断</td><td>待核</td><td>有偿一次调频补偿（2025 修订版，文号待核实）</td><td>B</td></tr><tr><td>甘肃</td><td>调频、备用</td><td>待核</td><td>2026 修订版只核到文号层级，限价未逐项取到</td><td>新能源高占比，先电能量后调频</td><td>B / 待核</td></tr><tr><td>安徽</td><td>待核</td><td>待核</td><td>2026 修订版只核到文号层级，调频与备用限价未逐项取到</td><td>待核</td><td>待核</td></tr><tr><td>广东</td><td>调频、备用</td><td>现货 + 调频叠加</td><td>待核</td><td>现货 VPP ≥1 MW/1 h</td><td>B</td></tr><tr><td>南方区域</td><td>调频、备用、调峰、无功</td><td>按规则补偿与考核</td><td>2022-06-13 发布、2023-01-01 运行；2024-12-18 修订、2025-01-01 实施；2026-08-24 部分条款修订征求意见</td><td>含独立储能、VPP</td><td>A/B（2026-08 修订为草案）</td></tr><tr><td>华中区域</td><td>按区域细则</td><td>按区域细则</td><td>华中监能市场〔2023〕129号（原文页未定位）</td><td>含新型储能</td><td>A/B</td></tr><tr><td>华北区域</td><td>按区域细则</td><td>考核电价取当地燃煤发电基准价</td><td>2026-05-12 征求意见稿；动态无功装置自动可用率 ≥95%、AVC 投运率 ≥98%、调节合格率 ≥96%</td><td>新型储能、风光</td><td>B（草案；2019 版仍现行）</td></tr><tr><td>华东区域</td><td>按区域细则</td><td>AGC 容量补偿公式（草案）</td><td><code>min(标准调节速率 × 5 分钟, 容量 × 20%)</code></td><td>新能源、储能</td><td>B（草案）</td></tr><tr><td>新疆</td><td>按区域细则</td><td>待核</td><td>AGC 临修每月不超过 12 h、同一原因每月仅一次</td><td>待核</td><td>C</td></tr></tbody></table></div>
+<h3 id="s25">4.2 读表纪律</h3>
+<ol><li><strong>规则以省为准，不得跨省套用</strong>：南方按&quot;日上网电量 ×（1 − 合格率）× 0.1%&quot;，山东储能按&quot;月可用率 + 分项系数&quot;，两者不能互换（B）。</li><li><strong>草案不得当现行</strong>：华北 2026-05-12、华东 2026、南方 2026-08-24、国家 2026-09-30 均为征求意见稿；引用时必须标&quot;草案&quot;。</li><li><strong>&quot;—&quot;表示库内未逐省核实，不代表当地没有政策</strong>（<a href="省级市场状态表-2026-11.html">省级市场状态表</a> 口径）；不要用外省参数填空。</li><li><strong>版本与层级要分别核</strong>：山东既有 52 号（2026-09-30 印发、2026-10-01 施行），状态表另记 2026-05-08 辅助服务细则，两处版本关系<strong>待核</strong>、引用前回到省原文；南方区域市场正式运行也不改变五省区各自的省内细则与限价。</li></ol>
+<hr>
+<h2 id="s26">5. 主体准入与聚合</h2>
+<h3 id="s27">5.1 五类主体的准入与调用通道</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主体</th><th>准入条件（库内已核）</th><th>调用通道</th><th>常见考核重点</th></tr></thead><tbody><tr><td>独立储能</td><td>独立计量、独立结算户；准入常见 10 MW 量级或更低，吉林 ≥5 MW/2 h、山东 ≥1 MW（A/B）</td><td>调度自动化系统，AGC/AVC 闭环</td><td>AGC 可用率与性能、AVC、一次调频、能量可用率、SOC 准确率、非计划停运</td></tr><tr><td>新能源场站</td><td>并网调度协议、涉网参数实测与试验</td><td>调度自动化系统</td><td>功率预测、AGC/AVC、一次调频、故障穿越、动态无功</td></tr><tr><td>火电</td><td>涉网试验与参数备案</td><td>调度自动化系统</td><td>一次调频、AGC（60 s、1% Pn）、AVC、非计划停运、调度纪律</td></tr><tr><td>抽水蓄能</td><td>并网调度协议、黑启动与涉网试验</td><td>调度自动化系统</td><td>AGC、一次调频、黑启动、可用率</td></tr><tr><td>VPP / 聚合商</td><td>814 号：三类聚合单元，单单元 ≥1 MW、连续响应 ≥1 h；分层注册</td><td>直控型走调度自动化系统；小时响应型走调度或新型电力负荷管理系统</td><td>聚合边界、基线、响应精度、通信可靠性、履约率</td></tr></tbody></table></div>
+<ul><li><strong>涉网义务与聚合口径</strong>：新能源主要承担涉网义务，辅助服务收益归可调节资源（411 号口径，A，<a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a>）；聚合主体不能套发电机组的 AGC/AVC 公式，考核落在聚合边界与基线上（B）。</li></ul>
+<h3 id="s28">5.2 聚合商代理资源参与辅助服务的合规边界</h3>
+<ul><li><strong>分层注册与排他</strong>：虚拟电厂—聚合单元—聚合资源三层一一对应；一个资源只能挂在一个单元下，一个单元只能属于一个 VPP 主体；同一资源、同一合同周期只能与一家运营商确立调节服务或电能量代理关系（A，814 号）。</li><li><strong>资质与品种开通</strong>：调节服务一般不需要售电资质，但要有技术能力、人员、安全与平台接入证明；参与电能量市场应具备售电公司资质并提交履约保障凭证；辅助服务按品种另行开通，调频、备用、爬坡的技术测试标准不同——<strong>注册 ≠ 准入 ≠ 可参与所有品种</strong>（B/C）。</li><li><strong>节点与计量</strong>：参与现货的单元原则上位于同一出清节点，跨节点必须拆分；上下网电量分别计量、不可互抵；基线由电力负荷管理中心确定，运营商不自行认定（A）。</li><li><strong>应急优先、资金流与披露</strong>：应急调用与保供优先于市场履约，由此产生的市场偏差如何处理<strong>省级细则待核</strong>，合同要写清&quot;应急调用不算违约&quot;；交易机构只出结算依据，款项由电网企业收付，付款节点按&quot;电网到账&quot;起算；聚合容量、分布、调节能力要披露，且与注册信息、测试报告、结算数据可勾稽。</li></ul>
+<hr>
+<h2 id="s29">6. 与现货、容量、考核的关系</h2>
+<h3 id="s30">6.1 与现货报量报价的时段冲突</h3>
+<ul><li><strong>分配单位是&quot;小时 × MW&quot;，排他是时段问题</strong>：预留调频容量的每个小时都放弃了那小时的现货套利，多数成熟策略是&quot;高价差时段做现货、平淡时段做调频&quot;；辅助服务与现货是&quot;时段互斥&quot;，与容量租赁&quot;不可兼容&quot;，与容量电价&quot;部分兼容&quot;（同一 MW 不同时段可切换）。</li><li><strong>调用不可预期，申报要留余量</strong>：电网调用多在紧张时段激活，恰好也是现货高价时段，调用补偿与现货机会成本的差值是模型的关键参数；同一容量不得重复申报，中标容量要有足够的能量与爬坡支撑。</li></ul>
+<h3 id="s31">6.2 容量电价与辅助服务的排他</h3>
+<ul><li><strong>两类收入的性质不同</strong>：容量类（容量电价、租赁）按可用性付费，能量类（现货套利、辅助服务能量）按使用付费；容量类收入以牺牲部分能量灵活性为代价，这就是排他冲突的根源。</li><li><strong>容量电价要求&quot;电网可调用&quot;</strong>：调用指令时段优先服从电网，套利计划要为其预留 SOC 与功率；容量电价与租赁能否兼得需按省级细则与合同确认，库内无统一答案。</li><li><strong>排除项与机制边界</strong>：114 号明确参与配储的电网侧独立储能不执行容量电价，&quot;配储&quot;与&quot;独立&quot;不能同时拿两份钱（A）；山东 407 号明确同一时段不得重复领取多类市场收益（A）；煤电容量电价、独立储能容量电价、可靠容量补偿是三种不同机制，都不是辅助服务，不能互相替代。</li></ul>
+<h3 id="s32">6.3 两个细则考核与辅助服务补偿的叠加</h3>
+<pre tabindex="0"><code>净收益 = 电能量收益 + 辅助服务补偿 − 考核费用 − 分摊费用 + 返还费用</code></pre>
+<ul><li><strong>两层账分开算再合并</strong>：被细则考核的时段可能同时在吃现货偏差考核；储能还有&quot;投运率达标但 SOC 贴边导致精度掉档&quot;的高发形态（<a href="储能考核风控与合规专项-2026-12.html">储能考核风控与合规专项</a>）。</li><li><strong>典型叠加与投决纪律</strong>：AGC 可用率不足既掉补偿又被考核；一次调频不动作按考核扣（有封顶 0.5%–1%），只有大扰动下超额贡献才可能有偿补偿；投决时要把考核费用作为独立成本项，不要并入&quot;运维费&quot;一笔带过。</li></ul>
+<hr>
+<h2 id="s33">7. 两个 D 级合成算例（仅演示方法）</h2>
+<aside class="note"><p>以下全部为合成假设，不对应任何真实项目或省份；价格、系数、考核线均为示例，实际以省级细则、交易中心出清与月度结算单为准。</p></aside>
+<h3 id="s34">7.1 100 MW / 200 MWh 储能：调频 + 备用的年收益与考核扣减</h3>
+<p><strong>假设（合成）</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>参数</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>调频预留与容量价</td><td>40 MW、6 元/MW·时段</td><td>每日 12 个时段中标，可用率 96%</td></tr><tr><td>日均里程、里程价、性能系数</td><td>240 MW/日、5 元/MW、K = 1.2</td><td>里程价远低于 196 号 15 元/MW 上限，说明上限不是价格</td></tr><tr><td>备用预留、容量价与调用</td><td>30 MW 旋转备用、3 元/MW·h；调用 20 次 × 30 MWh × 300 元/MWh</td><td>全年 4,000 h 中标（示意）；触发概率低，电量价合成</td></tr><tr><td>年上网电量与考核电价</td><td>60,000 MWh、0.40 元/kWh</td><td>放电量用于折算考核电量；考核电价为示例值</td></tr></tbody></table></div>
+<p><strong>收入</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算</th><th>金额（万元）</th></tr></thead><tbody><tr><td>调频容量</td><td>40 × 6 × 12 × 365 × 96%</td><td>100.9</td></tr><tr><td>调频里程</td><td>240 × 5 × 1.2 × 365</td><td>52.6</td></tr><tr><td>备用容量</td><td>30 × 3 × 4,000</td><td>36.0</td></tr><tr><td>备用调用电量</td><td>20 × 30 × 300</td><td>18.0</td></tr><tr><td><strong>毛收入合计</strong></td><td>—</td><td><strong>207.5</strong></td></tr></tbody></table></div>
+<p><strong>考核扣减</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算</th><th>考核电量（MWh）</th><th>费用（万元）</th></tr></thead><tbody><tr><td>AGC</td><td>0.5% × 60,000</td><td>300</td><td>12.0</td></tr><tr><td>一次调频</td><td>0.3% × 60,000</td><td>180</td><td>7.2</td></tr><tr><td>AVC</td><td>0.2% × 60,000</td><td>120</td><td>4.8</td></tr><tr><td><strong>合计</strong></td><td>—</td><td><strong>600</strong></td><td><strong>24.0</strong></td></tr></tbody></table></div>
+<ul><li><strong>辅助服务净额</strong> = 207.5 − 24.0 = <strong>183.5 万元</strong>；未计现货机会成本（70 MW 预留的套利损失）、SOC 预留、退化、资格与通信改造、站用电、分摊费用与税费。</li></ul>
+<p><strong>敏感性</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>变化</th><th>影响</th></tr></thead><tbody><tr><td>里程价 5 → 3 元/MW</td><td>供给涌入情景</td><td>里程收入 52.6 → 31.6 万元（−21.0 万元）</td></tr><tr><td>性能系数 1.2 → 0.9</td><td>精度下降或 SOC 管理差</td><td>里程收入 52.6 → 39.4 万元（−13.2 万元），且触发降档风险</td></tr><tr><td>备用中标 4,000 → 2,000 h</td><td>中标与调用减少</td><td>备用容量收入 36.0 → 18.0 万元（−18.0 万元）</td></tr><tr><td>考核恶化</td><td>AGC 1.0%、一次调频 1.0%（触顶）、AVC 0.5%</td><td>考核 24.0 → 84.0 万元，净额降至 123.5 万元</td></tr></tbody></table></div>
+<ul><li><strong>结论</strong>：考核封顶决定最坏情况（24.0 → 84.0 万元），K 值与里程价决定调频弹性，备用收入对中标小时数最敏感；三者都要用本省最新出清序列与本站实测性能重算。</li></ul>
+<h3 id="s35">7.2 调频费用按电量分摊到用户的单位影响（示意）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>假设</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>年用电量与调频费用池</td><td>2,000 亿 kWh、6 亿元</td><td>合成值</td></tr><tr><td>分摊方式</td><td>全部按用电量分摊</td><td>示意，不对应任何省份</td></tr></tbody></table></div>
+<ul><li><strong>单位影响</strong>：6 亿元 ÷ 2,000 亿 kWh = 0.003 元/kWh = 0.3 分/kWh；月用电 10 万 kWh 的工商业用户约 300 元/月。</li><li><strong>分母口径比费用池更容易被忽略</strong>：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>单位影响</th><th>10 万 kWh 用户</th></tr></thead><tbody><tr><td>费用池 3 亿元，全社会分摊</td><td>0.0015 元/kWh</td><td>150 元/月</td></tr><tr><td>费用池 6 亿元，全社会分摊（基准）</td><td>0.003 元/kWh</td><td>300 元/月</td></tr><tr><td>费用池 12 亿元，全社会分摊</td><td>0.006 元/kWh</td><td>600 元/月</td></tr><tr><td>费用池 6 亿元，仅工商业分摊（占 70%，即 1,400 亿 kWh）</td><td>约 0.0043 元/kWh</td><td>约 429 元/月</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：用户看到的是系统运行费里的这一项，不是辅助服务报价；分摊分母（全社会或工商业）、是否单列、居民农业是否参与，逐省待核。</li></ul>
+<hr>
+<h2 id="s36">8. 十个常见坑</h2>
+<ol><li><strong>把 196 号的 0.015 元/kW 上限当结算价或报价</strong>——它是上限框架，实际价格由省级出清或细则决定。</li><li><strong>跨省套用 K 值公式、限价与封顶</strong>——南方按日上网电量，山东储能按月可用率加分项系数，不能互换。</li><li><strong>把一次调频、无功、黑启动当市场收入建模</strong>——多数是并网义务或合同制，只有少数省有有偿补偿。</li><li><strong>把调峰当长期品种</strong>——411 号已明确现货连续运行区调峰市场不再运行。</li><li><strong>把备用补偿当确定性收入</strong>——容量补偿买的是资格，调用是低频事件；用中标小时数与触发概率建模。</li><li><strong>只算补偿不扣考核与分摊</strong>——净额公式里有四笔加减，漏掉任何一笔都会高估。</li><li><strong>把考核与补偿对冲</strong>——一个按不合格扣，一个按超额贡献给，口径不同。</li><li><strong>把 2026 年的征求意见稿当现行规则</strong>——华北、华东、南方 2026-08 与国家 2026-09-30 都是草案。</li><li><strong>聚合商把&quot;注册&quot;当&quot;能参与所有品种&quot;</strong>——辅助服务按品种另行开通，调频、备用、爬坡的测试标准不同。</li><li><strong>同一 MW 同一小时重复计收入</strong>——调频里程、现货电量、租赁对价三者不得重复；省级 VPP 办法也明确同一时段不得重复领取多类市场收益。</li></ol>
+<hr>
+<h2 id="s37">9. 待核与来源声明</h2>
+<h3 id="s38">9.1 待核清单</h3>
+<ol><li>各省调频容量价、里程价与备用容量价的限价表（安徽、甘肃 2026 修订版只核到文号层级）。</li><li>深度调峰阶梯档位、启停补偿标准与适用机组范围。</li><li>爬坡品种的省级定价方式（容量或里程）、准入测试与出清时段。</li><li>转动惯量是否单列为可交易品种及其补偿标准；黑启动的资格认定流程、试验周期与补偿口径（按次还是按容量）。</li><li>辅助服务费用的用户侧分摊口径：分母范围、是否单列、居民与农业是否参与。</li><li>南方区域辅助服务规则与五省区省内细则的衔接、区域分摊与返还细则，以及跨省调用的付费主体与分摊责任。</li><li>山东 2026-05-08 辅助服务细则与 52 号（2026-09-30 印发、2026-10-01 施行）的版本关系。</li><li>辅助服务调用造成的现货偏差处理、应急调用后的补偿机制，以及独立储能是否参与辅助服务费用分摊的省级差异（南方 2026-08 为草案）。</li></ol>
+<h3 id="s39">9.2 来源与口径</h3>
+<ul><li><strong>国家级</strong>：发改能源规〔2025〕411号《电力辅助服务市场基本规则》（2025-04-03 印发，现行，A）；发改价格〔2024〕196号《关于建立健全电力辅助服务市场价格机制的通知》（2024-02，现行，A）；国能发监管规〔2021〕60/61号（2021-12-21，现行，A）；国家能源局综合司 2026-09-30《电力并网运行管理规定（征求意见稿）》（草案）；976 号计量结算规则；发改办能源〔2026〕814号 VPP 工作指引（2026-12-01，A）。</li><li><strong>省级与区域</strong>：鲁监能市场规〔2026〕52号（A）；福建辅助服务细则 2026-04-03（A/B）；南方区域两个细则（2022-06-13 发布、2023-01-01 运行、2024-12-18 修订、2025-01-01 实施；2026-08-24 部分条款修订征求意见）；华中监能市场〔2023〕129号；华北 2026-05-12 征求意见稿、华东 2026 征求意见稿（草案）；山西 2025 修订版（文号待核实）；新疆免考核规则（C）。</li><li><strong>查证入口与口径提醒</strong>：文件与状态见 <a href="政策列表-2026-11.html">政策列表</a>、<a href="省级政策列表-2026-11.html">省级政策列表</a> 与 <a href="电力市场规则条款库-2026-12.html">电力市场规则条款库</a>，本页不重复挂外链以免失效；容量按元/MW·h 或元/MW·月、里程按元/MW、电量按元/MWh，不要混用；国家文件给框架、省级细则给参数，草案一律标注，库内&quot;—&quot;表示未逐省核实。</li></ul>
+<h3 id="s40">9.3 与其他模块的分工</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>本文</th><th>其他模块</th></tr></thead><tbody><tr><td>海外机制（FCR/aFRR/mFRR、FCAS、BM、EPRX）</td><td>只互链</td><td><a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a></td></tr><tr><td>调频 K 值实测、里程预测、逐时分配</td><td>引用不重推</td><td><a href="储能辅助服务交易-调频里程与时段分配-2026-12.html">储能辅助服务交易</a></td></tr><tr><td>考核公式、罚则、免考与 AGC/AVC 闭环执行</td><td>引用</td><td><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>、<a href="AGC-AVC与频率电压闭环-2026-11.html">AGC-AVC 与频率电压闭环</a></td></tr><tr><td>聚合单元、注册、基线、结算争议</td><td>引用</td><td><a href="虚拟电厂聚合商运营手册-2026-12.html">虚拟电厂聚合商运营手册</a></td></tr><tr><td>各省现货、容量、VPP 与辅助服务状态</td><td>引用</td><td><a href="省级市场状态表-2026-11.html">省级市场状态表</a></td></tr><tr><td>频率与惯量物理、收益叠加与排他</td><td>引用</td><td><a href="频率惯量与灵活性供需-2026-11.html">频率、惯量与灵活性供需</a>、<a href="储能收益堆叠实操-容量电价-现货-辅助服务与租赁-2026-12.html">储能收益堆叠实操</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="s41">更新记录</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>2026-12-06</td><td>首版：国内辅助服务全景——六类品种总表与逐条展开、三段计价与结算、费用分摊三层、各省差异表（未核省份标待核）、主体准入与聚合合规边界、与现货/容量/考核的关系、两个 D 级合成算例、十个常见坑与待核清单</td></tr></tbody></table></div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>5</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="辅助服务与平衡市场对照-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</b>
+          <span>把欧洲 FCR/aFRR/mFRR、法国 MA、英国 BM、意大利 MSD/MB、澳洲 FCAS、美国 Reg/RRS/FRP、日本 EPRX 放到同一张功能表：先分频率、备用、爬坡、电压与黑启动，再比采购、结算、储能资格与收入叠加。</span>
+        </a>
+        <a class="related-card" href="储能辅助服务交易-调频里程与时段分配-2026-12.html">
+          <span class="related-type">跨区对照</span>
+          <b>储能辅助服务交易：调频里程、容量补偿与时段分配</b>
+          <span>加深版：调频容量+里程双层结构与按效果付费的 K 值逻辑；已核省级/全国参数表（山东 52 号 K1/K2/K3、196 号上限框架、福建准入）；K 值实测与申报方法、里程需求预测、与现货的逐时分配和边际替代率、履约管理日历与 SOC 方向能力风险；执行与考核链接 AGC-AVC 模块，省级参数以省档案为准。</span>
+        </a>
+        <a class="related-card" href="并网运行考核与两个细则-2026-11.html">
+          <span class="related-type">跨区对照</span>
+          <b>并网运行考核与两个细则</b>
+          <span>60/61 号、AGC/AVC/一次调频公式、20 项罚则、六类免考与合成算例。</span>
+        </a>
+        <a class="related-card" href="虚拟电厂聚合商运营手册-2026-12.html">
+          <span class="related-type">跨区对照</span>
+          <b>虚拟电厂聚合商运营手册：从资源盘点、注册接入到结算争议</b>
+          <span>以 2026-12-01 国家《虚拟电厂参与电力市场交易工作指引》（发改办能源〔2026〕814号）为骨架，拆解聚合单元分级、客户开发、合同分成、计量基线、注册申报、调度调用、结算考核、数据安全与运营台账。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="省级市场状态表-2026-11.html">省级电力市场状态总表</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="辅助服务与平衡市场对照-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">辅助服务与平衡市场对照（2026 版）：从 FCR 到 FCAS，从 BM 到 EPRX</span></a>
+          <a class="next" href="跨国PPA与绿证-2026-11.html"><span class="dir">下一篇 →</span><span class="ttl">跨国 PPA、绿证与 tolling（2026 版）：从 GO 到 merchant tail</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../国内辅助服务市场-2026-12.md">knowledge/国内辅助服务市场-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 六类品种一张总表</a></li>
+            <li class="lv3"><a href="#s3">0.2 收入的本质：一个乘法，不是一个价格</a></li>
+            <li class="lv3"><a href="#s4">0.3 四个判断</a></li>
+            <li class="lv2"><a href="#s5">1. 品种逐条展开</a></li>
+            <li class="lv3"><a href="#s6">1.1 调频（AGC / 二次调频）</a></li>
+            <li class="lv3"><a href="#s7">1.2 备用（旋转 / 非旋转 / 事故）</a></li>
+            <li class="lv3"><a href="#s8">1.3 调峰</a></li>
+            <li class="lv3"><a href="#s9">1.4 爬坡</a></li>
+            <li class="lv3"><a href="#s10">1.5 转动惯量与一次调频</a></li>
+            <li class="lv3"><a href="#s11">1.6 黑启动</a></li>
+            <li class="lv2"><a href="#s12">2. 定价与结算</a></li>
+            <li class="lv3"><a href="#s13">2.1 固定补偿 vs 市场竞价</a></li>
+            <li class="lv3"><a href="#s14">2.2 三段计价与单位纪律</a></li>
+            <li class="lv3"><a href="#s15">2.3 限价与价格上限</a></li>
+            <li class="lv3"><a href="#s16">2.4 性能考核扣减</a></li>
+            <li class="lv3"><a href="#s17">2.5 结算周期与偏差处理</a></li>
+            <li class="lv2"><a href="#s18">3. 费用分摊</a></li>
+            <li class="lv3"><a href="#s19">3.1 三个层次</a></li>
+            <li class="lv3"><a href="#s20">3.2 按电量分摊 vs 按责任分摊</a></li>
+            <li class="lv3"><a href="#s21">3.3 用户侧分摊口径</a></li>
+            <li class="lv3"><a href="#s22">3.4 跨省与区域分摊</a></li>
+            <li class="lv2"><a href="#s23">4. 各省差异与转正进度</a></li>
+            <li class="lv3"><a href="#s24">4.1 差异表（只写库内已核口径；未列省份一律待核）</a></li>
+            <li class="lv3"><a href="#s25">4.2 读表纪律</a></li>
+            <li class="lv2"><a href="#s26">5. 主体准入与聚合</a></li>
+            <li class="lv3"><a href="#s27">5.1 五类主体的准入与调用通道</a></li>
+            <li class="lv3"><a href="#s28">5.2 聚合商代理资源参与辅助服务的合规边界</a></li>
+            <li class="lv2"><a href="#s29">6. 与现货、容量、考核的关系</a></li>
+            <li class="lv3"><a href="#s30">6.1 与现货报量报价的时段冲突</a></li>
+            <li class="lv3"><a href="#s31">6.2 容量电价与辅助服务的排他</a></li>
+            <li class="lv3"><a href="#s32">6.3 两个细则考核与辅助服务补偿的叠加</a></li>
+            <li class="lv2"><a href="#s33">7. 两个 D 级合成算例（仅演示方法）</a></li>
+            <li class="lv3"><a href="#s34">7.1 100 MW / 200 MWh 储能：调频 + 备用的年收益与考核扣减</a></li>
+            <li class="lv3"><a href="#s35">7.2 调频费用按电量分摊到用户的单位影响（示意）</a></li>
+            <li class="lv2"><a href="#s36">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s37">9. 待核与来源声明</a></li>
+            <li class="lv3"><a href="#s38">9.1 待核清单</a></li>
+            <li class="lv3"><a href="#s39">9.2 来源与口径</a></li>
+            <li class="lv3"><a href="#s40">9.3 与其他模块的分工</a></li>
+            <li class="lv2"><a href="#s41">更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="30" data-more-label="展开 30 个小节" data-less-label="收起小节">展开 30 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-06" data-latest="2026-12-06" data-count="138">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-06 · 138 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.16 · 2026-12-06 · 138 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

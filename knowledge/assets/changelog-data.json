@@ -2,13 +2,31 @@
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
   "version": "v2.16",
-  "cutoff": "2026-12-05",
-  "latest": "2026-12-05",
-  "count": 137,
+  "cutoff": "2026-12-06",
+  "latest": "2026-12-06",
+  "count": 138,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-06",
+          "label": "增补：八个横向缺口模块落地 + 电碳联动加章 + 分区 order 修复，186 模块，版本仍 v2.16",
+          "items": [
+            "<strong>范围与状态</strong>：补齐盘点出的横向缺口，新增 8 个模块——cross《国内辅助服务市场》（order 5）、carbon《绿电交易与绿证市场实务》（order 10）、storage-trading《工商业储能实务》（order 12）、renewable《分布式光伏入市》（order 9）、spot《电力交易自动化与 AI Agent》（order 19）、storage《储能电池回收与梯次利用》（order 4）、intl《印度电力市场》（order 16）与《巴西电力市场》（order 17）；并在《碳资产实务》新增 §6A「电碳联动与碳成本传导」；知识模块 178 → 186；版本仍 v2.16，数据截止 2026-12-05 → 2026-12-06；全部算例 D 级合成。",
+            "<strong>国内辅助服务市场</strong>：六类品种（调频容量+里程与 K 值、备用、深度调峰、爬坡、转动惯量/一次调频、黑启动）的定价与调用逻辑；固定补偿 vs 竞价、三段计价、限价与考核扣减；按电量/按责任分摊与用户侧传导；各省差异表与「不跨省套用」纪律；五类主体准入与聚合合规边界；与现货/容量电价/两个细则的排他关系；100MW/200MWh 调频+备用与分摊两个 D 级算例。",
+            "<strong>绿电交易与绿证市场实务</strong>：绿电交易/绿证交易/绿电直连/自发自用四路径对照；省内（双边/集中/挂牌）与省间（通道费、线损、跨省结算）机制与合同结构；绿证核发、交易、核销与年份价差（引用碳资产实务已核数字）；溢价形成与机制电价关系；消费凭证、声明规则与出口侧不认可绿证抵扣；买方尽调清单；卖方排他边界与分布式绿电（待核）；50MW 光伏组合与算力 24/7 缺口两个 D 级算例。",
+            "<strong>工商业储能实务</strong>：与独立储能/配储的身份差异；三类收益（峰谷价差两充两放与可捕获价差、需量电费削减与 15min 最大需量口径、动态增容与备电）；收益测算框架与敏感性；EMC/租赁/自投结构与十项关键条款；接入、消防、场地与计量约束；2MW/4MWh 年收益与回收期、EMC 对照两个 D 级算例。",
+            "<strong>分布式光伏入市</strong>：四种身份与三条路径；分类备案与整县推进；隔墙售电的物理边界、过网费与「不等于绿电直连」；聚合代理入市的注册、偏差分摊与分成；保障性收购与市场化消纳、机制电价关系（待核）；绿证主张与不重复计算；台区承载力、反向潮流与增容成本归属；十屋顶聚合与三方案对照两个 D 级算例。",
+            "<strong>电力交易自动化与 AI Agent</strong>：L0–L5 自动化谱系与「可自动的是执行、不可自动的是责任」；报价申报流水线五段（接入/校验/优化/申报/回执对账）与状态机、幂等重试；Agent 可用场景（检索摘要、归因草稿、日报、数据巡检、带出处条款问答）与禁用/强护栏场景（直接提交报价、越限改单、对外披露、替代合规判断）；权限矩阵、双人复核、事前校验与版本留痕；四类故障降级与回滚演练；影子运行与验收；状态机走位与日报时点错误拦截两个 D 级算例。",
+            "<strong>储能电池回收与梯次利用</strong>：退役判定（SOH、循环、日历寿命、内阻、膨胀、析锂、热失控风险）；梯次利用场景、准入门槛与失败模式；预处理与湿法/火法/直接再生三路线（回收率标 B/C 并注明随工艺波动）；生产者责任、白名单、危废运输与欧盟电池法规义务（引用电池法规篇）；残值定价与责任归属条款；对现金流、LCOE 与碳足迹的影响；100MWh 梯次 vs 回收 NPV 与材料价敏感性两个 D 级算例。",
+            "<strong>印度与巴西</strong>：印度补两级监管与开放接入、IEX 日前/RTM、DISCOM 长协与欠费风险、偏差结算与辅助服务、容量与储能采购、RPO/REC 及两个 D 级算例；巴西补 CCEE 结算与 PLD 形成、水电来水风险与再分配机制（MRE/ESS 概念）、合同层与套保、容量备用与储能、配电与自由用户、可再生与绿电及两个 D 级算例。两国规则细节一律标待核，未编造限价、轮次与汇率。",
+            "<strong>电碳联动加章</strong>：《碳资产实务》§6A 补四条传导通道、度电碳成本换算表（碳价用库内 62.36/83.86/94.94，排放强度由库内标煤口径推算并写出计算链）、传导条件与不确定性、电源投资含义、碳价×煤价二维 D 级敏感性表与五个常见误判。",
+            "<strong>结构修复</strong>：cross《燃料与电力交易》order 7→6、storage《AGC/AVC 与频率电压闭环》order 8→12，消除同分区重复与缺号；<code>check-consistency.mjs</code> 新增 (section, order) 唯一性与连续性断言。",
+            "<strong>计数与生成物</strong>：正文 85,906 → 87,916 行（+2,010）；章节 7,716、表格 2,573、代码/图块 875；更新记录 137 → 138 条；P2 72 → 80；Markdown 322 → 330；README 中英、guides、INDEX_EN、config desc 与徽章同步。",
+            "<strong>校验</strong>：构建、构建 <code>--check</code>、一致性、维护检查全部通过。"
+          ]
+        },
         {
           "date": "2026-12-05",
           "label": "v2.16 发布后修订：README/徽章计数补齐 + 一致性自动断言，版本仍 v2.16",
@@ -1668,6 +1686,24 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-06",
+          "label": "supplement: eight cross-cutting gap modules plus an electricity-carbon linkage section and order fixes, 186 modules, version stays v2.16",
+          "items": [
+            "<strong>Scope and status</strong>: fills the gaps found in the audit with eight new modules — cross *China's Ancillary Services Markets* (order 5), carbon *Green Power Trading and the Certificate Market* (order 10), storage-trading *Commercial and Industrial Storage* (order 12), renewable *Distributed PV Going to Market* (order 9), spot *Trading Automation and AI Agents* (order 19), storage *Battery Recycling and Second Life* (order 4), intl *India's Power Market* (order 16) and *Brazil's Power Market* (order 17); plus §6A &quot;electricity-carbon linkage and carbon-cost pass-through&quot; in *Carbon Asset Practice*; knowledge modules 178 → 186; the version stays v2.16; data cutoff moves 2026-12-05 → 2026-12-06; all worked examples are synthetic grade D.",
+            "<strong>Ancillary services (China)</strong>: six product families (frequency regulation with capacity plus mileage and performance K, reserve, deep peak shaving, ramping, inertia/primary response, black start) with pricing and dispatch logic; fixed compensation versus bidding, three-part pricing, caps and performance deductions; allocation by energy versus responsibility and user-side pass-through; a provincial difference table with a &quot;never transplant across provinces&quot; discipline; access for five participant classes and aggregation boundaries; exclusivity against spot, capacity payments and the two detail rules; two grade-D examples (100 MW/200 MWh regulation plus reserve; allocation per kWh).",
+            "<strong>Green power trading and certificates</strong>: a four-way comparison of green power trading, certificate trading, direct connection and self-consumption; provincial (bilateral, auction, listing) and inter-provincial routes with wheeling fees, losses and settlement; certificate issuance, trading, cancellation and vintage spreads using verified library figures; premium formation against benchmark and mechanism prices; consumption certificates, claim rules and why exporters cannot offset CBAM with certificates; buyer due diligence; seller exclusivity and distributed green power (to be verified); two grade-D examples (a 50 MW PV bundle; a compute-load 24/7 gap).",
+            "<strong>C&amp;I storage</strong>: identity differences versus standalone and paired storage; three revenue sources (TOU arbitrage with two-cycle feasibility and capturable spread, demand-charge reduction with 15-minute maximum-demand metering, dynamic capacity and backup); a revenue-modelling frame with sensitivities; EMC, lease and self-investment structures with ten key clauses; interconnection, fire safety, siting and metering constraints; two grade-D examples (2 MW/4 MWh revenue and payback; EMC comparison).",
+            "<strong>Distributed PV market entry</strong>: four identities and three routes; classification, filing and whole-county programmes; behind-the-meter physical boundaries, wheeling charges and &quot;not the same as green direct connection&quot;; aggregator packaging with deviation sharing and revenue splits; guaranteed purchase versus market-based consumption and mechanism prices (to be verified); certificate claims without double counting; feeder hosting capacity, reverse flow and cost attribution; two grade-D examples (ten rooftop projects aggregated; three-route comparison).",
+            "<strong>Trading automation and AI agents</strong>: an L0–L5 automation ladder with the principle that execution can be automated but responsibility cannot; the five-stage bidding pipeline (ingest, validation, optimisation, submission, receipt reconciliation) with state machines and idempotent retries; permitted agent uses (retrieval, attribution drafts, daily reports, data-quality checks, cited rule Q&amp;A) versus forbidden or guarded uses (submitting bids, overriding limits, external disclosure, compliance judgement); permission matrices, dual review, pre-submission checks and version trails; degradation and rollback drills for four failure classes; shadow runs and acceptance; two grade-D examples (state-machine walk; an intercepted time-point error in an agent report).",
+            "<strong>Battery recycling and second life</strong>: retirement criteria (SOH, cycles, calendar life, impedance, swelling, plating, thermal-runaway risk); second-life applications, entry thresholds and failure modes; pre-treatment plus hydrometallurgical, pyrometallurgical and direct-regeneration routes with process-dependent recovery bands; producer responsibility, whitelists, hazardous-waste transport and EU battery-regulation obligations; residual-value pricing and responsibility clauses; effects on cash flow, LCOE and carbon footprint; two grade-D examples (100 MWh second-life versus recycling NPV; material-price sensitivity).",
+            "<strong>India and Brazil</strong>: India adds two-tier regulation and open access, IEX DAM/RTM, DISCOM PPAs and payment risk, deviation settlement and ancillary frameworks, capacity and storage procurement, RPO/REC and two grade-D examples; Brazil adds CCEE settlement and PLD formation, hydro inflow risk and reallocation mechanisms (MRE/ESS concepts), contract layers and hedging, capacity/reserve and storage, distribution and free consumers, renewables and two grade-D examples. Rule details for both are marked to be verified, with no invented caps, auction results or FX rates.",
+            "<strong>Electricity-carbon linkage</strong>: §6A in *Carbon Asset Practice* adds four transmission channels, a per-kWh carbon-cost conversion table (verified prices 62.36/83.86/94.94 with intensity derived from the library's coal caliber and a fully written calculation chain), pass-through conditions and uncertainty, generation-investment implications, a carbon-price × coal-price grade-D sensitivity table and five common misjudgements.",
+            "<strong>Structural fixes</strong>: *Fuel and Power Trading* moves order 7→6 in cross and *AGC/AVC Closed Loop* moves 8→12 in storage, removing duplicates and gaps; <code>check-consistency.mjs</code> now asserts (section, order) uniqueness and continuity.",
+            "<strong>Counts and artifacts</strong>: body 85,906 → 87,916 lines (+2,010); sections 7,716, tables 2,573, code/figures 875; changelog entries 137 → 138; P2 72 → 80; Markdown 322 → 330; bilingual READMEs, guides, INDEX_EN, config descriptions and badges synced.",
+            "<strong>Checks</strong>: build, build <code>--check</code>, consistency and the maintenance check all pass."
+          ]
+        },
         {
           "date": "2026-12-05",
           "label": "post-v2.16 fix: README/badge counts completed plus an automatic consistency assertion, version stays v2.16",

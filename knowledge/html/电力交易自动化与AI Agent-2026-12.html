@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电力交易自动化与 AI Agent：工具链、边界与风控 | energy-skills 知识库</title>
+<meta name="description" content="从半自动到全自动的五级自动化谱系、报价与申报流水线（数据接入/校验/优化/申报/回执对账）、LLM 与 Agent 的可用与禁用场景、审计留痕与双人复核、故障降级与回滚，附 D 级流水线与异常算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="spot" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">02 · SPOT</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">电力交易自动化与 AI Agent：工具链、边界与风控</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../电力交易自动化与AI Agent-2026-12.md">.md 源文件<small>knowledge/电力交易自动化与AI Agent-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">02 · SPOT</div>
+    <h2 class="nav-cat"><a href="../index.html#spot">电力现货与省间交易</a></h2>
+    <ul class="nav-list">
+              <li><a href="电力现货市场101问-A-基础与价格机制.html">101 问 A · 基础与价格机制</a></li>
+              <li><a href="电力现货市场101问-B-出清结算与省域实践.html">101 问 B · 出清结算与省域实践</a></li>
+              <li><a href="电力现货市场101问-C-结算TTS与政策演进.html">101 问 C · 结算、TTS 与政策演进</a></li>
+              <li><a href="电力现货市场实务-精读笔记.html">电力现货市场实务</a></li>
+              <li><a href="现货出清与价格形成-2026-11.html">现货出清与价格形成：从报价到节点价</a></li>
+              <li><a href="潮流阻塞与节点电价-2026-11.html">从潮流到节点电价：阻塞、断面与网损的价格传导</a></li>
+              <li><a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演：从负荷、新能源、检修、燃料、阻塞到价格</a></li>
+              <li><a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a></li>
+              <li><a href="省间与跨区交易-2026-11.html">省间与跨区交易（2026 版）</a></li>
+              <li><a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲：FTR、CRR 与省间价差</a></li>
+              <li><a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核：从年度到月内</a></li>
+              <li><a href="售电与批发用户购电组合-2026-11.html">售电与批发用户的购电组合：零售联动、转批发与代理交易</a></li>
+              <li><a href="场站交易托管与代理-2026-11.html">场站交易托管与代理：授权边界、基准设计与绩效归因</a></li>
+              <li><a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a></li>
+              <li><a href="电力市场月度监测与复盘-2026-11.html">电力市场月度监测与复盘：从燃料、来水到捕获率</a></li>
+              <li><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a></li>
+              <li><a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规：从 HHI 到行为筛查</a></li>
+              <li><a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</a></li>
+              <li class="on" aria-current="page"><a href="电力交易自动化与AI Agent-2026-12.html">电力交易自动化与 AI Agent：工具链、边界与风控</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>12</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>13</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>14</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>15</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">02 · SPOT<i>知识模块</i></div>
+      <h1 class="doc-title">电力交易自动化与 AI Agent：工具链、边界与风控（2026-12）</h1>
+      <p class="lede">从半自动到全自动的五级自动化谱系、报价与申报流水线（数据接入/校验/优化/申报/回执对账）、LLM 与 Agent 的可用与禁用场景、审计留痕与双人复核、故障降级与回滚，附 D 级流水线与异常算例。</p>
+      <p class="hook">电力现货与省间交易（P1）</p>
+      <div class="tags"><span class="tag">自动化流水线</span><span class="tag">AI Agent</span><span class="tag">审计留痕</span></div>
+      <div class="doc-meta"><span>约 10.2k 字</span><span>阅读约 19 分钟</span><span>10 节</span><span>数据截止 2026-12-06</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
+            <li class="lv2"><a href="#s11">2. Agent 的可用与禁用场景</a></li>
+            <li class="lv2"><a href="#s15">3. 护栏设计</a></li>
+            <li class="lv2"><a href="#s21">4. 故障与降级</a></li>
+            <li class="lv2"><a href="#s25">5. 评估与验收</a></li>
+            <li class="lv2"><a href="#s29">6. 合规与责任</a></li>
+            <li class="lv2"><a href="#s30">7. D 级算例</a></li>
+            <li class="lv2"><a href="#s33">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s34">9. 待核与来源声明</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-06｜定位：知识库模块（电力现货与省间交易 · 自动化与 Agent 层）</p><p>适用边界：报价模型与工程闭环见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>；人工日课与异常处置见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>；合规红线见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>；风控与结算时限见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>；预测接口与防泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>。本页只讲<strong>自动化与 Agent 层</strong>：流水线、护栏、降级、留痕与责任，不重复报价方法与规则条文。</p><p>用途：回答&quot;哪些环节能自动、哪些必须留人、Agent 能做什么不能做什么、自动化怎么验收、出故障怎么退&quot;五类问题。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 五级自动化谱系</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>名称</th><th>机器做什么</th><th>人做什么</th><th>典型适用</th><th>主要风险</th></tr></thead><tbody><tr><td>L0</td><td>人工</td><td>只提供数据与计算器</td><td>全部决策、填报、提交</td><td>小规模、低频、试运行</td><td>效率低、口径不统一、留痕靠自觉</td></tr><tr><td>L1</td><td>辅助计算</td><td>预测、曲线草稿、限额占用试算</td><td>复核并手工填报</td><td>单主体、单品种</td><td>复制粘贴错误、口径漂移</td></tr><tr><td>L2</td><td>模板生成</td><td>按规则生成申报文件或报文草稿</td><td>逐字段核对后提交</td><td>规则稳定、品种单一</td><td>模板与规则版本错配</td></tr><tr><td>L3</td><td>半自动需确认</td><td>生成、校验、提交待确认包</td><td>复核人点确认才提交</td><td>多市场并行、日前批量</td><td>确认流于形式（橡皮图章）</td></tr><tr><td>L4</td><td>全自动带护栏</td><td>端到端自动提交，护栏内不打扰</td><td>只处理护栏拦截与异常</td><td>常态时段、规则稳定</td><td>护栏阈值设错、异常未升级</td></tr><tr><td>L5</td><td>自主</td><td>自主调整策略、跨市场再分配</td><td>只做事后审计</td><td>电力交易场景下不推荐</td><td>责任不可归因、越权与合规风险</td></tr></tbody></table></div>
+<ul><li>谱系不是能力评级，而是<strong>责任分配方式</strong>：级别越高，人把越多动作交给机器，但申报责任、限额责任、合规责任一样都不转移。</li><li><strong>L5 在电力交易里没有可接受的落地形态</strong>：报价影响出清与结算，主体要对申报真实性负责；&quot;自主&quot;意味着决策链上没有可问责的节点。</li><li>现实目标通常是 <strong>L3 为主、L4 只覆盖低风险常态批次</strong>：先让常规申报自动走完，把人的注意力留给异常与极端日。</li></ul>
+<h3 id="s3">0.2 一条原则</h3>
+<aside class="note"><p><strong>可自动的是执行，不可自动的是责任。</strong></p></aside>
+<ul><li>自动化能替代的是&quot;抄、算、填、传、核对&quot;这类动作；不能替代的是&quot;这笔申报代表我们的真实意图&quot;&quot;这个限额是经过授权的&quot;&quot;这个偏差责任归我们&quot;。</li><li>落到设计上：任何自动提交都必须能回答四个问题——<strong>谁授权的（授权矩阵）、依据什么（模型与规则版本）、当时看到什么（输入快照）、事后怎么还原（留痕与回执）</strong>。</li><li>落到流程上：自动化的通过率不是唯一指标；<strong>拦截率、退回率、孤儿申报数</strong>同样要进日报（口径见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课</a>）。</li></ul>
+<h3 id="s4">0.3 六个判断</h3>
+<ol><li><strong>自动化的收益主要来自&quot;少犯纪律错误&quot;，不是&quot;多赚价差&quot;</strong>：卡点提交、格式拦截、漏报时段、孤儿申报这些事故被消灭，收益形态是&quot;避免的损失&quot;。</li><li><strong>流水线比模型更容易出事</strong>：模型错是概率问题，流水线错是系统性复制——一次单位错位可以污染整批申报。</li><li><strong>幂等与回执是自动化的地基</strong>：没有幂等键与回执对账，重试机制本身就会制造重复申报。</li><li><strong>Agent 适合&quot;读与写草稿&quot;，不适合&quot;决定与提交&quot;</strong>：大模型的强项是检索、摘要、归因草稿；弱项是数值精确性与时点正确性。</li><li><strong>护栏必须是系统里的硬约束</strong>：写在制度里的限额不是护栏，只有能在提交前拦截的才算。</li><li><strong>降级路径要事先演练</strong>：故障当天不讨论&quot;退到哪一级&quot;，只执行；与交易台触发线同一纪律。</li></ol>
+<hr>
+<h2 id="s5">1. 流水线逐段：输入、输出、失败模式、兜底</h2>
+<h3 id="s6">1.1 全链路总览</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>数据接入 <span class="d-line">─</span>► 校验 <span class="d-line">─</span>► 优化 <span class="d-line">─</span>► 申报 <span class="d-line">─</span>► 回执 <span class="d-line">─</span>► 对账 <span class="d-line">─</span>► 归因
+   <span class="d-line">│</span>         <span class="d-line">│</span>       <span class="d-line">│</span>       <span class="d-line">│</span>       <span class="d-line">│</span>       <span class="d-line">│</span>        <span class="d-line">│</span>
+  契约      质量    可行域   网关   幂等    四表     复盘</pre>
+    </div>
+  </figure>
+<ul><li>每一段都要有&quot;不通过就停&quot;的判据；没有判据的环节等于没有校验。</li><li>每一段的输出都要带<strong>版本三元组</strong>：数据版本、规则版本、模型与参数版本；缺任一项不得进下一段（数据契约口径见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §3）。</li><li>申报环节的<strong>业务键</strong>建议至少包含市场、品种、交付日、主体、批次；重试用同一业务键，天然去重。</li></ul>
+<h3 id="s7">1.2 五段的输入、输出、失败模式与兜底</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>段</th><th>输入</th><th>输出</th><th>主要失败模式</th><th>兜底</th></tr></thead><tbody><tr><td>数据接入</td><td>行情、气象、计量、出清结果、检修与规则版本</td><td>带来源、版本、质量标记的时间序列</td><td>迟到、缺测、修订覆盖、粒度混用、单位混用</td><td>切备用源；缺失超阈整批降级为人工</td></tr><tr><td>校验</td><td>接入数据、规则版本、机组与储能台账</td><td>通过或拦截清单、质量标记</td><td>阈值过松放行脏数据、过严误拦、时标错位</td><td>校验规则版本化；拦截一律带原因码</td></tr><tr><td>优化</td><td>预测分位数、合约、约束、限额、风险偏好</td><td>报价曲线与申报量</td><td>不可行解、约束参数过期、风险偏好被临时改</td><td>回退成本报价模板与保守申报量</td></tr><tr><td>申报</td><td>申报包、模板版本、通道凭证</td><td>提交记录与业务键</td><td>格式或字段拦截、通道超时、重复提交、凭证过期</td><td>幂等重试；窗口内改用备用通道或人工门户</td></tr><tr><td>回执与对账</td><td>回执、出清结果、计量、结算依据</td><td>四表差异清单、状态机终态</td><td>孤儿申报、回执字段不符、计量错位、跨期</td><td>视为未申报并登记；差异按科目立案</td></tr></tbody></table></div>
+<h3 id="s8">1.3 校验段最容易漏的四类</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>具体检查</th><th>典型事故</th></tr></thead><tbody><tr><td>缺失</td><td>应有时段数、关键字段、来源标记</td><td>漏报时段；缺测静默填零</td></tr><tr><td>越界</td><td>价格上下限、申报量上下限、SOC 与容量、爬坡</td><td>申报越限被拒收或事后考核</td></tr><tr><td>时标</td><td>业务时点与发布时点、时区、粒度（96 或 288 点）</td><td>用 D 日数据做 D-1 申报（前视）</td></tr><tr><td>单位</td><td>元/MWh 与元/kWh、MW 与 MWh、AC 与 DC</td><td>差 1000 倍的报价</td></tr></tbody></table></div>
+<ul><li><strong>负价不是越界</strong>：负电价是市场信号，校验按本省申报下限判断，不能按&quot;价格必须为正&quot;拦截。</li><li>时标检查要能回答&quot;这个数在申报截止前是否已经存在&quot;，与预测侧的防泄漏纪律同源（见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2）。</li></ul>
+<h3 id="s9">1.4 状态机与幂等重试</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th>进入条件</th><th>允许动作</th><th>退出条件</th></tr></thead><tbody><tr><td>DRAFT</td><td>优化输出生成</td><td>编辑、校验、丢弃</td><td>校验通过进入 VALIDATED</td></tr><tr><td>VALIDATED</td><td>全部硬校验通过</td><td>提交、撤销</td><td>提交成功进入 SUBMITTED</td></tr><tr><td>SUBMITTED</td><td>网关返回受理</td><td>等待回执</td><td>收到回执进入 ACKED</td></tr><tr><td>ACKED</td><td>回执字段与申报一致</td><td>归档、对账</td><td>四表核对一致进入 CLOSED</td></tr><tr><td>RETRY</td><td>通道超时或服务端错误</td><td>幂等重试（限次）</td><td>成功进入 SUBMITTED；超限进入 FAILED</td></tr><tr><td>FAILED</td><td>重试耗尽或硬拦截</td><td>转人工、降级申报</td><td>人工处置留痕后进入 CLOSED</td></tr></tbody></table></div>
+<ul><li><strong>只有 ACKED 才算申报完成</strong>：受理成功不等于回执一致，回执一致不等于中标或结算正确。</li><li><strong>重试必须幂等</strong>：同一业务键重复提交不产生第二笔申报；无法确认幂等时，宁可先查后重发。</li><li><strong>孤儿申报</strong>（提交成功但无回执，或回执字段与台账不符）一律按&quot;未申报&quot;处置并在当日台账登记，按 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课</a> §4.4 走异常事件单。</li><li>状态迁移全部写日志：时间、状态、触发原因、执行人或服务、重试次数。</li></ul>
+<h3 id="s10">1.5 四表对账</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>表</th><th>谁出</th><th>核对什么</th><th>差异典型根因</th></tr></thead><tbody><tr><td>申报</td><td>本主体</td><td>时段、量、价、批次</td><td>模板版本、字段顺序、漏时段</td></tr><tr><td>出清</td><td>交易与调度机构</td><td>中标量价、节点或分区</td><td>限价、阻塞、规则版本</td></tr><tr><td>计量</td><td>计量系统</td><td>实际电量、倍率、方向</td><td>表计、倍率、时点、断链</td></tr><tr><td>结算</td><td>交易机构与电网企业</td><td>科目、金额、时限</td><td>科目漏项、考核、跨期</td></tr></tbody></table></div>
+<ul><li><strong>结算时限按 976 号</strong>：核对版第 5 个工作日、正式版第 8 个、账单第 10 个；异议 15 个工作日内提出、5 个工作日内确认（A，口径见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §7）。</li><li>自动化的价值在于<strong>把差异在 T+1 定位到科目</strong>，而不是等到账单阶段才发现总额不对。</li></ul>
+<hr>
+<h2 id="s11">2. Agent 的可用与禁用场景</h2>
+<h3 id="s12">2.1 可用：读、摘要、草稿、巡检（必须带出处）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>Agent 做什么</th><th>护栏</th><th>产出定位</th></tr></thead><tbody><tr><td>检索与摘要</td><td>从规则库、公告、复盘记录中检索并摘要</td><td>必须带原文出处与文号或条款位置</td><td>内部参考，不进申报</td></tr><tr><td>异常归因草稿</td><td>按四表差异生成归因草稿</td><td>数字必须来自查询结果，不允许模型自行补数</td><td>草稿，需人复核</td></tr><tr><td>日报与周报生成</td><td>汇总申报、拦截、差异、限额占用</td><td>模板化字段加数字回填校验</td><td>草稿，需人复核</td></tr><tr><td>数据质量巡检</td><td>扫描缺失、越界、时标、单位异常</td><td>只读权限；告警不自动改数</td><td>巡检报告</td></tr><tr><td>规则条款问答</td><td>回答&quot;这条出自哪个文号、状态如何&quot;</td><td>强制引用条款库条目，未收录就说未收录</td><td>内部问答</td></tr></tbody></table></div>
+<ul><li>共同前提是三条：<strong>只读数据源、强制出处、输出定位为草稿</strong>。缺一条就不要上生产。</li><li>摘要与问答类输出要明确区分&quot;原文事实&quot;与&quot;模型推断&quot;，推断部分单独标注。</li></ul>
+<h3 id="s13">2.2 禁用或需强护栏</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>处置</th><th>理由与真实风险</th></tr></thead><tbody><tr><td>直接生成并提交报价</td><td>禁用</td><td>报价影响出清与结算；数值幻觉、约束遗漏、时点错误都会被放大成申报差错</td></tr><tr><td>越过限额改单</td><td>禁用</td><td>限额是授权边界；模型无权扩大授权，&quot;自动调参&quot;等于绕过风控</td></tr><tr><td>对外披露（监管、交易机构、对手、媒体）</td><td>禁用</td><td>披露口径与责任不可由模型承担；错误披露可能构成违规</td></tr><tr><td>替代合规判断</td><td>禁用</td><td>市场力与申报真实性判断需要可解释的证据链，模型结论不能作为依据</td></tr><tr><td>生成并直接改写生产参数</td><td>强护栏</td><td>必须走变更流程、双人复核与版本留痕</td></tr><tr><td>自主发起改单或撤单</td><td>强护栏</td><td>只允许确定性规则在预设触发条件下执行，Agent 不参与决策</td></tr></tbody></table></div>
+<ul><li><strong>幻觉</strong>：大模型会编造数值、文号、条款号；电力场景里&quot;看起来合理的数字&quot;最危险。</li><li><strong>时点错误</strong>：模型容易把 D 日实况当成 D-1 可得信息，产出&quot;事后诸葛亮&quot;式结论（与预测侧泄漏同源）。</li><li><strong>越权</strong>：Agent 一旦持有写权限，权限边界就由提示词而非系统保证，等于没有边界。</li></ul>
+<h3 id="s14">2.3 一条判断标准</h3>
+<p>判断某场景能否交给 Agent，问三句：<strong>输出是否可被确定性校验？错误是否可被拦截？责任是否可归因？</strong> 三句有一句答不上来，就留在人工侧。</p>
+<hr>
+<h2 id="s15">3. 护栏设计</h2>
+<h3 id="s16">3.1 限额与权限矩阵（模板）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>动作</th><th>系统硬约束</th><th>授权</th><th>双人要求</th></tr></thead><tbody><tr><td>常态批次自动提交</td><td>价格上下限、申报量上下限、时段完整性、限额占用</td><td>预设授权范围内</td><td>批次级抽检</td></tr><tr><td>超限额申报</td><td>系统拦截</td><td>台长</td><td>主办、复核、风控放行</td></tr><tr><td>强制通过被拦截的申报</td><td>必须填原因码</td><td>台长</td><td>留痕并做 T+1 复盘</td></tr><tr><td>改单与撤单</td><td>窗口与次数限制</td><td>主办（限次）</td><td>复核确认并留改前改后</td></tr><tr><td>触发停止线</td><td>系统只允许降级方向动作</td><td>风控确认</td><td>先停后议</td></tr></tbody></table></div>
+<ul><li>授权金额档、窗口与次数按台内制度与本省规则填占位符，本文不给默认值。</li><li><strong>系统里没有校验的限额等于没有限额</strong>；同理，没有权限隔离的 Agent 等于没有护栏。</li></ul>
+<h3 id="s17">3.2 强制双人复核的场景</h3>
+<ul><li>任何强制通过（校验拦截后 override）；</li><li>超限额申报与限额调整；</li><li>规则版本切换当日的首笔申报；</li><li>模型或参数版本切换当日的首笔申报；</li><li>降级恢复（从人工或保守申报切回自动）后的首笔申报；</li><li>涉及市场力敏感时段的策略启用（合规口径见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §6.3）。</li></ul>
+<p>复核要<strong>独立重算</strong>关键量（合计电量、限额占用、曲线单调性），只在文件上签字不算复核。</p>
+<h3 id="s18">3.3 事前校验清单（提交前必须全绿）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>检查</th><th>判据</th><th>不通过动作</th></tr></thead><tbody><tr><td>价格上下限</td><td>在本省申报限价内（含二次限价口径）</td><td>拦截</td></tr><tr><td>时段完整性</td><td>时段数与本省粒度一致，无重复无缺失</td><td>拦截</td></tr><tr><td>申报量与容量</td><td>不超过可用容量减检修，不低于最小技术出力</td><td>拦截</td></tr><tr><td>SOC 与能量约束</td><td>储能 SOC 与充放计划自洽</td><td>拦截</td></tr><tr><td>单调性与段数</td><td>符合本省报价段数与单调要求</td><td>拦截</td></tr><tr><td>合约分解</td><td>与中长期分解曲线不冲突</td><td>警告或拦截</td></tr><tr><td>限额占用</td><td>敞口、CVaR、单日亏损、保函余额</td><td>拦截或升级</td></tr><tr><td>版本三元组</td><td>数据、规则、模型与参数版本齐全</td><td>缺一不得提交</td></tr><tr><td>授权与窗口</td><td>在授权范围内，距截止不小于预设提前量</td><td>拦截</td></tr></tbody></table></div>
+<h3 id="s19">3.4 事后对账与告警阈值（示例，D）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>示例阈值</th><th>动作</th></tr></thead><tbody><tr><td>申报及时率</td><td>截止前完成提交且回执一致的批次占比</td><td>低于目标即告警</td><td>查通道与流程</td></tr><tr><td>孤儿申报数</td><td>提交成功但无回执或字段不符</td><td>大于等于 1 即立案</td><td>按未申报处置</td></tr><tr><td>拦截率</td><td>被校验拦截的批次占比</td><td>突增即查规则版本</td><td>复核校验规则</td></tr><tr><td>强制通过次数</td><td>override 次数</td><td>看逐周趋势</td><td>进复盘</td></tr><tr><td>四表差异率</td><td>差异金额占结算金额的比例</td><td>超阈升级</td><td>按科目立案</td></tr><tr><td>重试次数</td><td>单批次重试次数</td><td>超限转人工</td><td>查幂等与通道</td></tr></tbody></table></div>
+<ul><li>上述阈值为 D 级示例，不是监管标准；按主体规模与市场要求设定，并在报告里披露口径。</li></ul>
+<h3 id="s20">3.5 版本与变更留痕</h3>
+<ul><li>每次申报落库：输入快照、数据版本、规则版本、模型与参数版本、申报文件、回执、状态迁移日志、审批记录。</li><li>变更留痕：谁改的、改前改后、生效时点、影响范围、回滚版本。</li><li>保留期限覆盖结算周期、异议窗口与信用评价周期；涉及争议与调查的记录不得删除（要求见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §6.4）。</li><li>留痕的目标是<strong>可复盘</strong>：给定日期与版本，能重算出同样的申报与结算口径。</li></ul>
+<hr>
+<h2 id="s21">4. 故障与降级</h2>
+<h3 id="s22">4.1 四类故障的降级路径</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>故障</th><th>识别信号</th><th>降级路径</th><th>恢复条件</th></tr></thead><tbody><tr><td>接口失败</td><td>通道超时、服务端错误、凭证过期</td><td>幂等重试、备用通道、人工门户申报</td><td>通道恢复且回执一致</td></tr><tr><td>数据延迟</td><td>关键数据未按时到位、质量标记异常</td><td>备用源、上一版本数据加保守申报、转人工</td><td>数据到位且校验通过</td></tr><tr><td>模型异常</td><td>预测突变、漂移报警、输出越界</td><td>回退上一版本模型、成本报价模板、转人工</td><td>影子运行达标</td></tr><tr><td>行情突变</td><td>价格跳变、限价触发、尖峰或负价</td><td>暂停自动提交、保守申报或不申报、转人工</td><td>波动回落且复核确认</td></tr></tbody></table></div>
+<ul><li>降级方向永远是<strong>从自动退回人工、从激进退回保守</strong>；不允许&quot;故障时自动改用更激进的策略&quot;。</li><li>降级要记录原因码与影响评估，纳入当日异常事件单（五要素：时间、现象、动作、结果、影响金额）。</li></ul>
+<h3 id="s23">4.2 回滚条件</h3>
+<ul><li><strong>模型与参数</strong>：影子运行或线上指标连续恶化、回测不可复现、发现泄漏，回滚到上一版本。</li><li><strong>规则</strong>：版本切换后校验异常、申报被批量拦截，回滚到旧版模板与校验规则，已提交记录保留。</li><li><strong>自动化级别</strong>：从 L4 退回 L3 或 L2 的触发条件写进制度（例如连续两日出现孤儿申报或强制通过激增）。</li></ul>
+<h3 id="s24">4.3 演练要求</h3>
+<ul><li>每季度至少一次桌面演练：模拟通道超时、数据缺失、模型异常、行情突变四类场景，检验降级与回滚能否在窗口内执行。</li><li>演练记录归档；演练暴露的问题要改流程或改阈值，而不是只改文档。</li></ul>
+<hr>
+<h2 id="s25">5. 评估与验收</h2>
+<h3 id="s26">5.1 收益怎么度量</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>指标</th><th>难点</th></tr></thead><tbody><tr><td>时间节省</td><td>单批次人工工时、申报提前量</td><td>工时口径要固定</td></tr><tr><td>错误率</td><td>格式拦截、漏时段、孤儿申报、越限</td><td>事前拦截会&quot;消灭&quot;错误，需同时看拦截数</td></tr><tr><td>及时率</td><td>截止前完成率、回执一致率</td><td>要区分通道故障与流程故障</td></tr><tr><td>收益归因</td><td>自动化带来的收益增量</td><td>极难归因：市场、模型、执行同时在变</td></tr></tbody></table></div>
+<ul><li><strong>收益归因要克制</strong>：把自动化前后的收益差直接算作自动化贡献不成立；可用口径是&quot;事故与返工减少&quot;加&quot;人工工时释放&quot;，而不是&quot;多赚的钱&quot;。</li><li>对比要同口径：同一市场、同一规则版本、同一时段类型。</li></ul>
+<h3 id="s27">5.2 影子运行</h3>
+<ul><li>新模型、新参数、新自动化级别先影子运行：与现行链路并行出结果但不提交，逐字段比对。</li><li>影子期看分层指标（分时段、分天气类型、分规则版本），不能只看平均。</li><li>影子期内的差异要逐条解释；解释不清的差异不能带进上线。</li></ul>
+<h3 id="s28">5.3 上线前验收清单</h3>
+<ul><li>数据契约与质量标记齐备，关键数据双源；</li><li>校验规则覆盖缺失、越界、时标、单位四类，且规则版本化；</li><li>幂等与回执对账可用，重试不会产生重复申报；</li><li>限额、授权、双人复核在系统里可执行；</li><li>降级与回滚路径已演练，异常单模板就位；</li><li>留痕完整：输入快照、版本三元组、状态日志、审批记录；</li><li>影子运行达标且差异可解释；</li><li>合规评审通过（申报真实性、限额、市场力敏感场景）。</li></ul>
+<hr>
+<h2 id="s29">6. 合规与责任</h2>
+<ul><li><strong>申报真实性与留痕义务</strong>：报量报价须真实，不得虚假申报、隐瞒可用容量、虚构检修；申报差错由经营主体自担后果（《电力市场运行基本规则》市场成员义务，A；风险防控草案&quot;申报差错自担&quot;，A（草案））。留痕要求见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §5.5 与 §6.4。</li><li><strong>可解释性</strong>：自动生成的报价要能解释依据（成本、机会成本、约束、限额）；&quot;模型算的&quot;不是解释。涉及市场力的策略要有书面论证。</li><li><strong>供应商与自建系统的责任边界</strong>：外购系统的规则适配、版本更新与故障响应要写进合同；申报校验、改单留痕、结算对账与归因属于主体自身责任，不宜完全外包。</li><li><strong>不得以&quot;模型决定&quot;规避责任</strong>：自动化策略越过的红线，责任在运营主体；认定看行为与证据，不看是人工还是算法执行（见 <a href="储能考核风控与合规专项-2026-12.html">储能考核风控与合规专项</a> §6）。</li><li><strong>高频报撤单与滥用</strong>：异常高频报撤单属&quot;其他市场运行风险&quot;范畴（风险防控草案口径，A（草案））；自动化重试要限频，避免把技术重试变成异常交易行为。</li><li><strong>草案与现行要分清</strong>：2026 年多份文件仍在征求意见阶段，引用必须写&quot;草案&quot;或&quot;拟施行&quot;，系统配置按生效日切换。</li></ul>
+<hr>
+<h2 id="s30">7. D 级算例</h2>
+<aside class="note"><p>以下两个算例均为 <strong>D 级合成</strong>，只演示状态机走位与护栏流程，参数为示意值，不对应任何省份、主体或真实申报。</p></aside>
+<h3 id="s31">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</h3>
+<p><strong>设定</strong>：某主体 D-1 日前申报，96 时段；申报截止 10:00；预设提前量 30 分钟；气象数据源 A 与备用源 B；申报通道主备两条。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时点</th><th>事件</th><th>状态</th><th>系统动作</th><th>人动作</th></tr></thead><tbody><tr><td>07:30</td><td>启动批处理</td><td>DRAFT</td><td>拉取行情、气象、计量、检修</td><td>—</td></tr><tr><td>07:40</td><td>气象源 A 缺 12 个时段</td><td>DRAFT</td><td>标记 missing，切备用源 B</td><td>—</td></tr><tr><td>07:45</td><td>备用源 B 补齐但 3 个时段越界</td><td>DRAFT</td><td>标记 outlier，触发校验拦截</td><td>复核数据口径</td></tr><tr><td>07:55</td><td>确认越界源于单位未换算</td><td>DRAFT</td><td>修正换算后重跑校验</td><td>记录原因码</td></tr><tr><td>08:20</td><td>校验全绿</td><td>VALIDATED</td><td>生成申报包与业务键</td><td>主办确认</td></tr><tr><td>08:30</td><td>提交</td><td>SUBMITTED</td><td>主通道超时，无受理回执</td><td>—</td></tr><tr><td>08:31</td><td>幂等重试 1</td><td>RETRY</td><td>同一业务键重发，仍超时</td><td>—</td></tr><tr><td>08:33</td><td>幂等重试 2</td><td>RETRY</td><td>仍超时，重试次数达上限</td><td>通知主办</td></tr><tr><td>08:35</td><td>转备用通道</td><td>SUBMITTED</td><td>备用通道受理成功</td><td>—</td></tr><tr><td>08:40</td><td>收到回执</td><td>ACKED</td><td>逐字段比对一致</td><td>核对回执</td></tr><tr><td>09:10</td><td>归档</td><td>ACKED</td><td>落库输入快照与版本三元组</td><td>—</td></tr><tr><td>D+1</td><td>四表对账</td><td>CLOSED</td><td>差异清单为空</td><td>复盘</td></tr></tbody></table></div>
+<ul><li><strong>读法 1</strong>：真正消耗时间的是数据缺失与单位错误，不是提交本身；把校验做在前面，比把重试做得多更有用。</li><li><strong>读法 2</strong>：重试上限与备用通道必须在窗口内跑完——重试无上限时，08:33 之后可能一直卡到截止。</li><li><strong>读法 3</strong>：状态机把&quot;受理成功但无回执&quot;与&quot;回执一致&quot;分开，避免把孤儿申报当成功；本例中备用通道一次通过属于运气，流程上仍要登记第一次超时。</li><li><strong>注意</strong>：时点、时段数与阈值均为示意值（D），落地按台内制度与本省申报窗口填写。</li></ul>
+<h3 id="s32">7.2 算例二：Agent 日报出现&quot;时点错误&quot;被护栏拦截（D 级合成）</h3>
+<p><strong>设定</strong>：Agent 每日 09:00 生成&quot;昨日交易日报&quot;草稿，数据源为只读查询接口；日报含&quot;昨日日前价格与申报偏差&quot;一栏。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步</th><th>环节</th><th>发生了什么</th><th>护栏动作</th></tr></thead><tbody><tr><td>1</td><td>生成</td><td>Agent 汇总申报量、回执、偏差</td><td>草稿落库，标记待复核</td></tr><tr><td>2</td><td>数字回填校验</td><td>日报&quot;日前均价&quot;取自 D 日实况字段，而非 D-1 可得字段</td><td>校验发现字段时点不符，拦截</td></tr><tr><td>3</td><td>出处校验</td><td>摘要中一条结论未附来源</td><td>拦截，提示补出处或删除</td></tr><tr><td>4</td><td>人工复核</td><td>复核人按模板逐项核对</td><td>修正字段口径，删除无出处结论</td></tr><tr><td>5</td><td>发布</td><td>修正后日报进入台账</td><td>记录拦截原因与修正内容</td></tr><tr><td>6</td><td>反馈</td><td>拦截原因回写提示与校验规则</td><td>新增&quot;业务时点与发布时点成对&quot;检查</td></tr></tbody></table></div>
+<ul><li><strong>读法 1</strong>：拦截发生在<strong>发布前</strong>，而不是靠人读出&quot;这个数看起来不对&quot;；护栏的价值是把时点错误变成可统计的事件。</li><li><strong>读法 2</strong>：Agent 的输出定位是草稿；即便拦截失效，复核环节仍会拦住，但那时成本更高。</li><li><strong>读法 3</strong>：每次拦截都要反馈到规则与提示，否则同类错误会重复出现。</li><li><strong>注意</strong>：字段名、时点与阈值均为示意（D），实际按本主体数据字典与申报口径设定。</li></ul>
+<hr>
+<h2 id="s33">8. 十个常见坑</h2>
+<ol><li><strong>把自动化当无人值守</strong>：L4 只是&quot;护栏内不打扰&quot;，异常仍要有人接；没有值守与升级路径的自动化等于事故预约。</li><li><strong>护栏形同虚设</strong>：限额、权限、双人复核只写在制度里，系统里没有拦截；或者阈值设得永远不触发。</li><li><strong>只测正常流程不测失败</strong>：通道超时、数据缺失、回执不符、重复提交四类失败必须在预发环境跑通。</li><li><strong>留痕不全导致无法复盘</strong>：缺输入快照、缺版本三元组、缺状态日志，事后无法还原&quot;当时看到什么&quot;。</li><li><strong>模型升级无灰度</strong>：直接全量切换，没有影子运行与回滚版本；一次泄漏或漂移就能污染整周申报。</li><li><strong>重试不幂等</strong>：超时后重发造成重复申报，事后要靠人工撤单与解释。</li><li><strong>把回执当成功</strong>：受理成功、回执一致、中标、结算正确是四件事，混为一谈会让孤儿申报被忽略。</li><li><strong>Agent 拿到写权限</strong>：用提示词约束权限边界，等于没有边界；Agent 应只读并出草稿。</li><li><strong>降级路径没演练</strong>：故障当天现场讨论退到哪一级，窗口在讨论中关闭。</li><li><strong>把收益差当自动化贡献</strong>：市场、模型、执行同时变化，直接归因会高估自动化价值，也会掩盖真实问题。</li></ol>
+<hr>
+<h2 id="s34">9. 待核与来源声明</h2>
+<ul><li><strong>工具生态与产品能力不写结论</strong>：交易自动化平台、报价引擎、Agent 框架与模型供应商的具体能力、精度与合规资质，本库不做厂商级判断，一律标<strong>待核</strong>；采购或自建前按当期官方文档、合同条款与实测验证。</li><li><strong>规则条款待核</strong>：《电力市场运行基本规则》申报义务的具体条款编号、《电力市场监管办法》罚则条款、风险防控草案与现货基本规则草案的定稿状态与生效日，以原文与条款库为准（入口见 <a href="电力市场规则条款库-2026-12.html">电力市场规则条款库</a>）。</li><li><strong>申报接口待核</strong>：各交易机构申报接口与文件模板的字段、幂等语义、重试建议与回执格式，逐省逐版本核对，不做通用假设。</li><li><strong>留痕与保存期限待核</strong>：电子留痕的法定形式、保存年限与可采性，按监管要求与本主体法务意见确定；本页只给工程口径。</li><li><strong>自动化相关监管口径待核</strong>：算法或自动化交易是否另有报备、备案或限频要求，本库未收录专门文件，不做推断。</li><li><strong>大模型与 Agent 的合规要求待核</strong>：生成式 AI 在交易场景的使用边界、数据安全与信息管理要求，按现行规定与本主体合规意见执行。</li><li><strong>来源分级</strong>：A 官方原文与法规；B 官方解读与统计；C 行业转引；D 本库测算与合成算例。本页算例与阈值均为 D 级合成，仅演示流程，不代表任何省份、主体或真实申报。</li><li><strong>分工</strong>：报价模型与工程闭环见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>；人工流程与异常处置见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>；合规红线见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>；风控与结算时限见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>；预测接口与防泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>。</li></ul>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>5</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>量化报价与交易风控</b>
+          <span>预测→报价→申报→结算→归因的工程闭环，含风控限额、对账与 2026 规则版本管理。</span>
+        </a>
+        <a class="related-card" href="交易台日课与异常处置-SOP-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>交易台日课与异常处置 SOP</b>
+          <span>把交易台一日的五个时钟落成可执行流程：盘前简报、报价复核、盘中触发线、盘后复盘、交接班，配盘前简报、报价复核、异常事件三张模板与升级路径；本模块是流程与模板，规则值以链接模块与省级规则为准。</span>
+        </a>
+        <a class="related-card" href="市场力监测与交易合规-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>市场力监测与交易合规：从 HHI 到行为筛查</b>
+          <span>高电价不一定是市场力，市场力也不一定表现为高电价。本页把市场力监测拆成结构、行为、影响三层：用 HHI、RSI 和关键供应商测试筛结构，用经济/物理持留与价差加成筛行为，用竞争基准与消费者损害筛影响；再落到中国反垄断法、电力监管规则和交易台三道防线。含一份 D 级五主体合成算例。</span>
+        </a>
+        <a class="related-card" href="电力市场风险、信用与结算-2026-11.html">
+          <span class="related-type">同区延伸</span>
+          <b>电力市场风险、信用与结算（2026 版）</b>
+          <span>风险分类与分级、A/B/C/D 信用评价、履约保函与逐日盯市、偏差考核、5/8/10 结算时限、违约退出与保底售电。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="电力市场仿真实验室-2026-11.html"><span class="dir">← 上一篇</span><span class="ttl">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../电力交易自动化与AI Agent-2026-12.md">knowledge/电力交易自动化与AI Agent-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 五级自动化谱系</a></li>
+            <li class="lv3"><a href="#s3">0.2 一条原则</a></li>
+            <li class="lv3"><a href="#s4">0.3 六个判断</a></li>
+            <li class="lv2"><a href="#s5">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
+            <li class="lv3"><a href="#s6">1.1 全链路总览</a></li>
+            <li class="lv3"><a href="#s7">1.2 五段的输入、输出、失败模式与兜底</a></li>
+            <li class="lv3"><a href="#s8">1.3 校验段最容易漏的四类</a></li>
+            <li class="lv3"><a href="#s9">1.4 状态机与幂等重试</a></li>
+            <li class="lv3"><a href="#s10">1.5 四表对账</a></li>
+            <li class="lv2"><a href="#s11">2. Agent 的可用与禁用场景</a></li>
+            <li class="lv3"><a href="#s12">2.1 可用：读、摘要、草稿、巡检（必须带出处）</a></li>
+            <li class="lv3"><a href="#s13">2.2 禁用或需强护栏</a></li>
+            <li class="lv3"><a href="#s14">2.3 一条判断标准</a></li>
+            <li class="lv2"><a href="#s15">3. 护栏设计</a></li>
+            <li class="lv3"><a href="#s16">3.1 限额与权限矩阵（模板）</a></li>
+            <li class="lv3"><a href="#s17">3.2 强制双人复核的场景</a></li>
+            <li class="lv3"><a href="#s18">3.3 事前校验清单（提交前必须全绿）</a></li>
+            <li class="lv3"><a href="#s19">3.4 事后对账与告警阈值（示例，D）</a></li>
+            <li class="lv3"><a href="#s20">3.5 版本与变更留痕</a></li>
+            <li class="lv2"><a href="#s21">4. 故障与降级</a></li>
+            <li class="lv3"><a href="#s22">4.1 四类故障的降级路径</a></li>
+            <li class="lv3"><a href="#s23">4.2 回滚条件</a></li>
+            <li class="lv3"><a href="#s24">4.3 演练要求</a></li>
+            <li class="lv2"><a href="#s25">5. 评估与验收</a></li>
+            <li class="lv3"><a href="#s26">5.1 收益怎么度量</a></li>
+            <li class="lv3"><a href="#s27">5.2 影子运行</a></li>
+            <li class="lv3"><a href="#s28">5.3 上线前验收清单</a></li>
+            <li class="lv2"><a href="#s29">6. 合规与责任</a></li>
+            <li class="lv2"><a href="#s30">7. D 级算例</a></li>
+            <li class="lv3"><a href="#s31">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</a></li>
+            <li class="lv3"><a href="#s32">7.2 算例二：Agent 日报出现"时点错误"被护栏拦截（D 级合成）</a></li>
+            <li class="lv2"><a href="#s33">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s34">9. 待核与来源声明</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="24" data-more-label="展开 24 个小节" data-less-label="收起小节">展开 24 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-06" data-latest="2026-12-06" data-count="138">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-06 · 138 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.16 · 2026-12-06 · 138 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>
