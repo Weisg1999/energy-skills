@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.16" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.17" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="186 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
-  <a href="更新清单.md"><img alt="data cutoff 2026-12-06" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
+  <a href="更新清单.md"><img alt="data cutoff 2026-12-07" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
 </p>
 
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.16**，数据截止 **2026-12-06**，正文 87,916 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.17**，数据截止 **2026-12-07**，正文 88,037 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.16 更新**：预测与气象分区扩至 9 篇——新增风电功率预测（风速廓线/尾流/功率曲线/爬坡）与预测经济价值（精度→现金流、三主体算例、投入优先级与影子 A/B），算法手册补层级协调，气象篇补极端天气压力测试，水电篇补来水预测；同时完成算例与口径复核。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.17 更新**：8 个新模块（国内辅助服务、绿电交易、工商业储能、分布式光伏入市、交易自动化与 AI Agent、电池回收、印度、巴西）全部接入中英技能路由；101 问 A/B/C 补齐 2026 对照批注；检索索引改为「267 KB 核心 + 16 个分区」按需并行加载；印度/巴西补官方硬参数与来源。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 

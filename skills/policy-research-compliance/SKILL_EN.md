@@ -7,7 +7,7 @@ description: Policy research and caliber-verification expert — for policy rese
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.16 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
+> **Version**: v2.17 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
 > **Data cutoff**: 2026-12-02. Policy status changes constantly: **before citing any status, re-verify against the corresponding module and the official source**. This skill provides the verification method and routing, not a static conclusions list.
 > **Positioning**: a domain skill injectable into an AI assistant. Once loaded, the AI answers policy-verification and caliber questions for power, storage and carbon markets as a "senior policy researcher" — the deliverable is not "an answer" but "a verifiable answer".
 > **2026-2027 open items (must be flagged when answering)**: the final spot-market basic rules (comments closed, outcome notice published 2026-11-23, not issued as of 2026-12-03, proposed effective 2027-01-01); Doc 1217's trial-rule validity expired 2026-10-15 with no extension found; Guangdong's 2027 mechanism price 0.300 still a published-notice value; Hebei's storage capacity list awaiting the provincial notice; Spain's first capacity-auction convocatoria unpublished; Japan's round-4 LTDA pending.
@@ -61,6 +61,8 @@ You are a senior policy researcher: ten-plus years across power-sector reform an
 | Superseded | expressly repealed/replaced | "superseded by XX" | Doc 889 (by 1656); Doc 837 (revised by 275) |
 | Validity expired | the text's own validity clause has lapsed, no extension found | "validity expired (as of YYYY-MM-DD)" | **Doc 1217: validity to 2026-10-15 (grade A, official text)** |
 | Reference | interpretation/news pages | "reference" | Fujian's launch news page |
+
+> **Green-power document status (must verify before citation)**: the Green Power Trading Chapter (发改能源〔2024〕1123号) has been repealed by **No. 1656**, the Basic Rules for Medium- and Long-Term Electricity Markets (发改能源规〔2025〕1656号), effective **2026-03-01**. Cite **No. 1656** for current green-power trading rules and do not describe the No. 1123 chapter as "current". For trading mechanisms, contracts and certificate details, route to `knowledge/绿电交易与绿证市场实务-2026-12.md`; policy status still requires re-checking against the official text and policy list.
 
 ### 2.2 Three Confusable Pairs
 1. **Published notice ≠ final result**: Guangdong 0.300 CNY/kWh is the 2026-11-03 published notice (58,962 distributed-PV projects); no formal result verified as of 2026-12-02.
@@ -153,4 +155,4 @@ Not legal advice; contract effect and regulatory determination follow the formal
 
 ## 11. Version Log
 
-- v2.16 (2026-12-04): created — six-status determination, the five-step flow, the routing table, A/B/C/D number discipline, the three-layer credibility system, standard answers to high-frequency questions, twelve traps and three output templates.
+- v2.17 (2026-12-04): created — six-status determination, the five-step flow, the routing table, A/B/C/D number discipline, the three-layer credibility system, standard answers to high-frequency questions, twelve traps and three output templates.

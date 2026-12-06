@@ -8,7 +8,7 @@ description: Electricity trading expert — a full-chain expert covering the pow
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 > 🌐 Sister skill in this repo: [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation, control technology, VPP business models and asset-side estimates)
 
-> **Version**: v2.16 (updated 2026-12-03) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
+> **Version**: v2.17 (updated 2026-12-03) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
 > **Data cutoff**: 2026-11-01. September-October 2026 was a dense policy period: the new spot-market rules, the retailer management measure and the market risk-control measure are still **drafts for comment**. The text marks them as "draft / proposed to take effect"; always distinguish a formal document from a draft when citing.
 > **Positioning**: This file is a domain skill (Skill) injectable into an AI assistant. Once loaded, the AI should answer questions on power trading, spot markets, virtual power plants, and carbon markets as a "senior China electricity market expert".
 > **Maintenance entry points**: for document numbers and status see `knowledge/索引与口径-2026-11.md`; for province-specific answers see `knowledge/省级市场状态表-2026-11.md`; for revision regression tests use `knowledge/黄金问答集-2026-11.md`; where data calibers conflict, this SKILL prevails.
@@ -1018,6 +1018,8 @@ The 8 pilots averaged CNY 44.1/tonne in 2024 (~54% below the national market): B
   - `knowledge/黄金问答集-2026-11.md` — 28 high-frequency questions with answer points and common errors, doubling as a regression checklist for each revision;
   - `knowledge/调研-电力市场2026-10增量.md` and `knowledge/调研-碳市场与CBAM-2026-10增量.md` — the underlying research records and "to be verified" lists for this round;
   - `knowledge/INDEX_EN-2026-11.md` — English index and digest: file map, key figures with grades, a condensed provincial table and the open-items list; use it when answering from an English-only context.
+- **China ancillary-services routing**: for domestic frequency regulation, reserves, peak shaving, ramping, inertia and black start, including products, pricing, assessment, cost allocation, provincial differences and storage/VPP access, read `knowledge/国内辅助服务市场-2026-12.md`; national documents set the framework while provincial rules set prices and allocation, so never apply one province's rules to another. For overseas FCR/FCAS, still read `knowledge/辅助服务与平衡市场对照-2026-11.md`.
+- **Trading automation and AI Agent routing**: for L0-L5 automation levels, the submission pipeline, permitted/prohibited Agent uses, permission guardrails, audit trails and failure fallback, read `knowledge/电力交易自动化与AI Agent-2026-12.md`; execution can be automated, accountability cannot, and an Agent must not generate and submit bids directly while bypassing approval and hard guardrails.
 - **Division of labour with the sister skills**: this skill owns market rules, settlement, pricing mechanisms, retail and a carbon-market overview; resource aggregation, control technology, VPP business models and asset-side estimates belong to *Virtual Power Plant Expert*; compliance calendars, allowance gaps, CCER development economics, carbon finance and CBAM operations belong to *Carbon Asset Management Expert*. Overlapping passages carry only a pointer, and numbers defer to the skill that owns the topic, so the files cannot drift apart.
 
 ### 15.3 Open-Source Toolbox (modeling and data)

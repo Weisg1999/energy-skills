@@ -10,14 +10,14 @@
  *   knowledge/index.template.html（首页静态骨架）
  *
  * 生成物（禁止手改）：knowledge/index.html、knowledge/html/**、knowledge/credibility.json、
- *   knowledge/english-digest.json、knowledge/search-index.js
+ *   knowledge/english-digest.json、knowledge/search-index.js、knowledge/search-index-*.js
  *
  * 用法：
  *   node scripts/build-knowledge-html.mjs            # 生成 index.html 与 knowledge/html/*.html
  *   node scripts/build-knowledge-html.mjs --check    # 只校验生成物是否最新，不写文件
  *   node scripts/build-knowledge-html.mjs --no-index # 只生成内容页，不覆盖首页
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nav, sectionTitlesEn, sections, site, skillDocs } from './knowledge.config.mjs';
@@ -1578,6 +1578,13 @@ function htmlText(html) {
     .trim();
 }
 
+function escapeSearchJson(value) {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 function buildSearchIndex(pageItems, extraRecords = []) {
   const searchText = (html) => htmlText(html)
     .replace(/[─│┌┐└┘├┤┬┴┼▲▼◀▶]/g, ' ')
@@ -1621,13 +1628,43 @@ function buildSearchIndex(pageItems, extraRecords = []) {
   });
   if (records.length !== docs.length) throw new Error(`全文索引模块数 ${records.length} 与清单 ${docs.length} 不一致`);
   records.push(...extraRecords);
-  const payload = JSON.stringify({ schema: 1, cutoff, docs: records })
-    .replace(/</g, '\\u003c')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
-  return `/* 生成物：运行 node scripts/build-knowledge-html.mjs 重建；不要手改。 */
-window.__ES_SEARCH_INDEX__ = ${payload};
-`;
+
+  const chunksByCat = new Map();
+  const coreDocs = records.map(({ chunks, ...metadata }) => {
+    if (chunks.length) {
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(metadata.cat)) {
+        throw new Error(`全文索引分区名不安全：${metadata.cat}`);
+      }
+      if (!chunksByCat.has(metadata.cat)) chunksByCat.set(metadata.cat, {});
+      const bucket = chunksByCat.get(metadata.cat);
+      if (Object.hasOwn(bucket, metadata.id)) throw new Error(`全文索引 chunks id 重复：${metadata.id}`);
+      bucket[metadata.id] = chunks;
+    }
+    return metadata;
+  });
+  const sectionFiles = Object.fromEntries([...chunksByCat.keys()]
+    .map((cat) => [cat, `search-index-${cat}.js`]));
+  const header = '/* 生成物：运行 node scripts/build-knowledge-html.mjs 重建；不要手改。 */\n';
+  const core = `${header}window.__ES_SEARCH_INDEX__ = ${escapeSearchJson({
+    schema: 2,
+    cutoff,
+    docs: coreDocs,
+    sectionFiles,
+  })};\n`;
+  const sections = [...chunksByCat.entries()].map(([cat, byDoc]) => ({
+    cat,
+    file: sectionFiles[cat],
+    path: join(knowledgeDir, sectionFiles[cat]),
+    chunks: Object.values(byDoc).reduce((sum, chunks) => sum + chunks.length, 0),
+    content: `${header}window.__ES_SEARCH_CHUNKS__ = window.__ES_SEARCH_CHUNKS__ || {};
+window.__ES_SEARCH_CHUNKS__[${JSON.stringify(cat)}] = ${escapeSearchJson(byDoc)};
+`,
+  }));
+  return {
+    core,
+    sections,
+    chunkCount: sections.reduce((sum, section) => sum + section.chunks, 0),
+  };
 }
 
 /* ---------------------------------------------------------------- 主流程 */
@@ -1681,7 +1718,12 @@ const instanceData = discoverInstancePacks(root, skillDocs);
 const instancePath = join(knowledgeDir, 'instances.html');
 const instanceHtml = renderInstancesPage(instanceData, changelogWidget('zh', ''));
 const indexHtml = renderIndex();
-const searchIndexJs = buildSearchIndex(pages, [buildInstanceSearchRecord(instanceData)]);
+const searchIndex = buildSearchIndex(pages, [buildInstanceSearchRecord(instanceData)]);
+const expectedSearchSections = new Set(searchIndex.sections.map((section) => section.file));
+const staleSearchSections = () => readdirSync(knowledgeDir, { withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => entry.name)
+  .filter((file) => /^search-index-.*\.js$/.test(file) && !expectedSearchSections.has(file));
 const credibilityIndex = buildIndex(root);
 const credibilityJson = serializeIndex(credibilityIndex);
 const credByFile = new Map(credibilityIndex.modules.map((m) => [m.file, m]));
@@ -1746,7 +1788,13 @@ if (checkMode) {
   const same = (path, expected) => existsSync(path) && readFileSync(path, 'utf8').replace(/\r\n?/g, '\n') === expected;
   if (!same(indexPath, indexHtml)) diffs.push('knowledge/index.html 不是最新生成物');
   if (!same(instancePath, instanceHtml)) diffs.push('knowledge/instances.html 不是最新生成物');
-  if (!same(searchIndexPath, searchIndexJs)) diffs.push('knowledge/search-index.js 不是最新生成物');
+  if (!same(searchIndexPath, searchIndex.core)) diffs.push('knowledge/search-index.js 不是最新生成物');
+  for (const section of searchIndex.sections) {
+    if (!same(section.path, section.content)) diffs.push(`knowledge/${section.file} 不是最新生成物`);
+  }
+  for (const file of staleSearchSections()) {
+    diffs.push(`knowledge/${file} 已不属于当前全文索引分区（重新生成可删除）`);
+  }
   if (!same(credibilityPath, credibilityJson)) diffs.push('knowledge/credibility.json 不是最新生成物');
   if (!same(englishDigestPath, englishDigestJson)) diffs.push('knowledge/english-digest.json 不是最新生成物');
   if (!same(changelogDataPath, changelogJson)) diffs.push('knowledge/assets/changelog-data.json 不是最新生成物');
@@ -1771,12 +1819,17 @@ if (checkMode) {
     for (const d of diffs) console.error(`- ${d}`);
     process.exit(1);
   }
-  console.log(`生成物校验通过：index.html + instances.html + search-index.js + credibility.json + english-digest.json + changelog-data.json + ${pages.length} 个知识页 + ${skillPages.length} 个技能页 + ${downloadFiles.length} 个下载文件均为最新（${total} 个模块 / ${fmt(totalLines)} 行 / ${instanceData.count} 个实例包）。`);
+  console.log(`生成物校验通过：index.html + instances.html + search-index.js + ${searchIndex.sections.length} 个 search-index-*.js 分区 + credibility.json + english-digest.json + changelog-data.json + ${pages.length} 个知识页 + ${skillPages.length} 个技能页 + ${downloadFiles.length} 个下载文件均为最新（${total} 个模块 / ${fmt(totalLines)} 行 / ${instanceData.count} 个实例包 / ${searchIndex.chunkCount} 个 chunks）。`);
   process.exit(0);
 }
 
 for (const { doc, html } of allPages) writeFileSync(join(htmlDir, doc.html), html, 'utf8');
-writeFileSync(searchIndexPath, searchIndexJs, 'utf8');
+writeFileSync(searchIndexPath, searchIndex.core, 'utf8');
+for (const section of searchIndex.sections) writeFileSync(section.path, section.content, 'utf8');
+for (const file of staleSearchSections()) {
+  unlinkSync(join(knowledgeDir, file));
+  console.log(`已删除失效的全文索引分区：knowledge/${file}`);
+}
 writeFileSync(credibilityPath, credibilityJson, 'utf8');
 writeFileSync(englishDigestPath, englishDigestJson, 'utf8');
 writeFileSync(changelogDataPath, changelogJson, 'utf8');
@@ -1792,7 +1845,14 @@ console.log(`已生成 ${pages.length} 个知识页 + ${skillPages.length} 个�
 console.log(`模块 ${total} 个 / 正文 ${fmt(totalLines)} 行；章节 ${headings}，表格 ${tables}，代码/图块 ${codes}`);
 if (rewriteIndex) console.log('已生成 knowledge/index.html（卡片、侧栏与计数来自 frontmatter）');
 console.log(`已生成 knowledge/instances.html（${instanceData.count} 个实例包 / ${instanceData.groups.length} 项技能 / ${instanceData.provinces.length} 个省份）`);
-console.log(`已生成 knowledge/search-index.js（${pages.length} 个模块 + 1 个实例总览，全文懒加载）`);
+const coreBytes = Buffer.byteLength(searchIndex.core);
+const sectionBytes = searchIndex.sections.map((section) => Buffer.byteLength(section.content));
+const totalSearchBytes = coreBytes + sectionBytes.reduce((sum, bytes) => sum + bytes, 0);
+const largestSection = searchIndex.sections
+  .map((section, i) => ({ file: section.file, bytes: sectionBytes[i] }))
+  .sort((a, b) => b.bytes - a.bytes)[0];
+console.log(`全文索引：核心 ${fmt(coreBytes)} B；最大分区 ${largestSection ? `${largestSection.file} ${fmt(largestSection.bytes)} B` : '无'}；合计 ${fmt(totalSearchBytes)} B（${searchIndex.sections.length} 个分区 / ${fmt(searchIndex.chunkCount)} chunks）`);
+console.log(`分区大小：${searchIndex.sections.map((section, i) => `${section.cat}=${fmt(sectionBytes[i])}`).join('，')}`);
 console.log(`已生成 knowledge/assets/changelog-data.json（中英 ${changelog.count} 条记录，${changelog.version} / ${changelog.cutoff}）`);
 const biggest = [...allPages].map((p) => ({ html: p.doc.html, kb: Math.round(p.html.length / 1024) })).sort((a, b) => b.kb - a.kb).slice(0, 3);
 console.log(`最大页面：${biggest.map((b) => `${b.html} ${b.kb}KB`).join('，')}`);

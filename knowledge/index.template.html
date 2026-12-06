@@ -1329,6 +1329,7 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
   var activeCat = 'all';
   var searchIndex = null;
   var searchFailed = false;
+  var searchSectionFailures = 0;
   var searchPromise = null;
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var debounceTimer = 0;
@@ -1424,28 +1425,71 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
     } catch (e) {}
   }
 
+  function loadSearchScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = function () { reject(new Error(src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function prepareSearchDocs(index) {
+    var docs = index && Array.isArray(index.docs) ? index.docs : [];
+    docs.forEach(function (doc) {
+      if (!Array.isArray(doc.chunks)) doc.chunks = [];
+    });
+    return docs;
+  }
+
+  function mergeSearchSection(index, cat) {
+    var allSections = window.__ES_SEARCH_CHUNKS__ || {};
+    var section = allSections[cat];
+    if (!section) return;
+    index.docs.forEach(function (doc) {
+      if (doc.cat !== cat) return;
+      var chunks = section[doc.id];
+      if (Array.isArray(chunks)) doc.chunks = chunks;
+    });
+  }
+
+  function loadSearchSections(index) {
+    var sectionFiles = index && index.sectionFiles ? index.sectionFiles : {};
+    var cats = Object.keys(sectionFiles);
+    if (!cats.length) return Promise.resolve(index);
+    return Promise.all(cats.map(function (cat) {
+      return loadSearchScript(sectionFiles[cat]).then(function () {
+        mergeSearchSection(index, cat);
+      }).catch(function () {
+        searchSectionFailures += 1;
+      });
+    })).then(function () {
+      return index;
+    });
+  }
+
   function loadSearchIndex() {
     if (searchIndex || searchFailed) return Promise.resolve(searchIndex);
     if (searchPromise) return searchPromise;
-    searchPromise = new Promise(function (resolve) {
-      if (window.__ES_SEARCH_INDEX__) {
-        searchIndex = window.__ES_SEARCH_INDEX__;
-        resolve(searchIndex);
-        return;
-      }
-      var script = document.createElement('script');
-      script.src = 'search-index.js';
-      script.async = true;
-      script.onload = function () {
-        searchIndex = window.__ES_SEARCH_INDEX__ || null;
-        if (!searchIndex) searchFailed = true;
-        resolve(searchIndex);
-      };
-      script.onerror = function () {
+    searchPromise = (window.__ES_SEARCH_INDEX__
+      ? Promise.resolve(window.__ES_SEARCH_INDEX__)
+      : loadSearchScript('search-index.js').then(function () {
+        return window.__ES_SEARCH_INDEX__ || null;
+      }).catch(function () {
+        return null;
+      })
+    ).then(function (index) {
+      if (!index || !Array.isArray(index.docs)) {
         searchFailed = true;
-        resolve(null);
-      };
-      document.head.appendChild(script);
+        return null;
+      }
+      prepareSearchDocs(index);
+      return loadSearchSections(index).then(function () {
+        searchIndex = index;
+        return index;
+      });
     });
     return searchPromise;
   }
@@ -1590,6 +1634,10 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
       heroStatus.textContent = '全文索引不可用；已按标题、标签与摘要匹配 ' + visible + ' 个模块。';
       return;
     }
+    if (searchSectionFailures) {
+      heroStatus.textContent = '部分全文索引未能加载；标题、标签、摘要及已加载正文可检索，当前匹配 ' + visible + ' 个模块。';
+      return;
+    }
     var hits = groups.filter(function (item) {
       if (activeType !== 'all' && item.doc.type !== activeType) return false;
       if (activeCat !== 'all' && item.doc.cat !== activeCat) return false;
@@ -1626,7 +1674,12 @@ footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
     if (result) result.textContent = visible + ' / ' + cards.length + ' 个模块';
     renderSearchResults(groups, q);
     updateSearchStatus(visible, groups, q);
-    if (searchIndexStatus) searchIndexStatus.hidden = !searchFailed;
+    if (searchIndexStatus) {
+      searchIndexStatus.hidden = !(searchFailed || searchSectionFailures);
+      searchIndexStatus.textContent = searchSectionFailures && !searchFailed
+        ? '部分全文索引未能加载；标题、标签、摘要及已加载正文仍可搜索。'
+        : '全文索引未能加载；标题、标签与摘要检索仍可使用。';
+    }
     var stillLoading = Boolean(q) && !searchIndex && !searchFailed;
     if (empty) empty.classList.toggle('show', visible === 0 && !stillLoading);
     if (q && !searchIndex && !searchFailed) {

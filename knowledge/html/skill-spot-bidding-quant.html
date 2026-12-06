@@ -93,7 +93,7 @@
       <p class="lede">预测、报价与回测（含山东煤电/储能/光储、浙江现货储能、蒙西风光储、山西储能、甘肃与蒙西新能源实例包），并接入电价预测方法、市场力合规、预测服务采购与 5 节点仿真实验室</p>
       <p class="hook">可执行流程与配套工具；正文与 SKILL.md 同步。</p>
       <div class="tags"><span class="tag">技能</span><span class="tag">预测</span><span class="tag">报价</span><span class="tag">回测</span></div>
-      <div class="doc-meta"><span>约 24.7k 字</span><span>阅读约 43 分钟</span><span>17 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="doc-meta"><span>约 25.0k 字</span><span>阅读约 44 分钟</span><span>17 节</span><span>数据截止 2026-11-19</span></div>
       <p class="doc-actions"><a class="dl-btn" href="download/skills/skill-spot-bidding-quant.txt" download="现货报价量化-SKILL.txt">下载 TXT</a><span>完整技能文档，约 28 KB，含 frontmatter</span></p>
     </header>
 
@@ -126,7 +126,7 @@
 <p>description: 现货报价量化专家——覆盖日前/实时报价的量价曲线构造、负荷与电价预测、预测残差校正、新能源与储能申报量决策、售电购电组合、竞价仿真与市场结构识别、滚动回测、T+1 收益归因与电价因子归因/盘前情景推演，以及交易台盘面层（决策时钟、情景曲线与 CVaR 前沿、结算差异桥、公开数据单省单期回测）。回答&quot;明天怎么报、报多少、这么报值多少钱、预测精度值多少钱、回测结果可不可信、结算少了钱怎么查&quot;等问题时使用。方法与代码在本仓库 tools/ 内可运行，数据为合成样例。</p>
 <hr>
 <aside class="note"><p>🌐 English version: <a href="skill-spot-bidding-quant-en.html">SKILL_EN.md</a> ｜ 姊妹技能：<a href="skill-electricity-trading-expert.html">电力交易专家</a>（市场规则/结算/碳市场）、<a href="skill-virtual-power-plant.html">虚拟电厂专家</a>（资源聚合/运营）。本技能只回答&quot;怎么算、怎么报、怎么验证&quot;。</p></aside>
-<aside class="note"><p>版本 v2.16 · 数据截止 2026-11-19</p></aside>
+<aside class="note"><p>版本 v2.17 · 数据截止 2026-11-19</p></aside>
 <aside class="note"><p><strong>维护入口</strong>：<code>tools/selftest.py</code>（跑通即代表正文指标未过期）、<code>tools/clearing.py</code>（SCED/SCUC 出清沙盘，断言并入 selftest）、<code>tools/attribution.py</code>（电价因子归因与盘前情景，断言并入 selftest）、<code>knowledge/调研-量化报价与厂商实践-2026-11.md</code>（厂商与专利公开信息）、<code>knowledge/省级市场状态表-2026-11.md</code>（省别参数先行确认）、<code>knowledge/量化报价与交易风控-工程化-2026-11.md</code>（工程闭环、规则版本库、风控限额、结算对账与归因）。</p><p><strong>2026-2027 未定事项</strong>：《电力现货市场基本规则（征求意见稿）》（意见截止 2026-11-18，拟 2027-01-01 施行）、各省报价段数与限价参数年度调整、二次限价机制试点、新能源报量不报价的适用范围、公开数据披露时点与修订口径。</p></aside>
 <hr>
 <h2 id="s1">0. 角色定义与行为规范</h2>
@@ -392,7 +392,7 @@ CVaR_α = 最差 α 概率质量上的加权平均</code></pre>
 <p>本技能目录下的 <code>data/sample/synthetic_spot_60d.csv</code> 为<strong>合成数据</strong>（60 天 × 96 点，含日前/实时价、负荷预测与实际、风光预测与实际），由 <code>tools/gen_sample.py</code> 以固定随机种子生成。它用于验证方法与代码，不代表任何真实市场。替换为自有数据时，只需保持列名一致。</p>
 <p>第 13 章的合约前沿、结算差异桥、隐性成本算例同样为<strong>合成情景</strong>，由 <code>tools/desk.py</code> 计算并由 <code>tools/selftest.py</code> 锁定；它们验证口径与代码，不是实盘收益，也不构成交易建议。公开数据回测的样例 CSV 只用于校验数据结构，不代表任何省份的真实价格。实例包的 <code>data/d1_demo.csv</code> / <code>t1_demo.csv</code> 同样由 <code>make_demo.py</code> 以固定规则生成，是<strong>D 级合成数据</strong>，不代表任何真实电站或市场价格；真实数据只在本地使用。</p>
 <h3 id="s78">16.4 与姊妹技能的分工</h3>
-<ul><li>市场规则、结算公式、限价与政策沿革 → 《电力交易专家》；</li><li>资源聚合、VPP 商业模式、控制技术 → 《虚拟电厂专家》；</li><li>本技能只负责：<strong>预测、报价计算、申报决策、回测与归因</strong>。重叠处只留指引，数字与口径以被引用方为准。</li><li>工程化落地（规则版本库、数据契约、风控限额、结算对账与 PnL 归因）→ 知识库 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控（工程化）</a>；本技能给方法与算例，该模块给系统架构与治理流程。</li><li>气象上游（NWP/再分析数据源、四条转换链、功率预测考核、天气风险）→ 知识库 <a href="气象与电力交易-2026-11.html">气象与电力交易</a>；本技能保留预测算法与评价指标，该模块讲气象如何变成电量与风险，配套 <code>tools/weather.py</code> 与本技能 <code>selftest.py</code> 双向锁定。</li><li>电网约束（两节点价分离、位置基差、动态 ATC）→ 知识库 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a> §5.5–§5.6；配套 <code>tools/network.py</code> 只补出清状态与可用输电能力，阻塞盈余/FTR/LMP 分解仍归 <code>electricity-trading-expert/tools/market.py</code>，断言并入本技能 <code>selftest.py</code>。</li><li>出清引擎（报价曲线进入 SCUC/SCED、边际段定价、最小出力/启停造成的 uplift）→ 知识库 <a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>；配套 <code>tools/clearing.py</code> 是单节点教学沙盘，不替代生产级 SCUC/SCED。</li><li>电价因子归因与盘前情景（负荷/新能源/检修/燃料/阻塞/行为/政策的反事实分摊、Shapley 与情景网格）→ 知识库 <a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>；配套 <code>tools/attribution.py</code> 复用 <code>clearing.clear_sced</code>，只做模型内分解，不做因果认定。</li></ul>
+<ul><li>市场规则、结算公式、限价与政策沿革 → 《电力交易专家》；</li><li>资源聚合、VPP 商业模式、控制技术 → 《虚拟电厂专家》；</li><li>本技能只负责：<strong>预测、报价计算、申报决策、回测与归因</strong>。重叠处只留指引，数字与口径以被引用方为准。</li><li>工程化落地（规则版本库、数据契约、风控限额、结算对账与 PnL 归因）→ 知识库 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控（工程化）</a>；本技能给方法与算例，该模块给系统架构与治理流程。</li><li>气象上游（NWP/再分析数据源、四条转换链、功率预测考核、天气风险）→ 知识库 <a href="气象与电力交易-2026-11.html">气象与电力交易</a>；本技能保留预测算法与评价指标，该模块讲气象如何变成电量与风险，配套 <code>tools/weather.py</code> 与本技能 <code>selftest.py</code> 双向锁定。</li><li>电网约束（两节点价分离、位置基差、动态 ATC）→ 知识库 <a href="省间与跨区交易-2026-11.html">省间与跨区交易</a> §5.5–§5.6；配套 <code>tools/network.py</code> 只补出清状态与可用输电能力，阻塞盈余/FTR/LMP 分解仍归 <code>electricity-trading-expert/tools/market.py</code>，断言并入本技能 <code>selftest.py</code>。</li><li>出清引擎（报价曲线进入 SCUC/SCED、边际段定价、最小出力/启停造成的 uplift）→ 知识库 <a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>；配套 <code>tools/clearing.py</code> 是单节点教学沙盘，不替代生产级 SCUC/SCED。</li><li>电价因子归因与盘前情景（负荷/新能源/检修/燃料/阻塞/行为/政策的反事实分摊、Shapley 与情景网格）→ 知识库 <a href="电价归因与盘前推演-2026-11.html">电价归因与盘前推演</a>；配套 <code>tools/attribution.py</code> 复用 <code>clearing.clear_sced</code>，只做模型内分解，不做因果认定。</li><li>自动化申报与 Agent 治理（L0–L5、数据校验/优化/申报/回执对账、权限护栏与降级）→ <code>knowledge/电力交易自动化与AI Agent-2026-12.md</code>；把报价模型接入执行链时读它，可自动的是执行、不可自动的是责任，Agent 不得绕过护栏直接提交报价。</li><li>国内辅助服务的报价与量化（调频里程/性能、备用机会成本、考核与分摊、储能/VPP 准入）→ <code>knowledge/国内辅助服务市场-2026-12.md</code>；用于现货与辅助服务联合优化时，净收益须扣考核与分摊，价格和准入逐省核对；海外 FCR/FCAS 仍读 <code>knowledge/辅助服务与平衡市场对照-2026-11.md</code>。</li></ul>
 <h3 id="s79">16.5 维护节奏与未定事项</h3>
 <ul><li>每季度核对：各省报价段数、限价（含二次限价）、申报时限；</li><li>每季度核对公开数据的披露字段、发布时点与修订规则（影响 13.4 的防泄露表）；</li><li>每次改版跑一遍 <code>python tools/selftest.py</code>，断言失败说明正文指标已不成立；</li><li><strong>待观察</strong>：2026 现货新规定稿（拟 2027-01-01）、新能源报量不报价适用范围变化、二次限价机制推广、储能容量补偿口径、公开数据披露延迟对单省单期回测的影响。</li><li><strong>价格驱动三链答题路由</strong>：量（<a href="气象与电力交易-2026-11.html">气象与电力交易</a>）、价（<a href="燃料与电力交易-2026-11.html">燃料与电力交易</a>）、约束（<a href="省间与跨区交易-2026-11.html">省间与跨区交易</a> §5.5–§5.6）；回答「为什么这个时段电价高」前按量→价→约束→叠加排查，回归题见 <a href="黄金问答集-2026-11.html">黄金问答集</a> F 段 Q29–Q38。</li></ul>
     </article>
@@ -410,12 +410,12 @@ CVaR_α = 最差 α 概率质量上的加权平均</code></pre>
         <a class="related-card" href="电力现货市场101问-B-出清结算与省域实践.html">
           <span class="related-type">跨区对照</span>
           <b>101 问 B · 出清结算与省域实践</b>
-          <span>第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与。</span>
+          <span>第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与；2026-12 增补对照批注层，对照 SCUC/SCED、双结算、行为筛查、新型主体、容量与信用结算的现行口径。</span>
         </a>
         <a class="related-card" href="电力现货市场101问-C-结算TTS与政策演进.html">
           <span class="related-type">跨区对照</span>
           <b>101 问 C · 结算、TTS 与政策演进</b>
-          <span>第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责。</span>
+          <span>第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责；2026-12 增补对照批注层，对照南方区域、调峰退坡、异常处置、1656 号与 1217 号状态及政策查证入口。</span>
         </a>
         <a class="related-card" href="交易台日课与异常处置-SOP-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -530,10 +530,10 @@ CVaR_α = 最差 α 概率质量上的加权平均</code></pre>
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-06" data-latest="2026-12-06" data-count="138">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="141">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-ver">v2.17</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -542,8 +542,8 @@ CVaR_α = 最差 α 概率质量上的加权平均</code></pre>
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-06 · 138 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 141 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -560,7 +560,7 @@ CVaR_α = 最差 α 概率质量上的加权平均</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.16 · 2026-12-06 · 138 条记录</span>
+        <span data-changelog-meta>v2.17 · 2026-12-07 · 141 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

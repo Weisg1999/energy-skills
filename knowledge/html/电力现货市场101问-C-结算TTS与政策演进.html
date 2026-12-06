@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>101 问 C · 结算、TTS 与政策演进 | energy-skills 知识库</title>
-<meta name="description" content="第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责。">
+<meta name="description" content="第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责；2026-12 增补对照批注层，对照南方区域、调峰退坡、异常处置、1656 号与 1217 号状态及政策查证入口。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -95,14 +95,19 @@
     <header class="doc-head">
       <div class="kicker">02 · SPOT<i>教材笔记</i></div>
       <h1 class="doc-title">《电力现货市场101问》主题笔记C：结算·技术支持系统·政策演进（第65~101问）</h1>
-      <p class="lede">第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责。</p>
+      <p class="lede">第 65–101 问：省间日内、水电与调峰、安全校核、市场治理、应急熔断与免责；2026-12 增补对照批注层，对照南方区域、调峰退坡、异常处置、1656 号与 1217 号状态及政策查证入口。</p>
       <p class="hook">规则如何落到系统与治理</p>
       <div class="tags"><span class="tag">省间日内</span><span class="tag">调峰</span><span class="tag">熔断 ≤24 h</span></div>
-      <div class="doc-meta"><span>约 12.3k 字</span><span>阅读约 25 分钟</span><span>1 节</span></div>
+      <div class="doc-meta"><span>约 15.5k 字</span><span>阅读约 31 分钟</span><span>2 节</span></div>
     </header>
 
-    <details class="toc-mobile">
-      <summary>本页目录（15）</summary>
+        <aside class="historical-banner" role="note">
+      <strong>史料笔记 — 数据不可作现行引用</strong>
+      <span>本页规模、价格与政策节点均为成书期／历史时点数据，只能作史料引用；原理与公式部分仍适用，引用任何数字前须按现行规则复核。</span>
+    </aside>
+
+<details class="toc-mobile">
+      <summary>本页目录（16）</summary>
       <ol>
             <li class="lv3"><a href="#s1">一、省间日内流程与水电调度（第65~66问）</a></li>
             <li class="lv3"><a href="#s2">二、调峰市场：历程与现货融合（第67~68问）</a></li>
@@ -119,6 +124,7 @@
             <li class="lv3"><a href="#s13">十三、现货系统与电力交易平台分工（第101问）</a></li>
             <li class="lv3"><a href="#s14">十四、附录：政策演进时间线（2015—2020，共收录101项）</a></li>
             <li class="lv2"><a href="#s15">速查：关键数字与文号</a></li>
+            <li class="lv2"><a href="#s16">2026 对照批注（2026-12-07 增补，不改原文）</a></li>
       </ol>
     </details>
 
@@ -156,6 +162,11 @@
 <hr>
 <h2 id="s15">速查：关键数字与文号</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>数值/文号</th></tr></thead><tbody><tr><td>低谷/燃煤最小稳定负荷</td><td>低谷为尖峰50%~70%；调峰设计30%~35%、基本负荷设计70%~80%</td></tr><tr><td>调峰节点年</td><td>2006提出/两个细则；2014东北首个调峰市场；2017国能发监管〔2017〕67号</td></tr><tr><td>河南深调+宁夏启停</td><td>基准50%额定、三挡上限0.3/0.5/0.7元/kWh；10~100万kW机组50/80/110/200/300万元/次</td></tr><tr><td>山西融合</td><td>31台1253万kW改造、新增向下227万kW；限价0~332→664→996→1500元/MWh；3~10段曲线</td></tr><tr><td>浙江授权合约</td><td>覆盖约90%；合约电量占实际电量煤电等90%、气电30%</td></tr><tr><td>福建数据</td><td>清洁能源装机51.57%、发电量41.19%；直接交易805亿→1200亿kWh（火电483→790亿）</td></tr><tr><td>山西熔断</td><td>≤24h、2h内公告；2021-04-15沙尘暴12:30—14:30实战2h</td></tr><tr><td>结算公式</td><td>两个细则电费=辅助费用-考核费用-分摊费用+返还费用；调频收益=调节深度×性能指标×结算价</td></tr><tr><td>集中式结算</td><td>(日前出清-中长期)×日前价；(实际-日前)×实时价</td></tr><tr><td>结算试运行</td><td>山西6次122天、2019-09-18率先7天；甘肃43天；四川9次调电+40天火电；浙鲁闽2020年整月/长周期</td></tr><tr><td>省级规则文号</td><td>闽监能〔2020〕56号；川经信电力〔2020〕171号</td></tr><tr><td>TTS功能与检验</td><td>13项功能；实时SCED每5min/15min算1~2h；发改办能源规〔2019〕828号、&gt;1000节点算例</td></tr><tr><td>安全防护</td><td>发改委14号令(2014)、国能安全〔2015〕36号、等保三级、日志≥6个月</td></tr><tr><td>计量</td><td>DL/T 448-2016；月→15min约3000倍；补采完整率≥98%；远程读取失败3次人工</td></tr><tr><td>山西拟合</td><td>晋监能市场函〔2020〕45号；D+3；±5%(发电)/±10%(用户)追补</td></tr><tr><td>政策纲领</td><td>中发〔2015〕9号（2015-03-15）；2752号系列5件；附录共101项（至2020-09-28）</td></tr><tr><td>电价文号链</td><td>1347号→2711号→2269号→897号→2020年100/101号→1441号/1508号</td></tr><tr><td>现货台阶</td><td>1453号(2017)→1518号(2018)→164号(2018)→828号(2019)→245号(2020)</td></tr></tbody></table></div>
+<hr>
+<h2 id="s16">2026 对照批注（2026-12-07 增补，不改原文）</h2>
+<aside class="note"><p>本书成书于 2021 年。下列批注把书中论断与 2026 年底现状逐条对照，标注&quot;已兑现/已变化/已过时/仍有效&quot;。<strong>正文保持史料原样</strong>；回答现行问题时以批注与 <a href="政策列表-2026-11.html">政策列表</a>、<a href="电力市场规则条款库-2026-12.html">电力市场规则条款库</a> 及现行模块为准。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>引文论断（2021）</th><th>2026 现状</th><th>结论</th></tr></thead><tbody><tr><td>省间日前/日内申报、安全校核、集中出清后形成联络线计划，再作为省内现货边界</td><td>&quot;统一市场、两级运作&quot;的衔接逻辑仍成立；275 号复函及 2026 年修订的省间现货规则明确省间现货为实物交易、与省内衔接并严禁隐性壁垒。具体时序、通道与结算须查现行省间规则。见 <a href="电力市场规则条款库-2026-12.html">规则条款库</a>、<a href="省间与跨区交易-2026-11.html">省间与跨区交易</a></td><td><strong>仍有效</strong>（规则已更新）</td></tr><tr><td>以省为实体起步，省内预出清与省间出清协同，区域市场主要承担余缺互济</td><td>南方区域市场已于 2026-10-24 正式运行，覆盖粤桂云贵琼，统一出清、15 分钟价格、一地注册全域交易；但区域正式不等于五省区各自省内现货转正，也不等于全国统一市场建成。见 <a href="南方区域电力市场-2026-12.html">南方区域电力市场</a>、<a href="省级市场状态表-2026-11.html">省级市场状态表</a></td><td><strong>已变化</strong>（区域统一市场落地）</td></tr><tr><td>水电的来水、梯级、振动区、防洪与丰枯分期是出清和结算的重要边界</td><td>这些物理约束仍然成立；四川现行资料仍保留丰枯分期、径流式&quot;不弃水&quot;等特点，但其状态为连续结算试运行、尚未转正，不能把 2020 年丰枯规则当作 2026 年完整现行规则。见 <a href="四川电力市场-2026-11.html">四川电力市场</a>、<a href="省级市场状态表-2026-11.html">省级市场状态表</a></td><td><strong>仍有效</strong>（省别规则须重核）</td></tr><tr><td>调峰是中国特有过渡品种，现货成熟后应由分时价格和实时市场替代</td><td>411 号明确现货连续运行区调峰市场不再运行，书中&quot;现货替代调峰&quot;的判断已成为现行规则；调频、备用、爬坡由 411 号和 196 号搭框架，具体限价、考核与分摊仍在省级细则。见 <a href="国内辅助服务市场-2026-12.html">国内辅助服务市场</a></td><td><strong>已兑现</strong>（各地退坡进度不同）</td></tr><tr><td>日前 SCUC/SCED、潮流与静态安全校核迭代，实时 SCED 滚动修正</td><td>仍是现行出清与安全校核的基本方法；交易解读还要区分节点价、约束影子价格、必开与非凸成本补偿，不能把出清结果仅理解为报价排序。见 <a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a>、<a href="状态估计与安全分析-2026-11.html">状态估计与安全分析</a></td><td><strong>仍有效</strong></td></tr><tr><td>山西曾设价格管制与熔断，触发后 ≤24 h、2 h 内公告；书中列示八类触发情形</td><td>这些时限和触发条件是 2021 年山西旧例，不是现行全国统一标准。2026 年风险防控草案采用风险分类分级及&quot;监测—预警—处置—报告&quot;闭环，并规定调整、暂停、中止与恢复等措施；正式稿与各省阈值仍须另核。见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td><td><strong>已变化</strong>（旧例不能直接套用）</td></tr><tr><td>免责条款须明示，试点规则对政策、不可抗力、通信与 TTS 故障等多作原则性规定</td><td>技术系统异常、网络攻击等已被纳入风险分类；现行处置更强调预案、分级、报告、恢复和全程留痕。具体能否免责仍须看适用规则、合同、故障证据与主体自身过错，申报差错不能当然归因于系统。见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置-SOP</a>、<a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td><td><strong>仍有效</strong>（不能把原则当当然免责）</td></tr><tr><td>集中式按日前偏差与实时偏差两段结算，辅助服务、两个细则和市场运营费用分科目处理</td><td>公式仍是理解双结算的史料基础；976 号已统一计量结算、核对、异议和追退补流程，明确第 5/8/10 个工作日及异议 15/5 个工作日，并要求科目独立记录、分类疏导、不得设不平衡资金池。见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td><td><strong>仍有效</strong>（流程与时限已统一）</td></tr><tr><td>TTS 四层架构、13 项功能、主备/双活以及&quot;平台受理、调度出清&quot;的分工</td><td>架构分层和系统协同仍有解释力；区域统一出清、多时间粒度和跨区数据交互使协同范围进一步扩大。书中功能清单、日志保存期限与安全参数是 2021 年口径，不能直接当作 2026 年全国统一验收指标；项目验收须另核现行标准。见 <a href="南方区域电力市场-2026-12.html">南方区域电力市场</a>、<a href="现货出清与价格形成-2026-11.html">现货出清与价格形成</a></td><td><strong>仍有效</strong>（具体参数待核）</td></tr><tr><td>计量周期由月缩短至 15 分钟；山西以 D+3、±5%/±10% 等规则拟合缺失数据</td><td>15 分钟计量与 15 分钟出清不等于所有费用都按 15 分钟结算；南方区域资料中&quot;小时基本结算时段&quot;仍为征求意见稿口径。976 号管国家计量结算底线，书中山西拟合时限与误差阈值只作旧省例，现行缺失数据处理须查省细则。见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>、<a href="南方区域电力市场-2026-12.html">南方区域电力市场</a></td><td><strong>已变化</strong>（国家流程与省例分开）</td></tr><tr><td>附录政策链止于 2020 年，中长期规则依据为 889 号</td><td>1656 号《电力中长期市场基本规则》自 2026-03-01 施行，替代 889 号与 1123 号绿电交易专章；签约比例、分解曲线、偏差和结算应查 1656 号及省级细则，不能继续按 889 号回答现行问题。见 <a href="政策列表-2026-11.html">政策列表</a>、<a href="中长期合同结构与签约考核-2026-11.html">中长期合同结构与签约考核</a></td><td><strong>已过时</strong>（旧文号仅作历史）</td></tr><tr><td>书末现货政策台阶止于 1453→1518→164→828→245（2020）</td><td>1217 号附则有效期至 2026-10-15，政策列表未核到延长文件；2026-10-19 公开征求意见的替代草案拟 2027-01-01 施行，截至 2026-12-03 正式稿未印发。草案不得当现行规则，过渡期先核省级细则。见 <a href="政策列表-2026-11.html">政策列表</a>、<a href="电力市场规则条款库-2026-12.html">规则条款库</a></td><td><strong>已变化</strong>（1217 号有效期届满、新规未定）</td></tr><tr><td>现货建设按模拟试运行、结算试运行、正式运行三阶段推进，首批试点仍在长周期结算</td><td>813 号要求现货地区中长期 D-7 至 D-2 连续运营，394 号明确各省转正时间安排；截至 2026-09-30 至少 11 个省级市场正式运行，另有多个连续结算试运行市场。引用具体省份须区分正式、区域正式和试运行。见 <a href="政策列表-2026-11.html">政策列表</a>、<a href="省级市场状态表-2026-11.html">省级市场状态表</a></td><td><strong>已兑现</strong>（市场已扩围）</td></tr><tr><td>书末附录收录 2015—2020 年 101 项政策，可作为政策查证入口</td><td>该附录是历史目录，不能回答 2026 年的有效性。现行查证应先看政策列表的&quot;现行/即将施行/已被取代/有效期届满/草案&quot;状态，再按条款库定位主题和原文；省级文件另查省级政策列表与单省页。见 <a href="政策列表-2026-11.html">政策列表</a>、<a href="索引与口径-2026-11.html">索引与口径</a>、<a href="电力市场规则条款库-2026-12.html">规则条款库</a></td><td><strong>已过时</strong>（作为现行清单）</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：本篇的省间协同、水电约束、SCUC/SCED、安全校核、计量与系统分工仍有方法价值；变化集中在&quot;市场层级、政策状态、处置流程和具体参数&quot;。遇到熔断、免责、TTS 指标或结算时限，不要直接引用 2021 年省例，应先确认国家规则是否仍有效、是否为草案，再回到省级现行细则与官方原文。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -164,7 +175,7 @@
         <a class="related-card" href="电力现货市场101问-B-出清结算与省域实践.html">
           <span class="related-type">同区延伸</span>
           <b>101 问 B · 出清结算与省域实践</b>
-          <span>第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与。</span>
+          <span>第 27–65 问：联合/独立出清、节点价算例、结算、市场力识别与用户侧参与；2026-12 增补对照批注层，对照 SCUC/SCED、双结算、行为筛查、新型主体、容量与信用结算的现行口径。</span>
         </a>
         <a class="related-card" href="电力现货市场实务-精读笔记.html">
           <span class="related-type">同区延伸</span>
@@ -229,6 +240,7 @@
             <li class="lv3"><a href="#s13">十三、现货系统与电力交易平台分工（第101问）</a></li>
             <li class="lv3"><a href="#s14">十四、附录：政策演进时间线（2015—2020，共收录101项）</a></li>
             <li class="lv2"><a href="#s15">速查：关键数字与文号</a></li>
+            <li class="lv2"><a href="#s16">2026 对照批注（2026-12-07 增补，不改原文）</a></li>
     </ol><button class="toc-more" type="button" aria-expanded="true" data-count="14" data-more-label="展开 14 个小节" data-less-label="收起小节">收起小节</button>
   </aside>
 </div>
@@ -236,10 +248,10 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.16" data-cutoff="2026-12-06" data-latest="2026-12-06" data-count="138">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.16）" title="查看更新记录（当前 v2.16）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="141">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.16</span>
+    <span class="cl-badge-ver">v2.17</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -248,8 +260,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.16</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.16 · 数据截止 2026-12-06 · 138 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 141 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -266,7 +278,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.16 · 2026-12-06 · 138 条记录</span>
+        <span data-changelog-meta>v2.17 · 2026-12-07 · 141 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

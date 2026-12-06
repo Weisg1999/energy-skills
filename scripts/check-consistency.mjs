@@ -86,7 +86,7 @@ const versioned = [
 ];
 for (const file of versioned) {
   const text = read(file);
-  if (!/v2\.16/.test(text)) fail(file, 1, 'missing current version marker v2.16');
+  if (!/v2\.17/.test(text)) fail(file, 1, 'missing current version marker v2.17');
   if (/v1\.1\s*[（(]\s*(updated|更新)/i.test(text)) {
     fail(file, 1, 'stale version header v1.1');
   }
@@ -124,6 +124,10 @@ for (const file of versioned) {
       const lineLines = Number(line.match(/([\d,]+)\s*(?:行|body lines)/)?.[1].replace(/,/g, ''));
       if (lineLines !== bodyLines) fail(file, 1, `stale body-line count ${lineLines} (actual ${bodyLines})`);
       if (!line.includes(siteCutoff)) fail(file, 1, `version line cutoff != CHANGELOG ${siteCutoff}`);
+      const version = /当前版本 \*\*(v[\d.]+)\*\*/.exec(changelog)?.[1];
+      for (const alt of [`alt="version ${version}"`, `alt="data cutoff ${siteCutoff}"`, `alt="${moduleCount} knowledge modules"`]) {
+        if (!text.includes(alt)) fail(file, 1, `missing badge alt text: ${alt}`);
+      }
     }
   }
   if (siteCutoff !== latestCutoff) fail(join(root, 'CHANGELOG.md'), 3, `site cutoff ${siteCutoff} != latest module cutoff ${latestCutoff}`);

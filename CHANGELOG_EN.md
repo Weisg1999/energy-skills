@@ -1,6 +1,27 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.16**, data cutoff **2026-12-06**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.17**, data cutoff **2026-12-07**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-07 (v2.17 release: skill routing, 101 Q&A annotations, sectioned search index, India/Brazil parameters, 186 modules)
+
+- **Scope**: releases the four 2026-12-07 improvements (routing across 22 bilingual SKILLs, annotation layers for 101 Q&A A/B/C, search-index schema 2, verified India/Brazil parameters) together with the Document 1123 status fix; the site moves v2.16 → v2.17 (24 SKILLs, bilingual READMEs/CHANGELOGs, consistency assertion, version badge and changelog dialog), with data cutoff 2026-12-07.
+- **Counts**: modules remain 186; body 87,916 → 88,037 lines (+121); sections 7,720, tables 2,578; Markdown 330; P2 80; changelog entries 140 → 141.
+- **Verification**: a script confirmed the original 101 Q&A bodies are strict prefixes of the new ones; index VM checks covered 187 docs / 7,920 chunks, and a real browser loaded all 17 index files with working search and zero console errors; build `--check`, consistency and maintenance checks all pass.
+
+### 2026-12-07 (supplement: skill routing, 101 Q&A annotation layers, section-split search index, verified India/Brazil parameters, version stays v2.16)
+
+- **Skill routing (22 bilingual SKILL files)**: the eight new modules previously had zero skill references and are now routed by problem context — ancillary services into trading/quant/storage/VPP; green power and certificates into carbon/retail/renewables/park; C&I storage into storage investment and tariff optimisation; distributed PV into renewables/VPP/park; automation and AI agents into trading and quant; recycling into storage investment; India and Brazil into international market entry; the carbon skill also points to §6A electricity-carbon linkage. The policy-research skills state bilingually that the 1123 green-power chapter was repealed by Document 1656 from 2026-03-01.
+- **101 Q&A A/B/C annotation layers**: the three 2021 textbook notes (previously no mention of 2026) gain "2026 comparison annotations" (A 13, B 12, C 14 items) covering the continuing validity of centralised/decentralised and LMP methods, 96 periods and spot expansion/formal operation, expiry of Document 1217, 1656 replacing 889/1123, and market-power and settlement evolution. A script verified that the original body is a strict prefix of the new body; frontmatter only adds `historical: true` and `confidence: historical` plus summary updates.
+- **Search index schema 2**: `search-index.js` now holds metadata and `sectionFiles` only (**267 KB**); body chunks move to 16 `search-index-<section>.js` files loaded in parallel on first search focus, deduplicated by promise and merged by id, with single-section failure degrading to title/summary search. `--check` covers all new files and removes stale section files. Total 6.53 MB (vs 6.48 MB, due to added content), but the core fell from 6.48 MB to 267 KB; VM checks matched 187 docs / 7,920 chunks against the previous build, and a real browser test loaded all 17 index files with working body search and India/Brazil hits and zero console errors.
+- **India/Brazil hard parameters**: India adds 15-minute blocks, historical 48 RTM sessions/day, historical price bands from the 2023 order (ordinary 0–10, HP-DAM 0–20 INR/kWh; **2026 validity to verify**), DSM versions and weekly settlement, PRAS/SRAS/TRAS, and PIB storage figures (798 MWh operational / 35.8 GWh under construction, with table-scope caveats); Brazil adds **2026 PLD floors/caps of R$57.31 / 785.27 / 1,611.04 per MWh** (ANEEL 3.850/2025), 18.97 GW contracted at the March 2026 LRCAP, and about 2.17 GW / 15-year contracts at the first December 2026 storage auction (official unit inconsistency documented; precise value awaits the CCEE result table). Both source tables add URLs, dates, grades and reachability; open items become "document + field + entry point" worksheets; cutoffs move to 2026-12-07.
+- **Counts**: body 87,916 → 88,037 lines (+121); modules remain 186; changelog entries 139 → 140; cutoff 2026-12-06 → 2026-12-07.
+- **Checks**: build, build `--check`, consistency and maintenance checks all pass.
+
+### 2026-12-07 (fix: Document 1123 green-power chapter status corrected and ledger counts refreshed, version stays v2.16)
+
+- **Fact fix**: the policy list changes the status of 发改能源〔2024〕1123号 (the green-power trading chapter) from "in force" to "superseded (repealed by Document 1656 from 2026-03-01)", matching the existing caliber in the inter-provincial trading and clause-library modules; the item in §9 of *Green Power Trading and the Certificate Market* previously listed as an unresolved conflict is marked verified, with current references pointing to Document 1656.
+- **Ledger sync**: §八 reading-page count 174 → 186; `search-index.js` size updated to 6,480,168 bytes (2026-12-06, 186 modules), and splitting or compressing the index by section is listed as a next-round P0 technical-debt candidate.
+- **Checks**: body remains 87,916 lines and 186 modules; build, build `--check`, consistency and maintenance checks all pass.
 
 ### 2026-12-06 (supplement: eight cross-cutting gap modules plus an electricity-carbon linkage section and order fixes, 186 modules, version stays v2.16)
 

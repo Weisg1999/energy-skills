@@ -7,7 +7,7 @@ description: Spot-bidding quant expert — bid-curve construction for day-ahead 
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md) (market rules / settlement / carbon), [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation / operations). This skill answers only "how to compute, how to bid, how to validate".
 
-> Version v2.16 · data cutoff 2026-11-19
+> Version v2.17 · data cutoff 2026-11-19
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the figures quoted below still hold), `tools/clearing.py` (SCED/SCUC clearing sandbox, asserted in selftest), `tools/attribution.py` (price-factor attribution and pre-market scenarios, asserted in selftest), `knowledge/调研-量化报价与厂商实践-2026-11.md` (vendor and patent material), `knowledge/省级市场状态表-2026-11.md` (confirm the province first), `knowledge/量化报价与交易风控-工程化-2026-11.md` (engineering loop, rule-version registry, risk limits, settlement reconciliation and attribution).
 > **Open items 2026-2027**: the Spot Market Basic Rules (draft, comments close 2026-11-18, proposed effect 2027-01-01), annual adjustments to bid-segment counts and price caps, secondary price-cap pilots, the scope of quantity-only bidding for renewables, and the timing and revision of public data releases.
@@ -760,6 +760,8 @@ The desk-layer examples in 13.2 and 13.3 are also **synthetic**: the scenario se
 - Grid constraints (two-node price separation, location basis, dynamic ATC) → knowledge base [inter-provincial and cross-region trading](../../knowledge/省间与跨区交易-2026-11.md) §5.5-5.6; `tools/network.py` adds only the clearing state and transfer capability, while congestion surplus, FTR and LMP decomposition stay in `electricity-trading-expert/tools/market.py`. Assertions join this skill's `selftest.py`.
 - Clearing engine (bid curves into SCUC/SCED, marginal-segment pricing, uplift from minimum output and commitment) → knowledge base [spot clearing and price formation](../../knowledge/现货出清与价格形成-2026-11.md); `tools/clearing.py` is a single-node teaching sandbox, not a production SCUC/SCED engine.
 - Price-factor attribution and pre-market scenarios (counterfactual split across load/renewables/outages/fuel/congestion/behaviour/policy, Shapley and scenario grid) → knowledge base [price attribution and pre-market scenarios](../../knowledge/电价归因与盘前推演-2026-11.md); `tools/attribution.py` reuses `clearing.clear_sced` and performs model-internal decomposition only, not causal identification.
+- Automated submission and Agent governance (L0-L5, data validation/optimization/submission/receipt reconciliation, permission guardrails and fallback) → `knowledge/电力交易自动化与AI Agent-2026-12.md`; read when connecting this skill's bid models to an execution chain: execution can be automated, accountability cannot, and an Agent must not submit bids directly by bypassing guardrails.
+- Domestic ancillary-service bidding and quantification (regulation mileage/performance, reserve opportunity cost, assessments and allocation, storage/VPP access) → `knowledge/国内辅助服务市场-2026-12.md`; for joint spot/ancillary-service optimization, deduct assessments and allocation from net revenue and verify prices and access province by province; for overseas FCR/FCAS still read `knowledge/辅助服务与平衡市场对照-2026-11.md`.
 
 ### 16.5 Maintenance cadence and open items
 - Quarterly: verify bid-segment counts, price caps (including secondary caps) and submission deadlines per province;
