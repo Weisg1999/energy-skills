@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.17" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.18" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="186 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-07" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.17**，数据截止 **2026-12-07**，正文 88,654 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.18**，数据截止 **2026-12-07**，正文 89,352 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.17 更新**：8 个新模块（国内辅助服务、绿电交易、工商业储能、分布式光伏入市、交易自动化与 AI Agent、电池回收、印度、巴西）全部接入中英技能路由；101 问 A/B/C 补齐 2026 对照批注；检索索引改为「267 KB 核心 + 16 个分区」按需并行加载；印度/巴西补官方硬参数与来源；通识 A–D 教材化加深（治理与合同、物理基础与手算、改革脉络、市场全景与账单拆解，共 +617 行）。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.18 更新**：通识 A–I 完成教材化加深——A–D 补治理/合同、物理手算、改革脉络、市场与账单；E–I 补序网与短路、保护定值、SCUC/ACE、LOLE/EENS 卷积、交流 NR 迭代；世界速览补 15 项互联工程参数与 2003/2021/2025 大停电官方时间线。另含 8 个横向新模块的技能路由、101 问批注与分区检索索引。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 

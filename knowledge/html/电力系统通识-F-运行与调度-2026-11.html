@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力系统通识 F · 运行与调度：从日计划到实时平衡 | energy-skills 知识库</title>
-<meta name="description" content="把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工、为什么计划总在变、新能源和储能把哪些环节变难；附三机组 D 级算例与 10 条常见错误。">
+<meta name="description" content="把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工；进阶补 SCUC 的 MILP 骨架、能量与备用联合出清、ACE/CPS 与异常处置；附三机组 D 级算例与 10 条常见错误。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -87,10 +87,10 @@
     <header class="doc-head">
       <div class="kicker">01 · BASE<i>知识模块</i></div>
       <h1 class="doc-title">电力系统通识 F · 运行与调度：从日计划到实时平衡（2026-11）</h1>
-      <p class="lede">把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工、为什么计划总在变、新能源和储能把哪些环节变难；附三机组 D 级算例与 10 条常见错误。</p>
+      <p class="lede">把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工；进阶补 SCUC 的 MILP 骨架、能量与备用联合出清、ACE/CPS 与异常处置；附三机组 D 级算例与 10 条常见错误。</p>
       <p class="hook">电力系统通识 F · 运行与调度</p>
       <div class="tags"><span class="tag">运行与调度</span><span class="tag">日计划</span><span class="tag">机组组合</span><span class="tag">现货出清</span><span class="tag">实时平衡</span><span class="tag">AGC</span><span class="tag">备用</span><span class="tag">安全校核</span><span class="tag">SCUC</span><span class="tag">SCED</span><span class="tag">调度</span></div>
-      <div class="doc-meta"><span>约 10.1k 字</span><span>阅读约 18 分钟</span><span>15 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="doc-meta"><span>约 14.1k 字</span><span>阅读约 25 分钟</span><span>15 节</span><span>数据截止 2026-11-19</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -104,13 +104,13 @@
             <li class="lv2"><a href="#s28">5. 安全校核：计划能不能执行</a></li>
             <li class="lv2"><a href="#s33">6. 机构与职责</a></li>
             <li class="lv2"><a href="#s38">7. D 级合成算例：三机组的日计划与实时平衡</a></li>
-            <li class="lv2"><a href="#s46">8. 新能源与储能把什么变难</a></li>
-            <li class="lv2"><a href="#s50">9. 对交易、投资与运营的含义</a></li>
-            <li class="lv2"><a href="#s55">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s56">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s57">12. 分工：和现有模块怎么配合</a></li>
-            <li class="lv2"><a href="#s58">13. 速查</a></li>
-            <li class="lv2"><a href="#s62">14. 版本与维护</a></li>
+            <li class="lv2"><a href="#s51">8. 新能源与储能把什么变难</a></li>
+            <li class="lv2"><a href="#s55">9. 对交易、投资与运营的含义</a></li>
+            <li class="lv2"><a href="#s60">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s61">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s62">12. 分工：和现有模块怎么配合</a></li>
+            <li class="lv2"><a href="#s63">13. 速查</a></li>
+            <li class="lv2"><a href="#s67">14. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -271,53 +271,90 @@ s.t. Σ P_i = Load
 <ul><li>日计划是&quot;预测+优化&quot;，实时是&quot;偏差+再调度&quot;；</li><li>煤电先到上限，AGC 只能转给气电；</li><li>储能可以保供电，但能量/备用会被消耗；</li><li>备用要按&quot;事故后&quot;状态校核，不是只看正常状态；</li><li>计划/实时/AGC/备用是一个连续链，不能分开看。</li></ul>
 <h3 id="s45">7.7 这个算例不说明什么</h3>
 <ul><li>不代表真实机组/储能/网络的参数和约束；</li><li>不覆盖网络阻塞、电压、稳定、新能源预测误差；</li><li>不覆盖市场报价、出清、结算、考核；</li><li>不覆盖多区域/直流/省间；</li><li>不能用于实际调度、交易或投资决策。</li></ul>
+<h3 id="s46">7.8 SCUC 的优化模型骨架：开停也是决策变量</h3>
+<p>前述三机组算例默认机组在线；真正的 SCUC 还要决定何时启动、何时停机。下面只给教学骨架，报价形成与价格推导见<a href="现货出清与价格形成-2026-11.html">《现货出清与价格形成》</a>，可运行的小规模实现见<a href="电力市场仿真实验室-2026-11.html">《电力市场仿真实验室》</a> §6。</p>
+<pre tabindex="0"><code>variables: p_i,t &gt;= 0, r_i,t &gt;= 0, u_i,t in {0,1}, y_i,t in {0,1}
+min  Σ_t,i [fuel_i(p_i,t) + no_load_i * u_i,t
+            + startup_i * y_i,t + reserve_cost_i(r_i,t)]
+s.t. Σ_i p_i,t = Load_t + losses_t              # 功率平衡
+     u_i,t * Pmin_i &lt;= p_i,t &lt;= u_i,t * Pmax_i  # 出力上下限
+     p_i,t + r_i,t &lt;= u_i,t * Pmax_i            # 能量与备用共享容量
+     p_i,t - p_i,t-1 &lt;= RampUp_i                # 爬坡；滑坡同理
+     min_up(u_i), min_down(u_i)                 # 最小开/停机时间
+     y_i,t &gt;= u_i,t - u_i,t-1                   # 启动指示；启动成本为正时取紧
+     Σ_i r_i,t &gt;= R_t                           # 各品种备用需求可分别列示
+     F_lmin &lt;= F_l(p) &lt;= F_lmax                 # 基态及预想故障网络安全约束</code></pre>
+<ul><li><strong>为什么是 MILP</strong>：<code>u</code> 表示开机/停机状态，<code>y</code> 通常表示启动事件，都是二进制变量；<code>p</code>、<code>r</code> 是连续变量，目标和约束常写成分段线性或线性形式，因此构成混合整数线性规划。</li><li><strong>复杂度从哪来</strong>：机组数 × 时段数产生大量 0/1 变量，最小开停机和爬坡造成跨时段耦合，N-1、断面与备用约束又显著增加规模；实际系统还要处理检修、供热、新能源场景和计算时限。</li><li><strong>SCUC 与 SCED 的分工</strong>：SCUC 定开机组合，SCED 常在给定组合下优化出力并形成价格；整数变量下不能把 SCUC 功率平衡约束的对偶直接当成可结算的统一价格。</li><li><strong>骨架的简化</strong>：这里的 <code>r</code> 仅表示在线上调备用；非旋转、下调、调频、爬坡和储能 SOC 应分别设变量与约束，不能都塞进同一个 <code>R_t</code>。</li></ul>
+<h3 id="s47">7.9 能量与备用联合出清：同一 MW 不能卖两次</h3>
+<p>“先出能量、再单独配备用”可能漏掉三类耦合：备用占用的容量本可发电；上调备用与能量爬坡共享同一爬坡能力；事故后的网络位置和持续时间要求也可能使备用不可交付。联合优化把 <code>p</code>、<code>r</code> 放进同一组约束，按总报价/总成本分配同一容量。</p>
+<ul><li><strong>机会成本</strong>：一台机组留出 1 MW 备用，可能要少发 1 MW 电；系统若须由更贵机组补发，增加的能量成本就是该备用的机会成本。</li><li><strong>价格含义</strong>：能量价对应功率平衡等约束的边际价值，备用价对应备用需求、容量与爬坡约束的边际价值；容量稀缺时，备用价不只是“备用报价”，还包含放弃能量收益的机会成本。</li><li><strong>共优化与顺序出清</strong>：共优化通常更能发现跨品种替代，但价格、补偿和分摊规则更复杂；顺序出清易于执行，却可能留下不可行或总成本更高的组合。国内是否联合出清及如何结算逐省待核，见<a href="国内辅助服务市场-2026-12.html">《国内辅助服务市场》</a>；海外共优化案例见<a href="辅助服务与平衡市场对照-2026-11.html">《辅助服务与平衡市场对照》</a>。</li></ul>
+<p><strong>D 级两机组示例</strong>：A、B 均在线，各有 100 MW 容量，最小出力均设为 0（仅为隔离容量耦合）；某时段需能量 100 MW、上调备用 100 MW，时段长 1 h。能量报价分别为 300、450 元/MWh，备用容量报价分别为 10、200 元/MW·h。两种极端分配如下。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>A：能量 / 备用（MW）</th><th>B：能量 / 备用（MW）</th><th style="text-align:right">能量成本（元）</th><th style="text-align:right">备用成本（元）</th><th style="text-align:right">合计（元）</th></tr></thead><tbody><tr><td>顺序出清：先按便宜能量选 A</td><td>100 / 0</td><td>0 / 100</td><td style="text-align:right">30,000</td><td style="text-align:right">20,000</td><td style="text-align:right">50,000</td></tr><tr><td>联合优化：B 发电、A 留备用</td><td>0 / 100</td><td>100 / 0</td><td style="text-align:right">45,000</td><td style="text-align:right">1,000</td><td style="text-align:right">46,000</td></tr></tbody></table></div>
+<pre tabindex="0"><code>B 替代 A 发 100 MWh：能量成本增加 (450 - 300) × 100 = 15,000 元
+备用由 B 转给 A：备用成本减少 (200 - 10) × 100 = 19,000 元
+净效果：15,000 - 19,000 = 节省 4,000 元，故选联合优化方案</code></pre>
+<p>也可按每 MW 理解：A 留备用、B 补发的系统能量替代成本（本例用于衡量备用机会成本）为 <strong>150 元/MWh</strong>，备用报价节省为 <strong>190 元/MW·h</strong>，净优势 40 元/MW·h。本例只比较总成本；容量恰好被占满时对偶可能退化，不据此声称存在唯一的能量价或备用价。</p>
+<h3 id="s48">7.10 ACE/CPS 入门算例：先统一符号，再决定加减</h3>
+<p>为避免“越调越远”，本例沿用<a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a>的“正值表示区域缺出力”约定：<code>ACE=(计划送出−实际送出)+B×(额定频率−实际频率)</code>。若写成 <code>ACE=ΔP_tie+BΔf</code>，必须先明确 <code>ΔP_tie</code>、<code>Δf</code> 的正方向以及 B 的符号；<strong>具体符号、B 值和计算口径以现行规程与 AGC 主站为准</strong>。</p>
+<pre tabindex="0"><code>D 级假设：计划送出 200 MW，实际送出 230 MW，f = 50.02 Hz，B = 300 MW/Hz
+ACE = (200 - 230) + 300 × (50 - 50.02) = -30 - 6 = -36 MW</code></pre>
+<p>ACE 为负，表示本区域出力偏多、频率偏高；AGC 应向机组/储能下发净下调指令（或增加充电），使 ACE 向零恢复，同时受容量、爬坡、死区和 SOC 限制，不能机械地给每台机都减 36 MW。</p>
+<ul><li><strong>CPS1 的思想</strong>：在统计窗口内考察 1 分钟 ACE 与频率偏差的关系，评价区域对互联电网频率质量的贡献，不是单个机组的瞬时合格线。</li><li><strong>CPS2 的思想</strong>：约束较长窗口（北美典型口径为 10 分钟）的平均 ACE 幅值，防止区域长期单向偏移；具体公式、阈值和统计方式不在此展开。</li><li><strong>考核边界</strong>：CPS 是北美互联电网的控制性能框架，不能直接替代国内“两个细则”。各省/区域的 ACE 公式、频率偏差系数、AGC 性能指标与考核阈值均待核，本文不设置任何合格线。</li></ul>
+<h3 id="s49">7.11 调度员的一天与异常决策顺序</h3>
+<p>以下是通用工作框架，不是某级调度机构的岗位职责或操作规程；实际指令、限值和事故处置必须以现行规程、预案和调度命令为准。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段/场景</th><th>关键动作</th></tr></thead><tbody><tr><td>早例会</td><td>核对夜间事件、机组检修与非停、最新负荷/新能源预测、联络线计划、重点断面和备用，确认当日风险与操作安排</td></tr><tr><td>检修窗口</td><td>按批准的检修单改变拓扑，校核停电后的断面、短路、电压与 N-1 风险，执行倒闸、再调度和复役</td></tr><tr><td>晚峰</td><td>滚动跟踪净负荷与爬坡，安排开机、储能和需求响应，检查旋转备用、联络线及受端电压，严防断面重载</td></tr><tr><td>夜间低谷</td><td>关注最小出力、供热/必开、过电压与新能源消纳，安排储能充电和检修，同时保留足够的下调能力与事故备用</td></tr></tbody></table></div>
+<p>三类异常的共同原则是：<strong>先确认现象与安全边界，再控制频率/电压和潮流，按预案动用安全稳定控制，最后恢复并补足备用</strong>。</p>
+<ul><li><strong>直流闭锁</strong>：确认闭锁极、损失功率及送受端频率/电压；优先利用剩余直流调制、快速备用和可中断负荷，必要时按预案切机/切负荷，防止潮流转移造成断面越限；故障隔离并获许可后再逐步恢复直流。</li><li><strong>大机组跳闸</strong>：确认跳闸机组与实际功率损失，依靠一次调频、AGC 和旋转备用遏制频率下降，快速启动备用并检查联络线、线路和电压；若频率/稳定继续恶化，按预定方案执行低频减载、紧急切负荷等措施，恢复后重新补足备用。</li><li><strong>断面越限</strong>：先核实量测、拓扑和限额，随后通过再调度、直流功率调整或拓扑操作降低越限潮流，并同步检查 N-1、电压和稳定；若越限继续扩大或稳定受威胁，按预案采取切机、切负荷、解列等措施，越限消除后再恢复正常方式。</li></ul>
+<p>保护与安稳的分层动作见<a href="故障保护与安全防御-2026-11.html">《故障、保护与安全防御》</a> §4，暂态/频率等稳定约束见<a href="动态安全评估与紧急控制-2026-11.html">《动态安全评估与紧急控制》</a>，直流故障特性见<a href="直流输电与柔性直流-2026-11.html">《直流输电与柔性直流》</a>。AGC 不得与保护、安稳动作“对着调”，解列更是预定方案下的最后手段，不是随意拉闸。</p>
+<h3 id="s50">7.12 六道自测题（含答案要点）</h3>
+<ol><li><strong>为什么 SCUC 是 MILP，而给定开机组合的 SCED 通常可写成 LP？</strong> 答案要点：SCUC 含 <code>u</code>、<code>y</code> 等 0/1 变量及最小开停机逻辑；SCED 在固定组合下只剩连续出力/备用变量，线性目标与约束下可为 LP。</li><li><strong>报价低的机组为什么可能不被启动？</strong> 答案要点：启动/空载成本、最小开停机、负荷持续时间、爬坡、备用和网络约束共同决定总成本，不能只看增量报价排序。</li><li><strong>§7.9 中联合优化为何选择 B 发电、A 备用？节省多少？</strong> 答案要点：能量成本增加 15,000 元，备用成本减少 19,000 元，净节省 <strong>4,000 元/h</strong>；体现容量在能量与备用之间的机会成本。</li><li><strong>§7.10 的 ACE 是多少，AGC 应往哪个方向调？</strong> 答案要点：ACE 为 <strong>−36 MW</strong>，表示出力偏多、频率偏高，应净下调或增加充电；实际分配还要校核爬坡、容量和 SOC。</li><li><strong>大机组跳闸后，能否等现货出清价格出来再处理？</strong> 答案要点：不能。先依靠保护、一次调频、AGC、备用和预案控制频率/电压及潮流，市场出清属于后续经济恢复与再调度环节。</li><li><strong>为什么§7.5 中“360 MW 负荷已保住”仍不等于安全？</strong> 答案要点：事故后可上调能力只有 40 MW，低于教学要求的 80 MW，仍缺 <strong>40 MW</strong>；备用、持续能量和下一故障应对能力需另行校核。</li></ol>
 <hr>
-<h2 id="s46">8. 新能源与储能把什么变难</h2>
-<h3 id="s47">8.1 新能源</h3>
+<h2 id="s51">8. 新能源与储能把什么变难</h2>
+<h3 id="s52">8.1 新能源</h3>
 <ul><li>出力预测误差大，日前/实时偏差；</li><li>低惯量/弱支撑，频率/电压稳定问题；</li><li>出力相关性/极端天气；</li><li>反送/阻塞/弃电；</li><li>容量信用低，可靠性贡献有限；</li><li>并网/振荡/保护问题。</li></ul>
-<h3 id="s48">8.2 储能</h3>
+<h3 id="s53">8.2 储能</h3>
 <ul><li>能量/功率/SOC 约束；</li><li>充放电效率/衰减；</li><li>市场申报/调用冲突；</li><li>备用/能量/套利不能同时卖；</li><li>高温/低温降额；</li><li>并网/保护/消防。</li></ul>
-<h3 id="s49">8.3 运行上的应对</h3>
+<h3 id="s54">8.3 运行上的应对</h3>
 <ul><li>滚动预测/场景；</li><li>备用/爬坡/灵活性；</li><li>储能/需求响应/可调负荷；</li><li>省间/区域互济；</li><li>动态安全/振荡监测；</li><li>市场机制（容量/辅助服务/稀缺定价）；</li><li>调度自动化/EMS/AGC 升级。</li></ul>
 <hr>
-<h2 id="s50">9. 对交易、投资与运营的含义</h2>
-<h3 id="s51">9.1 交易</h3>
+<h2 id="s55">9. 对交易、投资与运营的含义</h2>
+<h3 id="s56">9.1 交易</h3>
 <ul><li>日前/实时价差、偏差考核、阻塞；</li><li>报价策略要结合机组/储能约束；</li><li>新能源/储能预测误差影响偏差成本；</li><li>检修/故障/天气会改变价格；</li><li>交易员要关注调度/市场信息。</li></ul>
-<h3 id="s52">9.2 投资</h3>
+<h3 id="s57">9.2 投资</h3>
 <ul><li>机组/储能/新能源的选址/定容要结合运行；</li><li>备用/辅助服务/容量机制影响收益；</li><li>调度/市场规则变化影响项目现金流；</li><li>并网/安全校核/振荡风险要早评估；</li><li>运行灵活性/爬坡/最小出力影响经济性。</li></ul>
-<h3 id="s53">9.3 运营</h3>
+<h3 id="s58">9.3 运营</h3>
 <ul><li>机组/储能/新能源要按调度指令运行；</li><li>备用/AGC/一次调频要可靠；</li><li>检修/故障/通信/对时要管理；</li><li>数据/模型/定值要更新；</li><li>偏差/考核要复盘；</li><li>与调度/市场/用户的信息流要畅通。</li></ul>
-<h3 id="s54">9.4 数据与 AI 的边界</h3>
+<h3 id="s59">9.4 数据与 AI 的边界</h3>
 <p>AI 可以做负荷/新能源预测、报价辅助、调度辅助、异常检测，但：</p>
 <ul><li>调度/安全控制是确定性系统，不能由 AI 实时替代；</li><li>训练数据要覆盖真实运行/故障/市场；</li><li>模型要可解释/可审计；</li><li>预测要带置信度/场景；</li><li>&quot;AI 说可行&quot;不能替代安全校核。</li></ul>
 <hr>
-<h2 id="s55">10. 常见错误（10 条）</h2>
+<h2 id="s60">10. 常见错误（10 条）</h2>
 <ol><li><strong>把日计划当&quot;最终计划&quot;</strong>：日前只是起点，日内/实时还会变。</li><li><strong>把现货出清当&quot;物理调度&quot;</strong>：出清结果还要安全校核/再调度。</li><li><strong>只看成本，不看网络/备用/爬坡</strong>：经济调度可行，安全校核可能不过。</li><li><strong>AGC 只按权重分配</strong>：机组上限/爬坡/死区会让权重失效。</li><li><strong>备用只看正常状态</strong>：事故后备用可能不够。</li><li><strong>储能只看功率，不看能量/SOC</strong>：保供电后可能没电/没备用。</li><li><strong>新能源只用日前预测</strong>：日内/实时偏差需要滚动修正。</li><li><strong>忽略检修/故障对拓扑的影响</strong>：限额/潮流/稳定会变。</li><li><strong>计划/市场/调度信息不一致</strong>：结算/考核/执行对不上。</li><li><strong>不做复盘</strong>：偏差/考核/故障原因不分析，下一次还犯。</li></ol>
 <hr>
-<h2 id="s56">11. 待核实与未定事项</h2>
+<h2 id="s61">11. 待核实与未定事项</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>负荷/新能源预测精度</td><td>分区域、分季节</td><td>调度/市场预测报告、历史数据</td></tr><tr><td>机组组合/现货出清规则</td><td>分省/分区域</td><td>市场规则、调度规程</td></tr><tr><td>备用/爬坡/灵活性要求</td><td>分区域、分时段</td><td>调度规程、辅助服务规则</td></tr><tr><td>安全校核故障集/限额</td><td>分电压等级/分区域</td><td>调度/规划报告、稳定导则</td></tr><tr><td>AGC 参数/分配/考核</td><td>分调度机构</td><td>AGC 规程、两个细则</td></tr><tr><td>检修/故障/拓扑信息</td><td>分项目/分日</td><td>调度计划、检修单、SCADA</td></tr><tr><td>新能源/储能并网/预测/考核</td><td>分省/分项目</td><td>并网协议、市场规则、检测报告</td></tr><tr><td>现货/中长期/省间结算</td><td>分市场</td><td>市场规则、结算单</td></tr><tr><td>调度机构/市场运营职责</td><td>分区域</td><td>调度/市场文件</td></tr><tr><td>数据/模型/通信时标</td><td>分系统</td><td>SCADA/EMS/调度自动化资料</td></tr></tbody></table></div>
 <hr>
-<h2 id="s57">12. 分工：和现有模块怎么配合</h2>
+<h2 id="s62">12. 分工：和现有模块怎么配合</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>先看</th><th>本文负责</th><th>不负责</th></tr></thead><tbody><tr><td>电力系统通识 E</td><td><a href="故障保护与安全防御-2026-11.html">《故障、保护与安全防御》</a></td><td>运行/调度全景</td><td>保护四性、三道防线</td></tr><tr><td>发输配变用</td><td><a href="电力系统通识-B-发输配变用.html">《电力系统通识 B》</a></td><td>运行中的设备/网络</td><td>设备原理、参数</td></tr><tr><td>新能源开发</td><td><a href="新能源项目开发与并网-2026-11.html">《新能源项目开发与并网》</a></td><td>新能源运行/预测/消纳</td><td>资源、LCOE、机制电价</td></tr><tr><td>储能 EMS</td><td><a href="储能EMS优化调度-算法与工程-2026-11.html">《储能 EMS 优化调度》</a></td><td>储能在调度中的角色</td><td>场站算法、SOC 管理</td></tr><tr><td>AGC/AVC</td><td><a href="AGC-AVC与频率电压闭环-2026-11.html">《AGC/AVC 与频率电压闭环》</a></td><td>实时平衡中的 AGC</td><td>控制参数、场站考核</td></tr><tr><td>状态估计</td><td><a href="状态估计与安全分析-2026-11.html">《状态估计与安全分析》</a></td><td>安全校核的数据基础</td><td>状态估计器、坏数据</td></tr><tr><td>动态安全</td><td><a href="动态安全评估与紧急控制-2026-11.html">《动态安全评估与紧急控制》</a></td><td>运行中的稳定约束</td><td>暂态稳定、紧急控制</td></tr><tr><td>现货出清</td><td><a href="现货出清与价格形成-2026-11.html">《现货出清与价格形成》</a></td><td>日计划/实时与市场衔接</td><td>SCUC/SCED 算法、报价</td></tr><tr><td>潮流/节点价</td><td><a href="潮流阻塞与节点电价-2026-11.html">《从潮流到节点电价》</a></td><td>阻塞/限额对运行的影响</td><td>LMP 分解、网损</td></tr><tr><td>EMS 接口</td><td><a href="EMS数据接口参考架构-2026-11.html">《EMS 数据接口参考架构》</a></td><td>调度/场站数据流</td><td>协议、点表</td></tr><tr><td>预测闭环</td><td><a href="预测误差申报与EMS闭环-2026-11.html">《预测误差申报与 EMS 闭环》</a></td><td>预测在运行中的位置</td><td>预测算法、申报策略</td></tr><tr><td>频率/惯量</td><td><a href="频率惯量与灵活性供需-2026-11.html">《频率、惯量与灵活性供需》</a></td><td>实时平衡的物理</td><td>惯量市场、辅助服务采购</td></tr></tbody></table></div>
 <hr>
-<h2 id="s58">13. 速查</h2>
-<h3 id="s59">13.1 六个公式</h3>
+<h2 id="s63">13. 速查</h2>
+<h3 id="s64">13.1 六个公式</h3>
 <pre tabindex="0"><code>机组组合：min Σ C_i(P_i, u_i) + 启停成本
 功率平衡：Σ P_i = Load
 备用：Σ (P_max,i − P_i) ≥ R
 爬坡：−Ramp_i ≤ P_i(t) − P_i(t−1) ≤ Ramp_i
 ACE = ΔP_tie + B × Δf
 LMP = 能量 + 阻塞 + 网损</code></pre>
-<h3 id="s60">13.2 五个必问</h3>
+<h3 id="s65">13.2 五个必问</h3>
 <ol><li>这是日计划、日内滚动还是实时指令，时间尺度/目标是什么？</li><li>出清结果过安全校核了吗，网络/备用/爬坡/稳定都考虑了吗？</li><li>备用是正常状态还是事故后状态，能量/爬坡/位置够吗？</li><li>AGC 分配是否受机组上限/爬坡/死区限制，储能 SOC 够吗？</li><li>偏差/考核/结算规则是什么，预测/申报/EMS 闭环是否一致？</li></ol>
-<h3 id="s61">13.3 工具</h3>
+<h3 id="s66">13.3 工具</h3>
 <pre tabindex="0"><code># 在 skills/ems-dispatch/tools 下
 python operations.py                 # 打印日计划、实时、AGC 与事故备用
 python operations.py --json          # JSON 输出
 python selftest.py                   # 断言本文数字</code></pre>
 <p><code>operations.py</code> 只做三机组、单时段、线性成本的确定性演示，不是生产级调度/出清程序。</p>
 <hr>
-<h2 id="s62">14. 版本与维护</h2>
+<h2 id="s67">14. 版本与维护</h2>
 <ul><li>本模块为 v2.3 维护批次新增，数据截止 2026-11-19；所有负荷、机组、成本与结果均为 D 级合成数据。</li><li>修改 frontmatter <code>cutoff</code> 时，必须同步 <code>更新清单.md</code> 对应行。</li><li>若调度规程、现货/辅助服务规则、备用/AGC 要求或安全校核导则更新，优先复核 §2—§5 和算例参数，并同步 <code>operations.py</code> 与 <code>selftest.py</code> 断言。</li><li><strong>相关工具</strong>：<code>skills/ems-dispatch/tools/operations.py</code>；相关自测：<code>skills/ems-dispatch/tools/selftest.py</code>。</li><li>方法术语参考电力系统运行、调度自动化与电力市场的通用教材和标准；本文不复制任何真实调度指令、报价或市场数据。</li></ul>
     </article>
 
@@ -327,7 +364,7 @@ python selftest.py                   # 断言本文数字</code></pre>
         <a class="related-card" href="故障保护与安全防御-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>电力系统通识 E · 故障、保护与安全防御</b>
-          <span>短路与故障类型、继电保护四性与整定配合、新能源故障电流的特殊性、防孤岛、三道防线、低频减载与黑启动。</span>
+          <span>短路与故障类型、继电保护四性与整定配合、中性点接地与三段式过流定值算例、重合闸/备自投/失灵与纵差保护、新能源故障电流及防孤岛、三道防线、低频减载与黑启动。</span>
         </a>
         <a class="related-card" href="并网运行考核与两个细则-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -427,34 +464,39 @@ python selftest.py                   # 断言本文数字</code></pre>
             <li class="lv3"><a href="#s43">7.5 事故备用</a></li>
             <li class="lv3"><a href="#s44">7.6 这个算例说明什么</a></li>
             <li class="lv3"><a href="#s45">7.7 这个算例不说明什么</a></li>
-            <li class="lv2"><a href="#s46">8. 新能源与储能把什么变难</a></li>
-            <li class="lv3"><a href="#s47">8.1 新能源</a></li>
-            <li class="lv3"><a href="#s48">8.2 储能</a></li>
-            <li class="lv3"><a href="#s49">8.3 运行上的应对</a></li>
-            <li class="lv2"><a href="#s50">9. 对交易、投资与运营的含义</a></li>
-            <li class="lv3"><a href="#s51">9.1 交易</a></li>
-            <li class="lv3"><a href="#s52">9.2 投资</a></li>
-            <li class="lv3"><a href="#s53">9.3 运营</a></li>
-            <li class="lv3"><a href="#s54">9.4 数据与 AI 的边界</a></li>
-            <li class="lv2"><a href="#s55">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s56">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s57">12. 分工：和现有模块怎么配合</a></li>
-            <li class="lv2"><a href="#s58">13. 速查</a></li>
-            <li class="lv3"><a href="#s59">13.1 六个公式</a></li>
-            <li class="lv3"><a href="#s60">13.2 五个必问</a></li>
-            <li class="lv3"><a href="#s61">13.3 工具</a></li>
-            <li class="lv2"><a href="#s62">14. 版本与维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="47" data-more-label="展开 47 个小节" data-less-label="收起小节">展开 47 个小节</button>
+            <li class="lv3"><a href="#s46">7.8 SCUC 的优化模型骨架：开停也是决策变量</a></li>
+            <li class="lv3"><a href="#s47">7.9 能量与备用联合出清：同一 MW 不能卖两次</a></li>
+            <li class="lv3"><a href="#s48">7.10 ACE/CPS 入门算例：先统一符号，再决定加减</a></li>
+            <li class="lv3"><a href="#s49">7.11 调度员的一天与异常决策顺序</a></li>
+            <li class="lv3"><a href="#s50">7.12 六道自测题（含答案要点）</a></li>
+            <li class="lv2"><a href="#s51">8. 新能源与储能把什么变难</a></li>
+            <li class="lv3"><a href="#s52">8.1 新能源</a></li>
+            <li class="lv3"><a href="#s53">8.2 储能</a></li>
+            <li class="lv3"><a href="#s54">8.3 运行上的应对</a></li>
+            <li class="lv2"><a href="#s55">9. 对交易、投资与运营的含义</a></li>
+            <li class="lv3"><a href="#s56">9.1 交易</a></li>
+            <li class="lv3"><a href="#s57">9.2 投资</a></li>
+            <li class="lv3"><a href="#s58">9.3 运营</a></li>
+            <li class="lv3"><a href="#s59">9.4 数据与 AI 的边界</a></li>
+            <li class="lv2"><a href="#s60">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s61">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s62">12. 分工：和现有模块怎么配合</a></li>
+            <li class="lv2"><a href="#s63">13. 速查</a></li>
+            <li class="lv3"><a href="#s64">13.1 六个公式</a></li>
+            <li class="lv3"><a href="#s65">13.2 五个必问</a></li>
+            <li class="lv3"><a href="#s66">13.3 工具</a></li>
+            <li class="lv2"><a href="#s67">14. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="52" data-more-label="展开 52 个小节" data-less-label="收起小节">展开 52 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="143">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="146">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.18）" title="查看更新记录（当前 v2.18）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.17</span>
+    <span class="cl-badge-ver">v2.18</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -463,8 +505,8 @@ python selftest.py                   # 断言本文数字</code></pre>
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 143 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.18</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 146 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -481,7 +523,7 @@ python selftest.py                   # 断言本文数字</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.17 · 2026-12-07 · 143 条记录</span>
+        <span data-changelog-meta>v2.18 · 2026-12-07 · 146 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合 | energy-skills 知识库</title>
-<meta name="description" content="把电力系统规划讲成一条决策链：负荷预测与场景，负荷持续曲线与电量平衡，LOLE/EENS 与容量信用/ELCC，电源组合与电网规划，投资成本/燃料/可靠性/韧性的多目标权衡，以及为什么“装机容量够”不等于“资源充裕”；附两组合 D 级算例与 10 条常见错误。">
+<meta name="description" content="把电力系统规划讲成一条决策链：负荷预测与场景，负荷持续曲线与电量平衡，LOLE/EENS 与逐时卷积、容量信用/ELCC，电源组合与电网规划，投资成本/燃料/可靠性/韧性的多目标权衡，以及为什么“装机容量够”不等于“资源充裕”；附三机卷积与两组合 D 级算例、5 道自测与 10 条常见错误。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -87,10 +87,10 @@
     <header class="doc-head">
       <div class="kicker">01 · BASE<i>知识模块</i></div>
       <h1 class="doc-title">电力系统通识 G · 规划与资源充裕性：从负荷预测到电源电网组合（2026-11）</h1>
-      <p class="lede">把电力系统规划讲成一条决策链：负荷预测与场景，负荷持续曲线与电量平衡，LOLE/EENS 与容量信用/ELCC，电源组合与电网规划，投资成本/燃料/可靠性/韧性的多目标权衡，以及为什么“装机容量够”不等于“资源充裕”；附两组合 D 级算例与 10 条常见错误。</p>
+      <p class="lede">把电力系统规划讲成一条决策链：负荷预测与场景，负荷持续曲线与电量平衡，LOLE/EENS 与逐时卷积、容量信用/ELCC，电源组合与电网规划，投资成本/燃料/可靠性/韧性的多目标权衡，以及为什么“装机容量够”不等于“资源充裕”；附三机卷积与两组合 D 级算例、5 道自测与 10 条常见错误。</p>
       <p class="hook">电力系统通识 G · 规划与资源充裕性</p>
       <div class="tags"><span class="tag">电力规划</span><span class="tag">资源充裕性</span><span class="tag">负荷预测</span><span class="tag">LOLE</span><span class="tag">EENS</span><span class="tag">容量信用</span><span class="tag">ELCC</span><span class="tag">电源组合</span><span class="tag">电网规划</span><span class="tag">韧性</span></div>
-      <div class="doc-meta"><span>约 9.6k 字</span><span>阅读约 16 分钟</span><span>15 节</span><span>数据截止 2026-11-19</span></div>
+      <div class="doc-meta"><span>约 13.7k 字</span><span>阅读约 24 分钟</span><span>15 节</span><span>数据截止 2026-11-19</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -100,22 +100,22 @@
             <li class="lv2"><a href="#s6">1. 规划问题：在不确定性下做选择</a></li>
             <li class="lv2"><a href="#s10">2. 负荷预测：规划的地基</a></li>
             <li class="lv2"><a href="#s15">3. 资源充裕性：装机够为什么还缺电</a></li>
-            <li class="lv2"><a href="#s20">4. 电源组合：不是"越多越好"</a></li>
-            <li class="lv2"><a href="#s25">5. 电网规划：有电送不出也是缺电</a></li>
-            <li class="lv2"><a href="#s30">6. 规划方法：从筛选到优化</a></li>
-            <li class="lv2"><a href="#s36">7. D 级合成算例：两组合的资源充裕性</a></li>
-            <li class="lv2"><a href="#s43">8. 新型电力系统的规划挑战</a></li>
-            <li class="lv2"><a href="#s48">9. 对投资、交易与运营的含义</a></li>
-            <li class="lv2"><a href="#s53">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s54">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s55">12. 分工：和现有模块怎么配合</a></li>
-            <li class="lv2"><a href="#s56">13. 速查</a></li>
-            <li class="lv2"><a href="#s60">14. 版本与维护</a></li>
+            <li class="lv2"><a href="#s22">4. 电源组合：不是"越多越好"</a></li>
+            <li class="lv2"><a href="#s29">5. 电网规划：有电送不出也是缺电</a></li>
+            <li class="lv2"><a href="#s34">6. 规划方法：从筛选到优化</a></li>
+            <li class="lv2"><a href="#s40">7. D 级合成算例：两组合的资源充裕性</a></li>
+            <li class="lv2"><a href="#s47">8. 新型电力系统的规划挑战</a></li>
+            <li class="lv2"><a href="#s52">9. 对投资、交易与运营的含义</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s58">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s59">12. 分工：和现有模块怎么配合</a></li>
+            <li class="lv2"><a href="#s60">13. 速查</a></li>
+            <li class="lv2"><a href="#s65">14. 版本与维护</a></li>
       </ol>
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（电力系统通识·规划与资源充裕性）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源项目开发与并网专家</a>（资源/选址/并网）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（储能规划与收益）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（价格/容量机制）</p><p>用途：回答&quot;规划到底规划什么、负荷怎么预测、装机够为什么还缺电、LOLE/EENS 怎么算、容量信用/ELCC 是什么、电源和电网怎么组合、投资怎么比&quot;七类问题。本文做工程通识与算例演示；具体规划方案、参数、标准和审批以规划报告、政府文件和项目资料为准。</p><p>算例：一个两组合、三负荷块、八状态的资源充裕性算例，由 <a href="../../skills/ems-dispatch/tools/planning.py">planning.py</a> 复现，断言见 <a href="../../skills/ems-dispatch/tools/selftest.py">selftest.py</a> 的 &quot;Resource adequacy&quot; 段。</p><p>边界：本文不提供真实负荷、电源、电网、成本或规划方案；不替代电力规划、可靠性评估、投资决策或政府审批；不构成电源/电网/储能投资建议。</p></aside>
+<aside class="note note-head"><p>数据截止：2026-11-19｜定位：知识库模块（电力系统通识·规划与资源充裕性）</p><p>相关技能：<a href="../../skills/renewable-project-development/SKILL.md">新能源项目开发与并网专家</a>（资源/选址/并网）、<a href="../../skills/storage-investment-operations/SKILL.md">储能投资与运营专家</a>（储能规划与收益）、<a href="../../skills/electricity-trading-expert/SKILL.md">电力交易专家</a>（价格/容量机制）</p><p>用途：回答&quot;规划到底规划什么、负荷怎么预测、装机够为什么还缺电、LOLE/EENS 怎么算、容量信用/ELCC 是什么、电源和电网怎么组合、投资怎么比&quot;七类问题。本文做工程通识与算例演示；具体规划方案、参数、标准和审批以规划报告、政府文件和项目资料为准。</p><p>算例：① §3.5 为三机四时段八状态的<strong>逐时卷积手算</strong>（教学演示，未接入脚本）；② §7 为两组合、三负荷块、八状态的资源充裕性算例，由 <a href="../../skills/ems-dispatch/tools/planning.py">planning.py</a> 复现，断言见 <a href="../../skills/ems-dispatch/tools/selftest.py">selftest.py</a> 的 &quot;Resource adequacy&quot; 段。两组数据不同，不要把 §3.5 的 LOLE/EENS 与 §7 或脚本输出混用。</p><p>边界：本文不提供真实负荷、电源、电网、成本或规划方案；不替代电力规划、可靠性评估、投资决策或政府审批；不构成电源/电网/储能投资建议。</p></aside>
 <hr>
 <h2 id="s1">0. 一页看懂</h2>
 <h3 id="s2">0.1 三句话</h3>
@@ -178,112 +178,149 @@ EENS = 0.0376×15,000 + 0.0576×795,000 + 0.0024×3,140,000 = 53,892 MWh/年</co
 <p>但 A 的 LOLE 203 h/年，B 只有 1.56 h/年。为什么？</p>
 <ul><li>备用率只看&quot;总容量&quot;，不看故障概率/负荷持续时间；</li><li>机组故障/检修/新能源低出力可能同时发生；</li><li>负荷持续时间/形状影响 EENS；</li><li>网络/备用/爬坡可能限制可用容量；</li><li>备用率不能反映尾部风险。</li></ul>
 <p><strong>备用率是入口指标，不是充裕性判据。</strong></p>
+<h3 id="s20">3.5 逐时卷积：三机四时段手算（D 级）</h3>
+<aside class="note"><p>以下全部为合成参数，只演示状态枚举；表内“单小时”按 1 h 计，四个时段实际各持续 6 h。</p></aside>
+<p>设三台机组故障相互独立，只计强迫停运，不计检修、网络、新能源和储能：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>机组</th><th style="text-align:right">额定容量（MW）</th><th style="text-align:right">FOR</th><th style="text-align:right">可用率</th></tr></thead><tbody><tr><td>A</td><td style="text-align:right">100</td><td style="text-align:right">2%</td><td style="text-align:right">98%</td></tr><tr><td>B</td><td style="text-align:right">80</td><td style="text-align:right">5%</td><td style="text-align:right">95%</td></tr><tr><td>C</td><td style="text-align:right">60</td><td style="text-align:right">10%</td><td style="text-align:right">90%</td></tr></tbody></table></div>
+<p>四个时段负荷依次为 150、180、220、160 MW。每个状态的概率为各机组可用/不可用概率的乘积；负荷列给出该状态下的缺电功率（MW）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>停机机组</th><th style="text-align:right">状态概率</th><th style="text-align:right">可用容量（MW）</th><th style="text-align:right">150 MW</th><th style="text-align:right">180 MW</th><th style="text-align:right">220 MW</th><th style="text-align:right">160 MW</th></tr></thead><tbody><tr><td>无</td><td style="text-align:right">0.837900</td><td style="text-align:right">240</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>A</td><td style="text-align:right">0.017100</td><td style="text-align:right">140</td><td style="text-align:right">10</td><td style="text-align:right">40</td><td style="text-align:right">80</td><td style="text-align:right">20</td></tr><tr><td>B</td><td style="text-align:right">0.044100</td><td style="text-align:right">160</td><td style="text-align:right">0</td><td style="text-align:right">20</td><td style="text-align:right">60</td><td style="text-align:right">0</td></tr><tr><td>A+B</td><td style="text-align:right">0.000900</td><td style="text-align:right">60</td><td style="text-align:right">90</td><td style="text-align:right">120</td><td style="text-align:right">160</td><td style="text-align:right">100</td></tr><tr><td>C</td><td style="text-align:right">0.093100</td><td style="text-align:right">180</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">40</td><td style="text-align:right">0</td></tr><tr><td>A+C</td><td style="text-align:right">0.001900</td><td style="text-align:right">80</td><td style="text-align:right">70</td><td style="text-align:right">100</td><td style="text-align:right">140</td><td style="text-align:right">80</td></tr><tr><td>B+C</td><td style="text-align:right">0.004900</td><td style="text-align:right">100</td><td style="text-align:right">50</td><td style="text-align:right">80</td><td style="text-align:right">120</td><td style="text-align:right">60</td></tr><tr><td>A+B+C</td><td style="text-align:right">0.000100</td><td style="text-align:right">0</td><td style="text-align:right">150</td><td style="text-align:right">180</td><td style="text-align:right">220</td><td style="text-align:right">160</td></tr></tbody></table></div>
+<p>八个状态概率之和为 1。逐时计算 <code>LOLP_t=Σ_{缺口&gt;0}p_s</code>，<code>EENS_t(1 h)=Σ_s p_s×缺口(MW)×1 h</code>：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">负荷（MW）</th><th style="text-align:right">LOLP（无量纲）</th><th style="text-align:right">单小时 EENS（MWh）</th></tr></thead><tbody><tr><td>T1</td><td style="text-align:right">150</td><td style="text-align:right">0.024900</td><td style="text-align:right">0.645</td></tr><tr><td>T2</td><td style="text-align:right">180</td><td style="text-align:right">0.069000</td><td style="text-align:right">2.274</td></tr><tr><td>T3</td><td style="text-align:right">220</td><td style="text-align:right">0.162100</td><td style="text-align:right">8.758</td></tr><tr><td>T4</td><td style="text-align:right">160</td><td style="text-align:right">0.024900</td><td style="text-align:right">0.894</td></tr></tbody></table></div>
+<ul><li>T1 的缺电状态为 A、A+B、A+C、B+C、全部停机，故 <code>LOLP=0.0171+0.0009+0.0019+0.0049+0.0001=0.0249</code>。</li><li>T3 只有“无停机”状态能满足 220 MW，故 <code>LOLP=1−0.8379=0.1621</code>。</li><li>T1 的 <code>EENS=0.0171×10+0.0009×90+0.0019×70+0.0049×50+0.0001×150=0.645 MWh</code>。</li></ul>
+<p>四个时段各 6 h，且各时段沿用上述状态分布；期望可直接相加，不要求时段间相互独立：</p>
+<ul><li><code>LOLE_日=6×(0.0249+0.0690+0.1621+0.0249)=1.6854 h/日</code>。</li><li><code>EENS_日=6×(0.645+2.274+8.758+0.894)=75.426 MWh/日</code>。</li><li>若把同一四时段日重复 365 天，则 <code>LOLE_年=1.6854×365=615.171 h/年</code>。</li><li>同法 <code>EENS_年=75.426×365=27,530.49 MWh/年</code>。</li></ul>
+<p>这个系统铭牌容量 240 MW，只比最大负荷 220 MW 多 20 MW（约 9.1%），但不能只做 <code>240−220=20 MW</code> 的减法：A 单机停机就使容量降到 140 MW，且各状态概率、负荷高低和缺电持续时间不同。容量减法不反映故障、检修、时序、相关性及网络约束，也不能给出 h/年和 MWh/年。</p>
+<h3 id="s21">3.6 容量信用与 ELCC：不是年发电量占比</h3>
+<ul><li><strong>容量信用</strong>回答“在系统高风险时段，该资源能可靠替代多少有效容量”；年容量系数回答“全年发了多少电”，两者不能混用。</li><li>风电、光伏的出力由天气和昼夜决定；若其低出力恰与晚峰、寒潮或连续无风天气重合，铭牌容量就不能全额计入充裕性。</li><li>随着同一地区风电/光伏渗透率提高，新增容量与已有资源在高风险时段的相关性增强，边际 ELCC 和单位容量信用通常下降；这不等于总可信容量必然下降。</li><li>储能还要受时长、初始 SOC、充电能力、效率、退化和持续放电约束。100 MW/2 h 电池不能在任何持续缺电事件中都按 100 MW 计入，也不能简单用 <code>2/4</code> 把 ELCC 折算成 4 h 电池的一半；必须做逐时 SOC 与调度模拟。</li></ul>
+<p>D 级示意：假设基准系统在既定可靠性目标下可承载 1,000 MW 峰荷；加入 100 MW 风电后，其他条件不变，可承载 1,020 MW，则该批风电 <code>ELCC=20 MW</code>、容量信用为 20%。再加 100 MW 后总承载能力为 1,032 MW，则第二批边际 ELCC 为 12 MW、边际信用 12%，两批合计信用为 <code>32/200=16%</code>。</p>
+<p>上述数值只为解释“增量”和“边际下降”，不是由 §3.5 的三机系统算出，也不是风电、光伏或储能的通用取值。ELCC 必须绑定基准系统、交付年、可靠性目标、网络边界和天气样本；详见<a href="新能源项目开发与并网-2026-11.html">《新能源项目开发与并网》</a>与<a href="容量机制横向对照-2026-11.html">《容量机制横向对照》</a>的降额口径。</p>
 <hr>
-<h2 id="s20">4. 电源组合：不是&quot;越多越好&quot;</h2>
-<h3 id="s21">4.1 电源属性</h3>
+<h2 id="s22">4. 电源组合：不是&quot;越多越好&quot;</h2>
+<h3 id="s23">4.1 电源属性</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>电源</th><th>电量成本</th><th>容量信用</th><th>灵活性</th><th>碳</th><th>建设周期</th><th>关键约束</th></tr></thead><tbody><tr><td>煤电</td><td>低—中</td><td>高</td><td>中</td><td>高</td><td>长</td><td>碳/环保/煤价</td></tr><tr><td>气电</td><td>中—高</td><td>高</td><td>高</td><td>中</td><td>短—中</td><td>气价/供应</td></tr><tr><td>核电</td><td>低</td><td>高</td><td>低</td><td>低</td><td>长</td><td>安全/选址/乏燃料</td></tr><tr><td>水电</td><td>低</td><td>中—高</td><td>高</td><td>低</td><td>长</td><td>来水/生态/移民</td></tr><tr><td>风电</td><td>零边际</td><td>低—中</td><td>低</td><td>低</td><td>中</td><td>风光资源/并网/消纳</td></tr><tr><td>光伏</td><td>零边际</td><td>低</td><td>低</td><td>低</td><td>短</td><td>土地/屋顶/消纳</td></tr><tr><td>储能</td><td>中</td><td>中—高</td><td>高</td><td>低</td><td>短</td><td>成本/寿命/安全</td></tr><tr><td>需求响应</td><td>低</td><td>中</td><td>高</td><td>低</td><td>短</td><td>用户意愿/可监测</td></tr><tr><td>生物质/地热</td><td>中</td><td>中—高</td><td>中</td><td>低</td><td>中</td><td>资源/成本</td></tr></tbody></table></div>
-<h3 id="s22">4.2 组合的逻辑</h3>
+<h3 id="s24">4.2 组合的逻辑</h3>
 <ul><li>电量由低成本/低碳资源承担；</li><li>容量由可信容量高的资源保证；</li><li>灵活性由气电/水电/储能/需求响应提供；</li><li>新能源需要备用/储能/电网/需求响应；</li><li>核电适合基荷，但灵活性差；</li><li>煤电逐步转向调节/备用，利用率下降；</li><li>储能/需求响应可以替代部分峰值机组；</li><li>电网互济可以降低本地容量需求。</li></ul>
-<h3 id="s23">4.3 不要&quot;单一化&quot;</h3>
+<h3 id="s25">4.3 不要&quot;单一化&quot;</h3>
 <ul><li>100% 单一电源风险高（燃料/来水/风光/故障）；</li><li>多电源组合可以提高韧性/降低相关性；</li><li>但组合太复杂会增加调度/市场/接口成本；</li><li>要按场景/风险/成本优化，不是按口号。</li></ul>
-<h3 id="s24">4.4 容量机制</h3>
+<h3 id="s26">4.4 容量机制</h3>
 <p>容量机制用于保证充裕性：</p>
 <ul><li>容量市场/容量补偿/战略备用；</li><li>可靠性选项/容量拍卖；</li><li>稀缺定价；</li><li>容量信用/ELCC 用于定容/结算；</li><li>机制设计影响投资/退役/价格。</li></ul>
 <p>容量机制横向对照见<a href="容量机制横向对照-2026-11.html">《容量机制横向对照》</a>。</p>
+<h3 id="s27">4.5 从可靠性目标到容量需求：missing money</h3>
+<p>机组的固定成本是否回收，决定长期是否有人新建、延寿或推迟退役。现货按短期边际成本出清时，高峰机组年运行小时很少；若价格上限过低、稀缺时段不足或价格被行政干预，其能量与辅助服务边际贡献可能覆盖不了固定成本，这就是 <strong>missing money（缺失资金）</strong>。它不是“机组亏损”的同义词，也不能靠放宽市场力监管解决。</p>
+<ul><li><strong>能量-only + 稀缺定价</strong>：允许储备稀缺时价格上升，并用 ORDC 等把备用稀缺转成价格；优点是信号直接，缺点是价格波动、用户风险和政治干预压力。价格上限是市场力与极端价格的边界，不是保证投资回收的成本加成。</li><li><strong>容量市场</strong>：按有效容量和可靠性义务集中竞争出清，便于把目标容量与价格显性化；但拍卖设计、市场力、交付和履约考核复杂。</li><li><strong>容量补偿/容量电价</strong>：行政定价、执行相对简单，适合过渡安排；风险是标准与实际成本脱节，或只付费、不考核可用率。</li><li><strong>战略储备/可靠性合同</strong>：可保留应急容量或锁定新建项目；但规模、触发条件和与日常市场的边界必须清楚，避免长期替代市场。</li></ul>
+<p>机制细节与国别参数见<a href="容量机制横向对照-2026-11.html">《容量机制横向对照》</a>；固定成本回收与机组现金流见<a href="常规电源资产经济学-2026-11.html">《常规电源资产经济学》</a>，理论推导见<a href="电力系统经济学原理-主题笔记.html">《电力系统经济学原理》</a>第 7—8 章，本文不重复其 NPV 算例。</p>
+<p>规划目标转化为需求曲线时，先明确 LOLE 的定义、统计期和网络边界，再逐档改变有效容量并重算 LOLE/EENS，形成“容量—可靠性”曲线，反解目标所需容量。例如可在教学中假设 <code>LOLE≤0.1 天/年</code>，但<strong>该数值及“天”的具体口径均待核实，不是中国统一可靠性标准</strong>；有些指标按缺电天数、有些按累计小时或事件次数统计，不能直接把 0.1 天乘以 24 等同于 2.4 h/年。拍卖中的需求曲线还需规定目标区间、价格上限/斜率、新旧资源与储能的降额和履约要求；可靠性目标本身不是一条报价曲线。</p>
+<h3 id="s28">4.6 投资—价格—退役的反馈回路</h3>
+<p>长期反馈链是：<strong>新增/退役 → 有效容量与位置变化 → 稀缺时段和价格变化 → 项目收入与现金流预期 → 新增、延寿、封存或退役 → 下一轮容量变化</strong>。由于建设周期长、投资块状且部分不可逆，各主体还可能同步追逐同一个高价格信号，形成“过剩—低价—退出/停建—紧缺—高价—集中投资”的蛛网与周期。</p>
+<p>容量过剩时，现货价格和辅助服务收入往往走低；若容量收入也下降，低利用小时机组可能无法覆盖固定成本，取消新建、推迟改造或提前退役。需求继续增长而管线未能及时投产时，储备裕度和 LOLE 会恶化，随后稀缺价格或容量价格上升，又刺激集中签约和开工。高价并不必然带来及时交付，供应链、并网、燃料和审批会决定反馈延迟。</p>
+<p>观察指标至少包括：</p>
+<ul><li>分区域、分交付年的<strong>有效容量储备裕度</strong>，而不只是铭牌备用率；</li><li>带负荷、新能源、检修和极端天气情景的 <strong>LOLE/EENS 预测</strong>；</li><li>在建管线的投产概率、并网与送出条件，而非公告装机；</li><li>退役/延寿公告、环保与燃料约束，以及跨省互济和需求响应变化。</li></ul>
 <hr>
-<h2 id="s25">5. 电网规划：有电送不出也是缺电</h2>
-<h3 id="s26">5.1 输电规划</h3>
+<h2 id="s29">5. 电网规划：有电送不出也是缺电</h2>
+<h3 id="s30">5.1 输电规划</h3>
 <ul><li>潮流/限额/阻塞；</li><li>N-1/N-1-1；</li><li>稳定/短路/振荡；</li><li>电源/负荷分布；</li><li>省间/区域互济；</li><li>走廊/土地/审批；</li><li>韧性/极端事件。</li></ul>
-<h3 id="s27">5.2 配电网规划</h3>
+<h3 id="s31">5.2 配电网规划</h3>
 <ul><li>负荷增长/分布式；</li><li>承载力/电压/短路；</li><li>储能/微网/充电桩；</li><li>可靠性/韧性；</li><li>投资/电价；</li><li>分布式接入。</li></ul>
 <p>配电网承载力见<a href="配电网承载力与分布式接入-2026-11.html">《配电网承载力与分布式接入》</a>。</p>
-<h3 id="s28">5.3 电源-电网协同</h3>
+<h3 id="s32">5.3 电源-电网协同</h3>
 <ul><li>电源选址要考虑送出/并网；</li><li>电网规划要考虑电源/负荷增长；</li><li>储能可以延缓电网扩容；</li><li>需求响应可以降低峰值/阻塞；</li><li>省间互济可以降低本地装机；</li><li>但不能假设&quot;电网无限&quot;。</li></ul>
-<h3 id="s29">5.4 韧性规划</h3>
+<h3 id="s33">5.4 韧性规划</h3>
 <ul><li>极端天气/洪水/地震/山火；</li><li>关键负荷/生命线；</li><li>移动电源/微网/黑启动；</li><li>线路走廊/地下化/加固；</li><li>恢复时间/备件；</li><li>与可靠性区分，避免重复计算。</li></ul>
 <hr>
-<h2 id="s30">6. 规划方法：从筛选到优化</h2>
-<h3 id="s31">6.1 筛选曲线</h3>
+<h2 id="s34">6. 规划方法：从筛选到优化</h2>
+<h3 id="s35">6.1 筛选曲线</h3>
 <p>用不同电源的固定成本/变动成本画筛选曲线，初步判断哪种电源适合基荷/腰荷/峰荷。筛选曲线忽略可靠性/网络/灵活性，只做初步筛选。</p>
-<h3 id="s32">6.2 容量扩展优化</h3>
+<h3 id="s36">6.2 容量扩展优化</h3>
 <pre tabindex="0"><code>min Σ (投资 + 燃料 + 运维 + 排放 + 可靠性)
 s.t. 电量平衡、容量充裕、网络、排放、资源、政策</code></pre>
 <ul><li>线性/混合整数/随机优化；</li><li>场景/蒙特卡洛；</li><li>生产模拟校核；</li><li>网络/稳定校核；</li><li>敏感性/鲁棒性。</li></ul>
-<h3 id="s33">6.3 生产模拟</h3>
+<h3 id="s37">6.3 生产模拟</h3>
 <p>用 8760 h/典型日模拟机组调度、燃料、排放、成本、可靠性。生产模拟要考虑：</p>
 <ul><li>机组最小/最大/爬坡/启停；</li><li>新能源/储能/水电；</li><li>检修/故障；</li><li>网络/限额；</li><li>市场/调度规则。</li></ul>
-<h3 id="s34">6.4 可靠性评估</h3>
+<h3 id="s38">6.4 可靠性评估</h3>
 <ul><li>解析法/蒙特卡洛；</li><li>状态枚举/抽样；</li><li>LOLE/EENS；</li><li>容量信用/ELCC；</li><li>网络/稳定/韧性。</li></ul>
-<h3 id="s35">6.5 多目标/不确定性</h3>
+<h3 id="s39">6.5 多目标/不确定性</h3>
 <ul><li>场景分析；</li><li>敏感性；</li><li>鲁棒优化；</li><li>实物期权；</li><li>触发条件/自适应规划；</li><li>利益相关方/审批。</li></ul>
 <p><strong>规划不是&quot;算一个最优解&quot;，而是&quot;给决策者一组可选方案+代价+风险+触发条件&quot;。</strong></p>
 <hr>
-<h2 id="s36">7. D 级合成算例：两组合的资源充裕性</h2>
+<h2 id="s40">7. D 级合成算例：两组合的资源充裕性</h2>
 <aside class="note"><p>本算例为合成数据，仅用于演示 LOLE/EENS、容量信用与组合比较；不对应任何真实系统、省份或规划方案。</p></aside>
-<h3 id="s37">7.1 负荷</h3>
+<h3 id="s41">7.1 负荷</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">负荷（MW）</th><th style="text-align:right">持续时间（h）</th></tr></thead><tbody><tr><td style="text-align:right">1000</td><td style="text-align:right">100</td></tr><tr><td style="text-align:right">800</td><td style="text-align:right">3000</td></tr><tr><td style="text-align:right">500</td><td style="text-align:right">5660</td></tr></tbody></table></div>
 <p>峰值 1000 MW，全年 8760 h；示例可靠性目标假设 LOLE ≤ 2.4 h/年（教学设定，不是任何地区标准）。</p>
-<h3 id="s38">7.2 组合</h3>
+<h3 id="s42">7.2 组合</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th style="text-align:right">组合 A</th><th style="text-align:right">组合 B</th></tr></thead><tbody><tr><td>煤电</td><td style="text-align:right">600 MW，EFOR 6%</td><td style="text-align:right">600 MW，EFOR 6%</td></tr><tr><td>气电</td><td style="text-align:right">300 MW，EFOR 4%</td><td style="text-align:right">3×300 MW，EFOR 4%</td></tr><tr><td>风电</td><td style="text-align:right">300 MW，信用 20%</td><td style="text-align:right">300 MW，信用 20%</td></tr><tr><td>光伏</td><td style="text-align:right">300 MW，信用 10%</td><td style="text-align:right">300 MW，信用 10%</td></tr><tr><td>储能</td><td style="text-align:right">200 MW，信用 80%</td><td style="text-align:right">200 MW，信用 80%</td></tr><tr><td>可信容量</td><td style="text-align:right">1150 MW</td><td style="text-align:right">1750 MW</td></tr><tr><td>备用率</td><td style="text-align:right">15%</td><td style="text-align:right">75%</td></tr></tbody></table></div>
-<h3 id="s39">7.3 结果</h3>
+<h3 id="s43">7.3 结果</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th style="text-align:right">组合 A</th><th style="text-align:right">组合 B</th></tr></thead><tbody><tr><td>可信容量（MW）</td><td style="text-align:right">1150</td><td style="text-align:right">1750</td></tr><tr><td>LOLE（h/年）</td><td style="text-align:right">203.344</td><td style="text-align:right">1.560</td></tr><tr><td>EENS（MWh/年）</td><td style="text-align:right">53,892</td><td style="text-align:right">332.29</td></tr><tr><td>是否满足示例目标 2.4 h/年</td><td style="text-align:right">否</td><td style="text-align:right">是</td></tr></tbody></table></div>
 <p>组合 B 的状态概率（节选）：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th style="text-align:right">可用容量（MW）</th><th style="text-align:right">概率</th><th style="text-align:right">失负荷时间（h）</th></tr></thead><tbody><tr><td>煤+3 气</td><td style="text-align:right">1750</td><td style="text-align:right">0.83165</td><td style="text-align:right">0</td></tr><tr><td>煤+2 气</td><td style="text-align:right">1450</td><td style="text-align:right">0.10396</td><td style="text-align:right">0</td></tr><tr><td>煤+1 气</td><td style="text-align:right">1150</td><td style="text-align:right">0.00433</td><td style="text-align:right">0</td></tr><tr><td>煤+0 气</td><td style="text-align:right">850</td><td style="text-align:right">0.00006</td><td style="text-align:right">100</td></tr><tr><td>无煤+3 气</td><td style="text-align:right">1150</td><td style="text-align:right">0.05308</td><td style="text-align:right">0</td></tr><tr><td>无煤+2 气</td><td style="text-align:right">850</td><td style="text-align:right">0.00664</td><td style="text-align:right">100</td></tr><tr><td>无煤+1 气</td><td style="text-align:right">550</td><td style="text-align:right">0.00028</td><td style="text-align:right">3100</td></tr><tr><td>无煤+0 气</td><td style="text-align:right">250</td><td style="text-align:right">0.00000384</td><td style="text-align:right">8760</td></tr></tbody></table></div>
-<h3 id="s40">7.4 读法</h3>
+<h3 id="s44">7.4 读法</h3>
 <ul><li>组合 A 的可信容量 1150 MW 看起来比峰值 1000 MW 高 15%，但气电单机故障概率不低，故障时只剩 550 MW，造成大量失负荷；</li><li>组合 B 增加两台气电，可信容量 1750 MW，LOLE 降到 1.56 h/年；</li><li>储能 160 MW 可信容量有帮助，但不能替代可调度容量；</li><li>备用率 15% 的 A 不可靠，75% 的 B 可靠；备用率不能单独用；</li><li>组合 B 的成本更高（多两台气电），规划要在可靠性与成本间权衡。</li></ul>
-<h3 id="s41">7.5 这个算例说明什么</h3>
+<h3 id="s45">7.5 这个算例说明什么</h3>
 <ul><li>装机/可信容量够，不等于 LOLE 达标；</li><li>机组故障概率/负荷持续时间决定 EENS；</li><li>容量信用让风光储可比，但不能把低信用资源当高信用；</li><li>备用率只是粗略指标；</li><li>规划要给&quot;可靠性—成本&quot;曲线，而不是一个点。</li></ul>
-<h3 id="s42">7.6 这个算例不说明什么</h3>
+<h3 id="s46">7.6 这个算例不说明什么</h3>
 <ul><li>不代表真实机组/新能源/储能/负荷的参数；</li><li>不覆盖网络/输电/配电网/燃料/排放/政策；</li><li>不覆盖多区域/省间/来水/极端天气；</li><li>不给出真实 LOLE/EENS 目标或最优组合；</li><li>不能替代规划报告、可靠性评估和审批。</li></ul>
 <hr>
-<h2 id="s43">8. 新型电力系统的规划挑战</h2>
-<h3 id="s44">8.1 高新能源</h3>
+<h2 id="s47">8. 新型电力系统的规划挑战</h2>
+<h3 id="s48">8.1 高新能源</h3>
 <ul><li>出力不确定性/低容量信用；</li><li>低惯量/弱支撑；</li><li>反送/阻塞/消纳；</li><li>极端天气/相关性；</li><li>需要储能/需求响应/电网/互济。</li></ul>
-<h3 id="s45">8.2 高电气化</h3>
+<h3 id="s49">8.2 高电气化</h3>
 <ul><li>电动车/供暖/数据中心/绿氢；</li><li>峰值/电量增长；</li><li>配电网承载力；</li><li>负荷灵活性；</li><li>电价/需求响应。</li></ul>
-<h3 id="s46">8.3 市场化</h3>
+<h3 id="s50">8.3 市场化</h3>
 <ul><li>价格信号/投资激励；</li><li>容量机制/稀缺定价；</li><li>辅助服务/灵活性；</li><li>中长期/现货/省间；</li><li>政策/补贴/碳价。</li></ul>
-<h3 id="s47">8.4 韧性/安全</h3>
+<h3 id="s51">8.4 韧性/安全</h3>
 <ul><li>极端事件/网络攻击；</li><li>关键负荷/生命线；</li><li>黑启动/微网；</li><li>供应链/设备；</li><li>规划要包含韧性投资。</li></ul>
 <hr>
-<h2 id="s48">9. 对投资、交易与运营的含义</h2>
-<h3 id="s49">9.1 投资</h3>
+<h2 id="s52">9. 对投资、交易与运营的含义</h2>
+<h3 id="s53">9.1 投资</h3>
 <ul><li>项目要看系统需求/容量信用/可靠性价值；</li><li>选址/并网/电网约束决定可实施性；</li><li>燃料/碳/市场/政策影响收益；</li><li>建设周期/供应链/审批风险；</li><li>规划变化可能导致项目搁置/延后；</li><li>不要只看&quot;装机缺口&quot;。</li></ul>
-<h3 id="s50">9.2 交易</h3>
+<h3 id="s54">9.2 交易</h3>
 <ul><li>容量机制/稀缺定价/辅助服务影响收益；</li><li>现货价格/阻塞/省间价差；</li><li>燃料/碳成本；</li><li>规划/检修/新投产影响供需；</li><li>交易员要关注规划/政策/项目投产。</li></ul>
-<h3 id="s51">9.3 运营</h3>
+<h3 id="s55">9.3 运营</h3>
 <ul><li>机组/储能/新能源要按规划/市场/调度运行；</li><li>可靠性/备用/灵活性义务；</li><li>设备老化/退役/延寿；</li><li>数据/模型/规划滚动；</li><li>极端事件/韧性演练。</li></ul>
-<h3 id="s52">9.4 数据与 AI 的边界</h3>
+<h3 id="s56">9.4 数据与 AI 的边界</h3>
 <p>AI 可以做负荷/新能源预测、规划筛选、可靠性近似、场景生成，但：</p>
 <ul><li>规划是长期/多目标/不确定性决策，不能由 AI 单独拍板；</li><li>训练数据要覆盖真实系统/政策/极端事件；</li><li>模型要可解释/可审计；</li><li>预测要带不确定性；</li><li>&quot;AI 推荐组合&quot;不能替代规划报告/审批。</li></ul>
 <hr>
-<h2 id="s53">10. 常见错误（10 条）</h2>
+<h2 id="s57">10. 常见错误（10 条）</h2>
 <ol><li><strong>装机容量当资源充裕</strong>：机组会故障/检修，新能源看天，储能受能量限制。</li><li><strong>备用率当可靠性判据</strong>：备用率 15% 也可能 LOLE 很差。</li><li><strong>负荷预测只外推历史</strong>：数据中心/电动车/电气化会改变曲线。</li><li><strong>新能源按铭牌算容量</strong>：容量信用可能只有 10%—30%。</li><li><strong>储能只看功率不看能量</strong>：持续时间/ SOC 决定可靠性贡献。</li><li><strong>电源/电网分开规划</strong>：有电送不出、有负荷受不到。</li><li><strong>只算投资，不算燃料/碳/运维/可靠性</strong>：全生命周期成本失真。</li><li><strong>只给一个最优解</strong>：没有场景/敏感性/触发条件，规划不可执行。</li><li><strong>忽略极端事件/韧性</strong>：可靠性达标不代表台风/洪水下能撑住。</li><li><strong>规划不滚动</strong>：负荷/技术/政策变化后不修编，项目/电网脱节。</li></ol>
 <hr>
-<h2 id="s54">11. 待核实与未定事项</h2>
+<h2 id="s58">11. 待核实与未定事项</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>负荷预测/峰值/电量</td><td>分区域、分年度</td><td>政府/电网规划、统计年鉴、专题研究</td></tr><tr><td>机组 EFOR/检修/容量信用</td><td>分类型、分区域</td><td>可靠性报告、调度/规划资料</td></tr><tr><td>新能源容量信用/ELCC</td><td>分资源、分位置、分年份</td><td>容量充裕性研究、规划报告</td></tr><tr><td>储能容量信用/持续时间</td><td>分项目、分场景</td><td>规划/可靠性研究、示范项目</td></tr><tr><td>LOLE/EENS 目标</td><td>分区域/分政策</td><td>规划导则、政府文件、可靠性标准</td></tr><tr><td>电源/电网投资成本</td><td>分类型、分地区、分年份</td><td>工程造价、厂家报价、规划报告</td></tr><tr><td>燃料/碳/运维成本</td><td>分市场、分年份</td><td>价格预测、碳市场、规划报告</td></tr><tr><td>电网拓扑/限额/稳定</td><td>分区域、分方式</td><td>电网规划、潮流/稳定计算</td></tr><tr><td>容量机制/市场规则</td><td>分省、分阶段</td><td>市场规则、政府文件</td></tr><tr><td>极端事件/韧性标准</td><td>分区域/分行业</td><td>政府/行业标准、风险评估</td></tr></tbody></table></div>
 <hr>
-<h2 id="s55">12. 分工：和现有模块怎么配合</h2>
+<h2 id="s59">12. 分工：和现有模块怎么配合</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>先看</th><th>本文负责</th><th>不负责</th></tr></thead><tbody><tr><td>运行与调度</td><td><a href="电力系统通识-F-运行与调度-2026-11.html">《电力系统通识 F》</a></td><td>规划与运行的衔接</td><td>日计划、AGC、实时平衡</td></tr><tr><td>故障/保护/安全</td><td><a href="故障保护与安全防御-2026-11.html">《故障、保护与安全防御》</a></td><td>规划中的安全约束</td><td>保护整定、三道防线</td></tr><tr><td>新能源开发</td><td><a href="新能源项目开发与并网-2026-11.html">《新能源项目开发与并网》</a></td><td>新能源容量信用/消纳</td><td>资源、LCOE、机制电价</td></tr><tr><td>储能投资</td><td><a href="储能投资与运营-2026-11.html">《储能投资与运营》</a></td><td>储能规划价值</td><td>项目收益、合同</td></tr><tr><td>储能选址定容</td><td><a href="电网侧储能选址定容与可靠性韧性价值-2026-11.html">《电网侧储能选址定容与可靠性韧性价值》</a></td><td>选址/定容/可靠性</td><td>具体项目财务模型</td></tr><tr><td>容量机制</td><td><a href="容量机制横向对照-2026-11.html">《容量机制横向对照》</a></td><td>容量信用/充裕性</td><td>容量市场规则、拍卖</td></tr><tr><td>潮流/节点价</td><td><a href="潮流阻塞与节点电价-2026-11.html">《从潮流到节点电价》</a></td><td>电网规划/阻塞</td><td>LMP 分解、网损</td></tr><tr><td>动态安全</td><td><a href="动态安全评估与紧急控制-2026-11.html">《动态安全评估与紧急控制》</a></td><td>规划中的稳定约束</td><td>暂态稳定、紧急控制</td></tr><tr><td>配电网承载力</td><td><a href="配电网承载力与分布式接入-2026-11.html">《配电网承载力与分布式接入》</a></td><td>配网规划/分布式</td><td>承载力评估、接入方案</td></tr><tr><td>现货出清</td><td><a href="现货出清与价格形成-2026-11.html">《现货出清与价格形成》</a></td><td>市场价格信号</td><td>SCED/SCUC、报价</td></tr></tbody></table></div>
 <hr>
-<h2 id="s56">13. 速查</h2>
-<h3 id="s57">13.1 六个公式</h3>
+<h2 id="s60">13. 速查</h2>
+<h3 id="s61">13.1 六个公式</h3>
 <pre tabindex="0"><code>备用率 = 可用容量 / 峰值负荷 − 1
 LOLE = Σ p_i × T_i
 EENS = Σ p_i × U_i × T_i
 可信容量 = Σ 铭牌容量 × 容量信用
 ELCC = 维持可靠性目标可增加的负荷
 NPV = Σ (收益 − 成本) / (1 + r)^t</code></pre>
-<h3 id="s58">13.2 五个必问</h3>
+<h3 id="s62">13.2 五个必问</h3>
 <ol><li>负荷预测是峰值/电量/曲线，场景/不确定性怎么给？</li><li>资源充裕性用 LOLE/EENS 还是备用率，目标是多少？</li><li>新能源/储能的容量信用怎么来，位置/年份/相关性考虑了吗？</li><li>电源和电网一起规划了吗，有电送不出/有负荷受不到吗？</li><li>成本是全生命周期吗，燃料/碳/可靠性/韧性/审批都算了吗？</li></ol>
-<h3 id="s59">13.3 工具</h3>
+<h3 id="s63">13.3 工具</h3>
 <pre tabindex="0"><code># 在 skills/ems-dispatch/tools 下
 python planning.py                 # 打印两组合的 LOLE/EENS
 python planning.py --json          # JSON 输出
 python selftest.py                 # 断言本文数字</code></pre>
 <p><code>planning.py</code> 只做三负荷块、独立机组状态、线性容量信用的确定性演示，不是生产级规划/可靠性程序。</p>
+<h3 id="s64">13.4 五道自测题（含答案要点）</h3>
+<p><strong>题 1</strong>：用 §3.5 状态表核对 T2（180 MW）的 LOLP 与单小时 EENS，并说明如何换成 6 h 时段的贡献。</p>
+<ul><li><strong>答案要点</strong>：缺电状态概率合计 <code>0.0690</code>，故 LOLP 为 <code>0.0690</code>；概率×缺口加权得 <code>2.274 MWh</code>（按 1 h）；该时段持续 6 h 时，对 LOLE 的贡献为 <code>6×0.0690=0.414 h</code>，对 EENS 的贡献为 <code>6×2.274=13.644 MWh</code>。</li></ul>
+<p><strong>题 2</strong>：为什么不能用风电年容量系数代替容量信用？为什么新增风电的边际 ELCC 可能随渗透率下降？</p>
+<ul><li><strong>答案要点</strong>：前者是全年发电量口径，后者考察高风险时段的可靠承载能力；新增风电与既有风电、负荷和天气的相关性增强时，高风险时段的同时低出力会降低其边际替代价值。</li></ul>
+<p><strong>题 3</strong>：100 MW/2 h 储能能否在任何 4 h 缺电事件中都提供 100 MW 容量信用？评估还缺什么？</p>
+<ul><li><strong>答案要点</strong>：不能；能量可能提前耗尽，还受初始 SOC、充电、效率、辅助服务占用和退化影响，需要逐时运行模拟与持续事件检验。</li></ul>
+<p><strong>题 4</strong>：价格上限长期偏低为什么可能造成 missing money？提高价格上限是否必然保证充裕性？</p>
+<ul><li><strong>答案要点</strong>：稀缺租金和能量/辅助服务边际贡献可能不足以覆盖高峰机组固定成本，导致停建或退役；但投资还受审批、并网、燃料、供应链、市场力和政策预期影响，容量义务与履约考核也可能必要。</li></ul>
+<p><strong>题 5</strong>：容量过剩后为何可能酝酿下一轮紧缺？列出两个比铭牌备用率更有前瞻性的观察指标。</p>
+<ul><li><strong>答案要点</strong>：低价和低容量收入会抑制新建、促使退役，长建设周期使后续需求增长无法及时补足；可观察分交付年的 LOLE/EENS 预测、有效容量裕度、高概率投产的在建管线或退役公告（任答两个并说明口径即可）。</li></ul>
 <hr>
-<h2 id="s60">14. 版本与维护</h2>
+<h2 id="s65">14. 版本与维护</h2>
 <ul><li>本模块为 v2.3 维护批次新增，数据截止 2026-11-19；所有负荷、资源、成本与结果均为 D 级合成数据。</li><li>修改 frontmatter <code>cutoff</code> 时，必须同步 <code>更新清单.md</code> 对应行。</li><li>若规划导则、可靠性标准、容量机制或负荷/新能源预测方法更新，优先复核 §3、§6、§7 和算例参数，并同步 <code>planning.py</code> 与 <code>selftest.py</code> 断言。</li><li><strong>相关工具</strong>：<code>skills/ems-dispatch/tools/planning.py</code>；相关自测：<code>skills/ems-dispatch/tools/selftest.py</code>。</li><li>方法术语参考电力系统规划、可靠性与资源充裕性的通用教材和标准；本文不复制任何真实规划方案、成本或政策数据。</li></ul>
     </article>
 
@@ -293,12 +330,12 @@ python selftest.py                 # 断言本文数字</code></pre>
         <a class="related-card" href="电力系统通识-F-运行与调度-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>电力系统通识 F · 运行与调度：从日计划到实时平衡</b>
-          <span>把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工、为什么计划总在变、新能源和储能把哪些环节变难；附三机组 D 级算例与 10 条常见错误。</span>
+          <span>把电力系统运行讲成一条时间链：负荷预测、检修、机组组合、现货出清、安全校核、实时调度、AGC、备用与结算；说明日前/日内/实时/AGC 各管什么、SCUC/SCED 怎么分工；进阶补 SCUC 的 MILP 骨架、能量与备用联合出清、ACE/CPS 与异常处置；附三机组 D 级算例与 10 条常见错误。</span>
         </a>
         <a class="related-card" href="故障保护与安全防御-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>电力系统通识 E · 故障、保护与安全防御</b>
-          <span>短路与故障类型、继电保护四性与整定配合、新能源故障电流的特殊性、防孤岛、三道防线、低频减载与黑启动。</span>
+          <span>短路与故障类型、继电保护四性与整定配合、中性点接地与三段式过流定值算例、重合闸/备自投/失灵与纵差保护、新能源故障电流及防孤岛、三道防线、低频减载与黑启动。</span>
         </a>
         <a class="related-card" href="新能源项目开发与并网-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -367,58 +404,63 @@ python selftest.py                 # 断言本文数字</code></pre>
             <li class="lv3"><a href="#s17">3.2 LOLE 与 EENS</a></li>
             <li class="lv3"><a href="#s18">3.3 容量信用</a></li>
             <li class="lv3"><a href="#s19">3.4 备用率不是充裕性</a></li>
-            <li class="lv2"><a href="#s20">4. 电源组合：不是"越多越好"</a></li>
-            <li class="lv3"><a href="#s21">4.1 电源属性</a></li>
-            <li class="lv3"><a href="#s22">4.2 组合的逻辑</a></li>
-            <li class="lv3"><a href="#s23">4.3 不要"单一化"</a></li>
-            <li class="lv3"><a href="#s24">4.4 容量机制</a></li>
-            <li class="lv2"><a href="#s25">5. 电网规划：有电送不出也是缺电</a></li>
-            <li class="lv3"><a href="#s26">5.1 输电规划</a></li>
-            <li class="lv3"><a href="#s27">5.2 配电网规划</a></li>
-            <li class="lv3"><a href="#s28">5.3 电源-电网协同</a></li>
-            <li class="lv3"><a href="#s29">5.4 韧性规划</a></li>
-            <li class="lv2"><a href="#s30">6. 规划方法：从筛选到优化</a></li>
-            <li class="lv3"><a href="#s31">6.1 筛选曲线</a></li>
-            <li class="lv3"><a href="#s32">6.2 容量扩展优化</a></li>
-            <li class="lv3"><a href="#s33">6.3 生产模拟</a></li>
-            <li class="lv3"><a href="#s34">6.4 可靠性评估</a></li>
-            <li class="lv3"><a href="#s35">6.5 多目标/不确定性</a></li>
-            <li class="lv2"><a href="#s36">7. D 级合成算例：两组合的资源充裕性</a></li>
-            <li class="lv3"><a href="#s37">7.1 负荷</a></li>
-            <li class="lv3"><a href="#s38">7.2 组合</a></li>
-            <li class="lv3"><a href="#s39">7.3 结果</a></li>
-            <li class="lv3"><a href="#s40">7.4 读法</a></li>
-            <li class="lv3"><a href="#s41">7.5 这个算例说明什么</a></li>
-            <li class="lv3"><a href="#s42">7.6 这个算例不说明什么</a></li>
-            <li class="lv2"><a href="#s43">8. 新型电力系统的规划挑战</a></li>
-            <li class="lv3"><a href="#s44">8.1 高新能源</a></li>
-            <li class="lv3"><a href="#s45">8.2 高电气化</a></li>
-            <li class="lv3"><a href="#s46">8.3 市场化</a></li>
-            <li class="lv3"><a href="#s47">8.4 韧性/安全</a></li>
-            <li class="lv2"><a href="#s48">9. 对投资、交易与运营的含义</a></li>
-            <li class="lv3"><a href="#s49">9.1 投资</a></li>
-            <li class="lv3"><a href="#s50">9.2 交易</a></li>
-            <li class="lv3"><a href="#s51">9.3 运营</a></li>
-            <li class="lv3"><a href="#s52">9.4 数据与 AI 的边界</a></li>
-            <li class="lv2"><a href="#s53">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s54">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s55">12. 分工：和现有模块怎么配合</a></li>
-            <li class="lv2"><a href="#s56">13. 速查</a></li>
-            <li class="lv3"><a href="#s57">13.1 六个公式</a></li>
-            <li class="lv3"><a href="#s58">13.2 五个必问</a></li>
-            <li class="lv3"><a href="#s59">13.3 工具</a></li>
-            <li class="lv2"><a href="#s60">14. 版本与维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="45" data-more-label="展开 45 个小节" data-less-label="收起小节">展开 45 个小节</button>
+            <li class="lv3"><a href="#s20">3.5 逐时卷积：三机四时段手算（D 级）</a></li>
+            <li class="lv3"><a href="#s21">3.6 容量信用与 ELCC：不是年发电量占比</a></li>
+            <li class="lv2"><a href="#s22">4. 电源组合：不是"越多越好"</a></li>
+            <li class="lv3"><a href="#s23">4.1 电源属性</a></li>
+            <li class="lv3"><a href="#s24">4.2 组合的逻辑</a></li>
+            <li class="lv3"><a href="#s25">4.3 不要"单一化"</a></li>
+            <li class="lv3"><a href="#s26">4.4 容量机制</a></li>
+            <li class="lv3"><a href="#s27">4.5 从可靠性目标到容量需求：missing money</a></li>
+            <li class="lv3"><a href="#s28">4.6 投资—价格—退役的反馈回路</a></li>
+            <li class="lv2"><a href="#s29">5. 电网规划：有电送不出也是缺电</a></li>
+            <li class="lv3"><a href="#s30">5.1 输电规划</a></li>
+            <li class="lv3"><a href="#s31">5.2 配电网规划</a></li>
+            <li class="lv3"><a href="#s32">5.3 电源-电网协同</a></li>
+            <li class="lv3"><a href="#s33">5.4 韧性规划</a></li>
+            <li class="lv2"><a href="#s34">6. 规划方法：从筛选到优化</a></li>
+            <li class="lv3"><a href="#s35">6.1 筛选曲线</a></li>
+            <li class="lv3"><a href="#s36">6.2 容量扩展优化</a></li>
+            <li class="lv3"><a href="#s37">6.3 生产模拟</a></li>
+            <li class="lv3"><a href="#s38">6.4 可靠性评估</a></li>
+            <li class="lv3"><a href="#s39">6.5 多目标/不确定性</a></li>
+            <li class="lv2"><a href="#s40">7. D 级合成算例：两组合的资源充裕性</a></li>
+            <li class="lv3"><a href="#s41">7.1 负荷</a></li>
+            <li class="lv3"><a href="#s42">7.2 组合</a></li>
+            <li class="lv3"><a href="#s43">7.3 结果</a></li>
+            <li class="lv3"><a href="#s44">7.4 读法</a></li>
+            <li class="lv3"><a href="#s45">7.5 这个算例说明什么</a></li>
+            <li class="lv3"><a href="#s46">7.6 这个算例不说明什么</a></li>
+            <li class="lv2"><a href="#s47">8. 新型电力系统的规划挑战</a></li>
+            <li class="lv3"><a href="#s48">8.1 高新能源</a></li>
+            <li class="lv3"><a href="#s49">8.2 高电气化</a></li>
+            <li class="lv3"><a href="#s50">8.3 市场化</a></li>
+            <li class="lv3"><a href="#s51">8.4 韧性/安全</a></li>
+            <li class="lv2"><a href="#s52">9. 对投资、交易与运营的含义</a></li>
+            <li class="lv3"><a href="#s53">9.1 投资</a></li>
+            <li class="lv3"><a href="#s54">9.2 交易</a></li>
+            <li class="lv3"><a href="#s55">9.3 运营</a></li>
+            <li class="lv3"><a href="#s56">9.4 数据与 AI 的边界</a></li>
+            <li class="lv2"><a href="#s57">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s58">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s59">12. 分工：和现有模块怎么配合</a></li>
+            <li class="lv2"><a href="#s60">13. 速查</a></li>
+            <li class="lv3"><a href="#s61">13.1 六个公式</a></li>
+            <li class="lv3"><a href="#s62">13.2 五个必问</a></li>
+            <li class="lv3"><a href="#s63">13.3 工具</a></li>
+            <li class="lv3"><a href="#s64">13.4 五道自测题（含答案要点）</a></li>
+            <li class="lv2"><a href="#s65">14. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="50" data-more-label="展开 50 个小节" data-less-label="收起小节">展开 50 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="143">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="146">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.18）" title="查看更新记录（当前 v2.18）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.17</span>
+    <span class="cl-badge-ver">v2.18</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -427,8 +469,8 @@ python selftest.py                 # 断言本文数字</code></pre>
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 143 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.18</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 146 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -445,7 +487,7 @@ python selftest.py                 # 断言本文数字</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.17 · 2026-12-07 · 143 条记录</span>
+        <span data-changelog-meta>v2.18 · 2026-12-07 · 146 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具 | energy-skills 知识库</title>
-<meta name="description" content="教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束、无功与电压的就地平衡、直流潮流与 PTDF 直觉、次暂态与冲击系数、Y-bus 概念，以及工具到市场概念的三条映射；两母线 D 级算例有名值与标幺值各走一遍；是 B/E/潮流/状态估计/EMS 各篇的前置工具。">
+<meta name="description" content="教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束、无功与电压的就地平衡、直流潮流与 PTDF 直觉、次暂态与冲击系数、Y-bus 概念，以及工具到市场概念的三条映射；两母线 D 级算例有名值与标幺值各走一遍；另补对称分量与序网、短路完整流程及 10 kV 算例、NR 节点分类、三母线直流潮流、π 型等值、CT/PT、SCR 分带和 8 道自测；是 B/E/潮流/状态估计/EMS 各篇的前置工具。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -87,10 +87,10 @@
     <header class="doc-head">
       <div class="kicker">01 · BASE<i>知识模块</i></div>
       <h1 class="doc-title">电力系统通识 I · 相量、标幺值与元件参数：读懂潮流与短路的前置工具（2026-12）</h1>
-      <p class="lede">教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束、无功与电压的就地平衡、直流潮流与 PTDF 直觉、次暂态与冲击系数、Y-bus 概念，以及工具到市场概念的三条映射；两母线 D 级算例有名值与标幺值各走一遍；是 B/E/潮流/状态估计/EMS 各篇的前置工具。</p>
+      <p class="lede">教材《电力系统分析》第 2—3 章的通识版：相量与复功率、功率三角形、标幺值换算、线路/变压器/发电机等值电路与参数、输送能力三约束、无功与电压的就地平衡、直流潮流与 PTDF 直觉、次暂态与冲击系数、Y-bus 概念，以及工具到市场概念的三条映射；两母线 D 级算例有名值与标幺值各走一遍；另补对称分量与序网、短路完整流程及 10 kV 算例、NR 节点分类、三母线直流潮流、π 型等值、CT/PT、SCR 分带和 8 道自测；是 B/E/潮流/状态估计/EMS 各篇的前置工具。</p>
       <p class="hook">电力系统通识（P2）</p>
       <div class="tags"><span class="tag">相量</span><span class="tag">复功率</span><span class="tag">标幺值</span><span class="tag">元件参数</span><span class="tag">短路电流</span><span class="tag">系统强度</span><span class="tag">无功平衡</span><span class="tag">直流潮流</span></div>
-      <div class="doc-meta"><span>约 7.9k 字</span><span>阅读约 15 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 16.2k 字</span><span>阅读约 31 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -100,13 +100,13 @@
             <li class="lv2"><a href="#s4">1. 相量与复功率：交流世界的语言</a></li>
             <li class="lv2"><a href="#s5">2. 标幺值：把网络压成同一量纲</a></li>
             <li class="lv2"><a href="#s6">3. 元件等值电路与参数</a></li>
-            <li class="lv2"><a href="#s10">4. 无功与电压：为什么必须就地平衡</a></li>
-            <li class="lv2"><a href="#s11">5. 两类问题与其线性化：潮流、短路、直流潮流</a></li>
-            <li class="lv2"><a href="#s15">6. 从工具到市场概念：三条映射</a></li>
-            <li class="lv2"><a href="#s16">7. 算例（D 级：一套两母线系统走三个问题）</a></li>
-            <li class="lv2"><a href="#s21">8. 十四个常见坑</a></li>
-            <li class="lv2"><a href="#s22">9. 观察点</a></li>
-            <li class="lv2"><a href="#s23">10. 来源与口径</a></li>
+            <li class="lv2"><a href="#s13">4. 无功与电压：为什么必须就地平衡</a></li>
+            <li class="lv2"><a href="#s14">5. 两类问题与其线性化：潮流、短路、直流潮流</a></li>
+            <li class="lv2"><a href="#s22">6. 从工具到市场概念：三条映射</a></li>
+            <li class="lv2"><a href="#s23">7. 算例（D 级：一套两母线系统走三个问题）</a></li>
+            <li class="lv2"><a href="#s32">8. 十四个常见坑</a></li>
+            <li class="lv2"><a href="#s33">9. 观察点</a></li>
+            <li class="lv2"><a href="#s34">10. 来源与口径</a></li>
       </ol>
     </details>
 
@@ -141,45 +141,111 @@ cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）<
 <ul><li>uk% 是变压器的&quot;内阻抗&quot;铭牌（以自身容量为基）；容量越大、uk% 越小是设计取向。</li><li><strong>有载调压分接头（OLTC）是调压手段之一</strong>：改变变比抬/降低压侧电压（调压手段谱系见 <a href="无功电压与电能质量-2026-11.html">无功电压与电能质量</a>）。</li><li>两绕组模型足够本库所有场景；三绕组与自耦变的等值电路属于变电站设计细节，需要时查《发电厂电气部分》类教材，本库不展开。</li></ul>
 <h3 id="s9">3.3 同步发电机：功角与 P-Q 极限</h3>
 <ul><li><strong>功角特性</strong>：P ≈ (E·U/X_d)·sinδ——电势、机端电压与内电抗决定一台机能&quot;推&quot;进系统的功率上限；δ 是稳定性的 watch 变量（暂态版见 <a href="动态安全评估与紧急控制-2026-11.html">动态安全评估</a>）。</li><li><strong>P-Q 极限图</strong>：定子电流圆、转子电流圆、原动机出力线、进相稳定边界围成一台机的可运行区域——<strong>&quot;调峰到多少&quot;&quot;能进相多少&quot;不是态度问题，是这张图上的可行域问题</strong>（经济侧的最小出力/爬坡见 <a href="常规电源资产经济学-2026-11.html">常规电源资产经济学</a>）。</li><li>新能源与储能经逆变器并网，没有功角稳定性问题的&quot;经典版&quot;，但引入了宽频振荡与弱电网稳定（SCR）问题——见 §5.2 与 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>。</li></ul>
+<h3 id="s10">3.4 线路 π 型等值与充电功率</h3>
+<ul><li><strong>π 型等值</strong>把串联阻抗 <code>Z = R + jX</code> 放在中间，把全线路对地电纳 <code>B</code> 分成两半，分别并联在首、末两端；这是常规潮流计算最常用的集中参数模型，长线分布参数修正不在本篇展开。</li></ul>
+<pre tabindex="0"><code>串联支路：Z = R + jX
+首端并联电纳：jB/2；末端并联电纳：jB/2
+额定电压附近：三相充电功率 Q_C ≈ U_N²B（有名值三相口径）
+标幺制下：Q_C ≈ V²B（B 也必须是同一基准下的标幺值）</code></pre>
+<ul><li><strong>轻载末端电压升高</strong>：负荷很小时，串联支路电流和压降都小，而 <code>B/2</code> 对应的电容充电功率仍随电压存在；充电电流流过线路电感，可能使末端电压高于首端，即容升/费兰梯效应。此时常需并联电抗器吸收无功，而不是继续投电容器。</li><li>短路电流的简单估算通常忽略线路电纳与负荷电流，但这不等于可以忽略轻载过电压；两类计算关注的运行状态不同。</li></ul>
+<h3 id="s11">3.5 非标准变比与变压器分接头</h3>
+<ul><li>铭牌额定变比恰好等于网络基准电压比时，变压器可用一个串联漏抗表示；若分接头使实际变比偏离基准比，就属于<strong>非标准变比</strong>，要把理想变压器变比与漏抗一起折算进网络。</li><li><strong>非标准变比仍可化成类似 π 型的等值</strong>：串联支路两侧各有并联修正支路，且两侧通常不对称；这些支路可能为负值，只是数学等值，不代表现场真的装了负电容或电抗器。本篇只建立直觉，不要求背完整公式。</li><li><strong>分接头改变电压比和无功潮流分布，不发出无功</strong>。重载、无功不足时上调低压侧电压，可能进一步增大负荷从系统吸取的无功；多台并联变压器档位不一致还会产生无功环流。调档方向必须结合分接头定义和接线组别核对，不能脱离约定记“上调必升压”。</li></ul>
+<h3 id="s12">3.6 CT/PT：把一次量翻译成二次量</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>设备</th><th>常见二次额定值</th><th>变比与作用</th><th>使用提醒</th></tr></thead><tbody><tr><td>电流互感器 CT</td><td>5 A 或 1 A</td><td><code>n_CT = I_1/I_2</code>，供测量、计量和保护</td><td>运行中二次不得开路；保护还要校核暂态饱和</td></tr><tr><td>电压互感器 PT</td><td>常见 100 V，另有 100/√3 V 等接线口径</td><td><code>n_PT = U_1/U_2</code>，供电压测量、计量、同期和方向元件</td><td>二次不得短路；额定值与相/线电压口径要看接线</td></tr></tbody></table></div>
+<ul><li>测量级常关注正常负荷范围的精度，保护级更关注大电流下的误差与饱和。<code>5P</code>、<code>10P</code> 中的 5、10 表示额定准确限值条件下的复合误差百分数约为 5%、10%，<strong>不是“5 倍、10 倍过载”</strong>；如 <code>5P20</code>，后面的 20 才是准确限值系数量级，具体定义以现行标准和厂家资料为准。</li><li><strong>保护 CT 必须校验饱和</strong>：短路电流中的直流分量、较大的二次负载和剩磁会使铁芯饱和，二次电流可能畸变、偏小或出现相位误差，进而导致过流拒动、差动误动或方向判断错误。校核不能只看稳态变比，还要看准确限值系数、二次负担、<code>X/R</code> 与暂态条件。</li></ul>
+<pre tabindex="0"><code>D 级小例：CT 为 600/5，则 n_CT = 600/5 = 120。
+若保护装置读到二次电流 I_2 = 2.5 A，且 CT 工作在未饱和理想区间：
+I_1 = n_CT × I_2 = 120 × 2.5 = 300 A。
+反之，一次 300 A 对应二次 300/120 = 2.5 A。</code></pre>
+<ul><li>计量回路还要把 CT、PT 变比、表计是否已内置倍率和接线方式一起核对；一次/二次电量换算见 <a href="电力系统通识-B-发输配变用.html">通识 B</a>，保护定值与二次回路校核见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>。</li></ul>
 <hr>
-<h2 id="s10">4. 无功与电压：为什么必须就地平衡</h2>
+<h2 id="s13">4. 无功与电压：为什么必须就地平衡</h2>
 <ul><li><strong>Q 走不远</strong>：送 Q 要占用通道并产生 (Q·X) 量级的电压降落与损耗——无功的&quot;运输成本&quot;远高于有功（对比 §7.1：电压降落里无功项占近一半）。<strong>电压因此是&quot;本地量&quot;：每个供电区必须自己攒够无功源</strong>，&quot;分层分区、就地平衡&quot;是物理结论，不是管理口号。</li><li><strong>电压与频率的分工直觉</strong>：频率是全网一个数（全网有功平衡的结果），电压是一张地图（每个节点各不相同）——所以调频可以集中优化，调压只能分层分区处置（闭环细节见 <a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环</a>）。</li><li><strong>调压手段谱系速查</strong>（物理原理归本页，考核与电能质量归 <a href="无功电压与电能质量-2026-11.html">无功电压与电能质量</a>）：</li></ul>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>手段</th><th>原理</th><th>特点</th></tr></thead><tbody><tr><td>发电机励磁（AVC）</td><td>改内电势 E 直接调端电压/无功出力</td><td>最快、最贵（占用 P-Q 可行域）</td></tr><tr><td>有载调压分接头（OLTC）</td><td>改变比</td><td>不产生无功，只是&quot;搬&quot;电压</td></tr><tr><td>并联电容/电抗器</td><td>就地注入/吸收 Q</td><td>便宜、离散投切；电抗器专门压充电功率</td></tr><tr><td>SVC/STATCOM</td><td>电力电子连续无功</td><td>响应快、连续可调，弱电网常配</td></tr><tr><td>串联补偿</td><td>抵消线路 X</td><td>提升输送能力，注意次同步风险</td></tr></tbody></table></div>
 <ul><li><strong>对交易/投资读者的含义</strong>：无功补偿设备的账（配置多少 Mvar、谁来投、谁受益）在多数省份尚未完全市场化——它是&quot;系统成本谁承担&quot;这条改革主线的下一个战场之一（与 <a href="综合能源与零碳园区-2026-11.html">综合能源与零碳园区</a> 的用户侧无功口径互链）。</li></ul>
 <hr>
-<h2 id="s11">5. 两类问题与其线性化：潮流、短路、直流潮流</h2>
-<h3 id="s12">5.1 潮流：正常工况下&quot;功率怎么流、电压在哪&quot;</h3>
+<h2 id="s14">5. 两类问题与其线性化：潮流、短路、直流潮流</h2>
+<h3 id="s15">5.1 潮流：正常工况下&quot;功率怎么流、电压在哪&quot;</h3>
 <ul><li>给定发电、负荷与网络参数，解非线性方程组求各母线电压与支路潮流——牛拉法/PQ 分解法是标准解法（方法与 LMP 见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>）。</li><li><strong>Y-bus 概念级</strong>：节点导纳矩阵的对角元是各节点所连支路导纳之和，非对角元是相连支路导纳的负值；它是<strong>稀疏</strong>的（每行非零个数 = 该节点连接的支路数）——正是稀疏性让几万节点的网络在秒级可解，也是&quot;局部扰动只影响邻近节点&quot;的数学表达（状态估计用的同一张矩阵，见 <a href="状态估计与安全分析-2026-11.html">状态估计与安全分析</a>）。</li><li>潮流计算的&quot;原料单&quot;就是本页三件套：元件参数 + 标幺值网络 + 边界条件（平衡机/负荷/发电计划）。</li></ul>
-<h3 id="s13">5.2 短路：故障工况下&quot;电流多大、设备扛不扛得住&quot;</h3>
-<ul><li><strong>次暂态与冲击</strong>：短路初始电流由发电机的次暂态电抗 X″_d 决定（比稳态 X_d 小得多，所以首半波电流最大）；考虑直流分量的峰值电流 i_imp = κ·√2·I″，冲击系数 κ 典型 1.8 上下（B 级工程口径）——断路器遮断容量与动稳定校验都按这个首开峰值选。</li><li>三相短路近似 = 阻抗分压：I_SC ≈ U/(√3·X_Σ)（忽略电阻），短路容量 S_k = √3·U·I_SC。</li><li><strong>系统强度与 SCR</strong>：SCR = 母线短路容量 / 所接逆变器额定容量。SCR 大 → 电压硬、逆变器好干活；SCR 小（工程上常以 &lt;2–3 为弱电网量级，B/C）→ 宽频振荡与稳定风险上升，构网型需求由此而来（机理与整定见 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>）。</li><li><strong>运行方式决定短路容量</strong>：同一母线，开机多、联络强时 S_k 大；检修方式下机组停开，S_k 掉一截——所以保护定值按&quot;最大/最小运行方式&quot;两套校核，这也是&quot;方式安排影响安全裕度&quot;的算术来源。</li><li>不对称短路要用对称分量法（正/负/零序网络）——属于保护专章，见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>。</li></ul>
-<h3 id="s14">5.3 直流潮流与 PTDF：把非线性压成线性</h3>
+<h4 id="s16">节点分类、NR 迭代与简化潮流</h4>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点类型</th><th>给定量</th><th>待求量</th><th>典型边界</th></tr></thead><tbody><tr><td>PQ</td><td>有功 P、无功 Q</td><td>电压幅值 V、相角 θ</td><td>普通负荷、按恒定功率处理的电源</td></tr><tr><td>PV</td><td>有功 P、电压幅值 V</td><td>无功 Q、相角 θ</td><td>有余力调压的发电机或调压站；Q 越限时要转回 PQ</td></tr><tr><td>平衡节点</td><td>V、θ（常取 θ=0）</td><td>有功 P、无功 Q</td><td>提供全网平衡与相角参考，数量由计算模型决定</td></tr></tbody></table></div>
+<ul><li><strong>功率不平衡量</strong>是“给定/计划注入”与“按当前电压算出的注入”之差；雅可比矩阵 <code>J</code> 描述各节点有功、无功对相角和电压幅值的敏感程度，牛顿—拉夫逊法据此把非线性方程局部线性化并反复修正电压。它不是线路导纳矩阵，也不直接等于 PTDF。</li></ul>
+<pre tabindex="0"><code>NR 迭代链条：形成 Ybus 与初值 → 算 P_calc/Q_calc → 求 ΔP/ΔQ
+→ 若最大不平衡量小于容差则停止；否则形成 J、解修正方程
+→ 更新 θ/V，进入下一轮，直到收敛或判定不收敛。</code></pre>
+<ul><li>收敛判据通常看全系统最大 <code>|ΔP|、|ΔQ|</code>（或其范数）是否小于给定容差；D 级演示可取 <code>10^-3 pu</code>，在 100 MVA 基准下约对应 0.1 MW/Mvar，<strong>不是通用工程定值</strong>。迭代不收敛可能来自初值、重负荷、无功越限或网络本身无解，不能简单当成“程序坏了”。</li><li><strong>P-Q 分解法</strong>利用高压网中有功主要受相角、无功主要受电压幅值影响及 <code>R≪X</code>，把雅可比矩阵近似解耦并常数化，是交流潮流的快速算法；它仍保留电压、无功和网络非线性。</li><li><strong>直流潮流</strong>再做 <code>V≈1 pu</code>、小相角、忽略电阻及 <code>sinΔθ≈Δθ</code> 等简化，只解有功—相角线性方程；因此不能回答电压、无功、充电功率和网损问题。它与节点电价、PTDF 的市场映射见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a>，本篇不展开定价。</li></ul>
+<h3 id="s17">5.2 短路：故障工况下&quot;电流多大、设备扛不扛得住&quot;</h3>
+<ul><li><strong>次暂态与冲击</strong>：短路初始电流由发电机的次暂态电抗 X″_d 决定（比稳态 X_d 小得多，所以首半波电流最大）；考虑直流分量的峰值电流 i_imp = κ·√2·I″，冲击系数 κ 典型 1.8 上下（B 级工程口径）——断路器遮断容量与动稳定校验都按这个首开峰值选。</li><li>三相短路近似 = 阻抗分压：I_SC ≈ U/(√3·X_Σ)（忽略电阻），短路容量 S_k = √3·U·I_SC。</li><li><strong>系统强度与 SCR</strong>：SCR = 母线短路容量 / 所接逆变器额定容量。SCR 大 → 电压硬、逆变器好干活；SCR 小（工程上常以 &lt;2–3 为弱电网量级，B/C）→ 宽频振荡与稳定风险上升，构网型需求由此而来（机理与整定见 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>）。</li><li><strong>运行方式决定短路容量</strong>：同一母线，开机多、联络强时 S_k 大；检修方式下机组停开，S_k 掉一截——所以保护定值按&quot;最大/最小运行方式&quot;两套校核，这也是&quot;方式安排影响安全裕度&quot;的算术来源。</li><li>不对称故障的序网分析与短路计算见 §5.1–5.2；保护如何根据这些电流整定、接地与配合见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>。</li></ul>
+<h4 id="s18">对称分量与序网络：把不对称故障拆成三相对称问题</h4>
+<ul><li><strong>定义直觉</strong>：任意一组三相相量可分解为正序、负序和零序。正序 <code>a-b-c</code> 大小相等、相位互差 120°，是正常运行的主轴；负序相序相反，常见于不对称负荷和故障；零序三相同相，反映经大地、中性线或特定变压器绕组形成的共同回路。</li><li>取 α = 1∠120°，以 A 相为基准（B、C 相量按选定相序排列），基本关系为：</li></ul>
+<pre tabindex="0"><code>V_a1 = (V_a + αV_b + α²V_c)/3
+V_a2 = (V_a + α²V_b + αV_c)/3
+V_a0 = (V_a + V_b + V_c)/3
+I_a = I_a1 + I_a2 + I_a0，b、c 相由对称分量合成</code></pre>
+<ul><li>对每一种序分别建立单相等值网络：<strong>正序网络</strong>保留同步机等电源及正序阻抗；<strong>负序网络</strong>通常没有独立旋转电源，使用元件负序阻抗；<strong>零序网络</strong>必须从故障点沿接地与绕组接线逐段检查通路，不能直接把正序图照搬。</li><li>以下对照适用于<strong>金属性短路、忽略故障电阻</strong>的最简边界；经弧光、过渡电阻或特殊接地阻抗时，要在故障端口加入相应修正。</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>故障类型</th><th>序网连接方式</th><th>零序与电流特征</th></tr></thead><tbody><tr><td>三相短路</td><td>仅正序网络参与，故障点经正序端口闭合</td><td>理想对称时负序、零序均为零</td></tr><tr><td>单相接地（如 A 相）</td><td>正、负、零序网络在故障端口<strong>串联</strong>，三序电流相等</td><td><code>I_a1=I_a2=I_a0</code>，故障相电流 <code>I_f=3I_a0</code></td></tr><tr><td>两相短路（如 B-C）</td><td>正、负序网络在故障端口并联，零序断开</td><td><code>I_a0=0</code>，<code>I_a1=-I_a2</code>，故障相电流由正、负序合成</td></tr><tr><td>两相接地（如 B-C 接地）</td><td>正序网络经正序电抗后，接负序与零序网络的<strong>并联支路</strong></td><td>零序是否出现及大小取决于接地通路，不能只看故障相别</td></tr></tbody></table></div>
+<ul><li><strong>零序电流通路</strong>：零序电流三相同相，必须有中性点、地线、电缆屏蔽或其他返回路径。中性点不接地的三相三线系统中，金属性接地故障没有低阻零序回路，故障电流主要是线路对地电容电流；经消弧线圈或小电阻接地时，零序网络还要加入相应接地阻抗。</li><li><strong>变压器接线组别决定能否“看见”零序</strong>：例如 YNd 变压器的 YN 侧中性点接地时，零序电流可从该侧流入，并在三角形侧形成环流补偿；但零序不能经三角形外的线路继续传递。Yyn 等接线还要看 yn 侧中性点是否接地、是否有中线及铁芯结构。因此，同一故障点两侧的零序等效网络可能完全不同。</li><li><strong>为什么直接接地系统单相接地零序电流大</strong>：中性点直接接地提供了低阻抗返回通路，零序网络中串入的主要是线路、变压器和大地回流阻抗，而非极小的对地电容阻抗。最简金属性单相接地可写为 <code>I_f ≈ 3E_1/(Z_1Σ+Z_2Σ+Z_0Σ)</code>；由于 <code>I_f=3I_0</code>，零序分量自然显著。它可能接近甚至超过三相短路电流，也可能较小，取决于 <code>Z_0Σ/Z_1Σ</code>、运行方式与接地点，<strong>并非必然大于三相短路</strong>。</li><li>本篇只讲计算工具；接地方式、选线、保护动作与新能源故障特征见 <a href="故障保护与安全防御-2026-11.html">通识 E</a>。</li></ul>
+<h4 id="s19">短路电流完整计算流程：从基准到设备校验口径</h4>
+<ol><li><strong>选基准</strong>：取 <code>S_B</code>（常为 100 MVA）和各电压等级 <code>U_B</code>，计算 <code>I_B=S_B/(√3U_B)</code>、<code>Z_B=U_B²/S_B</code>；精确计算时先明确用额定变比、平均额定电压还是实际运行电压。</li><li><strong>化元件</strong>：把系统、线路、变压器、发电机和电动机等次暂态或稳态电抗统一折算到同一 <code>S_B</code>；变压器 <code>u_k%</code> 必须乘 <code>S_B/S_N</code>，不能直接照抄铭牌。</li><li><strong>建网络并化简</strong>：三相短路只建正序网络；不对称故障再建负序、零序网络。通过串并联、星网变换和多电源等值，求故障点看进去的转移电抗 <code>X_Σ</code> 或各电源到故障点的转移电抗。</li><li><strong>选电势与电流口径</strong>：次暂态电流用 <code>E″</code> 与 <code>X″</code>，稳态电流则由发电机电势、励磁和相应稳态模型决定，二者不能混用。远端电源简化常取 <code>E″≈1 pu</code>。</li><li><strong>算周期分量、冲击与容量</strong>：</li></ol>
+<pre tabindex="0"><code>I″ ≈ I_B/X_Σ（忽略 R、E″取 1 pu）
+最简单机模型：I″≈E″/X″_d，I∞≈E∞/X_d；多机与励磁系统需分别化简
+i_sh ≈ √2·K_sh·I″
+S_k = √3·U_N·I_k；若 U_N=U_B 且 I_k=I″，则 S_k≈S_B/X_Σ</code></pre>
+<ol><li><strong>按运行方式与用途复核</strong>：设备开断、动热稳定和保护灵敏度分别选取最大/最小方式及对应时间的电流；电动机反馈和逆变器限流贡献要另算，不能都塞进“无限大电源”。</li><li><strong>D 级演示约定</strong>：<code>K_sh=1.8</code> 只用于本页教学算术，不代表某电压等级或设备的通用取值；工程冲击系数应按故障点 <code>X/R</code>、衰减时间常数、标准与设备资料确定。<code>I_k</code> 还必须区分次暂态、瞬态、稳态、峰值和开断电流。</li><li><strong>“远端电源/无限大容量系统”假设</strong>：把故障前母线电压近似保持为额定值，忽略电源内部阻抗及其电势衰减，或已用给定的系统等值电抗把有限短路容量计入。它适合远离大电厂、外部电网很强且只需保守估算的场景。</li><li><strong>适用边界</strong>：若故障靠近发电机、大容量电动机或弱电网，周期分量会衰减，直流分量与 <code>X/R</code> 影响明显；新能源和储能的故障电流受控制与限幅，不能套同步机的次暂态/稳态衰减规律。最终计算还需拓扑、运行方式、设备铭牌和接地参数。</li></ol>
+<h4 id="s20">SCR 与弱电网：短路容量的另一种分母</h4>
+<ul><li><strong>定义</strong>：<code>SCR = S_k/S_rated</code>，其中 <code>S_k</code> 通常取并网点指定运行方式下的短路容量，<code>S_rated</code> 为所接新能源场站或变流器的额定视在容量；若用 MW 近似，必须确认功率因数和口径。</li><li>下列区间只作本库阅读报告的<strong>教学初筛分带（B/C，待核）</strong>，不写死标准号，也不能替代项目并网判据：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>SCR 量级</th><th>常见描述</th><th>分析重点</th></tr></thead><tbody><tr><td>约 ≥3</td><td>相对较强</td><td>常规跟网控制通常较有利，仍需看阻抗与故障压降</td></tr><tr><td>约 2–3</td><td>弱网过渡/观察区</td><td>需关注 PLL、无功电压、宽频振荡和检修方式</td></tr><tr><td>约 &lt;2</td><td>弱或很弱</td><td>宜开展专项电磁暂态与阻抗研究，讨论构网型或加强网架</td></tr></tbody></table></div>
+<ul><li><strong>SCR 不是稳定的充分判据</strong>：同一 SCR 下，<code>X/R</code>、串补、电缆、控制版本、多机并联和运行方式不同，风险可能完全不同；多场站汇集时还要区分单机、场站和多馈入等效短路比。</li><li><strong>跟网型</strong>依赖 PLL 跟踪电网电压，低 SCR 下电网阻抗大、电压扰动强，锁相环与电流环更容易发生不利交互；<strong>构网型</strong>主动建立电压/频率参考，可提高弱网支撑能力，但仍受功率器件限流、过载、能量和多机并联稳定性约束，不是“低 SCR 的万能解”。机理与阻抗扫描见 <a href="宽频振荡与场站阻抗分析-2026-11.html">宽频振荡与场站阻抗分析</a>。</li></ul>
+<h3 id="s21">5.3 直流潮流与 PTDF：把非线性压成线性</h3>
 <ul><li><strong>直流潮流假设</strong>（三步简化）：忽略电阻（X≫R）、电压幅值取 1 pu、相角差小 → 支路有功 P_ij ≈ (θ_i − θ_j)/X_ij，潮流问题从非线性方程变成线性方程（B）。</li><li><strong>代价与回报</strong>：丢掉电压与无功（所以直流潮流不能回答电压问题），换来&quot;叠加性&quot;——任何发电/负荷变化对每条支路的影响可以线性叠加，于是有了 <strong>PTDF（功率转移分布因子）</strong>：一个节点对的单位交易影响哪些支路、影响多少，一张表查完。</li><li><strong>市场的三件套全靠这层线性化</strong>：节点电价的阻塞分量 = 支路约束的对偶变量；输电权（FTR/CRR）按 PTDF 分配与结算；省间/区域通道的可用容量分配也在同一逻辑上（工程版见 <a href="潮流阻塞与节点电价-2026-11.html">潮流阻塞与节点电价</a> 与 <a href="输电权与阻塞对冲-2026-11.html">输电权与阻塞对冲</a>）。</li><li><strong>陷阱</strong>：直流潮流在重载、低电压、高电阻（电缆）场景误差大——用它做报价与对冲没问题，用它做安全结论不行（安全校核回交流潮流，见 <a href="电力系统通识-F-运行与调度-2026-11.html">通识 F</a>）。</li></ul>
 <hr>
-<h2 id="s15">6. 从工具到市场概念：三条映射</h2>
+<h2 id="s22">6. 从工具到市场概念：三条映射</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>工具概念</th><th>市场概念</th><th>一句话映射</th></tr></thead><tbody><tr><td>元件参数与直流潮流</td><td>阻塞、分区价、输电权</td><td>谁的注入影响哪个断面，由 PTDF 决定——阻塞定价与 FTR 的物理底座</td></tr><tr><td>短路容量 / SCR</td><td>系统强度资源化、构网型补偿</td><td>弱电网里的&quot;电压硬挺能力&quot;开始按系统服务卖钱（欧洲已有产品雏形，国内看两个细则扩容）</td></tr><tr><td>标幺值与基值</td><td>调度计划与结算文件的口径</td><td>调度文件里的 pu/标幺口径与结算的 MWh/MVA 口径要翻译后再比，直接比必错</td></tr><tr><td>线损（R）</td><td>网损分量</td><td>LMP 三分解的能量+阻塞+网损里，网损是唯一&quot;处处不同且恒为正&quot;的分量</td></tr></tbody></table></div>
 <ul><li><strong>给产品/研究读者的建议</strong>：读任何市场规则时，把&quot;物理变量&quot;（MW、Mvar、kV、pu、断面）与&quot;商务变量&quot;（MWh、元/kWh、容量费）分开抄两列——市场规则 80% 的歧义来自这两列混写。</li></ul>
 <hr>
-<h2 id="s16">7. 算例（D 级：一套两母线系统走三个问题）</h2>
+<h2 id="s23">7. 算例（D 级：一套两母线系统走三个问题）</h2>
 <aside class="note"><p>设定：110 kV 变电站经 50 km 线路接电源侧母线；线路 R = 0.16 Ω/km、X = 0.40 Ω/km（即 R = 8 Ω、X = 20 Ω）；电源侧母线短路容量 2,000 MVA；馈出负荷 50 MW / cosφ 0.95（Q ≈ 16.4 Mvar）。全部合成。</p></aside>
-<h3 id="s17">7.1 正常工况：手算电压降落（有名值）</h3>
+<h3 id="s24">7.1 正常工况：手算电压降落（有名值）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>纵分量</td><td>ΔU = (P·R + Q·X)/U = (50×8 + 16.4×20)/110</td><td>≈ 6.6 kV（6.0%）</td></tr><tr><td>横分量（相角）</td><td>δU = (P·X − Q·R)/U = (1000 − 131)/110</td><td>≈ 7.9 kV</td></tr><tr><td>判断</td><td>电压降落超 6%，其中 Q·X 项 328/728 ≈ 45%</td><td>需无功补偿或抬高送端电压</td></tr></tbody></table></div>
-<h3 id="s18">7.2 故障工况：短路电流与 SCR</h3>
+<h3 id="s25">7.2 故障工况：短路电流与 SCR</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>系统侧等值电抗</td><td>X_S = U²/S_sc = 110²/2,000</td><td>≈ 6.05 Ω</td></tr><tr><td>母线三相短路</td><td>I = U/(√3·X_S) = 110,000/(1.732×6.05)</td><td>≈ 10.5 kA（S_k = 2,000 MVA）</td></tr><tr><td>线路末端短路</td><td>X_Σ = 6.05 + 20 = 26.05 Ω，同式</td><td>≈ 2.4 kA（S_k ≈ 464 MVA）</td></tr><tr><td>冲击峰值</td><td>i_imp = κ·√2·I″，κ 取 1.8（母线处）</td><td>≈ 26.7 kA 峰值</td></tr><tr><td>敏感性：线路加倍</td><td>X_Σ = 46.05 Ω</td><td>≈ 1.4 kA（S_k ≈ 262 MVA）</td></tr><tr><td>SCR 检查</td><td>线路末端接 100 MW 逆变器场站：464/100</td><td>≈ 4.6（尚可）；线路加倍后 262/100 ≈ 2.6，进入弱电网观察区</td></tr></tbody></table></div>
-<h3 id="s19">7.3 同一系统的标幺值重算（方法对照）</h3>
+<h3 id="s26">7.3 同一系统的标幺值重算（方法对照）</h3>
 <aside class="note"><p>取 S_B = 100 MVA、V_B = 110 kV → Z_B = 121 Ω。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>线路阻抗标幺</td><td>(8 + j20)/121</td><td>0.066 + j0.165 pu</td></tr><tr><td>负荷标幺</td><td>(50 + j16.4)/100</td><td>0.50 + j0.164 pu</td></tr><tr><td>电压降落近似</td><td>ΔV ≈ (P·R + Q·X)/V = (0.5×0.066 + 0.164×0.165)/1.0</td><td>≈ 0.060 pu（6.0%）</td></tr><tr><td>结论</td><td>与 7.1 有名值结果一致</td><td>标幺值只是换算，不改变物理</td></tr></tbody></table></div>
-<h3 id="s20">7.4 敏感性：降无功还是增导线</h3>
+<h3 id="s27">7.4 敏感性：降无功还是增导线</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>改动</th><th>电压降落</th><th>备注</th></tr></thead><tbody><tr><td>基准</td><td>—</td><td>6.0%</td><td>—</td></tr><tr><td>就地补偿一半无功</td><td>Q: 16.4 → 8.2 Mvar</td><td>≈ 4.7%</td><td>便宜、见效大</td></tr><tr><td>导线增容（R 减半）</td><td>R: 8 → 4 Ω</td><td>≈ 4.4%</td><td>造价高、施工慢</td></tr><tr><td>两者都做</td><td>Q 减半 + R 减半</td><td>≈ 3.0%</td><td>组合最优</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：降 Q（无功补偿）与降 R（增容）效果同量级，但前者便宜一个数量级——<strong>&quot;无功就地补偿优先&quot;在数据上成立</strong>；这套对比就是&quot;配置多少 Mvar&quot;类投决的雏形（工程版见 <a href="无功电压与电能质量-2026-11.html">无功电压与电能质量</a>）。</li><li>参数全部是演示值，工程计算必须用实测参数与调度口径。</li></ul>
+<h3 id="s28">7.5 短路算例（D 级合成）：系统—线路—变压器—10 kV 母线</h3>
+<aside class="note"><p>网络：外部系统经线路、降压变压器给 10 kV 母线。取 <code>S_B=100 MVA</code>、<code>U_B=U_N=10 kV</code>；系统电抗 <code>X_S=0.10 pu</code>、线路电抗 <code>X_L=0.08 pu</code>，二者均已折算到该基准；变压器 <code>S_N=20 MVA</code>、<code>u_k%=6%</code>。全部为教学假设，忽略 R、负荷电流、电动机和逆变器反馈，故障前电压取 1 pu。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>公式与代入</th><th>答案</th></tr></thead><tbody><tr><td>变压器电抗重折算</td><td><code>X_T=(u_k%/100)×(S_B/S_N)=0.06×100/20</code></td><td><code>0.30 pu</code></td></tr><tr><td>总电抗</td><td><code>X_Σ=X_S+X_L+X_T=0.10+0.08+0.30</code></td><td><code>0.48 pu</code></td></tr><tr><td>10 kV 基准电流</td><td><code>I_B=S_B/(√3U_B)=100/(1.732×10)</code></td><td><code>5.7735 kA</code></td></tr><tr><td>母线三相次暂态短路电流</td><td><code>I″=I_B/X_Σ=5.7735/0.48</code></td><td><code>12.028 kA≈12.03 kA</code></td></tr><tr><td>三相短路容量</td><td><code>S_k=√3U_NI″=1.732×10×12.028</code>；也可 <code>100/0.48</code></td><td><code>208.33 MVA</code></td></tr><tr><td>冲击电流峰值</td><td>仅作 D 级演示，取 <code>K_sh=1.8</code>：<code>i_sh=√2×1.8×12.028</code></td><td><code>30.62 kA</code>（峰值）</td></tr></tbody></table></div>
+<ul><li><strong>答案汇总</strong>：<code>I″≈12.03 kA</code>、<code>S_k≈208.3 MVA</code>、<code>i_sh≈30.62 kA</code>。这些数值只对应上述合成参数与运行方式。</li><li>题目未给发电机电势、<code>X_d</code>、励磁及衰减时间常数，因此不能由这些数据推出独立的稳态短路电流；<code>12.03 kA</code> 是“等值电势 1 pu”的次暂态/周期分量演示值，不能直接当断路器开断电流或真实设备定额。</li></ul>
+<h3 id="s29">7.6 三母线两线路直流潮流（D 级合成）：相角与有功分布</h3>
+<aside class="note"><p>网络为星形：A 为平衡/参考母线，A-B 与 A-C 两条线路，无 B-C 线路。取 <code>S_B=100 MVA</code>、<code>θ_A=0</code>、<code>x_AB=0.10 pu</code>、<code>x_AC=0.20 pu</code>；B、C 为纯负荷母线，净注入分别为 <code>P_B=-120 MW=-1.20 pu</code>、<code>P_C=-80 MW=-0.80 pu</code>。约定 <code>P_ij=(θ_i-θ_j)/x_ij</code>，注入为“发电减负荷”。</p></aside>
+<pre tabindex="0"><code>节点 B：(θ_B-θ_A)/0.10 = -1.20
+        θ_B = -1.20×0.10 = -0.12 rad
+节点 C：(θ_C-θ_A)/0.20 = -0.80
+        θ_C = -0.80×0.20 = -0.16 rad
+线路 A→B：P_AB=(0-(-0.12))/0.10 = 1.20 pu = 120 MW
+线路 A→C：P_AC=(0-(-0.16))/0.20 = 0.80 pu = 80 MW
+平衡机 A：P_A=P_AB+P_AC=2.00 pu=200 MW
+校验：P_A+P_B+P_C=200-120-80=0，且两线潮流分别等于 B、C 负荷。</code></pre>
+<ul><li><strong>答案汇总</strong>：<code>θ_B=-0.12 rad</code>、<code>θ_C=-0.16 rad</code>；A→B 为 120 MW，A→C 为 80 MW，A 点注入 200 MW。负相角表示负荷母线相角滞后于 A。</li><li>直流潮流忽略了电阻与网损、电压幅值变化、无功和线路充电功率，并使用小相角近似；所以这里的“平衡”是忽略网损后的有功平衡，不能据此计算 B/C 母线电压、无功补偿需求或交流线路损耗。</li></ul>
+<h3 id="s30">7.6a 三节点交流 NR 数值迭代（D 级）：雅可比如何把残差压下去</h3>
+<aside class="note"><p>这是与 §7.6 <strong>不同</strong>的独立网络：三母线环形，三条线路均为 <code>r=0.02 pu、x=0.10 pu</code>，不计线路充电功率与变压器变比；<code>S_B=100 MVA</code>。母线 1 为平衡节点，<code>V_1=1.05∠0</code>；母线 2、3 为 PQ 节点，负荷分别为 <code>P_2=90 MW、Q_2=40 Mvar</code> 与 <code>P_3=60 MW、Q_3=30 Mvar</code>。初值取 <code>θ_2=θ_3=0、V_2=V_3=1.00 pu</code>。全部为教学合成参数。</p></aside>
+<p>未知量为 <code>θ_2、θ_3、V_2、V_3</code>（电压修正通常写成 <code>ΔV_i/V_i</code>），方程为 <code>ΔP_2、ΔP_3、ΔQ_2、ΔQ_3</code>。每轮解 4×4 雅可比方程 <code>J·Δx = [ΔP, ΔQ]ᵀ</code>，再更新相角与电压。下表的&quot;最大残差&quot;取四个功率不平衡量绝对值的最大值（pu），状态为该轮更新后的值：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">轮次</th><th style="text-align:right">最大残差（pu）</th><th style="text-align:right">θ₂（rad）</th><th style="text-align:right">θ₃（rad）</th><th style="text-align:right">V₂（pu）</th><th style="text-align:right">V₃（pu）</th></tr></thead><tbody><tr><td style="text-align:right">0（初值）</td><td style="text-align:right">8.0385e-1</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">1.000000</td><td style="text-align:right">1.000000</td></tr><tr><td style="text-align:right">1</td><td style="text-align:right">2.4329e-2</td><td style="text-align:right">−0.069352</td><td style="text-align:right">−0.060172</td><td style="text-align:right">0.997288</td><td style="text-align:right">1.002712</td></tr><tr><td style="text-align:right">2</td><td style="text-align:right">6.3768e-5</td><td style="text-align:right">−0.069652</td><td style="text-align:right">−0.060302</td><td style="text-align:right">0.994765</td><td style="text-align:right">1.000418</td></tr><tr><td style="text-align:right">3</td><td style="text-align:right">4.4721e-10</td><td style="text-align:right">−0.069654</td><td style="text-align:right">−0.060303</td><td style="text-align:right">0.994758</td><td style="text-align:right">1.000412</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：第 1 轮把残差从 <code>10⁻¹</code> 量级压到 <code>10⁻²</code>，第 2 轮到 <code>10⁻⁵</code>，第 3 轮接近 <code>10⁻¹⁰</code>——这就是牛顿法在初值接近解时的<strong>二次收敛</strong>；若初值很差或接近电压失稳点，可能不收敛或收敛到不同解，不能把&quot;多迭代几次&quot;当万能办法。</li><li><strong>收敛后的潮流</strong>：<code>θ₂≈−3.99°、θ₃≈−3.46°</code>，<code>V₂≈0.99476 pu、V₃≈1.00041 pu</code>；平衡节点约送出 <code>152.79 MW + 83.96 Mvar</code>，线路有功约为 1→2 <code>81.54 MW</code>、1→3 <code>71.25 MW</code>、3→2 <code>10.02 MW</code>，全网有功损耗约 <code>2.79 MW</code>（152.79−150）。这些数只对应上述假设。</li><li><strong>与 §7.6 的分工</strong>：交流 NR 能同时给出电压、无功、损耗与相角，可用于安全校核；直流潮流只保留 <code>P–θ</code> 线性关系，适合市场阻塞与 PTDF。两者不能互相替代。</li></ul>
+<h3 id="s31">7.7 自测题（8 道，含答案要点；D 级教学口径）</h3>
+<ol><li><strong>问：正序、负序、零序的相位特征是什么？为什么中性点直接接地系统的单相接地故障可能有很大零序电流？</strong> 答：正序为正常相序且三相对称，负序相序相反，零序三相同相；直接接地提供低阻返回通路，零序电流经故障点、接地中性点和变压器/线路形成回路，故可能很大，但仍取决于三序阻抗。</li><li><strong>问：单相接地、两相短路、两相接地的最简序网连接分别是什么？</strong> 答：金属性单相接地为正、负、零序网络串联；两相短路为正、负序对接且零序断开；两相接地为正序接至负序与零序的并联支路。均需结合故障相别、过渡电阻和接地方式修正。</li><li><strong>问：<code>u_k%=6</code>、<code>S_N=20 MVA</code> 的变压器，在 <code>S_B=100 MVA</code> 下电抗是多少？为什么不能直接取 0.06？</strong> 答：<code>X_T=0.06×100/20=0.30 pu</code>；0.06 是以 20 MVA 为基准的铭牌值，换容量基准必须乘 <code>100/20</code>。</li><li><strong>问：无限大容量系统假设有什么用，又有哪些边界？</strong> 答：它把故障前电压和电源电势近似固定，便于用等值电抗估算周期分量；适用于远端、强电网，不适用于近发电机、电动机反馈、弱电网及限流型逆变器的完整暂态分析。</li><li><strong>问：PQ、PV、平衡节点各已知什么？雅可比矩阵与 Ybus 有何区别？</strong> 答：PQ 已知 P/Q、求 V/θ；PV 已知 P/V、求 Q/θ，Q 越限常转 PQ；平衡节点给定 V/θ并承担 P/Q 平衡。Ybus 描述网络导纳，雅可比描述功率对状态变量的局部灵敏度。</li><li><strong>问：直流潮流保留和忽略了什么？能否用它判断轻载末端过电压？</strong> 答：保留有功—相角和电抗，忽略 R、网损、V/Q、充电功率及相角非线性；不能判断轻载过电压，因为该现象需要电压、无功和对地电纳模型。</li><li><strong>问：CT 为 400/5，二次电流 2 A 时一次电流多少？<code>10P20</code> 中的 10 与 20 分别提示什么？</strong> 答：变比 80，一次电流 <code>80×2=160 A</code>（假设未饱和）；10 表示保护级额定准确限值下复合误差约 10%，20 为准确限值系数量级，实际还须核对二次负担和暂态饱和。</li><li><strong>问：某并网点 <code>S_k=300 MVA</code>、场站额定容量 100 MVA，SCR 是多少？低 SCR 与跟网/构网型有何关系？</strong> 答：<code>SCR=300/100=3.0</code>，仅按本页分带处于相对较强边界；低 SCR 下跟网型 PLL/电流环交互风险更突出，构网型可提供电压源支撑，但仍受限流、能量与多机稳定性约束，且 SCR 不是唯一稳定判据。</li></ol>
 <hr>
-<h2 id="s21">8. 十四个常见坑</h2>
+<h2 id="s32">8. 十四个常见坑</h2>
 <ol><li>把 MVA 当 MW 用（差一个功率因数，容量与电量混算）。</li><li>标幺值不写基值，或换基值时忘乘换算系数。</li><li>把铭牌 uk% 直接当本网络基值下的 pu 阻抗。</li><li>用有功潮流判断线路是否到极限——热稳是 S 不是 P。</li><li>忽略电缆充电功率，轻载过电压找不到原因。</li><li>电压降落只算 P·R 项，漏掉通常更大的 Q·X 项。</li><li>把系统短路容量当常数——运行方式一变（开机少、联络断）它就变。</li><li>弱电网判断不看 SCR 而看&quot;电压等级高不高&quot;。</li><li>用平均额定电压比的简化算法做需要精确变比的计算。</li><li>把功角特性用到逆变器电源上（跟网/构网的稳定机制完全不同）。</li><li>短路校验漏掉冲击系数，按有效值选设备动稳定。</li><li>把 pu 值跨电压等级直接比较（不同 V_B 下的 pu 不可比）。</li><li>用直流潮流回答电压/无功问题（它根本不含这两个变量）。</li><li>把标称电压当运行电压——110 kV 母线实际可能跑在 0.95–1.05 pu 的任何位置。</li></ol>
 <hr>
-<h2 id="s22">9. 观察点</h2>
+<h2 id="s33">9. 观察点</h2>
 <ol><li><strong>参数数据的可获得性</strong>：电网元件参数（尤其 X、SCR）在国内披露有限，公开分析常退化为假设值——跟踪各省披露与工程手册口径。</li><li><strong>构网型并网导则</strong>：SCR 门槛与构网能力要求是否进入并网标准与调度规程（技术见 <a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a>）。</li><li><strong>无功市场化</strong>：无功辅助服务/电压服务是否从&quot;两个细则&quot;走向独立市场产品（对照 <a href="辅助服务与平衡市场对照-2026-11.html">辅助服务与平衡市场对照</a>）。</li><li>本页原理为稳定内容（B 级教科书口径），预计只在术语与标准引用变化时勘误。</li></ol>
 <hr>
-<h2 id="s23">10. 来源与口径</h2>
-<ul><li><strong>原理框架</strong>：电力系统分析类教材通用内容（相量/标幺值/等值电路/短路近似/直流潮流/Y-bus），B 级；不复制任何教材图表与例题。</li><li>工程量级（架空线参数、SCR 阈值、冲击系数）：行业常识口径 B/C，逐项目必须以实测参数与设备铭牌为准。</li><li>与市场概念的映射（§6）为本库综合口径，产品细节以对应模块（潮流阻塞、输电权、辅助服务对照）为准。</li><li>全部算例为 D 级合成（两母线、理想化参数），只演示方法与数量级，不得用于任何工程或结算场景。</li></ul>
+<h2 id="s34">10. 来源与口径</h2>
+<ul><li><strong>原理框架</strong>：电力系统分析类教材通用内容（相量/标幺值/等值电路/短路近似/直流潮流/Y-bus），B 级；不复制任何教材图表与例题。</li><li>工程量级（架空线参数、SCR 阈值、冲击系数）：行业常识口径 B/C，逐项目必须以实测参数与设备铭牌为准。</li><li>与市场概念的映射（§6）为本库综合口径，产品细节以对应模块（潮流阻塞、输电权、辅助服务对照）为准。</li><li>全部算例为 D 级合成（两母线、理想化参数），只演示方法与数量级，不得用于任何工程或结算场景。</li><li>§7.5—§7.7 的新增短路、三母线直流潮流、CT 换算与自测也均为 D 级教学口径；上一条中的“两母线”特指 §7.1—§7.4 的原有算例。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -193,7 +259,7 @@ cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）<
         <a class="related-card" href="故障保护与安全防御-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>电力系统通识 E · 故障、保护与安全防御</b>
-          <span>短路与故障类型、继电保护四性与整定配合、新能源故障电流的特殊性、防孤岛、三道防线、低频减载与黑启动。</span>
+          <span>短路与故障类型、继电保护四性与整定配合、中性点接地与三段式过流定值算例、重合闸/备自投/失灵与纵差保护、新能源故障电流及防孤岛、三道防线、低频减载与黑启动。</span>
         </a>
         <a class="related-card" href="潮流阻塞与节点电价-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -237,31 +303,38 @@ cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）<
             <li class="lv3"><a href="#s7">3.1 线路：R、X、B 各管一件事</a></li>
             <li class="lv3"><a href="#s8">3.2 变压器：阻抗电压与分接头</a></li>
             <li class="lv3"><a href="#s9">3.3 同步发电机：功角与 P-Q 极限</a></li>
-            <li class="lv2"><a href="#s10">4. 无功与电压：为什么必须就地平衡</a></li>
-            <li class="lv2"><a href="#s11">5. 两类问题与其线性化：潮流、短路、直流潮流</a></li>
-            <li class="lv3"><a href="#s12">5.1 潮流：正常工况下"功率怎么流、电压在哪"</a></li>
-            <li class="lv3"><a href="#s13">5.2 短路：故障工况下"电流多大、设备扛不扛得住"</a></li>
-            <li class="lv3"><a href="#s14">5.3 直流潮流与 PTDF：把非线性压成线性</a></li>
-            <li class="lv2"><a href="#s15">6. 从工具到市场概念：三条映射</a></li>
-            <li class="lv2"><a href="#s16">7. 算例（D 级：一套两母线系统走三个问题）</a></li>
-            <li class="lv3"><a href="#s17">7.1 正常工况：手算电压降落（有名值）</a></li>
-            <li class="lv3"><a href="#s18">7.2 故障工况：短路电流与 SCR</a></li>
-            <li class="lv3"><a href="#s19">7.3 同一系统的标幺值重算（方法对照）</a></li>
-            <li class="lv3"><a href="#s20">7.4 敏感性：降无功还是增导线</a></li>
-            <li class="lv2"><a href="#s21">8. 十四个常见坑</a></li>
-            <li class="lv2"><a href="#s22">9. 观察点</a></li>
-            <li class="lv2"><a href="#s23">10. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
+            <li class="lv3"><a href="#s10">3.4 线路 π 型等值与充电功率</a></li>
+            <li class="lv3"><a href="#s11">3.5 非标准变比与变压器分接头</a></li>
+            <li class="lv3"><a href="#s12">3.6 CT/PT：把一次量翻译成二次量</a></li>
+            <li class="lv2"><a href="#s13">4. 无功与电压：为什么必须就地平衡</a></li>
+            <li class="lv2"><a href="#s14">5. 两类问题与其线性化：潮流、短路、直流潮流</a></li>
+            <li class="lv3"><a href="#s15">5.1 潮流：正常工况下"功率怎么流、电压在哪"</a></li>
+            <li class="lv3"><a href="#s17">5.2 短路：故障工况下"电流多大、设备扛不扛得住"</a></li>
+            <li class="lv3"><a href="#s21">5.3 直流潮流与 PTDF：把非线性压成线性</a></li>
+            <li class="lv2"><a href="#s22">6. 从工具到市场概念：三条映射</a></li>
+            <li class="lv2"><a href="#s23">7. 算例（D 级：一套两母线系统走三个问题）</a></li>
+            <li class="lv3"><a href="#s24">7.1 正常工况：手算电压降落（有名值）</a></li>
+            <li class="lv3"><a href="#s25">7.2 故障工况：短路电流与 SCR</a></li>
+            <li class="lv3"><a href="#s26">7.3 同一系统的标幺值重算（方法对照）</a></li>
+            <li class="lv3"><a href="#s27">7.4 敏感性：降无功还是增导线</a></li>
+            <li class="lv3"><a href="#s28">7.5 短路算例（D 级合成）：系统—线路—变压器—10 kV 母线</a></li>
+            <li class="lv3"><a href="#s29">7.6 三母线两线路直流潮流（D 级合成）：相角与有功分布</a></li>
+            <li class="lv3"><a href="#s30">7.6a 三节点交流 NR 数值迭代（D 级）：雅可比如何把残差压下去</a></li>
+            <li class="lv3"><a href="#s31">7.7 自测题（8 道，含答案要点；D 级教学口径）</a></li>
+            <li class="lv2"><a href="#s32">8. 十四个常见坑</a></li>
+            <li class="lv2"><a href="#s33">9. 观察点</a></li>
+            <li class="lv2"><a href="#s34">10. 来源与口径</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="19" data-more-label="展开 19 个小节" data-less-label="收起小节">展开 19 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.17" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="143">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.17）" title="查看更新记录（当前 v2.17）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="146">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.18）" title="查看更新记录（当前 v2.18）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.17</span>
+    <span class="cl-badge-ver">v2.18</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -270,8 +343,8 @@ cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）<
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.17</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.17 · 数据截止 2026-12-07 · 143 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.18</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 146 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -288,7 +361,7 @@ cosφ = P/S     ——力率；过低有力率电费（见无功电压模块）<
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.17 · 2026-12-07 · 143 条记录</span>
+        <span data-changelog-meta>v2.18 · 2026-12-07 · 146 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
