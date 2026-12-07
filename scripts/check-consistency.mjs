@@ -176,6 +176,29 @@ for (const file of versioned) {
     for (let i = 1; i <= max; i += 1) if (!orders.includes(i)) missing.push(i);
     if (missing.length) fail(join(knowledgeDir, 'INDEX_EN-2026-11.md'), 1, `section ${sec} has gaps in order: ${missing.join(',')}`);
   }
+
+  // README section tables must carry the real per-section module counts.
+  const sectionLabels = {
+    'README.md': {
+      foundation: '基础', spot: '现货', forecast: '预测与气象', province: '省级市场', intl: '海外市场',
+      cross: '横向专题', price: '电价', renewable: '新能源', storage: '储能', 'storage-trading': '储能交易',
+      park: '零碳园区', carbon: '碳市场', vpp: '虚拟电厂', index: '索引与决策', research: '调研底稿',
+    },
+    'README_EN.md': {
+      foundation: 'Foundations', spot: 'Spot market', forecast: 'Forecasting & weather', province: 'Provincial markets', intl: 'Overseas markets',
+      cross: 'Cross-cutting topics', price: 'Tariffs', renewable: 'Renewables', storage: 'Storage', 'storage-trading': 'Storage trading',
+      park: 'Zero-carbon parks', carbon: 'Carbon markets', vpp: 'Virtual power plants', index: 'Indexes and decisions', research: 'Research logs',
+    },
+  };
+  for (const [readme, labels] of Object.entries(sectionLabels)) {
+    const text = read(join(root, readme));
+    for (const [sec, label] of Object.entries(labels)) {
+      const re = new RegExp(`^\\|\\s*${label.replace(/[&]/g, '\\&')}\\s*\\|\\s*(\\d+)\\s*\\|`, 'm');
+      const shown = Number(re.exec(text)?.[1]);
+      const actual = bySection.get(sec)?.length ?? 0;
+      if (shown !== actual) fail(join(root, readme), 1, `section row "${label}" shows ${shown}, actual ${actual}`);
+    }
+  }
 }
 
 // 4. Key numbers must appear in both the Chinese and English skill of the same domain.

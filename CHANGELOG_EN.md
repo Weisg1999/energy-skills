@@ -2,6 +2,14 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.17**, data cutoff **2026-12-07**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-07 (fix: README section table and policy-timeliness corrections, version stays v2.17)
+
+- **Fixes**: Foundations 9 → **11** (actually primers A–I plus economics and conventional generation assets; previously "A–G"); overseas wording changed to "16 overseas market dossiers plus overseas storage"; the renewables row drops price forecasting (it belongs to forecast) and adds assessment/testing, power quality, hosting capacity and hydro; the storage row drops hydro/pumped storage (which belongs to renewables) and adds AGC/AVC, state estimation, fleet control, interfaces and cybersecurity; the English parks row now links all three notes.
+- **Timeliness**: the "as of" paragraph moves from 12-02 to 12-07 and now states that 1217 expired, no formal replacement has been verified, and 1656 repealed 889/1123; bilingual footers move from 12-05 to 12-07.
+- **Prevention**: `check-consistency.mjs` now asserts each of the 15 section-row counts in both READMEs against the actual modules.
+- **Verified unchanged**: 186 modules, 12 skills, 32 instance packs (per-skill 7/8/6/4/2/1/1/2/1 match the table), 106 golden Q&As, 22 C-grade tickets / 57 open items / 32 events, 88,654 body lines.
+- **Checks**: build `--check`, consistency and maintenance checks all pass.
+
 ### 2026-12-07 (supplement: general-foundation notes A–D deepened, +617 body lines, version stays v2.17)
 
 - **Scope**: A *Landscape and Participants* adds governance levels and an issue-routing table, internal grid organisation, six contract/agreement types, the market-participant lifecycle, a day in the life of six roles, a career/skills map and 5 self-tests; B *Generation, Transmission, Distribution, Transformation and Use* adds the energy-conversion chain, synchronous machines and n=60f/p, transformers and switchgear, lines/cables and the Ferranti effect, reactive-power intuition, metering boundaries, reliability indices, three hand-calculation examples and 8 self-tests; C *Reform History* adds the pre-reform background, an assessment of Document 5's four goals, the six Document 9 supporting documents matrix, transmission/distribution tariff regulatory periods, spot-market expansion batches, six provincial pathways, international references, unfinished issues and 8 self-tests; D *New Roles and Spot Markets* adds the six-market landscape, a trading-day timeline, renewable bidding and capture prices, a bill breakdown with a grade-D example, retailer risk, revenue exclusivity, a 24-hour duck curve, green-power/certificate/carbon boundaries, access responsibilities and 8 self-tests.
