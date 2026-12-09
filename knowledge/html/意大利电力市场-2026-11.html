@@ -96,7 +96,7 @@
       <p class="lede">七个报价区、MGP/MI/MSD、MACSE 储能容量拍卖、容量市场与 FER X。</p>
       <p class="hook">2026-11 · 七区与 MACSE</p>
       <div class="tags"><span class="tag">IPEX</span><span class="tag">MACSE</span><span class="tag">七个报价区</span></div>
-      <div class="doc-meta"><span>约 19.0k 字</span><span>阅读约 32 分钟</span><span>17 节</span><span>数据截止 2026-11-10</span></div>
+      <div class="doc-meta"><span>约 19.2k 字</span><span>阅读约 32 分钟</span><span>17 节</span><span>数据截止 2026-11-10</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -267,7 +267,7 @@
 <h3 id="s17">3.1 七个报价区</h3>
 <ul><li><strong>Nord</strong>：负荷中心，工业用户多，常为高价区；本地可再生不足以覆盖负荷，需从南部/邻国输入。</li><li><strong>Centro-Nord / Centro-Sud</strong>：过渡区，受南北通道约束；价差方向取决于潮流。</li><li><strong>Sud / Calabria</strong>：可再生富集，外送受限时价格低；储能可用于本地消纳和跨区套利。</li><li><strong>Sicilia / Sardegna</strong>：岛屿系统，互联容量有限；价格波动大，储能价值高。</li><li><strong>报价区价格不是“行政定价”</strong>：由 MGP 出清和输电约束决定；同一大区内部也可能有网络约束，但市场报价区是七个。</li></ul>
 <h3 id="s18">3.2 跨境虚拟区与耦合</h3>
-<ul><li><strong>虚拟区</strong>：法国、瑞士、奥地利、斯洛文尼亚、希腊、马耳他、科西嘉、黑山等以虚拟报价区参与意大利市场（B）。</li><li><strong>跨境容量</strong>：通过 SDAC/SIDC 耦合和显式/隐式容量分配；边境价格受邻国供需和互联线可用容量影响。</li><li><strong>对意大利价格的影响</strong>：北部进口通道、南部/岛屿互联线、跨亚得里亚海线路都会影响分区价格。</li><li><strong>不要按“国家边界”建模</strong>：意大利国内分区 + 跨境虚拟区 + 邻国报价区共同决定价格。</li></ul>
+<ul><li><strong>虚拟区</strong>：法国、瑞士、奥地利、斯洛文尼亚、希腊、马耳他、科西嘉、黑山等以虚拟报价区参与意大利市场（B）。</li><li><strong>跨境容量</strong>：通过 SDAC/SIDC 耦合和显式/隐式容量分配；边境价格受邻国供需和互联线可用容量影响。</li><li><strong>对意大利价格的影响</strong>：北部进口通道、南部/岛屿互联线、跨亚得里亚海线路都会影响分区价格。</li><li><strong>不要按“国家边界”建模</strong>：意大利国内分区 + 跨境虚拟区 + 邻国报价区共同决定价格。</li><li><strong>Terna 已接入 MARI 平台（2026-11-25）</strong>：意大利 mFRR 市场按分阶段方式（phased approach）与已接入国家交换 mFRR 平衡能量（A，ENTSO-E 2026-12-01 公告；Terna 2026-11-06 已公告 11-25 接入预定）。接入只解决能量激活的跨境交换，MSD/MB 的容量采购、报价上限与考核仍按 Terna 本国规则。</li></ul>
 <h3 id="s19">3.3 PUN 与区域价</h3>
 <ul><li><strong>PUN（Prezzo Unico Nazionale）</strong>：全国单一参考价，按分区价格和消费权重计算；主要用于零售参考和价格指数。</li><li><strong>结算用分区价</strong>：发电和负荷按所在报价区价格结算；PUN 不是所有资产的结算价。</li><li><strong>基差风险</strong>：同一项目在 Sud 或 Sicilia，收入可能低于 Nord；做 PPA/零售报价时要加分区基差。</li><li><strong>PUN 的用途</strong>：合同指数、零售报价、市场分析；不能替代项目所在区的捕获价。</li></ul>
 <h3 id="s20">3.4 阻塞与负价</h3>
@@ -626,7 +626,7 @@ CfD 补足 = (80 - 60) × 150,000 = €3.0m</code></pre>
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="146">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="147">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.18）" title="查看更新记录（当前 v2.18）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.18</span>
@@ -639,7 +639,7 @@ CfD 补足 = (80 - 60) × 150,000 = €3.0m</code></pre>
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.18</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 146 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 147 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -656,7 +656,7 @@ CfD 补足 = (80 - 60) × 150,000 = €3.0m</code></pre>
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.18 · 2026-12-07 · 146 条记录</span>
+        <span data-changelog-meta>v2.18 · 2026-12-07 · 147 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

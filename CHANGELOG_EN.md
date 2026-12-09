@@ -2,6 +2,13 @@
 
 This file records energy-skills releases in reverse chronological order. Current version **v2.18**, data cutoff **2026-12-07**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
 
+### 2026-12-07 (supplement: spot-market practice study addendum + trading automation implementation layer, version stays v2.18)
+
+- **Power Spot Market Practice (87→202 non-empty lines, +115)**: the original excerpts and 2026 annotations are unchanged. Adds input/output/owner/failure detail for the 15-step process, a six-market international comparison, the eight domestic chapters' design themes with current links, two grade-D examples (uncongested 200/200 CNY with zero surplus; 80 MW constrained at 200/500 CNY with 24,000 CNY/h surplus; daily clearing 50,780 CNY and an extreme 30-day illustration of 1,523,400 CNY), performance/market-monitoring metrics, a technical-system data flow, chapter-to-current-module navigation and self-tests; unverified provincial details are marked for re-checking.
+- **Trading Automation and AI Agent (262→422 non-empty lines, +160)**: adds declaration/receipt JSON Schema and compatibility rules, MW/MWh conversion, idempotency/lease/state-machine pseudocode with legal transitions, 16 validation rules and a submission gate, nine observability metrics with alert tiers, a test matrix and shadow/canary/rollback, LLM indirect prompt-injection defences and a ban on direct writes to business databases, KMS/RBAC/independent dual review, latency budgets/rate limiting/DR and IANA time zones, a build-vs-buy checklist and seven self-tests.
+- **Review**: no prior lines were lost by set comparison; congestion rent was cross-checked as load payments 95,000 minus generator revenues 71,000, and daily clearing was recomputed; HHI decimal/percentage conventions and 15-minute MW→MWh conversion were clarified.
+- **Counts**: body 89,352 → **89,695 lines** (+343 including blanks); sections 7,824, tables 2,634, code blocks 894, chunks 8,003; changelog entries 146 → 147; modules remain 186. Build, `--check`, consistency and maintenance checks pass.
+
 ### 2026-12-07 (v2.18 release: textbook-style primers A–I completed plus world project/blackout verification, 186 modules)
 
 - **Scope**: releases the A–D deepening (+617 lines), the E–I advanced calculation layers (+468 non-empty lines), I's AC NR table and H's project/blackout verification, together with the previously unreleased README corrections and stronger consistency assertions. The site moves v2.17 → v2.18 (24 SKILLs, bilingual READMEs/CHANGELOGs, assertions, badge and changelog dialog).

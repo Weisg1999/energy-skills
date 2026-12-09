@@ -98,7 +98,7 @@
       <p class="lede">把欧洲 FCR/aFRR/mFRR、法国 MA、英国 BM、意大利 MSD/MB、澳洲 FCAS、美国 Reg/RRS/FRP、日本 EPRX 放到同一张功能表：先分频率、备用、爬坡、电压与黑启动，再比采购、结算、储能资格与收入叠加。</p>
       <p class="hook">2026-11 · 频率 / 备用 / 爬坡 / 平衡</p>
       <div class="tags"><span class="tag">辅助服务</span><span class="tag">平衡市场</span><span class="tag">FCR</span><span class="tag">aFRR</span><span class="tag">mFRR</span><span class="tag">MA</span><span class="tag">FCAS</span><span class="tag">BM</span><span class="tag">EPRX</span></div>
-      <div class="doc-meta"><span>约 14.9k 字</span><span>阅读约 24 分钟</span><span>15 节</span><span>数据截止 2026-11-11</span></div>
+      <div class="doc-meta"><span>约 15.1k 字</span><span>阅读约 24 分钟</span><span>15 节</span><span>数据截止 2026-11-11</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -140,8 +140,8 @@
 <h3 id="s6">1.1 欧盟框架</h3>
 <ul><li><strong>EB Regulation（EU）2017/2195</strong>：规定平衡市场、FCR/aFRR/mFRR、 imbalance settlement 的框架。</li><li><strong>FCR</strong>：频率 containment，秒级、对称、按容量采购；不单独支付能量。</li><li><strong>aFRR</strong>：自动频率恢复，容量 + 能量；能量通过 PICASSO 平台跨境交换。</li><li><strong>mFRR</strong>：人工/自动频率恢复，容量 + 能量；能量通过 MARI 平台跨境交换。</li><li><strong>15 分钟 MTU</strong>：2025-10-01 起多数欧洲市场日前/日内采用 15 分钟；不平衡结算也向 15 分钟靠拢。</li><li><strong>PICASSO/MARI 是平台，不是产品</strong>：产品定义、容量采购、资格仍由各国 TSO 负责；平台只负责能量激活的跨境交换。</li></ul>
 <p><strong>PICASSO/MARI 状态（B 级）</strong></p>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>平台</th><th>作用</th><th>状态</th></tr></thead><tbody><tr><td>PICASSO</td><td>aFRR 能量激活平台</td><td>2022-06-01 上线；截至 2026-10 约 30 个 TSO 接入</td></tr><tr><td>MARI</td><td>mFRR 能量激活平台</td><td>2022 年上线；各国接入进度不一</td></tr><tr><td>TERRE</td><td>RR（替代备用）平台</td><td>部分国家退出/调整；波兰 2025-01-01 退出</td></tr></tbody></table></div>
-<ul><li><strong>接入不等于产品统一</strong>：PICASSO/MARI 接入后，aFRR/mFRR 能量可以跨境交换，但容量采购、报价上限、考核仍按本国规则。</li><li><strong>跨境价格会影响国内出清</strong>：平台价格与本国价格的关系会变化，做回测要区分“平台前/平台后”。</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>平台</th><th>作用</th><th>状态</th></tr></thead><tbody><tr><td>PICASSO</td><td>aFRR 能量激活平台</td><td>2022-06-01 上线；截至 2026-10 约 30 个 TSO 接入</td></tr><tr><td>MARI</td><td>mFRR 能量激活平台</td><td>2022 年上线；<strong>意大利 Terna 2026-11-25 接入</strong>（A，ENTSO-E 2026-12-01 公告），按分阶段方式（phased approach）与已接入国家交换 mFRR 平衡能量；MARI 项目含 29 个 TSO 成员与 3 个观察员</td></tr><tr><td>TERRE</td><td>RR（替代备用）平台</td><td>部分国家退出/调整；波兰 2025-01-01 退出；<strong>项目已于 2026 年 3 月底关闭、LIBRA 平台退役</strong>（A，ENTSO-E TERRE 页）</td></tr></tbody></table></div>
+<ul><li><strong>接入不等于产品统一</strong>：PICASSO/MARI 接入后，aFRR/mFRR 能量可以跨境交换，但容量采购、报价上限、考核仍按本国规则。</li><li><strong>跨境价格会影响国内出清</strong>：平台价格与本国价格的关系会变化，做回测要区分“平台前/平台后”。</li><li><strong>2026-12-09 复核（#21 销项）</strong>：30 分钟 IDCZGCT 于 2026-11-16 扩展至德荷边境生效（MCSC 2026-11-17 新闻稿），累计 16 条竞价区边界完成过渡，目标 2031 年中前全欧；PICASSO 在 2026-11-24 前后无新公告。</li></ul>
 <h3 id="s7">1.2 德国：容量与能量分开的典型</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>产品</th><th>采购粒度</th><th>产品长度</th><th>报价</th><th>定价</th><th>方向</th></tr></thead><tbody><tr><td>FCR</td><td>每日</td><td>4 小时</td><td>容量</td><td>pay-as-clear</td><td>对称（涨/降）</td></tr><tr><td>aFRR 容量</td><td>每日</td><td>4 小时</td><td>容量</td><td>pay-as-bid</td><td>涨/降分开</td></tr><tr><td>aFRR 能量</td><td>每 15 分钟</td><td>15 分钟</td><td>能量</td><td>pay-as-clear</td><td>涨/降分开</td></tr><tr><td>mFRR 容量</td><td>每日</td><td>4 小时</td><td>容量</td><td>pay-as-bid</td><td>涨/降分开</td></tr><tr><td>mFRR 能量</td><td>每 15 分钟</td><td>15 分钟</td><td>能量</td><td>pay-as-clear</td><td>涨/降分开</td></tr></tbody></table></div>
 <ul><li><strong>FCR 只有容量</strong>：不单独支付能量；提供者按容量报价，按 pay-as-clear 结算。</li><li><strong>aFRR/mFRR 容量与能量分开</strong>：容量市场锁定可用容量，能量市场按实际激活结算。</li><li><strong>最小报价 1 MW</strong>：FCR 允许不可分割报价到 25 MW；aFRR/mFRR 能量要求可分割。</li><li><strong>平台</strong>：aFRR 能量通过 PICASSO，mFRR 能量通过 MARI；容量在 regelleistung.net 采购。</li><li><strong>平衡责任</strong>：每个平衡组（Bilanzkreis）必须有 BKV；偏差按不平衡价格结算。</li></ul>
@@ -386,7 +386,7 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="146">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.18" data-cutoff="2026-12-07" data-latest="2026-12-07" data-count="147">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.18）" title="查看更新记录（当前 v2.18）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.18</span>
@@ -399,7 +399,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.18</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 146 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.18 · 数据截止 2026-12-07 · 147 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -416,7 +416,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.18 · 2026-12-07 · 146 条记录</span>
+        <span data-changelog-meta>v2.18 · 2026-12-07 · 147 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -650,6 +650,8 @@ foot: "给国际模型与英文读者"
 | 42 | Anhui Doc. 526 independent-storage capacity price takes effect | 2027-01-01 | Rule (effective) | `fzggw.ah.gov.cn`, `hdj.nea.gov.cn` |
 | 43 | Liaoning / Henan reliable-capacity drafts: check issuance by the proposed effective date | 2027-01-01 | Review (draft) | `fgw.ln.gov.cn`, `fgw.henan.gov.cn` |
 
+**2026-12-09 review outcome (six overdue triggers).** #21 EU market coupling is **resolved**: Terna accessed the MARI platform on 2026-11-25 (ENTSO-E communication note 2026-12-01, grade A), the 30-minute IDCZGCT was extended to the German–Dutch border on 2026-11-16 (MCSC, grade A), and the TERRE project closed at end-March 2026 with the LIBRA platform retired. The other five stay **overdue and open**: #2 no formal issuance of the spot-market basic rules as of 2026-12-09 (consultation closed 2026-11-18 with 162 comments; the 2026-11-23 notice gives no publication timetable); #37 no PPI exemption outcome published by CRE; #25 still no capacity-auction *convocatoria* under Orden TED/966/2026; #30 round-4 results unpublished (bidding window 2027-01-19 to 01-26, final cap prices due in the mid-January 2027 revised guidelines); #39 no formal Guangdong mechanism-price result. Dates are kept in the register until each item is resolved.
+
 ---
 
 ## 5. Answering discipline (short)
