@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.18" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.19" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="186 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
-  <a href="更新清单.md"><img alt="data cutoff 2026-12-07" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
+  <a href="更新清单.md"><img alt="data cutoff 2026-12-09" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
 </p>
 
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.18**，数据截止 **2026-12-07**，正文 89,710 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.19**，数据截止 **2026-12-09**，正文 89,710 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.18 更新**：通识 A–I 完成教材化加深——A–D 补治理/合同、物理手算、改革脉络、市场与账单；E–I 补序网与短路、保护定值、SCUC/ACE、LOLE/EENS 卷积、交流 NR 迭代；世界速览补 15 项互联工程参数与 2003/2021/2025 大停电官方时间线。另含 8 个横向新模块的技能路由、101 问批注与分区检索索引。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.19 更新**：完成六项逾期 P0 触发项复核——欧盟耦合销项（Terna 接入 MARI、TERRE 关闭），新增国家级现货规则 2026-10-15 至年底的制度空窗提示，法国 PL-4 部令、日本 LTDA 第 4 回进展回填，广东与西班牙保留待核状态；同时收录现货市场实务与交易自动化两篇增补（+275 非空行）。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 
@@ -147,7 +147,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 | 可信度登记 | `credibility.json` 维护 22 项 C 级工单、57 项未定事项、32 条事件日历，可过滤不可引用数字 |
 | 生成物管理 | 首页、阅读页、检索索引与可信度文件全部由脚本生成，`--check` 比对，禁止手改 |
 
-截至 **2026-12-07**：814 号 VPP 指引已印发；1217 号有效期已于 2026-10-15 届满，替代现货规则本库尚未核到正式稿（2026-10-19 征求意见稿拟 2027-01-01 施行）；1656 号自 2026-03-01 施行并废止 889/1123 号。2027 机制电价各省进度与结果以省级公告为准（此前 24 省出细则、11 省公示结果，广东 0.300 为公示值）。引用前仍应回到官方原文。
+截至 **2026-12-09**：814 号 VPP 指引已印发；1217 号有效期已于 2026-10-15 届满，替代现货规则本库尚未核到正式稿（2026-10-19 征求意见稿拟 2027-01-01 施行）；1656 号自 2026-03-01 施行并废止 889/1123 号。2027 机制电价各省进度与结果以省级公告为准（此前 24 省出细则、11 省公示结果，广东 0.300 为公示值）。引用前仍应回到官方原文。
 
 ## 维护与贡献
 
@@ -185,5 +185,5 @@ node scripts/check-maintenance.mjs --check
 
 <p align="center">
   <strong>如果这个仓库对你有帮助，欢迎 Star 或分享给电力交易、储能投决与 VPP 同事。</strong><br>
-  <sub>最后更新于 2026-12-07 · <a href="#energy-skills">回到顶部</a></sub>
+  <sub>最后更新于 2026-12-09 · <a href="#energy-skills">回到顶部</a></sub>
 </p>

@@ -7,7 +7,7 @@ description: Policy research and caliber-verification expert — for policy rese
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.18 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
+> **Version**: v2.19 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
 > **Data cutoff**: 2026-12-02. Policy status changes constantly: **before citing any status, re-verify against the corresponding module and the official source**. This skill provides the verification method and routing, not a static conclusions list.
 > **Positioning**: a domain skill injectable into an AI assistant. Once loaded, the AI answers policy-verification and caliber questions for power, storage and carbon markets as a "senior policy researcher" — the deliverable is not "an answer" but "a verifiable answer".
 > **2026-2027 open items (must be flagged when answering)**: the final spot-market basic rules (comments closed, outcome notice published 2026-11-23, not issued as of 2026-12-03, proposed effective 2027-01-01); Doc 1217's trial-rule validity expired 2026-10-15 with no extension found; Guangdong's 2027 mechanism price 0.300 still a published-notice value; Hebei's storage capacity list awaiting the provincial notice; Spain's first capacity-auction convocatoria unpublished; Japan's round-4 LTDA pending.

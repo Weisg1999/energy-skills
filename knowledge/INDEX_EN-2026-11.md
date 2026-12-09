@@ -7,7 +7,7 @@ kind: "索引"
 title: "English Knowledge Index"
 summary: "英文入口：文件地图、关键数字、省级简表、未定事项与答题纪律。"
 tags: ["English","文件地图","Open items"]
-cutoff: 2026-12-02
+cutoff: 2026-12-09
 related: ["m-index","m-qa","m-province"]
 search: "INDEX EN English knowledge index digest knowledge map key figures provincial quick table open items answering discipline 2026 installed capacity carbon compliance"
 confidence: mixed

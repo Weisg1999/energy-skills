@@ -1,6 +1,14 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.18**, data cutoff **2026-12-07**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.19**, data cutoff **2026-12-09**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-09 (v2.19 release: six overdue P0 trigger reviews plus spot-market practice and trading-automation additions, 186 modules)
+
+- **Due reviews**: rechecked the six overdue INDEX_EN §4.1 triggers (#2/#21/#25/#30/#37/#39). **#21 EU market coupling resolved** — Terna accessed MARI on 2026-11-25 (ENTSO-E note 2026-12-01, grade A), 30-minute IDCZGCT extended to the German–Dutch border on 2026-11-16, and the TERRE project closed at end-March 2026 with the LIBRA platform retired; the Italy module and balancing-services comparison were updated and upgraded to grade A.
+- **Important caveat**: flagged a **national spot-rule gap** — Doc. 1217 expired on 2026-10-15 with no extension found, and its replacement remained unissued as of 2026-12-09 (the 2026-11-23 notice only confirmed 162 comments and gave no publication timetable; the draft proposes effect from 2027-01-01). Clarified that Doc. 275 concerns interprovincial trading and must not be conflated with the national basic rules.
+- **Carried forward**: #37 France adds the 2026-10-28 arrêté (JORF n°0254) approving PL 2030-31 parameters, while the PPI exemption outcome and first-auction date remain unverified; #30 Japan LTDA adds round-4 schedule, cap-price revision consultation, the ≥6-hour threshold, 90% revenue payback and procurement volumes, with final values due in the mid-January 2027 revised guidelines; #39 Guangdong and #25 Spain still have no formal result / *convocatoria*, and retain their provisional-status wording.
+- **Content additions (2026-12-07 work)**: Power Spot Market Practice 87→202 non-empty lines (+115) and Trading Automation and AI Agent 262→422 (+160); no prior lines lost and worked examples recomputed.
+- **Counts**: body 89,352 → **89,710 lines**; modules remain **186**; changelog entries 147 → **148**; version v2.18 → **v2.19**, data cutoff 2026-12-07 → **2026-12-09**. Build, `--check`, consistency (330 Markdown files) and maintenance checks all pass.
 
 ### 2026-12-07 (supplement: spot-market practice study addendum + trading automation implementation layer, version stays v2.18)
 

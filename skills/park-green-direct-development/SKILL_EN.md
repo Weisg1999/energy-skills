@@ -7,7 +7,7 @@ description: Zero-carbon park and green-direct-connection development expert —
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.18 (created 2026-12-04) | **Knowledge sources**: `knowledge/综合能源与零碳园区-2026-11.md`, `knowledge/绿电直连-2026-12.md`, `knowledge/数据中心与算力负荷-2026-11.md`, `knowledge/配电网承载力与分布式接入-2026-11.md`, `knowledge/绿证-CCER-CBAM衔接-2026-11.md`, `knowledge/电力系统通识-D-新角色与现货市场.md`
+> **Version**: v2.19 (created 2026-12-04) | **Knowledge sources**: `knowledge/综合能源与零碳园区-2026-11.md`, `knowledge/绿电直连-2026-12.md`, `knowledge/数据中心与算力负荷-2026-11.md`, `knowledge/配电网承载力与分布式接入-2026-11.md`, `knowledge/绿证-CCER-CBAM衔接-2026-11.md`, `knowledge/电力系统通识-D-新角色与现货市场.md`
 > **Data cutoff**: 2026-12-02. Provincial implementing rules (direct-connection prices, TOU, publicly available distribution capacity) are still rolling out — **always re-verify province parameters against the province file and the latest provincial document**; this skill provides the eligibility framework, mode selection and the accounting method.
 > **Green-power and distributed-market routing**: when a park does not qualify for direct connection and must use provincial/inter-provincial green-power trading or buy GECs separately, see `knowledge/绿电交易与绿证市场实务-2026-12.md` (route comparison, cancellation and claims, buyer due diligence); for identities of park rooftop and distributed generation, behind-the-meter/nearby trading, aggregator agency and feeder/transformer-area constraints, see `knowledge/分布式光伏入市-2026-12.md`. Direct connection, green-power trading, GECs and self-consumption are different routes; an environmental attribute may be claimed only once, and contracts must specify ownership, cancellation and evidence delivery.
 
