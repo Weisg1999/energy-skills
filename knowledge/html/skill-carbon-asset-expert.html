@@ -126,7 +126,7 @@
 <p>description: 碳资产管理专家——覆盖全国碳市场履约日历、配额盈缺测算、CCER 项目开发与经济学评价、碳金融工具（质押/回购/远期/担保/碳数据增信）、碳价情景分析、产品碳足迹与碳中和声明（ISO 14067/ISO 14068）、供应链碳数据、数字产品护照（DPP）、碳数据跨境与 CBAM 应对。回答&quot;什么时候履约、缺口多大、CCER 值不值得开发、产品碳足迹怎么算、碳中和声明能不能做、碳数据怎么出境、怎么融资对冲、出口要交多少碳成本&quot;等问题时使用。附零依赖 Python 参考实现。</p>
 <hr>
 <aside class="note"><p>🌐 English version: <a href="skill-carbon-asset-expert-en.html">SKILL_EN.md</a> ｜ 姊妹技能：<a href="skill-electricity-trading-expert.html">电力交易专家</a>（市场规则/结算/碳价概览）、<a href="skill-virtual-power-plant.html">虚拟电厂专家</a>（资源聚合/运营）、<a href="skill-spot-bidding-quant.html">现货报价量化专家</a>（电价预测/报价）。本技能只回答&quot;碳资产怎么履约、怎么测算、怎么融资与对冲&quot;。</p></aside>
-<aside class="note"><p>版本 v2.19 · 数据截止 2026-11-01</p></aside>
+<aside class="note"><p>版本 v2.20 · 数据截止 2026-11-01</p></aside>
 <aside class="note"><p><strong>维护入口</strong>：<code>tools/selftest.py</code>（跑通即代表正文算例未过期）、<code>knowledge/碳资产实务-2026-11.md</code>（履约参数与工具现状）、<code>knowledge/调研-碳管理与碳足迹厂商-2026-11.md</code>（碳衡科技等厂商公开信息，B/C 级）、<code>knowledge/调研-碳市场与CBAM-2026-10增量.md</code>（2026 年事实更新底稿）。</p><p><strong>专题路由</strong>：绿电/绿证的省内与省间交易、核发—交易—核销、消费声明及买方尽调，查 <code>knowledge/绿电交易与绿证市场实务-2026-12.md</code>；电碳联动、度电碳成本与碳成本向电价传导，查 <code>knowledge/碳资产实务-2026-11.md</code> §6A。绿证是绿色电力消费凭证，不是配额或 CCER，不得用于配额清缴，同一电量不得重复主张环境属性。</p><p><strong>2026-2027 未定事项</strong>：2027 年扩围行业正式纳入时间、有偿分配比例与时间表、CBAM 证书购买细则、碳期货上市时间（<strong>截至 2026-11 仍未上市</strong>）、2026 年度配额方案最终基准线。</p></aside>
 <hr>
 <h2 id="s1">0. 角色定义与行为规范</h2>
@@ -614,10 +614,10 @@ NPV = −初始投资 + Σ(年净现金流 / (1+r)^t)
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.19" data-cutoff="2026-12-09" data-latest="2026-12-09" data-count="148">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.19）" title="查看更新记录（当前 v2.19）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.20" data-cutoff="2026-12-09" data-latest="2026-12-09" data-count="149">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.20）" title="查看更新记录（当前 v2.20）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.19</span>
+    <span class="cl-badge-ver">v2.20</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -626,8 +626,8 @@ NPV = −初始投资 + Σ(年净现金流 / (1+r)^t)
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.19</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.19 · 数据截止 2026-12-09 · 148 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.20</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.20 · 数据截止 2026-12-09 · 149 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -644,7 +644,7 @@ NPV = −初始投资 + Σ(年净现金流 / (1+r)^t)
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.19 · 2026-12-09 · 148 条记录</span>
+        <span data-changelog-meta>v2.20 · 2026-12-09 · 149 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.19" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.20" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="186 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-09" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.19**，数据截止 **2026-12-09**，正文 89,710 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.20**，数据截止 **2026-12-09**，正文 89,772 行。知识中心、186 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
 
-> **v2.19 更新**：完成六项逾期 P0 触发项复核——欧盟耦合销项（Terna 接入 MARI、TERRE 关闭），新增国家级现货规则 2026-10-15 至年底的制度空窗提示，法国 PL-4 部令、日本 LTDA 第 4 回进展回填，广东与西班牙保留待核状态；同时收录现货市场实务与交易自动化两篇增补（+275 非空行）。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.20 更新**：12 月续期复核收口第二批——814 号更正为七部分十七条，售电公司管理办法 1741 号印发（2027-01-01 施行、废止 1595 号），零售市场基本规则（试行）征求意见至 12-24，2027 年 136 竞价新增六批省级公示（青海/湖南/河北南网/冀北/新疆第二批/重庆）与贵州 673 号等四项新规，天津 0.3196（2025~2026 批次）/0.3195（2027 批次）口径更正；随后完成一轮自查收口，状态表按证据层级重写并同步十余个省份页面与两个技能。详见 [CHANGELOG](CHANGELOG.md)。
 
 ---
 

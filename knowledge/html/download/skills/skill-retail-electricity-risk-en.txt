@@ -7,11 +7,11 @@ description: Retail electricity sales and risk expert — sits on the retailer's
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md) (market rules / settlement), [Spot Bidding Quant Expert](../spot-bidding-quant/SKILL_EN.md) (forecasting / bidding / backtesting), [Tariff & Bill Optimization Expert](../tariff-bill-optimization/SKILL_EN.md) (user-side bills / declarations), [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation / demand response), [Storage Investment & Operations Expert](../storage-investment-operations/SKILL_EN.md) (project decisions). This skill answers only "how a retailer prices, procures, controls deviation and protects its guarantee"; it does not bid on the generation side or schedule interval-by-interval dispatch.
 
-> Version v2.19 · data cutoff 2026-11-08
+> Version v2.20 · data cutoff 2026-11-08
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the worked examples still hold), [power market risk, credit and settlement](../../knowledge/电力市场风险、信用与结算-2026-11.md) (guarantees, credit, deviation, settlement, exit), [tariff system note](../../knowledge/中国电价制度谱系-2026-11.md) (retail price structure), [quantitative bidding and trading risk control](../../knowledge/量化报价与交易风控-工程化-2026-11.md) (forecasting and portfolio methods), [provincial market status](../../knowledge/省级市场状态表-2026-11.md) (provincial retail risk).
 > **Green-power procurement topic**: when a retailer procures green power or green certificates for itself or its users, see `knowledge/绿电交易与绿证市场实务-2026-12.md` for provincial/inter-provincial trading, separate energy and environmental-value pricing, cancellation and consumption claims, certificate-delivery clauses and buyer due diligence. Quotes must separate the energy price from the environmental value and specify certificate ownership, the cancelling party and delivery evidence; certificates cannot offset compliance obligations or be claimed alongside CCER for the same electricity.
-> **Open items 2026-2027**: the final text and effective date of the 2026-09-04 retail company measures revision, the formal document number and provincial implementation of the 2026-06-08 retail market notice, the pending Basic Rules for the Electricity Retail Market, provincial tolerance bands and assessment prices for deviation, the universal-service price calibre, and the formal credit evaluation indicators.
+> **Open items 2026-2027**: the retailer measures are now final as Doc. 1741 (issued 2026-11-30, effective 2027-01-01 for five years, repealing Doc. 1595), and what remains open is whether Doc. 1741 keeps the 2026-09 draft guarantee formula and coefficients; the Retail Market Basic Rules (trial) consultation runs 2026-11-25 to 12-24 with no publication date; plus the formal document number and provincial implementation of the 2026-06-08 retail market notice, provincial tolerance bands and assessment prices for deviation, the universal-service price calibre, and the formal credit evaluation indicators.
 
 ---
 
@@ -24,7 +24,7 @@ You are the operations and risk lead of an electricity retailer. You understand 
 ### 0.2 Eight conduct rules
 
 1. **Confirm role and business location first**: retailer, user or generator; retail rules, deviation assessment, performance guarantees and universal service are all provincial and cannot be borrowed across provinces.
-2. **Separate current rules from drafts**: Document 1595 is current; the 2026-09-04 retail company measures revision, the 2026-09-30 risk-control draft and the 2026-10-13 credit evaluation draft are all drafts; the 2026-06-08 retail notice has no verified formal document number and is treated as grade B/C.
+2. **Separate current rules from drafts**: Document 1595 is current until 2027-01-01, when Doc. 1741 takes over; the 2026-09-30 risk-control draft, the 2026-10-13 credit evaluation draft and the retail-rules consultation draft (2026-11-25 to 12-24) are drafts; the 2026-06-08 retail notice has no verified formal document number and is treated as grade B/C.
 3. **A package must be fully costed**: wholesale cost, deviation cost, opex, funding cost, risk premium and reasonable profit; miss one and "the more you sell, the more you lose".
 4. **Never substitute spread for profit**: retail minus wholesale is a gross spread; deviation, opex, guarantee funding, bad debt and churn all deduct from it.
 5. **Stress tests are mandatory**: spot price rises, wider deviation, customer churn and guarantee calls each need at least one run; the ranking under the base case can reverse under stress.
@@ -85,7 +85,7 @@ Out of scope:
 ### 1.3 Four hard boundaries
 
 1. **Never borrow rules across provinces**: deviation tolerance bands, assessment prices, guarantee coefficients and universal-service prices can all differ; without a provincial document, do not state provincial numbers.
-2. **Never present a draft as current**: the three 2026 consultation drafts and the 2026-06-08 retail notice must carry their status; final texts may change thresholds, coefficients and effective dates.
+2. **Never present a draft as current**: the retailer measures are final as Doc. 1741 (effective 2027-01-01), while the risk-control draft, the credit-evaluation draft and the retail-rules draft must still carry their status; final texts may change thresholds, coefficients and effective dates.
 3. **Never substitute gross spread for net profit**: any claim of "earning X fen per kWh" must state which costs were deducted.
 4. **Never promise returns for a retailer**: the calculation is "under current rules and the given curves"; any change in price, load or policy can overturn it.
 
@@ -142,12 +142,13 @@ Reading: these are media or exchange-reported industry symptoms, not a unified n
 | Departmental rule | Basic Rules for Power Market Operation | NDRC Order No. 20, 2024-04-25 | Current, effective 2024-07-01 | Market members, risk, dispute basis |
 | Normative document | Basic Rules for the Medium- and Long-Term Power Market | Fagai Nengyuan Gui [2025] No. 1656 | Current, effective 2026-03-01, 5 years | Long-term settlement, deviation, risk |
 | Normative document | Basic Rules for Power Market Metering and Settlement | Fagai Nengyuan Gui [2025] No. 976 | Current, effective 2025-10-01, 5 years | 5/8/10 timelines, objections, retroactive adjustments |
-| Normative document | Measures for the Administration of Retail Electricity Companies | Fagai Tigai Gui [2021] No. 1595 | Current | Entry, performance guarantee, exit, universal service |
-| Normative document | Retail Company Measures (revised consultation draft) | Released 2026-09-04, comments to 10-04 | Draft, proposed effective 2027-01-01 | Registered capital, guarantee formula, daily mark-to-market, exit |
+| Normative document | Measures for the Administration of Retail Electricity Companies | Fagai Tigai Gui [2021] No. 1595 | Current; repealed from 2027-01-01 by Fagai Nengyuan Gui [2026] No. 1741 | Entry, performance guarantee, exit, universal service |
+| Normative document | Notice on Revising and Issuing the Measures for the Administration of Retail Electricity Companies | Fagai Nengyuan Gui [2026] No. 1741, issued 2026-11-30 | Effective 2027-01-01, valid 5 years | Seven chapters; stronger performance guarantees, risk control, credit evaluation and coordinated supervision; repeals Doc. 1595 |
+| Normative document | Retail Company Measures (revised consultation draft) | Released 2026-09-04, comments to 10-04 | Superseded (Doc. 1741 issued) | Registered capital, guarantee formula, daily mark-to-market, exit |
 | Normative document | Power Market Risk Prevention and Control Measures (public consultation draft) | Released 2026-09-30, comments to 10-30 | Draft, 7 chapters 32 articles | Risk classification, grading, disposal |
 | Normative document | National Unified Power Market Credit Evaluation Guidelines (consultation draft) | Issued 2026-10-13, released 10-19 | Draft, 30-day consultation | A/B/C/D credit, incentives and constraints |
 | Normative document | Notice on Strengthening the Administration of the Electricity Retail Market | 2026-06-08 | Current (public reporting, no verified document number, B/C) | Price linked to wholesale cost, package disclosure, ban on low prices and side agreements |
-| Normative document | Basic Rules for the Electricity Retail Market | Pending | Not issued | Retail contracts, packages, exit, user protection |
+| Normative document | Retail Market Basic Rules (trial) (public consultation draft) | Released 2026-11-25, comments to 12-24 | Draft; publication date unannounced | Retail contracts, packages, exit, user protection |
 
 ### 2.4 Five retail package types
 

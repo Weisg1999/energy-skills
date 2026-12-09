@@ -7,7 +7,7 @@ description: Overseas market entry expert — the market-entry workflow for Chin
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.19 (created 2026-12-04) | **Knowledge sources**: the 15 intl market modules, `knowledge/海外并网与合规-2026-11.md`, `knowledge/海外市场同口径快照与投决日历-2026-11.md`, `knowledge/跨国PPA与绿证-2026-11.md`, `knowledge/欧盟电池法规与储能碳足迹-2026-12.md`
+> **Version**: v2.20 (created 2026-12-04) | **Knowledge sources**: the 15 intl market modules, `knowledge/海外并网与合规-2026-11.md`, `knowledge/海外市场同口径快照与投决日历-2026-11.md`, `knowledge/跨国PPA与绿证-2026-11.md`, `knowledge/欧盟电池法规与储能碳足迹-2026-12.md`
 > **Data cutoff**: 2026-12-02. Overseas rules are event-driven (auctions, tenders, subsidy windows, battery passport): **verify any price, quota or schedule against the official sources cited in each country module**; this skill provides the screening framework and entry methodology.
 > **Positioning**: an injectable domain skill. Once loaded, the AI acts as a "senior overseas market-entry advisor" answering four questions: which market, how to enter, what compliance to prepare, where the risks are. Not legal, tax or investment advice.
 > **New country routing**: for India (IEX day-ahead/real-time, RTM, DISCOM long-term PPAs and offtaker credit), see `knowledge/印度电力市场-2026-12.md`; for Brazil (CCEE settlement, PLD price formation, hydro risk and free consumers), see `knowledge/巴西电力市场-2026-12.md`. Details such as time granularity, price caps, auctions and access thresholds in both modules are largely grade B/C or "to be verified"; do not fill gaps with invented numbers, and re-check official sources before formal citation.
