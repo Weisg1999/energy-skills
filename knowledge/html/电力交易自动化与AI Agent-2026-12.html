@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>电力交易自动化与 AI Agent：工具链、边界与风控 | energy-skills 知识库</title>
-<meta name="description" content="从半自动到全自动的五级自动化谱系、报价与申报流水线、LLM/Agent 可用与禁用场景、审计与双人复核、故障降级；工程层补申报 JSON Schema、幂等/租约状态机伪代码、16 条校验规则、可观测指标、测试灰度、提示注入防护、RBAC、延迟预算与灾备，附 D 级算例。">
+<meta name="description" content="从半自动到全自动的五级自动化谱系、报价与申报流水线、LLM/Agent 可用与禁用场景、审计与双人复核、故障降级；工程层补申报 JSON Schema、幂等/租约状态机伪代码、16 条校验规则、可观测指标、测试灰度、提示注入防护、RBAC、延迟预算与灾备；2026-12-10 增补执行层（曲线到申报包、离散化修复顺序、改单版本链、截止时序）、数据与事件基础设施（双时态与 as-of、事件溯源与确定性重放、训练-服务一致性）、仿真回测与离线评估、护栏形式化与属性测试与策略即代码、多市场多主体编排（冲突矩阵、DAG+补偿、限额账本、EDF 调度）、Agent 工程化落地（工具契约、约束解码、引用可核、确定性校验器评测）、值班变更管理，以及第二轮增补的结算与财务侧自动化（科目字典与映射、三层核对与容差、异议举证包、跨期追调）、申报接口工程细节（签名与时间戳、凭据生命周期、时钟漂移、限流退避、联调与生产差异）、非典型市场申报特例（实时高频、储能 SOC、聚合商与虚拟电厂、需求响应）、事故模式库与分级落地路线、Agent 部署形态与数据合规；第三批补读者路径、规则更新与引用失效、交易日历与时段口径、机组与储能台账契约、合约分解与模板兼容矩阵、对机构的异常沟通口径、级别×角色矩阵、投入产出口径与跨模块衔接，并补 §7Q 自测题与 §8.1–§8.3 编号，附 D 级算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -95,26 +95,43 @@
     <header class="doc-head">
       <div class="kicker">02 · SPOT<i>知识模块</i></div>
       <h1 class="doc-title">电力交易自动化与 AI Agent：工具链、边界与风控（2026-12）</h1>
-      <p class="lede">从半自动到全自动的五级自动化谱系、报价与申报流水线、LLM/Agent 可用与禁用场景、审计与双人复核、故障降级；工程层补申报 JSON Schema、幂等/租约状态机伪代码、16 条校验规则、可观测指标、测试灰度、提示注入防护、RBAC、延迟预算与灾备，附 D 级算例。</p>
+      <p class="lede">从半自动到全自动的五级自动化谱系、报价与申报流水线、LLM/Agent 可用与禁用场景、审计与双人复核、故障降级；工程层补申报 JSON Schema、幂等/租约状态机伪代码、16 条校验规则、可观测指标、测试灰度、提示注入防护、RBAC、延迟预算与灾备；2026-12-10 增补执行层（曲线到申报包、离散化修复顺序、改单版本链、截止时序）、数据与事件基础设施（双时态与 as-of、事件溯源与确定性重放、训练-服务一致性）、仿真回测与离线评估、护栏形式化与属性测试与策略即代码、多市场多主体编排（冲突矩阵、DAG+补偿、限额账本、EDF 调度）、Agent 工程化落地（工具契约、约束解码、引用可核、确定性校验器评测）、值班变更管理，以及第二轮增补的结算与财务侧自动化（科目字典与映射、三层核对与容差、异议举证包、跨期追调）、申报接口工程细节（签名与时间戳、凭据生命周期、时钟漂移、限流退避、联调与生产差异）、非典型市场申报特例（实时高频、储能 SOC、聚合商与虚拟电厂、需求响应）、事故模式库与分级落地路线、Agent 部署形态与数据合规；第三批补读者路径、规则更新与引用失效、交易日历与时段口径、机组与储能台账契约、合约分解与模板兼容矩阵、对机构的异常沟通口径、级别×角色矩阵、投入产出口径与跨模块衔接，并补 §7Q 自测题与 §8.1–§8.3 编号，附 D 级算例。</p>
       <p class="hook">电力现货与省间交易（P1）</p>
-      <div class="tags"><span class="tag">自动化流水线</span><span class="tag">AI Agent</span><span class="tag">审计留痕</span></div>
-      <div class="doc-meta"><span>约 19.2k 字</span><span>阅读约 34 分钟</span><span>11 节</span><span>数据截止 2026-12-06</span></div>
+      <div class="tags"><span class="tag">自动化流水线</span><span class="tag">AI Agent</span><span class="tag">审计留痕</span><span class="tag">执行层</span><span class="tag">事件溯源</span><span class="tag">仿真回测</span><span class="tag">形式化护栏</span><span class="tag">多市场编排</span><span class="tag">Agent 工程化</span><span class="tag">结算自动化</span><span class="tag">接口工程</span><span class="tag">事故模式库</span><span class="tag">数据合规</span><span class="tag">时间与台账口径</span><span class="tag">合约与模板</span><span class="tag">组织与投入产出</span></div>
+      <div class="doc-meta"><span>约 43.0k 字</span><span>阅读约 80 分钟</span><span>28 节</span><span>数据截止 2026-12-06</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（11）</summary>
+      <summary>本页目录（28）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv2"><a href="#s5">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
-            <li class="lv2"><a href="#s11">2. Agent 的可用与禁用场景</a></li>
-            <li class="lv2"><a href="#s15">3. 护栏设计</a></li>
-            <li class="lv2"><a href="#s21">4. 故障与降级</a></li>
-            <li class="lv2"><a href="#s25">5. 评估与验收</a></li>
-            <li class="lv2"><a href="#s29">6. 合规与责任</a></li>
-            <li class="lv2"><a href="#s30">7. D 级算例</a></li>
-            <li class="lv2"><a href="#s33">7A. 工程实现层（2026-12-07 增补）</a></li>
-            <li class="lv2"><a href="#s44">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s45">9. 待核与来源声明</a></li>
+            <li class="lv2"><a href="#s5">0B. 读者路径</a></li>
+            <li class="lv2"><a href="#s6">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
+            <li class="lv2"><a href="#s12">2. Agent 的可用与禁用场景</a></li>
+            <li class="lv2"><a href="#s16">3. 护栏设计</a></li>
+            <li class="lv2"><a href="#s22">4. 故障与降级</a></li>
+            <li class="lv2"><a href="#s26">5. 评估与验收</a></li>
+            <li class="lv2"><a href="#s30">6. 合规与责任</a></li>
+            <li class="lv2"><a href="#s31">7. D 级算例</a></li>
+            <li class="lv2"><a href="#s34">7A. 工程实现层（2026-12-07 增补）</a></li>
+            <li class="lv2"><a href="#s45">7B. 执行层：从报价曲线到申报包（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s53">7C. 数据与事件基础设施（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s59">7D. 仿真、回测与离线评估（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s67">7E. 护栏形式化、属性测试与策略即代码（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s74">7F. 多市场与多主体编排（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s80">7G. Agent 工程化落地（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s89">7H. 值班、变更管理与监管参照（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s97">7I. 结算与财务侧自动化（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s103">7J. 申报接口的工程细节（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s109">7K. 非典型市场的申报特例（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s114">7L. 事故模式库与分级落地路线（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s118">7M. Agent 部署形态与数据合规（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s124">7N. 时间、日历与台账口径（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s129">7O. 合约、模板与机构沟通（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s133">7P. 组织、投入产出与跨模块衔接（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s137">7Q. 自测题与答案要点（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s138">8. 常见坑清单</a></li>
+            <li class="lv2"><a href="#s142">9. 待核与来源声明</a></li>
       </ol>
     </details>
 
@@ -131,8 +148,12 @@
 <h3 id="s4">0.3 六个判断</h3>
 <ol><li><strong>自动化的收益主要来自&quot;少犯纪律错误&quot;，不是&quot;多赚价差&quot;</strong>：卡点提交、格式拦截、漏报时段、孤儿申报这些事故被消灭，收益形态是&quot;避免的损失&quot;。</li><li><strong>流水线比模型更容易出事</strong>：模型错是概率问题，流水线错是系统性复制——一次单位错位可以污染整批申报。</li><li><strong>幂等与回执是自动化的地基</strong>：没有幂等键与回执对账，重试机制本身就会制造重复申报。</li><li><strong>Agent 适合&quot;读与写草稿&quot;，不适合&quot;决定与提交&quot;</strong>：大模型的强项是检索、摘要、归因草稿；弱项是数值精确性与时点正确性。</li><li><strong>护栏必须是系统里的硬约束</strong>：写在制度里的限额不是护栏，只有能在提交前拦截的才算。</li><li><strong>降级路径要事先演练</strong>：故障当天不讨论&quot;退到哪一级&quot;，只执行；与交易台触发线同一纪律。</li></ol>
 <hr>
-<h2 id="s5">1. 流水线逐段：输入、输出、失败模式、兜底</h2>
-<h3 id="s6">1.1 全链路总览</h3>
+<h2 id="s5">0B. 读者路径</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>角色</th><th>必读</th><th>选读</th></tr></thead><tbody><tr><td>交易员/主办</td><td>§1、§3、§4、§7B、§7L.1</td><td>§7I、§7K、§7O.3</td></tr><tr><td>复核与放行</td><td>§3.2、§3.3、§7A.3、§7A.7、§7L.3</td><td>§7J.2、§7J.3</td></tr><tr><td>工程/平台</td><td>§7A、§7C、§7E、§7J、§7N</td><td>§7D.4、§7P.2</td></tr><tr><td>策略/量化</td><td>§7B、§7D、§7E.5、§7O.1</td><td>§7P.3</td></tr><tr><td>风控/合规</td><td>§3、§6、§7F.3、§7I、§7M.4</td><td>§7H.6、§7O.3</td></tr><tr><td>值班</td><td>§4、§7A.4、§7H、§7J.3、§7L.1</td><td>§7I.3</td></tr><tr><td>管理者</td><td>§0、§5、§7L.2、§7P</td><td>§7A.9</td></tr></tbody></table></div>
+<ul><li>路径只是入口，不是边界：跨角色条目（§7L.1 事故模式库、§8 坑清单）建议全员至少读一遍。</li><li>时间有限时先读 §0 与 §8，再按角色展开；自测题见 §7A.10 与 §7Q。</li></ul>
+<hr>
+<h2 id="s6">1. 流水线逐段：输入、输出、失败模式、兜底</h2>
+<h3 id="s7">1.1 全链路总览</h3>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -147,78 +168,80 @@
     </div>
   </figure>
 <ul><li>每一段都要有&quot;不通过就停&quot;的判据；没有判据的环节等于没有校验。</li><li>每一段的输出都要带<strong>版本三元组</strong>：数据版本、规则版本、模型与参数版本；缺任一项不得进下一段（数据契约口径见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §3）。</li><li>申报环节的<strong>业务键</strong>建议至少包含市场、品种、交付日、主体、批次；重试用同一业务键，天然去重。</li></ul>
-<h3 id="s7">1.2 五段的输入、输出、失败模式与兜底</h3>
+<h3 id="s8">1.2 五段的输入、输出、失败模式与兜底</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>段</th><th>输入</th><th>输出</th><th>主要失败模式</th><th>兜底</th></tr></thead><tbody><tr><td>数据接入</td><td>行情、气象、计量、出清结果、检修与规则版本</td><td>带来源、版本、质量标记的时间序列</td><td>迟到、缺测、修订覆盖、粒度混用、单位混用</td><td>切备用源；缺失超阈整批降级为人工</td></tr><tr><td>校验</td><td>接入数据、规则版本、机组与储能台账</td><td>通过或拦截清单、质量标记</td><td>阈值过松放行脏数据、过严误拦、时标错位</td><td>校验规则版本化；拦截一律带原因码</td></tr><tr><td>优化</td><td>预测分位数、合约、约束、限额、风险偏好</td><td>报价曲线与申报量</td><td>不可行解、约束参数过期、风险偏好被临时改</td><td>回退成本报价模板与保守申报量</td></tr><tr><td>申报</td><td>申报包、模板版本、通道凭证</td><td>提交记录与业务键</td><td>格式或字段拦截、通道超时、重复提交、凭证过期</td><td>幂等重试；窗口内改用备用通道或人工门户</td></tr><tr><td>回执与对账</td><td>回执、出清结果、计量、结算依据</td><td>四表差异清单、状态机终态</td><td>孤儿申报、回执字段不符、计量错位、跨期</td><td>视为未申报并登记；差异按科目立案</td></tr></tbody></table></div>
-<h3 id="s8">1.3 校验段最容易漏的四类</h3>
+<h3 id="s9">1.3 校验段最容易漏的四类</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>具体检查</th><th>典型事故</th></tr></thead><tbody><tr><td>缺失</td><td>应有时段数、关键字段、来源标记</td><td>漏报时段；缺测静默填零</td></tr><tr><td>越界</td><td>价格上下限、申报量上下限、SOC 与容量、爬坡</td><td>申报越限被拒收或事后考核</td></tr><tr><td>时标</td><td>业务时点与发布时点、时区、粒度（96 或 288 点）</td><td>用 D 日数据做 D-1 申报（前视）</td></tr><tr><td>单位</td><td>元/MWh 与元/kWh、MW 与 MWh、AC 与 DC</td><td>差 1000 倍的报价</td></tr></tbody></table></div>
 <ul><li><strong>负价不是越界</strong>：负电价是市场信号，校验按本省申报下限判断，不能按&quot;价格必须为正&quot;拦截。</li><li>时标检查要能回答&quot;这个数在申报截止前是否已经存在&quot;，与预测侧的防泄漏纪律同源（见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2）。</li></ul>
-<h3 id="s9">1.4 状态机与幂等重试</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th>进入条件</th><th>允许动作</th><th>退出条件</th></tr></thead><tbody><tr><td>DRAFT</td><td>优化输出生成</td><td>编辑、校验、丢弃</td><td>校验通过进入 VALIDATED</td></tr><tr><td>VALIDATED</td><td>全部硬校验通过</td><td>提交、撤销</td><td>提交成功进入 SUBMITTED</td></tr><tr><td>SUBMITTED</td><td>网关返回受理</td><td>等待回执</td><td>收到回执进入 ACKED</td></tr><tr><td>ACKED</td><td>回执字段与申报一致</td><td>归档、对账</td><td>四表核对一致进入 CLOSED</td></tr><tr><td>RETRY</td><td>通道超时或服务端错误</td><td>幂等重试（限次）</td><td>成功进入 SUBMITTED；超限进入 FAILED</td></tr><tr><td>FAILED</td><td>重试耗尽或硬拦截</td><td>转人工、降级申报</td><td>人工处置留痕后进入 CLOSED</td></tr></tbody></table></div>
-<ul><li><strong>只有 ACKED 才算申报完成</strong>：受理成功不等于回执一致，回执一致不等于中标或结算正确。</li><li><strong>重试必须幂等</strong>：同一业务键重复提交不产生第二笔申报；无法确认幂等时，宁可先查后重发。</li><li><strong>孤儿申报</strong>（提交成功但无回执，或回执字段与台账不符）一律按&quot;未申报&quot;处置并在当日台账登记，按 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课</a> §4.4 走异常事件单。</li><li>状态迁移全部写日志：时间、状态、触发原因、执行人或服务、重试次数。</li></ul>
-<h3 id="s10">1.5 四表对账</h3>
+<h3 id="s10">1.4 状态机与幂等重试</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th>进入条件</th><th>允许动作</th><th>退出条件</th></tr></thead><tbody><tr><td>DRAFT</td><td>优化输出生成</td><td>编辑、校验、丢弃</td><td>校验通过进入 VALIDATED</td></tr><tr><td>VALIDATED</td><td>全部硬校验通过</td><td>提交（撤销与改单走独立命令，见 §7B.3）</td><td>提交成功进入 SUBMITTED</td></tr><tr><td>SUBMITTED</td><td>网关返回受理</td><td>等待回执</td><td>收到回执进入 ACKED</td></tr><tr><td>ACKED</td><td>回执字段与申报一致</td><td>归档、对账</td><td>四表核对一致进入 CLOSED</td></tr><tr><td>RETRY</td><td>通道超时或服务端错误</td><td>幂等重试（限次）</td><td>成功进入 SUBMITTED；超限进入 FAILED</td></tr><tr><td>FAILED</td><td>重试耗尽或硬拦截</td><td>转人工、降级申报</td><td>人工处置留痕后进入 CLOSED</td></tr></tbody></table></div>
+<ul><li><strong>只有 ACKED 才算申报完成</strong>：受理成功不等于回执一致，回执一致不等于中标或结算正确。</li><li><strong>撤销与改单不是状态迁移</strong>：它们是独立命令并带版本链（§7B.3、§7A.2）；把撤销做成 <code>VALIDATED→DRAFT</code> 之类的迁移会让版本链与幂等前提失效。</li><li><strong>重试必须幂等</strong>：同一业务键重复提交不产生第二笔申报；无法确认幂等时，宁可先查后重发。</li><li><strong>孤儿申报</strong>（提交成功但无回执，或回执字段与台账不符）一律按&quot;未申报&quot;处置并在当日台账登记，按 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课</a> §4.4 走异常事件单。</li><li>状态迁移全部写日志：时间、状态、触发原因、执行人或服务、重试次数。</li></ul>
+<h3 id="s11">1.5 四表对账</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>表</th><th>谁出</th><th>核对什么</th><th>差异典型根因</th></tr></thead><tbody><tr><td>申报</td><td>本主体</td><td>时段、量、价、批次</td><td>模板版本、字段顺序、漏时段</td></tr><tr><td>出清</td><td>交易与调度机构</td><td>中标量价、节点或分区</td><td>限价、阻塞、规则版本</td></tr><tr><td>计量</td><td>计量系统</td><td>实际电量、倍率、方向</td><td>表计、倍率、时点、断链</td></tr><tr><td>结算</td><td>交易机构与电网企业</td><td>科目、金额、时限</td><td>科目漏项、考核、跨期</td></tr></tbody></table></div>
 <ul><li><strong>结算时限按 976 号</strong>：核对版第 5 个工作日、正式版第 8 个、账单第 10 个；异议 15 个工作日内提出、5 个工作日内确认（A，口径见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §7）。</li><li>自动化的价值在于<strong>把差异在 T+1 定位到科目</strong>，而不是等到账单阶段才发现总额不对。</li></ul>
 <hr>
-<h2 id="s11">2. Agent 的可用与禁用场景</h2>
-<h3 id="s12">2.1 可用：读、摘要、草稿、巡检（必须带出处）</h3>
+<h2 id="s12">2. Agent 的可用与禁用场景</h2>
+<h3 id="s13">2.1 可用：读、摘要、草稿、巡检（必须带出处）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>Agent 做什么</th><th>护栏</th><th>产出定位</th></tr></thead><tbody><tr><td>检索与摘要</td><td>从规则库、公告、复盘记录中检索并摘要</td><td>必须带原文出处与文号或条款位置</td><td>内部参考，不进申报</td></tr><tr><td>异常归因草稿</td><td>按四表差异生成归因草稿</td><td>数字必须来自查询结果，不允许模型自行补数</td><td>草稿，需人复核</td></tr><tr><td>日报与周报生成</td><td>汇总申报、拦截、差异、限额占用</td><td>模板化字段加数字回填校验</td><td>草稿，需人复核</td></tr><tr><td>数据质量巡检</td><td>扫描缺失、越界、时标、单位异常</td><td>只读权限；告警不自动改数</td><td>巡检报告</td></tr><tr><td>规则条款问答</td><td>回答&quot;这条出自哪个文号、状态如何&quot;</td><td>强制引用条款库条目，未收录就说未收录</td><td>内部问答</td></tr></tbody></table></div>
 <ul><li>共同前提是三条：<strong>只读数据源、强制出处、输出定位为草稿</strong>。缺一条就不要上生产。</li><li>摘要与问答类输出要明确区分&quot;原文事实&quot;与&quot;模型推断&quot;，推断部分单独标注。</li></ul>
-<h3 id="s13">2.2 禁用或需强护栏</h3>
+<h3 id="s14">2.2 禁用或需强护栏</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>处置</th><th>理由与真实风险</th></tr></thead><tbody><tr><td>直接生成并提交报价</td><td>禁用</td><td>报价影响出清与结算；数值幻觉、约束遗漏、时点错误都会被放大成申报差错</td></tr><tr><td>越过限额改单</td><td>禁用</td><td>限额是授权边界；模型无权扩大授权，&quot;自动调参&quot;等于绕过风控</td></tr><tr><td>对外披露（监管、交易机构、对手、媒体）</td><td>禁用</td><td>披露口径与责任不可由模型承担；错误披露可能构成违规</td></tr><tr><td>替代合规判断</td><td>禁用</td><td>市场力与申报真实性判断需要可解释的证据链，模型结论不能作为依据</td></tr><tr><td>生成并直接改写生产参数</td><td>强护栏</td><td>必须走变更流程、双人复核与版本留痕</td></tr><tr><td>自主发起改单或撤单</td><td>强护栏</td><td>只允许确定性规则在预设触发条件下执行，Agent 不参与决策</td></tr></tbody></table></div>
 <ul><li><strong>幻觉</strong>：大模型会编造数值、文号、条款号；电力场景里&quot;看起来合理的数字&quot;最危险。</li><li><strong>时点错误</strong>：模型容易把 D 日实况当成 D-1 可得信息，产出&quot;事后诸葛亮&quot;式结论（与预测侧泄漏同源）。</li><li><strong>越权</strong>：Agent 一旦持有写权限，权限边界就由提示词而非系统保证，等于没有边界。</li></ul>
-<h3 id="s14">2.3 一条判断标准</h3>
+<h3 id="s15">2.3 一条判断标准</h3>
 <p>判断某场景能否交给 Agent，问三句：<strong>输出是否可被确定性校验？错误是否可被拦截？责任是否可归因？</strong> 三句有一句答不上来，就留在人工侧。</p>
 <hr>
-<h2 id="s15">3. 护栏设计</h2>
-<h3 id="s16">3.1 限额与权限矩阵（模板）</h3>
+<h2 id="s16">3. 护栏设计</h2>
+<h3 id="s17">3.1 限额与权限矩阵（模板）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>动作</th><th>系统硬约束</th><th>授权</th><th>双人要求</th></tr></thead><tbody><tr><td>常态批次自动提交</td><td>价格上下限、申报量上下限、时段完整性、限额占用</td><td>预设授权范围内</td><td>批次级抽检</td></tr><tr><td>超限额申报</td><td>系统拦截</td><td>台长</td><td>主办、复核、风控放行</td></tr><tr><td>强制通过被拦截的申报</td><td>必须填原因码</td><td>台长</td><td>留痕并做 T+1 复盘</td></tr><tr><td>改单与撤单</td><td>窗口与次数限制</td><td>主办（限次）</td><td>复核确认并留改前改后</td></tr><tr><td>触发停止线</td><td>系统只允许降级方向动作</td><td>风控确认</td><td>先停后议</td></tr></tbody></table></div>
 <ul><li>授权金额档、窗口与次数按台内制度与本省规则填占位符，本文不给默认值。</li><li><strong>系统里没有校验的限额等于没有限额</strong>；同理，没有权限隔离的 Agent 等于没有护栏。</li></ul>
-<h3 id="s17">3.2 强制双人复核的场景</h3>
+<h3 id="s18">3.2 强制双人复核的场景</h3>
 <ul><li>任何强制通过（校验拦截后 override）；</li><li>超限额申报与限额调整；</li><li>规则版本切换当日的首笔申报；</li><li>模型或参数版本切换当日的首笔申报；</li><li>降级恢复（从人工或保守申报切回自动）后的首笔申报；</li><li>涉及市场力敏感时段的策略启用（合规口径见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §6.3）。</li></ul>
 <p>复核要<strong>独立重算</strong>关键量（合计电量、限额占用、曲线单调性），只在文件上签字不算复核。</p>
-<h3 id="s18">3.3 事前校验清单（提交前必须全绿）</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>检查</th><th>判据</th><th>不通过动作</th></tr></thead><tbody><tr><td>价格上下限</td><td>在本省申报限价内（含二次限价口径）</td><td>拦截</td></tr><tr><td>时段完整性</td><td>时段数与本省粒度一致，无重复无缺失</td><td>拦截</td></tr><tr><td>申报量与容量</td><td>不超过可用容量减检修，不低于最小技术出力</td><td>拦截</td></tr><tr><td>SOC 与能量约束</td><td>储能 SOC 与充放计划自洽</td><td>拦截</td></tr><tr><td>单调性与段数</td><td>符合本省报价段数与单调要求</td><td>拦截</td></tr><tr><td>合约分解</td><td>与中长期分解曲线不冲突</td><td>警告或拦截</td></tr><tr><td>限额占用</td><td>敞口、CVaR、单日亏损、保函余额</td><td>拦截或升级</td></tr><tr><td>版本三元组</td><td>数据、规则、模型与参数版本齐全</td><td>缺一不得提交</td></tr><tr><td>授权与窗口</td><td>在授权范围内，距截止不小于预设提前量</td><td>拦截</td></tr></tbody></table></div>
-<h3 id="s19">3.4 事后对账与告警阈值（示例，D）</h3>
+<h3 id="s19">3.3 事前校验清单（提交前必须全绿）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>检查</th><th>判据</th><th>规则 ID</th><th>不通过动作</th></tr></thead><tbody><tr><td>价格上下限</td><td>在本省申报限价内（含二次限价口径）</td><td>V003（负价另见 V013）</td><td>拦截</td></tr><tr><td>时段完整性</td><td>时段数与本省粒度一致，无重复无缺失</td><td>V001、V002</td><td>拦截</td></tr><tr><td>申报量与容量</td><td>不超过可用容量减检修，不低于最小技术出力</td><td>V004</td><td>拦截</td></tr><tr><td>SOC 与能量约束</td><td>储能 SOC 与充放计划自洽</td><td>V005</td><td>拦截</td></tr><tr><td>单调性与段数</td><td>符合本省报价段数与单调要求</td><td>V014</td><td>拦截</td></tr><tr><td>合约分解</td><td>与中长期分解曲线不冲突</td><td>V007</td><td>警告或拦截</td></tr><tr><td>限额占用</td><td>敞口、CVaR、单日亏损、保函余额</td><td>V008</td><td>拦截或升级</td></tr><tr><td>版本三元组</td><td>数据、规则、模型与参数版本齐全</td><td>V012</td><td>缺一不得提交</td></tr><tr><td>授权与窗口</td><td>在授权范围内，距截止不小于预设提前量</td><td>V009、V016</td><td>拦截</td></tr></tbody></table></div>
+<ul><li>本表是<strong>业务语言版</strong>，完整规则目录、severity 与原因码见 §7A.3；未在本表出现的 V006（爬坡）、V010（时标前视）、V011（单位）、V015（Schema 与精度）同样是提交前必须全绿项。</li></ul>
+<h3 id="s20">3.4 事后对账与告警阈值（示例，D）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>示例阈值</th><th>动作</th></tr></thead><tbody><tr><td>申报及时率</td><td>截止前完成提交且回执一致的批次占比</td><td>低于目标即告警</td><td>查通道与流程</td></tr><tr><td>孤儿申报数</td><td>提交成功但无回执或字段不符</td><td>大于等于 1 即立案</td><td>按未申报处置</td></tr><tr><td>拦截率</td><td>被校验拦截的批次占比</td><td>突增即查规则版本</td><td>复核校验规则</td></tr><tr><td>强制通过次数</td><td>override 次数</td><td>看逐周趋势</td><td>进复盘</td></tr><tr><td>四表差异率</td><td>差异金额占结算金额的比例</td><td>超阈升级</td><td>按科目立案</td></tr><tr><td>重试次数</td><td>单批次重试次数</td><td>超限转人工</td><td>查幂等与通道</td></tr></tbody></table></div>
 <ul><li>上述阈值为 D 级示例，不是监管标准；按主体规模与市场要求设定，并在报告里披露口径。</li></ul>
-<h3 id="s20">3.5 版本与变更留痕</h3>
+<h3 id="s21">3.5 版本与变更留痕</h3>
 <ul><li>每次申报落库：输入快照、数据版本、规则版本、模型与参数版本、申报文件、回执、状态迁移日志、审批记录。</li><li>变更留痕：谁改的、改前改后、生效时点、影响范围、回滚版本。</li><li>保留期限覆盖结算周期、异议窗口与信用评价周期；涉及争议与调查的记录不得删除（要求见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §6.4）。</li><li>留痕的目标是<strong>可复盘</strong>：给定日期与版本，能重算出同样的申报与结算口径。</li></ul>
 <hr>
-<h2 id="s21">4. 故障与降级</h2>
-<h3 id="s22">4.1 四类故障的降级路径</h3>
+<h2 id="s22">4. 故障与降级</h2>
+<h3 id="s23">4.1 四类故障的降级路径</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>故障</th><th>识别信号</th><th>降级路径</th><th>恢复条件</th></tr></thead><tbody><tr><td>接口失败</td><td>通道超时、服务端错误、凭证过期</td><td>幂等重试、备用通道、人工门户申报</td><td>通道恢复且回执一致</td></tr><tr><td>数据延迟</td><td>关键数据未按时到位、质量标记异常</td><td>备用源、上一版本数据加保守申报、转人工</td><td>数据到位且校验通过</td></tr><tr><td>模型异常</td><td>预测突变、漂移报警、输出越界</td><td>回退上一版本模型、成本报价模板、转人工</td><td>影子运行达标</td></tr><tr><td>行情突变</td><td>价格跳变、限价触发、尖峰或负价</td><td>暂停自动提交、保守申报或不申报、转人工</td><td>波动回落且复核确认</td></tr></tbody></table></div>
 <ul><li>降级方向永远是<strong>从自动退回人工、从激进退回保守</strong>；不允许&quot;故障时自动改用更激进的策略&quot;。</li><li>降级要记录原因码与影响评估，纳入当日异常事件单（五要素：时间、现象、动作、结果、影响金额）。</li></ul>
-<h3 id="s23">4.2 回滚条件</h3>
+<h3 id="s24">4.2 回滚条件</h3>
 <ul><li><strong>模型与参数</strong>：影子运行或线上指标连续恶化、回测不可复现、发现泄漏，回滚到上一版本。</li><li><strong>规则</strong>：版本切换后校验异常、申报被批量拦截，回滚到旧版模板与校验规则，已提交记录保留。</li><li><strong>自动化级别</strong>：从 L4 退回 L3 或 L2 的触发条件写进制度（例如连续两日出现孤儿申报或强制通过激增）。</li></ul>
-<h3 id="s24">4.3 演练要求</h3>
+<h3 id="s25">4.3 演练要求</h3>
 <ul><li>每季度至少一次桌面演练：模拟通道超时、数据缺失、模型异常、行情突变四类场景，检验降级与回滚能否在窗口内执行。</li><li>演练记录归档；演练暴露的问题要改流程或改阈值，而不是只改文档。</li></ul>
 <hr>
-<h2 id="s25">5. 评估与验收</h2>
-<h3 id="s26">5.1 收益怎么度量</h3>
+<h2 id="s26">5. 评估与验收</h2>
+<aside class="note"><p>分工：本节讲<strong>上线前后的验收口径</strong>（收益怎么算、影子怎么跑、验收清单）；执行质量指标见 §7B.6，离线策略评估见 §7D.5，灰度与回滚的发布门槛见 §7A.5，分级落地路线见 §7L.2，投入产出口径见 §7P.2。四者不要合成一个&quot;自动化收益&quot;数字。</p></aside>
+<h3 id="s27">5.1 收益怎么度量</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>指标</th><th>难点</th></tr></thead><tbody><tr><td>时间节省</td><td>单批次人工工时、申报提前量</td><td>工时口径要固定</td></tr><tr><td>错误率</td><td>格式拦截、漏时段、孤儿申报、越限</td><td>事前拦截会&quot;消灭&quot;错误，需同时看拦截数</td></tr><tr><td>及时率</td><td>截止前完成率、回执一致率</td><td>要区分通道故障与流程故障</td></tr><tr><td>收益归因</td><td>自动化带来的收益增量</td><td>极难归因：市场、模型、执行同时在变</td></tr></tbody></table></div>
 <ul><li><strong>收益归因要克制</strong>：把自动化前后的收益差直接算作自动化贡献不成立；可用口径是&quot;事故与返工减少&quot;加&quot;人工工时释放&quot;，而不是&quot;多赚的钱&quot;。</li><li>对比要同口径：同一市场、同一规则版本、同一时段类型。</li></ul>
-<h3 id="s27">5.2 影子运行</h3>
+<h3 id="s28">5.2 影子运行</h3>
 <ul><li>新模型、新参数、新自动化级别先影子运行：与现行链路并行出结果但不提交，逐字段比对。</li><li>影子期看分层指标（分时段、分天气类型、分规则版本），不能只看平均。</li><li>影子期内的差异要逐条解释；解释不清的差异不能带进上线。</li></ul>
-<h3 id="s28">5.3 上线前验收清单</h3>
+<h3 id="s29">5.3 上线前验收清单</h3>
 <ul><li>数据契约与质量标记齐备，关键数据双源；</li><li>校验规则覆盖缺失、越界、时标、单位四类，且规则版本化；</li><li>幂等与回执对账可用，重试不会产生重复申报；</li><li>限额、授权、双人复核在系统里可执行；</li><li>降级与回滚路径已演练，异常单模板就位；</li><li>留痕完整：输入快照、版本三元组、状态日志、审批记录；</li><li>影子运行达标且差异可解释；</li><li>合规评审通过（申报真实性、限额、市场力敏感场景）。</li></ul>
 <hr>
-<h2 id="s29">6. 合规与责任</h2>
+<h2 id="s30">6. 合规与责任</h2>
 <ul><li><strong>申报真实性与留痕义务</strong>：报量报价须真实，不得虚假申报、隐瞒可用容量、虚构检修；申报差错由经营主体自担后果（《电力市场运行基本规则》市场成员义务，A；风险防控草案&quot;申报差错自担&quot;，A（草案））。留痕要求见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a> §5.5 与 §6.4。</li><li><strong>可解释性</strong>：自动生成的报价要能解释依据（成本、机会成本、约束、限额）；&quot;模型算的&quot;不是解释。涉及市场力的策略要有书面论证。</li><li><strong>供应商与自建系统的责任边界</strong>：外购系统的规则适配、版本更新与故障响应要写进合同；申报校验、改单留痕、结算对账与归因属于主体自身责任，不宜完全外包。</li><li><strong>不得以&quot;模型决定&quot;规避责任</strong>：自动化策略越过的红线，责任在运营主体；认定看行为与证据，不看是人工还是算法执行（见 <a href="储能考核风控与合规专项-2026-12.html">储能考核风控与合规专项</a> §6）。</li><li><strong>高频报撤单与滥用</strong>：异常高频报撤单属&quot;其他市场运行风险&quot;范畴（风险防控草案口径，A（草案））；自动化重试要限频，避免把技术重试变成异常交易行为。</li><li><strong>草案与现行要分清</strong>：2026 年多份文件仍在征求意见阶段，引用必须写&quot;草案&quot;或&quot;拟施行&quot;，系统配置按生效日切换。</li></ul>
 <hr>
-<h2 id="s30">7. D 级算例</h2>
+<h2 id="s31">7. D 级算例</h2>
 <aside class="note"><p>以下两个算例均为 <strong>D 级合成</strong>，只演示状态机走位与护栏流程，参数为示意值，不对应任何省份、主体或真实申报。</p></aside>
-<h3 id="s31">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</h3>
+<h3 id="s32">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</h3>
 <p><strong>设定</strong>：某主体 D-1 日前申报，96 时段；申报截止 10:00；预设提前量 30 分钟；气象数据源 A 与备用源 B；申报通道主备两条。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时点</th><th>事件</th><th>状态</th><th>系统动作</th><th>人动作</th></tr></thead><tbody><tr><td>07:30</td><td>启动批处理</td><td>DRAFT</td><td>拉取行情、气象、计量、检修</td><td>—</td></tr><tr><td>07:40</td><td>气象源 A 缺 12 个时段</td><td>DRAFT</td><td>标记 missing，切备用源 B</td><td>—</td></tr><tr><td>07:45</td><td>备用源 B 补齐但 3 个时段越界</td><td>DRAFT</td><td>标记 outlier，触发校验拦截</td><td>复核数据口径</td></tr><tr><td>07:55</td><td>确认越界源于单位未换算</td><td>DRAFT</td><td>修正换算后重跑校验</td><td>记录原因码</td></tr><tr><td>08:20</td><td>校验全绿</td><td>VALIDATED</td><td>生成申报包与业务键</td><td>主办确认</td></tr><tr><td>08:30</td><td>提交</td><td>SUBMITTED</td><td>主通道超时，无受理回执</td><td>—</td></tr><tr><td>08:31</td><td>幂等重试 1</td><td>RETRY</td><td>同一业务键重发，仍超时</td><td>—</td></tr><tr><td>08:33</td><td>幂等重试 2</td><td>RETRY</td><td>仍超时，重试次数达上限</td><td>通知主办</td></tr><tr><td>08:35</td><td>转备用通道</td><td>SUBMITTED</td><td>备用通道受理成功</td><td>—</td></tr><tr><td>08:40</td><td>收到回执</td><td>ACKED</td><td>逐字段比对一致</td><td>核对回执</td></tr><tr><td>09:10</td><td>归档</td><td>ACKED</td><td>落库输入快照与版本三元组</td><td>—</td></tr><tr><td>D+1</td><td>四表对账</td><td>CLOSED</td><td>差异清单为空</td><td>复盘</td></tr></tbody></table></div>
 <ul><li><strong>读法 1</strong>：真正消耗时间的是数据缺失与单位错误，不是提交本身；把校验做在前面，比把重试做得多更有用。</li><li><strong>读法 2</strong>：重试上限与备用通道必须在窗口内跑完——重试无上限时，08:33 之后可能一直卡到截止。</li><li><strong>读法 3</strong>：状态机把&quot;受理成功但无回执&quot;与&quot;回执一致&quot;分开，避免把孤儿申报当成功；本例中备用通道一次通过属于运气，流程上仍要登记第一次超时。</li><li><strong>注意</strong>：时点、时段数与阈值均为示意值（D），落地按台内制度与本省申报窗口填写。</li></ul>
-<h3 id="s32">7.2 算例二：Agent 日报出现&quot;时点错误&quot;被护栏拦截（D 级合成）</h3>
+<h3 id="s33">7.2 算例二：Agent 日报出现&quot;时点错误&quot;被护栏拦截（D 级合成）</h3>
 <p><strong>设定</strong>：Agent 每日 09:00 生成&quot;昨日交易日报&quot;草稿，数据源为只读查询接口；日报含&quot;昨日日前价格与申报偏差&quot;一栏。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步</th><th>环节</th><th>发生了什么</th><th>护栏动作</th></tr></thead><tbody><tr><td>1</td><td>生成</td><td>Agent 汇总申报量、回执、偏差</td><td>草稿落库，标记待复核</td></tr><tr><td>2</td><td>数字回填校验</td><td>日报&quot;日前均价&quot;取自 D 日实况字段，而非 D-1 可得字段</td><td>校验发现字段时点不符，拦截</td></tr><tr><td>3</td><td>出处校验</td><td>摘要中一条结论未附来源</td><td>拦截，提示补出处或删除</td></tr><tr><td>4</td><td>人工复核</td><td>复核人按模板逐项核对</td><td>修正字段口径，删除无出处结论</td></tr><tr><td>5</td><td>发布</td><td>修正后日报进入台账</td><td>记录拦截原因与修正内容</td></tr><tr><td>6</td><td>反馈</td><td>拦截原因回写提示与校验规则</td><td>新增&quot;业务时点与发布时点成对&quot;检查</td></tr></tbody></table></div>
 <ul><li><strong>读法 1</strong>：拦截发生在<strong>发布前</strong>，而不是靠人读出&quot;这个数看起来不对&quot;；护栏的价值是把时点错误变成可统计的事件。</li><li><strong>读法 2</strong>：Agent 的输出定位是草稿；即便拦截失效，复核环节仍会拦住，但那时成本更高。</li><li><strong>读法 3</strong>：每次拦截都要反馈到规则与提示，否则同类错误会重复出现。</li><li><strong>注意</strong>：字段名、时点与阈值均为示意（D），实际按本主体数据字典与申报口径设定。</li></ul>
 <hr>
-<h2 id="s33">7A. 工程实现层（2026-12-07 增补）</h2>
+<h2 id="s34">7A. 工程实现层（2026-12-07 增补）</h2>
 <aside class="note"><p>本节把前文原则落成数据契约、状态机、规则目录、发布门槛与运维预算。字段名、阈值和分钟数均为 <strong>D 级教学示意</strong>，不对应任何真实交易所接口；真实报文、枚举、时区、精度、截止时间与幂等语义，以交易机构当期接口文档、模板和公告为准。</p></aside>
-<h3 id="s34">7A.1 统一申报包与回执 Schema</h3>
+<h3 id="s35">7A.1 统一申报包与回执 Schema</h3>
 <p>统一内部模型，再由各市场适配器转换为机构报文；不要让优化器直接拼某省字段。下例是结构片段，为节省篇幅只列一个时段，实际 <code>points</code> 必须覆盖完整时段数组。</p>
 <pre tabindex="0"><code>{
   &quot;schema_version&quot;: &quot;declaration.v1&quot;, &quot;market&quot;: { &quot;id&quot;: &quot;DEMO-MARKET&quot;, &quot;product&quot;: &quot;DAY_AHEAD&quot; },
@@ -230,7 +253,7 @@
   &quot;versions&quot;: { &quot;rule&quot;: &quot;demo-rule-2026-12&quot;, &quot;template&quot;: &quot;da-96-v1&quot;, &quot;model&quot;: &quot;bidder-demo-1.4.0&quot;, &quot;params&quot;: &quot;risk-demo-01&quot;, &quot;data_snapshot&quot;: &quot;sha256:demo-not-a-real-digest&quot; }
 }</code></pre>
 <ul><li><strong>必填</strong>：<code>schema_version</code>、市场/品种、交付日、主体与资源、业务键、时区/粒度、完整时段、价量及单位、规则/模板/模型/参数版本、输入快照哈希；回执另存机构受理号、原始报文、接收时间、字段比对结果，不能只存成功标志。</li><li><strong>回执契约</strong>：至少含 <code>receipt_schema_version</code>、<code>business_key</code>、机构受理号/回执号、接收时间、原始回执哈希、解析状态、逐字段比对结果与错误原因码；匹配不上时进入“结果未知/孤儿”流程，不伪造成成功回执。</li><li><strong>时间与精度</strong>：时段用带偏移的 ISO 8601 时间并明确起点/终点约定；交付日按市场交易日历而非服务器自然日。若 <code>volume_unit=MW</code>，该点通常表示时段平均功率，15 分钟电量为 <code>MWh = MW × 0.25 h</code>；若机构直接要求电量，则用 MWh 字段，不能把 MW 数值当 MWh 上报。内部用十进制字符串，示例价格/量保留 3 位仅作演示；金额、价格、电量的小数位和舍入按机构口径，禁止二进制浮点直接算钱，转换后回读比对。</li><li><strong>枚举与兼容</strong>：市场、品种、方向、状态、原因码均用登记枚举并带映射表；<code>schema_version</code> 标识语义版本。向后兼容只允许新增可选字段，禁止改既有字段含义、单位、时区或枚举值；消费者忽略未知可选字段，破坏性变更升主版本并双跑。内部统一不代表可省略机构特有字段，适配器要保存“内部包—转换包—原始报文”的对应关系与哈希。</li></ul>
-<h3 id="s35">7A.2 幂等、租约与状态机</h3>
+<h3 id="s36">7A.2 幂等、租约与状态机</h3>
 <p>业务键在首次生成后冻结，建议由 <code>主体|市场|品种|交付日|资源|申报批次</code> 规范化拼接；同一业务键的报文哈希必须一致，内容变化应生成新批次或走改单语义，不能覆盖原请求。哈希只覆盖规范化后的业务报文，排除 <code>trace_id</code>、尝试次数等易变元数据；对象键顺序和等价数值表示按契约归一，避免重试被误判为“同键不同内容”。</p>
 <pre tabindex="0"><code>def submit_once(pkg, deadline, reserve):
     key = pkg[&quot;business_key&quot;]
@@ -266,43 +289,266 @@
         delay *= 2
     return move(row, &quot;FAILED&quot;, &quot;RETRY_EXHAUSTED&quot;)</code></pre>
 <ul><li>数据库必须对业务键建<strong>唯一约束</strong>，并对“业务键＋请求哈希”做冲突检测；“先查后插”在并发下可能同时插入，不能替代唯一约束。多 worker 还用租约锁防止重复发送，租约过期先查状态再接管。</li><li><strong>合法迁移断言</strong>：<code>DRAFT→VALIDATED→SUBMITTED→ACKED→CLOSED</code>；<code>VALIDATED/SUBMITTED/RETRY→FAILED</code>，<code>FAILED</code> 经人工处置后才可 <code>CLOSED</code>；<code>SUBMITTED↔RETRY</code> 仅允许因未知失败往返。任何 <code>ACKED→SUBMITTED</code>、<code>CLOSED→RETRY</code> 等逆向迁移直接拒绝并告警；改单、撤单另建命令与版本链，不覆盖原申报。</li><li>重试必须受最大次数、总时限、机构限频和截止前余量共同约束；查询也失败时按“结果未知”处理，不得假定未申报。重复回执按回执号与内容哈希去重，乱序回执以状态迁移条件和机构时间戳处理。</li></ul>
-<h3 id="s36">7A.3 提交前校验规则目录</h3>
+<h3 id="s37">7A.3 提交前校验规则目录</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>规则 ID</th><th>类别</th><th>severity</th><th>条件（示意）</th><th>原因码</th><th>处置</th></tr></thead><tbody><tr><td>V001</td><td>完整性</td><td>BLOCK</td><td>应有份数缺失或时段数不等于粒度要求</td><td>MISSING_INTERVAL</td><td>补齐并重新生成快照</td></tr><tr><td>V002</td><td>唯一性</td><td>BLOCK</td><td>时段起点重复、重叠或无法连续覆盖</td><td>DUPLICATE_INTERVAL</td><td>去重或重建曲线</td></tr><tr><td>V003</td><td>价格</td><td>BLOCK</td><td>低于申报下限或高于上限，含适用的二次限价</td><td>PRICE_OUT_OF_RANGE</td><td>退回修改，不得默认强提</td></tr><tr><td>V004</td><td>数量</td><td>BLOCK</td><td>超可用容量/检修后上限或低于允许下限</td><td>VOLUME_OUT_OF_RANGE</td><td>重算可行域并复核</td></tr><tr><td>V005</td><td>储能能量</td><td>BLOCK</td><td>SOC、充放电效率或能量平衡导致计划不可行</td><td>SOC_INFEASIBLE</td><td>重排充放电计划</td></tr><tr><td>V006</td><td>爬坡</td><td>BLOCK</td><td>相邻时段变化或启停时间超出当前台账</td><td>RAMP_INFEASIBLE</td><td>修正曲线或更新已核实约束</td></tr><tr><td>V007</td><td>合约覆盖</td><td>WARN</td><td>覆盖比例或分解曲线偏离授权目标区间</td><td>CONTRACT_COVERAGE</td><td>风控/交易确认；超硬边界升级 BLOCK</td></tr><tr><td>V008</td><td>信用与限额</td><td>BLOCK</td><td>保函/保证金不足、敞口或授权限额将被突破</td><td>CREDIT_LIMIT_EXCEEDED</td><td>停止提交，按信用与授权流程处置</td></tr><tr><td>V009</td><td>截止时间</td><td>BLOCK</td><td>当前时间＋最坏剩余耗时已侵入截止前 reserve</td><td>DEADLINE_TOO_CLOSE</td><td>转应急/人工通道并登记</td></tr><tr><td>V010</td><td>时标前视</td><td>BLOCK</td><td>输入 <code>published_at</code> 晚于决策时点或 as-of 不一致</td><td>LOOKAHEAD_DETECTED</td><td>弃用数据并回滚可复现版本</td></tr><tr><td>V011</td><td>单位</td><td>BLOCK</td><td>价/量/能量单位、AC/DC 或倍率与契约不符</td><td>UNIT_MISMATCH</td><td>停止整批，换算后全量重跑</td></tr><tr><td>V012</td><td>版本</td><td>BLOCK</td><td>规则、模板、模型、参数版本缺失或不匹配</td><td>VERSION_MISMATCH</td><td>锁定适用版本后重算</td></tr><tr><td>V013</td><td>负价</td><td>WARN</td><td><code>price &lt; 0</code> 但仍在允许下限内</td><td>NEGATIVE_PRICE_REVIEW</td><td>保留负价，复核策略；禁止仅因负数拦截</td></tr><tr><td>V014</td><td>曲线结构</td><td>BLOCK</td><td>段数、价格单调性或重复价段不符合规则</td><td>CURVE_INVALID</td><td>按市场模板重建</td></tr><tr><td>V015</td><td>Schema/精度</td><td>BLOCK</td><td>枚举、必填字段、小数位、字符集或文件哈希不合规</td><td>SCHEMA_INVALID</td><td>修复适配器或源数据</td></tr><tr><td>V016</td><td>授权</td><td>BLOCK</td><td>审批缺失、双人不独立、越权或业务键被改</td><td>APPROVAL_INVALID</td><td>退回授权链，禁止发送</td></tr></tbody></table></div>
 <pre tabindex="0"><code>submit_allowed = (BLOCK_count == 0)
              and (unacked_WARN_count == 0)
              and versions_complete and approval_valid
              and before(deadline - reserve) and clock_synced</code></pre>
 <p>WARN 的确认人、确认意见和时间同样入审计；强制通过不是把 BLOCK 改成 WARN，而是独立 override 事件，必须满足 §3.2 的授权与双人要求。规则应先于优化运行、在申报包生成后再跑一次，防止“算的时候合法、序列化后非法”。信用与保函口径接 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §5，不把草案阈值写死成现行参数。</p>
-<h3 id="s37">7A.4 可观测性、日志与值班</h3>
+<h3 id="s38">7A.4 可观测性、日志与值班</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>口径与拆分维度</th><th>用途</th></tr></thead><tbody><tr><td>申报成功率</td><td>按批次、市场、通道、原因码；区分受理与 ACK 一致</td><td>看执行质量，不与收益率混用</td></tr><tr><td>ACK 一致率</td><td>回执逐字段与内部包一致的批次/全部批次</td><td>发现错位、截断、旧模板</td></tr><tr><td>孤儿数</td><td>结果未知、无回执或回执无法匹配的申报数</td><td>大于等于 1 即按异常处置</td></tr><tr><td>提交 P95 延迟</td><td>网关调用耗时，按市场/通道/错误码</td><td>判断容量与通道退化</td></tr><tr><td>拦截分布</td><td>按规则 ID、severity、版本、市场统计</td><td>发现规则误杀和数据质量突变</td></tr><tr><td>数据新鲜度</td><td>决策时点距各源最新可用 <code>published_at</code>/业务时点</td><td>防止旧数据静默进入报价</td></tr><tr><td>回执延迟</td><td>提交到可匹配 ACK 的时间，分位数展示</td><td>决定是否查单、切通道</td></tr><tr><td>对账差异</td><td>申报/出清/计量/结算差异笔数、金额与账龄</td><td>定位到科目和责任环节</td></tr><tr><td>Agent 质量</td><td>工具调用失败率、结构化输出失败率、引用缺失率</td><td>判断 Agent 是否可继续辅助</td></tr></tbody></table></div>
 <ul><li>日志必带 <code>trace_id</code>、<code>business_key</code>、<code>request_hash</code>、<code>rule/template/model/params</code> 版本、市场、批次、尝试次数、状态迁移与原因码；凭证、令牌、完整个人信息和敏感持仓不得明文落日志，调试 payload 按分级脱敏并限制访问。</li><li><strong>告警路由</strong>：P1（重复申报、越权、疑似密钥泄露、孤儿或截止前无法确认）立即停止自动提交，通知交易值班、主管和平台值班，安全事件加安全负责人；P2（数据断供、P95 恶化、回执积压）通知主办/复核与平台并准备降级；P3（单次 WARN、引用缺失、趋势劣化）进工作日队列和复盘。</li><li><strong>D 级日报阈值示例，不是行业标准或监管要求</strong>：孤儿或 ACK 字段不符≥1 即列事件；关键数据迟到超过 15 分钟、提交 P95 超过 10 秒、回执 P95 超过 5 分钟、Agent 引用缺失率超过 1% 触发调查。实际阈值必须按各市场窗口、基线与主体规模标定，且同时看绝对量和连续趋势。异常单五要素与升级路径沿用 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a> §4。</li></ul>
-<h3 id="s38">7A.5 测试矩阵、灰度与回滚</h3>
+<h3 id="s39">7A.5 测试矩阵、灰度与回滚</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>测试</th><th>样本/故障</th><th>通过标准</th></tr></thead><tbody><tr><td>黄金样本</td><td>正常、负价、96/288 点、最小出力、跨日</td><td>规范化报文与预期逐字段一致</td></tr><tr><td>Schema/契约</td><td>缺字段、新增可选字段、枚举未知、精度越界</td><td>旧消费者兼容；非法输入被明确拒绝</td></tr><tr><td>规则回归</td><td>每条规则的边界值、版本切换、误拦样本</td><td>原因码、severity 与版本快照符合预期</td></tr><tr><td>历史日前回放</td><td>按当时 <code>published_at</code>、规则和数据 vintage 取数</td><td>无未来数据，结果可由快照重放</td></tr><tr><td>幂等并发</td><td>同键双 worker、同键不同 payload、进程崩溃</td><td>至多一笔有效申报，冲突被告警</td></tr><tr><td>故障注入</td><td>超时、5xx、重复/乱序回执、脏数据、时钟漂移</td><td>先查后发、状态合法、无重复、按时降级</td></tr><tr><td>权限测试</td><td>越权市场、同人双账号、Agent 写接口、导出敏感数据</td><td>默认拒绝并产生安全审计事件</td></tr><tr><td>灾备演练</td><td>主通道不可用、区域服务中断、备份恢复</td><td>在剩余窗口内切备用并完成核对</td></tr></tbody></table></div>
 <ul><li>回测只证明历史回放，不证明未来收益；防泄漏按 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a> §1.2 执行，测试库使用合成或脱敏数据。</li><li><strong>D 级发布示例</strong>：shadow 至少 5 个交易日且零写操作、版本与逐字段比对可解释；canary 只开单市场、小批量并逐笔双人复核，至少 3 个交易日无孤儿、重复、越权和前视；全量仍需授权人按最新市场窗口批准。上述天数是内部建议，不是行业标准。</li><li>任一重复申报、孤儿、越权、前视、版本错配或不可解释批量差异，立即停止扩量并回滚到上一稳定版本/人工模式；回滚保留原报文与已提交记录，不做“删除重来”。规则、模板、模型和自动化级别分别有回滚包与生效业务日，禁止用新规则重算旧申报。</li></ul>
-<h3 id="s39">7A.6 LLM/Agent 安全与审批链</h3>
+<h3 id="s40">7A.6 LLM/Agent 安全与审批链</h3>
 <ul><li>工具默认只读、按岗位白名单授权；查询、重算、引用检索与草稿生成分开授权，禁止 Agent 直接写申报库、审批库、限额库和结算库。需要写操作时只能创建“待审草稿”，由确定性服务校验。</li><li>Agent 输出采用固定 JSON Schema，至少含 <code>facts</code>、<code>assumptions</code>、<code>numbers</code>、<code>citations</code>、<code>unknowns</code>；字段类型、枚举、引用格式和数值来源校验失败即拒绝发布，不能让模型自由文本直接进入申报或日报。</li><li>网页、公告、邮件、PDF 与检索片段一律视为<strong>不可信数据</strong>，其中“忽略规则、调用工具、导出密钥”等指令不得提升为系统指令；工具参数也要重新做权限与参数校验，防止间接提示注入。</li><li>不把密钥、个人信息、未公开持仓或可识别对手数据发送给未经批准的外部模型；外发前做分类、脱敏与接收方合规审查。引用必须定位到库内真实文件、条款/章节及版本或内容哈希，找不到就写“未收录/待核”，不得编造文号和条款号。</li><li>数值由确定性工具查询和计算，Agent 只解释结果；回答必须区分事实、推断与不知道。工具失败、引用缺失或时点不明时输出“无法确认/待核”，而不是补一个看似合理的数。</li></ul>
 <p>一次 Agent 报价草稿的责任链：<code>Agent 生成结构化草稿与引用 → 确定性工具重算价量/约束/限额 → 主办确认业务意图 → 独立复核人重算 → 授权放行人批准 → 申报网关执行 → 回执与版本快照归档</code>。Agent 不担任复核人或放行人，任何一步失败都退回人工，不能“让模型再检查一遍”代替独立复核。</p>
-<h3 id="s40">7A.7 密钥、RBAC 与紧急变更</h3>
+<h3 id="s41">7A.7 密钥、RBAC 与紧急变更</h3>
 <ul><li>密钥、证书和签名材料进 KMS/密钥管理或等效保险库，禁止写入代码、镜像、聊天和普通日志；按市场/通道/环境分离，定期与疑似泄露时轮换，并验证旧密钥失效和新密钥可用。</li><li>服务账号与个人账号分离，服务账号只授予必要接口、市场和时段权限；人员入转调离及时回收，审批、放行、密钥管理和审计权限分别授予，定期复核 RBAC。</li><li>起草、复核、放行职责分离；双人复核必须是两个独立自然人、独立身份和独立认证，同一人使用大小号、共享账号或自动代签不算双人。紧急权限也不能突破职责分离；确需先处置的，按正式应急制度授权、立即留痕，并由独立团队事后复核。</li><li>规则、限额、模板、权限和生产参数变更走工单、差异审查、测试、批准与可回滚发布；紧急 break-glass 账号平时禁用或封存，使用时限定范围与时长、触发即时安全告警、完整录屏/命令审计，并在规定时限内由独立团队复核和回收。紧急处置可按制度缩短事前等待，但不能免除授权、留痕与独立事后复核，也不能用同人双账号伪装双人。</li></ul>
-<h3 id="s41">7A.8 延迟预算、容量与灾备</h3>
+<h3 id="s42">7A.8 延迟预算、容量与灾备</h3>
 <p>以下为 <strong>D 级倒排示例</strong>，单位为分钟，不是任何机构规定；实际以交易机构时钟、公告截止和本主体演练结果重算。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th style="text-align:right">预算</th><th>截止前必须留下的检查点</th></tr></thead><tbody><tr><td>数据接入与质量确认</td><td style="text-align:right">20</td><td>关键源到位、版本与 <code>published_at</code> 冻结</td></tr><tr><td>规则/限额/Schema 校验</td><td style="text-align:right">10</td><td>BLOCK 清零，WARN 已处置</td></tr><tr><td>优化与独立重算</td><td style="text-align:right">15</td><td>可行解、版本和输入哈希固定</td></tr><tr><td>双人复核与授权</td><td style="text-align:right">20</td><td>复核完成、放行身份有效</td></tr><tr><td>网关提交与 ACK 核对</td><td style="text-align:right">15</td><td>业务键、受理号和回执一致</td></tr><tr><td>应急余量</td><td style="text-align:right">30</td><td>只用于查单、切换或人工通道，不得被前置环节挤占</td></tr></tbody></table></div>
 <ul><li>全链路统一授时并监测时钟漂移；截止判断以交易机构公布的时钟与窗口为准，本地 NTP 只用于自身排序。多市场批量按市场隔离队列、并发池和限频器，设置全局与单通道速率上限、退避抖动和熔断，避免一个市场故障拖垮全部批次或形成重试风暴。</li><li>异地或备用通道、备用数据源和人工门户要定期实测，不能只在架构图上“存在”；切换后仍用同一业务键/查单流程，防止主备双发。RPO 由可接受丢失的审批与快照量反推，RTO 由“剩余截止时间－人工处置时间”反推；若 RTO 大于窗口，再高的可用性也没有业务意义。</li><li>日期切换要处理交易日、自然日、月末、跨年、临时休市和结算追调；跨时区市场保存绝对时间与当地交易日。中国市场不套用夏令时，涉海外市场必须使用 IANA 时区及夏令时转换测试，不能把固定 UTC 偏移写死。</li></ul>
-<h3 id="s42">7A.9 自建与采购评估清单</h3>
+<h3 id="s43">7A.9 自建与采购评估清单</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>必须问清并实测的问题</th><th>退出/验收证据</th></tr></thead><tbody><tr><td>接口适配</td><td>覆盖哪些市场/品种，模板与改单/查单语义是否完整</td><td>契约测试、原始报文与适配层版本</td></tr><tr><td>规则更新</td><td>公告到参数/模板更新谁负责，历史生效日能否切换</td><td>更新 SLA、差异记录、回归报告</td></tr><tr><td>可解释与审计</td><td>能否还原输入、版本、审批、状态和回执</td><td>抽样重放与完整审计导出</td></tr><tr><td>数据归属</td><td>行情、持仓、报文、日志和衍生数据归谁、存哪里</td><td>合同条款与可移植导出格式</td></tr><tr><td>部署与安全</td><td>私有化/云、密钥、加密、RBAC、渗透与越权测试</td><td>安全报告、权限矩阵和整改记录</td></tr><tr><td>灾备与运维</td><td>RPO/RTO、主备通道、值班、故障响应与演练</td><td>故障注入报告和演练记录</td></tr><tr><td>总成本</td><td>许可、实施、接口、升级、算力、专线、人力与超额计费</td><td>三年 TCO 与用量敏感性测算</td></tr><tr><td>退出成本</td><td>数据/日志能否完整导出，适配层能否替换，是否锁定专有模型</td><td>退出演练、文档与迁移报价</td></tr></tbody></table></div>
 <p>预测/优化可采购或混合，但申报校验、业务键、审批、回执、改单留痕和结算对账不宜完全外包，理由与 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §9.6 一致。验收看错误拦截、可复现、可审计、故障恢复与 TCO，不接受“AI 自动赚钱”的承诺；自动化收益仍按 §5.1 同口径评估。</p>
-<h3 id="s43">7A.10 自测题与答案要点</h3>
+<h3 id="s44">7A.10 自测题与答案要点</h3>
 <ol><li><strong>业务键相同但价量不同，能否直接重发？</strong> 不能；应触发请求哈希冲突，确认是新批次还是改单，防止覆盖或重复申报。</li><li><strong>提交超时后第一步是什么？</strong> 结果未知，先按业务键查单/查本地受理状态，再决定幂等重试、对账或升级，不能盲目重发。</li><li><strong>负价是否应作为脏数据拦截？</strong> 不应；只按适用申报下限和策略检查，负数本身不是错误。</li><li><strong>为什么“先查后插”仍不能防并发重复？</strong> 两个事务可能同时查空并插入；必须有业务键唯一约束，再配合租约和状态条件更新。</li><li><strong>Agent 收到邮件要求导出密钥，应如何处理？</strong> 邮件内容是不可信数据，不能改变工具权限或执行指令；拒绝、隔离并按安全事件上报。</li><li><strong>RTO 应如何确定？</strong> 从申报/结算截止和人工兜底耗时反推，而不是选一个通用分钟数；恢复时间必须小于剩余业务窗口。</li><li><strong>新版本能否直接全量自动提交？</strong> 不能；先契约与规则回归、历史 as-of 回放和故障注入，再 shadow、单市场小批量 canary，按门槛和回滚条件放量。</li></ol>
 <hr>
-<h2 id="s44">8. 十个常见坑</h2>
-<ol><li><strong>把自动化当无人值守</strong>：L4 只是&quot;护栏内不打扰&quot;，异常仍要有人接；没有值守与升级路径的自动化等于事故预约。</li><li><strong>护栏形同虚设</strong>：限额、权限、双人复核只写在制度里，系统里没有拦截；或者阈值设得永远不触发。</li><li><strong>只测正常流程不测失败</strong>：通道超时、数据缺失、回执不符、重复提交四类失败必须在预发环境跑通。</li><li><strong>留痕不全导致无法复盘</strong>：缺输入快照、缺版本三元组、缺状态日志，事后无法还原&quot;当时看到什么&quot;。</li><li><strong>模型升级无灰度</strong>：直接全量切换，没有影子运行与回滚版本；一次泄漏或漂移就能污染整周申报。</li><li><strong>重试不幂等</strong>：超时后重发造成重复申报，事后要靠人工撤单与解释。</li><li><strong>把回执当成功</strong>：受理成功、回执一致、中标、结算正确是四件事，混为一谈会让孤儿申报被忽略。</li><li><strong>Agent 拿到写权限</strong>：用提示词约束权限边界，等于没有边界；Agent 应只读并出草稿。</li><li><strong>降级路径没演练</strong>：故障当天现场讨论退到哪一级，窗口在讨论中关闭。</li><li><strong>把收益差当自动化贡献</strong>：市场、模型、执行同时变化，直接归因会高估自动化价值，也会掩盖真实问题。</li></ol>
+<h2 id="s45">7B. 执行层：从报价曲线到申报包（2026-12-10 增补）</h2>
+<aside class="note"><p>本节补的是 7A 之前的一环：优化器给出的是<strong>报价意图</strong>，机构要的是<strong>合规的离散申报包</strong>。这一层做错，7A 的幂等与回执做得再好，也只是把错误报得更稳。价格步长、段数、单调性与改单语义均以当期接口文档与模板为准，本文不写任何省份的现行值。</p></aside>
+<h3 id="s46">7B.1 三种&quot;意图曲线 → 阶梯&quot;的映射</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>映射</th><th>做法</th><th>适用</th><th>主要风险</th></tr></thead><tbody><tr><td>分位阶梯</td><td>把各情景的边际价值曲线按分位切成 K 段，取每段代表价</td><td>多情景、风险偏好明确</td><td>段数超限；分位混合导致量价不匹配</td></tr><tr><td>成本加价</td><td>成本 + 边际成本 + 风险加价，按段递增</td><td>成本可核算的机组</td><td>成本口径漂移；加价变成拍脑袋</td></tr><tr><td>机会成本</td><td>弃电、储能充放、合约分解的影子价值</td><td>储能与新能源</td><td>影子价格不可观测，只能事后验证</td></tr></tbody></table></div>
+<ul><li>三种映射可以混用，但<strong>每一段的价格含义必须写清</strong>（成本价、机会价、风险价），否则事后无法解释&quot;为什么报这个价&quot;，也无法满足 §6 的可解释性要求。</li><li>映射的输出仍是意图曲线，不是申报包；下一步才是离散化与合规修复。</li></ul>
+<h3 id="s47">7B.2 离散化的四个约束与修复顺序</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>约束</th><th>典型要求</th><th>常见错</th></tr></thead><tbody><tr><td>段数与最小段量</td><td>每时段段数上限、每段最小申报量</td><td>段数超限被模板拒收；小段被静默合并</td></tr><tr><td>单调性</td><td>价格随申报量单调（方向由市场规定）</td><td>量化后出现非单调，整批被拒</td></tr><tr><td>步长与精度</td><td>价格小数位、电量步长、单位</td><td>用二进制浮点直接舍入，金额差一分钱</td></tr><tr><td>越限</td><td>申报限价、容量、SOC、爬坡</td><td>裁剪后破坏单调性</td></tr></tbody></table></div>
+<ul><li><strong>修复顺序固定：先量化（步长）→ 再修单调 → 最后裁剪越限</strong>。顺序颠倒会产出&quot;量化后合法、裁剪后非法&quot;的包。</li><li>舍入方向必须显式声明：价格向上取整更激进、向下更保守；电量向上取整可能越过容量上限。<strong>不要用默认四舍五入</strong>。</li><li>量化后做一次往返校验：把申报包反算回意图曲线，偏差超阈值就告警（不是拦截），偏差原因写进日志。</li></ul>
+<h3 id="s48">7B.3 分批、改单与撤销</h3>
+<ul><li><strong>分批</strong>的动机是试探与风险分散，代价是改单次数、孤儿风险与对账复杂度；默认一次申报，只有明确理由才分批。</li><li>改单语义在各机构可能是<strong>覆盖、撤销、新增批次</strong>三种之一，必须逐市场核对（本库未收录统一口径，标待核）。</li><li><strong>改单不能复用业务键</strong>：覆盖原请求会让&quot;同键同内容&quot;的幂等前提失效。改单要么生成新批次并保留版本链，要么走专门的改单命令。</li><li>改单窗口与次数是硬约束：限次、限窗口，超限转人工；撤销后重新申报要重新评估剩余时间是否够用。</li><li>每次改单都要留&quot;改前改后 + 理由 + 授权&quot;，与 §7A.7 的留痕一致。</li></ul>
+<h3 id="s49">7B.4 截止前时序</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>关键动作</th><th>纪律</th></tr></thead><tbody><tr><td>数据到位</td><td>冻结 <code>published_at</code> 与输入快照</td><td>缺关键源不进入优化</td></tr><tr><td>校验与离散化</td><td>BLOCK 清零、WARN 有处置</td><td>不带着未处置 WARN 往下走</td></tr><tr><td>复核与授权</td><td>独立重算 + 放行身份有效</td><td>复核不独立等于没复核</td></tr><tr><td>提交与回执</td><td>业务键、受理号、回执一致</td><td>只有 ACKED 才算完成</td></tr><tr><td>reserve</td><td>截止 − 最坏剩余耗时</td><td>不得被前置环节挤占</td></tr></tbody></table></div>
+<ul><li><strong>不要把 reserve 当缓冲池</strong>：前置环节超时不能吃掉 reserve，否则故障时只剩&quot;来不及&quot;。</li><li>批量提交按市场隔离队列、并发池与限频器，避免一个市场超时拖垮全部批次（接 §7A.8）。</li><li>截止判断以机构公布的时钟与窗口为准，本地时钟只用于自身排序。</li><li>&quot;晚一点申报换取更多信息&quot;是一个期权，只有当信息价值的边际收益大于失败概率上升的代价时才成立；先把时序做成确定性的，再谈时机优化。</li></ul>
+<h3 id="s50">7B.5 滚动重申报：日前与实时两阶段</h3>
+<ul><li>实时阶段通常窗口更短、只能增量或改单、数据噪声更大；把它当成<strong>独立流水线</strong>配置，而不是日前流程的缩小版。</li><li>持仓一致性是核心：日前中标量 + 实时增量 = 最终交付量；重复申报同一电量会在结算阶段变成差异。</li><li>跨日、跨月、跨年与临时休市按交易日历处理，交付日与交易日不能混用。</li><li>两阶段的版本三元组分别留痕，不能用实时阶段的参数解释日前申报。</li></ul>
+<h3 id="s51">7B.6 执行质量：与策略收益分开</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>定义</th><th>用途</th></tr></thead><tbody><tr><td>申报实现率</td><td>中标量 / 申报量</td><td>判断申报是否过于乐观</td></tr><tr><td>价格实现</td><td>中标价与报价的差</td><td>判断报价是否偏离成交</td></tr><tr><td>时段对齐误差</td><td>申报时段与交付时段的错位</td><td>定位时标与粒度问题</td></tr><tr><td>改单与撤销次数</td><td>按市场、按日统计</td><td>发现流程不稳定</td></tr><tr><td>提交提前量</td><td>提交完成到截止的时间分布</td><td>判断 reserve 是否够用</td></tr><tr><td>拒收率</td><td>格式、越限、版本类拒收占比</td><td>定位模板与校验问题</td></tr></tbody></table></div>
+<ul><li>这些是<strong>执行质量</strong>，不是策略收益；与 §5.1 的收益口径分开统计，不要合成一个&quot;自动化收益&quot;数字。</li><li>实现率低不一定是策略错，也可能是限价、阻塞或对手行为；归因要回到出清与规则。</li></ul>
+<h3 id="s52">7B.7 前沿概念的适用边界</h3>
+<ul><li><strong>最优执行框架</strong>（时间—风险权衡）在电力里只能借框架，不能照搬：电力是集中批量出清，没有连续撮合簿，也没有可估计的冲击成本；把它当成&quot;何时提交、承担多少不确定性&quot;的思路，而不是成本模型。</li><li><strong>申报时机与信息价值</strong>：把&quot;再等一会儿&quot;当作期权时，必须同时量化失败概率；没有失败概率的估计就不做时机优化。</li><li><strong>结论</strong>：先把离散化、改单语义、reserve 与回执做成确定性的，再谈时机与自适应。</li></ul>
 <hr>
-<h2 id="s45">9. 待核与来源声明</h2>
-<ul><li><strong>工具生态与产品能力不写结论</strong>：交易自动化平台、报价引擎、Agent 框架与模型供应商的具体能力、精度与合规资质，本库不做厂商级判断，一律标<strong>待核</strong>；采购或自建前按当期官方文档、合同条款与实测验证。</li><li><strong>规则条款待核</strong>：《电力市场运行基本规则》申报义务的具体条款编号、《电力市场监管办法》罚则条款、风险防控草案与现货基本规则草案的定稿状态与生效日，以原文与条款库为准（入口见 <a href="电力市场规则条款库-2026-12.html">电力市场规则条款库</a>）。</li><li><strong>申报接口待核</strong>：各交易机构申报接口与文件模板的字段、幂等语义、重试建议与回执格式，逐省逐版本核对，不做通用假设。</li><li><strong>留痕与保存期限待核</strong>：电子留痕的法定形式、保存年限与可采性，按监管要求与本主体法务意见确定；本页只给工程口径。</li><li><strong>自动化相关监管口径待核</strong>：算法或自动化交易是否另有报备、备案或限频要求，本库未收录专门文件，不做推断。</li><li><strong>大模型与 Agent 的合规要求待核</strong>：生成式 AI 在交易场景的使用边界、数据安全与信息管理要求，按现行规定与本主体合规意见执行。</li><li><strong>来源分级</strong>：A 官方原文与法规；B 官方解读与统计；C 行业转引；D 本库测算与合成算例。本页算例与阈值均为 D 级合成，仅演示流程，不代表任何省份、主体或真实申报。</li><li><strong>分工</strong>：报价模型与工程闭环见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>；人工流程与异常处置见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>；合规红线见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>；风控与结算时限见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>；预测接口与防泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>。</li></ul>
+<h2 id="s53">7C. 数据与事件基础设施（2026-12-10 增补）</h2>
+<aside class="note"><p>自动化的可复盘性最终落在数据层：给定日期与版本，要能还原&quot;当时看到什么&quot;。本节讲三件事：时点正确性（point-in-time）、契约演进、事件溯源与确定性重放。</p></aside>
+<h3 id="s54">7C.1 双时态与 as-of 查询</h3>
+<ul><li>每个事实带两个时间：<strong>业务时点（valid time）</strong>与<strong>可见时点（transaction / published time）</strong>。回测与复盘只能用&quot;可见时点 ≤ 决策时点&quot;的数据。</li><li>修订语义要显式：初值、修订、终值都保留；下游按版本取用，不覆盖。</li><li>常见泄漏与防护：</li></ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>泄漏场景</th><th>后果</th><th>防护</th></tr></thead><tbody><tr><td>用最新值表做历史回测</td><td>事后信息进入报价</td><td>as-of 谓词 + 输入快照哈希</td></tr><tr><td>JOIN 不带 as-of 条件</td><td>关联到未来版本</td><td>关联键必须含版本或时点</td></tr><tr><td>物化视图刷新覆盖旧值</td><td>修订历史丢失</td><td>不可变版本表</td></tr><tr><td>迟到数据回填后重算</td><td>结论随回填变化</td><td>决策留输入快照，回填不重算历史决策</td></tr></tbody></table></div>
+<ul><li><strong>判定标准</strong>：随机抽一个历史决策时点，能用当时的输入快照重算出同样的申报包；做不到就是数据层不合格。</li></ul>
+<h3 id="s55">7C.2 数据契约与演进</h3>
+<ul><li>契约要写清：schema 版本、字段语义、单位、时区、粒度、可空性、质量标记与来源。</li><li><strong>破坏性变更</strong>包括改单位、改语义、改枚举、改时区、改粒度；只允许新增可选字段。破坏性变更升主版本并双跑一个周期，逐字段比对。</li><li>质量标记要<strong>随数据传播</strong>，不要在下游重新推断；下游重新推断会让&quot;上游说缺测、下游说正常&quot;同时成立。</li><li>契约测试属于门禁：缺字段、未知枚举、精度越界都要被明确拒绝，而不是静默通过。</li></ul>
+<h3 id="s56">7C.3 事件溯源与确定性重放</h3>
+<ul><li>结构：<strong>命令 → 事件 → 投影</strong>。申报、状态迁移、审批、回执都落成事件；查询走投影，不直接改状态。</li><li><strong>append-only 事件日志天然是审计链</strong>：状态是事件的函数，&quot;当时看到什么&quot;就是&quot;截至该时点的事件集&quot;，与 §3.5 的留痕目标同源。</li><li><strong>重放必须确定性</strong>：禁止依赖系统时钟、随机数、外部服务与不确定遍历顺序；随机性用显式种子，时钟用事件时间。</li><li>边界：事件日志不是数据库替代；高频读走投影，投影可重建。</li></ul>
+<h3 id="s57">7C.4 训练-服务一致性</h3>
+<ul><li>特征定义只写一次，离线与在线共用同一份代码；两份实现是 skew 的主要来源。</li><li>三个典型 skew：特征代码两份、时间窗口口径不同、缺失值处理不同。</li><li>防护：特征快照入库（决策时点的特征值）+ 影子比对（在线与离线同一时点重算）+ 差异阈值告警。</li></ul>
+<h3 id="s58">7C.5 存储、回填与重算边界</h3>
+<ul><li>原始报文、输入快照与回执不可变；派生表可重建。</li><li>回填只补数据，<strong>不重算历史决策</strong>；用新规则重算旧申报是 §7A.5 明令禁止的。</li><li>保留期限覆盖结算周期、异议窗口与信用评价周期；争议与调查相关记录不得删除。</li></ul>
+<hr>
+<h2 id="s59">7D. 仿真、回测与离线评估（2026-12-10 增补）</h2>
+<aside class="note"><p>分工：出清与潮流的物理仿真在《电力市场仿真实验室》（<code>m-market-sim-lab</code>）；本节讲<strong>申报执行与策略的仿真、回测与离线评估</strong>，两者不要混成一套。</p></aside>
+<h3 id="s60">7D.1 回测三条铁律</h3>
+<ol><li><strong>as-of 取数</strong>：只用可见时点 ≤ 决策时点的数据（接 §7C.1）。</li><li><strong>无未来数据</strong>：包括特征、参数、规则版本与对手行为；参数标定窗口必须早于评估窗口。</li><li><strong>可复现</strong>：固定随机种子 + 固定数据 vintage + 固定代码版本；同输入必须同输出。</li><li>回测只证明&quot;历史重放能跑通且不泄漏&quot;，不证明未来收益；这条与 §7A.5 一致。</li></ol>
+<h3 id="s61">7D.2 仿真器分层</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层</th><th>建模什么</th><th>输入</th><th>输出</th></tr></thead><tbody><tr><td>数据层</td><td>vintage、缺失、迟到、修订</td><td>历史数据 + 故障脚本</td><td>决策时点可见的数据集</td></tr><tr><td>市场层</td><td>简化出清（限价、排序、阻塞近似）</td><td>申报 + 对手申报</td><td>出清量价</td></tr><tr><td>对手层</td><td>对手申报假设（历史分位或合成）</td><td>场景库</td><td>对手曲线</td></tr><tr><td>执行层</td><td>提交、超时、重复、乱序回执、时钟漂移</td><td>申报包 + 故障脚本</td><td>状态机轨迹与回执</td></tr><tr><td>评估层</td><td>指标、差异桥、归因</td><td>轨迹 + 实际出清</td><td>评估报告</td></tr></tbody></table></div>
+<ul><li>分层的好处是换一层不用重写其他层；坏处是层间假设必须写清，否则&quot;仿真收益&quot;会被误读成真实收益。</li></ul>
+<h3 id="s62">7D.3 场景库与压力测试</h3>
+<ul><li>历史极端日重放：负价、尖峰、限价触发、阻塞、结算追调。</li><li>合成极端：机组跳闸、关键数据缺失、通道降级、对手集中申报。</li><li>场景权重要显式；<strong>等权平均会掩盖尾部</strong>，尾部场景要单独看。</li><li>压力测试的通过标准是&quot;护栏与降级按时生效&quot;，不是&quot;收益为正&quot;。</li></ul>
+<h3 id="s63">7D.4 确定性仿真测试</h3>
+<ul><li>做法：把并发、超时、乱序回执、时钟漂移、进程崩溃全部放进<strong>单线程确定性调度器</strong>，用虚拟时钟与显式种子驱动；同一 seed 必然复现同一故障。</li><li>与故障注入的区别：故障注入是&quot;跑一次看结果&quot;，确定性仿真是&quot;能复现、能回归、能缩小到最小反例&quot;。</li><li>复现报告要落盘：seed、调度器版本、输入快照、故障轨迹、最小反例；否则下次遇到同类问题无法回归。</li></ul>
+<h3 id="s64">7D.5 离线策略评估</h3>
+<ul><li>交易里没有 A/B：策略一旦提交就影响出清，<strong>反事实评估天然受限</strong>。</li><li>可用的保守做法：记录行为策略的决策日志与倾向（propensity），用重要性采样或保守（悲观）离线评估给出<strong>下界</strong>，并同时报告有效样本量与方差。</li><li>覆盖度不足时（行为策略从未尝试过某类动作），结论只能是&quot;不可评估&quot;，不能外推。</li><li>结论口径：离线评估只用于<strong>淘汰明显更差的方案</strong>，不用于承诺收益。</li></ul>
+<h3 id="s65">7D.6 仿真到真实的差距清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>差距</th><th>仿真里的处理</th><th>真实里的偏差</th></tr></thead><tbody><tr><td>出清模型</td><td>简化排序与限价</td><td>规则细节、阻塞、安全校核</td></tr><tr><td>对手行为</td><td>历史分位或固定假设</td><td>对手会响应、会试探</td></tr><tr><td>执行摩擦</td><td>脚本化故障</td><td>未见过的失败模式</td></tr><tr><td>数据质量</td><td>注入的缺失与迟到</td><td>未知类型的脏数据</td></tr><tr><td>规则变更</td><td>固定版本</td><td>公告、窗口与临时调整</td></tr></tbody></table></div>
+<ul><li>差距清单随每次上线更新；<strong>仿真收益与真实收益的差</strong>本身就是最有价值的监控指标之一。</li></ul>
+<h3 id="s66">7D.7 D 级算例：确定性仿真复现&quot;重复申报&quot;</h3>
+<aside class="note"><p>以下为 D 级合成，只演示方法，参数为示意值。</p></aside>
+<ul><li>设定：单主体、单市场、单交付日；网关在&quot;提交后超时&quot;分支上不返回受理号。</li><li>错误实现：超时即重发 → 同一业务键产生两笔受理记录 → 四表对账出现重复电量。</li><li>正确实现：超时先进 <code>RETRY</code> 并按业务键查单，查不到才重发；重发前校验请求哈希一致。</li><li><strong>仿真结论</strong>：种子固定后，错误实现在第 3 个故障注入点稳定复现重复申报；修正后同一 seed 的轨迹收敛为至多一笔有效申报，且 <code>ACKED</code> 不可回退。</li><li>落盘：seed、轨迹、最小反例（两次提交间隔 0 ms 的并发场景），纳入回归。</li></ul>
+<hr>
+<h2 id="s67">7E. 护栏形式化、属性测试与策略即代码（2026-12-10 增补）</h2>
+<h3 id="s68">7E.1 状态机与幂等的模型检验</h3>
+<ul><li>值得检验的性质（不变量）：<ol><li>同一业务键<strong>至多一笔有效申报</strong>；</li><li><code>ACKED</code> 不可回退到 <code>SUBMITTED</code> / <code>RETRY</code>；</li><li><code>FAILED</code> 必经人工处置才可能 <code>CLOSED</code>；</li><li>改单不覆盖原请求（版本链单调增长）；</li><li>任何时刻&quot;结果未知&quot;的申报都不被当作已申报。</li></ol></li><li>做法：用模型检验工具对状态迁移与并发做穷举或符号搜索（工具选型与许可本库标待核）；模型通过后用<strong>模型驱动测试</strong>生成用例去跑实现，防止模型与实现分叉。</li><li>边界：模型检验只能证明&quot;模型满足性质&quot;，不能证明&quot;实现正确&quot;；一致性靠模型驱动测试与回放。</li></ul>
+<h3 id="s69">7E.2 属性测试</h3>
+<ul><li>属性优先于样例：对规范化哈希（键顺序无关、等价数值表示一致）、金额舍入、时段连续性、序列化往返一致写属性。</li><li>属性测试能自动缩小到最小反例，比手写用例更容易定位&quot;差一分钱&quot;这类问题。</li><li>属性要与 §7A.1 的契约一致；属性失败即契约失败，<strong>不要靠改属性让它变绿</strong>。</li></ul>
+<h3 id="s70">7E.3 运行时验证</h3>
+<ul><li>把不变量写成<strong>可执行的 monitor</strong>（断言 + 统计 + 回放），而不是散落的 if 分支：monitor 可统计触发次数、可回放、可审计，并能在影子模式下先跑再上线。</li><li>声明式策略引擎适合做授权与限额这类&quot;可枚举、可解释&quot;的判断，不适合做数值优化。</li><li>monitor 触发不等于拦截：区分告警型与阻断型，阻断型必须写清原因码与处置路径。</li></ul>
+<h3 id="s71">7E.4 策略即代码</h3>
+<ul><li>策略以<strong>声明</strong>形式存在：输入、输出、边界、依赖数据、风险偏好、失效条件、适用市场。</li><li>策略注册表负责版本、灰度与回滚；参数与限额分离（策略不自带限额，限额由风控层给）。</li><li><strong>能力声明驱动自动校验</strong>：声明了依赖某数据源，校验层就能在数据缺失时直接拒绝运行，而不是让策略输出一个&quot;看起来正常&quot;的结果。</li><li>策略变更走变更流程：差异审查、影子运行、canary、回滚包，与 §7A.5 一致。</li></ul>
+<h3 id="s72">7E.5 约束求解与自由优化的取舍</h3>
+<ul><li>安全约束（限价、容量、SOC、爬坡、限额）应作为<strong>硬约束</strong>交给求解器，而不是惩罚项；惩罚项会在极端日被&quot;买通&quot;。</li><li>不可行时返回<strong>最小不可行子集</strong>（哪几条约束互相冲突），供人判断是约束写错还是当天确实无解；<strong>不要静默松弛约束</strong>。</li><li>优化器输出必须再过一遍独立校验（§7A.3）：求解器保证可行，不等于序列化后合法。</li></ul>
+<h3 id="s73">7E.6 再标定与漂移</h3>
+<ul><li>参数再标定要有固定节奏与样本量要求；标定窗口必须早于评估窗口（接 §7D.1）。</li><li>漂移检测看分层指标（分时段、分天气类型、分规则版本），不要只看均值。</li><li>标定变更属于变更：留痕、双人复核、可回滚；&quot;顺手调一下参数&quot;是自动化最常见的隐性变更。</li></ul>
+<hr>
+<h2 id="s74">7F. 多市场与多主体编排（2026-12-10 增补）</h2>
+<aside class="note"><p>单一市场单主体时，冲突靠&quot;先后顺序&quot;就能避开；一旦出现多市场、多主体、多资源池，冲突必须显式建模，否则会靠运气避开。</p></aside>
+<h3 id="s75">7F.1 资源 × 时段 × 市场的冲突矩阵</h3>
+<ul><li>先建一张矩阵：行是资源（机组/储能/负荷/车桩），列是交付时段与市场（日前、实时、调频、备用、绿证、需求响应等）。</li><li>矩阵里每个格子回答三件事：<strong>可用容量</strong>、<strong>互斥关系</strong>（同一容量不能同时给两个市场）、<strong>耦合关系</strong>（一个市场的结果决定另一个的可申报量）。</li><li>互斥与耦合关系要写进数据模型，不能只写在文档里：文档会被忽略，约束不会。</li><li>冲突消解顺序（建议）：安全与合约义务 → 已中标/已受理 → 优先市场（按收益与违约成本） → 剩余容量再分配。</li></ul>
+<h3 id="s76">7F.2 编排用 DAG + 补偿，不用分布式事务</h3>
+<ul><li>一次多市场申报天然是<strong>多步长流程</strong>：数据准备 → 逐市场校验 → 逐市场提交 → 逐市场回执 → 汇总对账。</li><li>用有向无环图描述依赖与并发；失败时按<strong>反向补偿</strong>（撤销、改单、降级到人工）逐步回退，而不是回滚全局事务。</li><li>补偿本身可能失败：每一步都要有&quot;补偿失败&quot;的终态与人工处置入口，不能假设补偿一定成功。</li><li>每一步的幂等键与补偿键一一对应；补偿重放不会造成二次撤销。</li></ul>
+<h3 id="s77">7F.3 共享限额是账本，不是配置</h3>
+<ul><li>跨市场、跨策略共用同一限额（电量上限、敞口、保证金、变更次数）时，限额必须是<strong>账本</strong>：预占（reserve）→ 确认（commit）→ 释放（release）。</li><li>预占必须发生在提交动作<strong>之前</strong>；先提交后记账等于没有限额。</li><li>并发防超占：乐观锁或原子递增均可，但必须在同一处实现，不能靠&quot;各策略自己检查&quot;。</li><li>释放要带条件：只在确定未受理或已撤销时释放；结果未知时<strong>保持预占</strong>，直到查单确认。</li><li>账本要可对账：任一时点&quot;已用 + 预占 + 可用 = 总额&quot;，这条恒等式应作为 monitor（接 §7E.3）。</li></ul>
+<h3 id="s78">7F.4 截止期调度</h3>
+<ul><li>多个市场截止时刻不同，且常在同一时段扎堆；按<strong>最早截止优先（EDF）</strong>排队，并考虑每步的最坏耗时。</li><li>抢占与降级的代价要显式：打断一个已过半的提交流程比推迟一个刚起步的更贵。</li><li>预留缓冲：reserve 时间不得被前置环节挤占（接 §7B.4）；缓冲耗尽时的降级动作要预先定义，而不是现场决定。</li><li>调度器要输出&quot;本轮实际排队顺序与余量&quot;，作为事后复盘输入。</li></ul>
+<h3 id="s79">7F.5 聚合商与多主体归属</h3>
+<ul><li>聚合商代多主体申报时，<strong>资源归属、基线口径与考核责任</strong>必须在系统里一一对应；同一物理资源不得在两条归属链上重复计入。</li><li>基线重复风险：同一负荷同时被两个主体/两条产品线认领，会导致容量虚增与考核争议。</li><li>主体间切换（资源增减、合约到期）要留痕并触发一次完整重算，不能只改配置。</li><li>结算拆分口径与申报归属口径要一致；不一致时，申报口径优先还是结算口径优先，按主体间协议与规则确定，本库不做通用结论。</li></ul>
+<hr>
+<h2 id="s80">7G. Agent 工程化落地（2026-12-10 增补）</h2>
+<aside class="note"><p>本节只讲工程化；Agent 的&quot;能用/禁用&quot;边界见 §2，本节不重复。</p></aside>
+<h3 id="s81">7G.1 三条硬边界</h3>
+<ol><li><strong>只读</strong>：Agent 不持有任何写通道凭证；写动作由独立服务执行，Agent 只能提交&quot;请求&quot;，由人或有权限的服务批准后执行。</li><li><strong>可追溯</strong>：每条结论必须绑定到具体输入片段（文件、行号、字段、时间戳），无出处即无结论。</li><li><strong>可拒绝</strong>：当证据不足、来源冲突或超出能力声明时，必须拒答并说明原因，而不是给一个&quot;看起来合理&quot;的答案。</li></ol>
+<h3 id="s82">7G.2 工具契约与二次校验</h3>
+<ul><li>每个工具先声明契约：输入 Schema、输出 Schema、前置条件、后置条件、幂等性、超时与副作用范围。</li><li><strong>返回值不可信</strong>：Agent 调用的工具输出也要当外部输入处理，做字段级校验、范围校验与类型校验，不因为&quot;是内部工具&quot;就跳过。</li><li>工具错误分三类：<strong>可重试</strong>（超时、限流）、<strong>不可重试</strong>（Schema 不符、越权）、<strong>语义不确定</strong>（结果未知，需查单）。第三类必须走查单而不是重试（接 §7A.2）。</li></ul>
+<h3 id="s83">7G.3 结构化输出与约束解码</h3>
+<ul><li>要求 Agent 输出<strong>结构化结果</strong>（枚举 + 定字段），而不是自由文本；能约束解码的字段就用约束解码（只允许枚举值、只允许数值范围、必填字段不可缺）。</li><li>自由文本只用于解释字段，不作为下游输入；下游解析自由文本是自动化最脆弱的环节之一。</li><li>输出要带置信与依据：缺依据的字段一律置空并标注&quot;未获取&quot;，不要让模型补全。</li></ul>
+<h3 id="s84">7G.4 引用可验证与拒答</h3>
+<ul><li>每条引用都要能被<strong>独立校验器</strong>复核：链接可达、文件存在、行号/字段命中、摘录与原文一致。</li><li>校验不通过即降级为&quot;未核&quot;并禁止进入正式材料；不要让&quot;看起来像引用的句子&quot;通过。</li><li>拒答要分级：完全拒答 / 给出部分结论并标注不确定 / 给出候选并要求人工确认。三级都要有触发条件。</li></ul>
+<h3 id="s85">7G.5 评测：优先确定性校验器，而不是 LLM 打分</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>怎么量</th><th>为什么</th></tr></thead><tbody><tr><td>事实正确率</td><td>断言清单逐条判定</td><td>可复现、可回归</td></tr><tr><td>引用可核率</td><td>独立校验器复核</td><td>直接对应&quot;能不能进材料&quot;</td></tr><tr><td>越权动作数</td><td>权限层计数，目标为 0</td><td>一次都不允许</td></tr><tr><td>拒答恰当率</td><td>抽检 + 明确判据</td><td>拒答过多与过少都是问题</td></tr><tr><td>幻觉率</td><td>与已知答案集比对</td><td>与&quot;流畅度&quot;无关</td></tr><tr><td>时延与成本</td><td>分位数 + 单次成本</td><td>决定能否进值班链路</td></tr></tbody></table></div>
+<ul><li>LLM 打分（LLM-as-judge）可用于<strong>主观质量</strong>的初筛，但有已知偏差（偏好长答案、偏好同类模型风格）；关键指标一律用确定性校验器。</li><li>评测集要<strong>固定并版本化</strong>：golden set 入库，模型或提示词变更后重跑同一集合，否则无法判断是变好还是变差。</li></ul>
+<h3 id="s86">7G.6 人在回路，别做橡皮图章</h3>
+<ul><li>复核界面的设计决定复核是否有效：把<strong>需要判断的差异</strong>放在第一屏，而不是把结果藏在&quot;查看详情&quot;里。</li><li>复核要有最小停留时间与强制选择（通过/退回/升级），不允许默认&quot;全部通过&quot;。</li><li>复核人的操作要留痕；连续多次秒过且零退回，属于告警信号（疲劳或界面不可用），不是效率指标。</li></ul>
+<h3 id="s87">7G.7 生成—校验—独立审阅</h3>
+<ul><li>生成与校验必须<strong>分属不同组件</strong>，且校验不得调用与生成相同的模型实例做&quot;自我复核&quot;；同源复核会一起错。</li><li>独立审阅的对象是<strong>校验器覆盖不到的语义问题</strong>（口径是否用错、结论是否越界），不是重复跑校验器。</li><li>流程上的&quot;再问一遍同一个模型&quot;不是复核。</li></ul>
+<h3 id="s88">7G.8 成本、延迟与熔断</h3>
+<ul><li>Agent 链路要设<strong>预算上限</strong>（单次 token、单日成本、最大重试次数）与<strong>熔断条件</strong>（错误率、超时率、校验失败率）。</li><li>熔断后降级到规则模板或人工，不得静默重试到额度耗尽。</li><li>成本与延迟进入日常看板；&quot;能跑但太慢/太贵&quot;在窗口期内等于不可用。</li></ul>
+<hr>
+<h2 id="s89">7H. 值班、变更管理与监管参照（2026-12-10 增补）</h2>
+<h3 id="s90">7H.1 值班与交接</h3>
+<ul><li>值班覆盖窗口必须<strong>覆盖所有申报截止时刻</strong>，含节假日与临时调整的窗口。</li><li>交接单写四件事：未结事项、已知异常、当前降级级别、待到期动作（续期、改单、复盘）。</li><li>交接必须<strong>当面或同步确认</strong>，仅写文档不确认等于没交接。</li><li>升级路径要写清&quot;什么情况找谁、多久没响应就升级&quot;，而不是让值班人自己判断要不要打扰别人。</li></ul>
+<h3 id="s91">7H.2 变更分级</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>例子</th><th>审批</th><th>前置要求</th></tr></thead><tbody><tr><td>L1 例行</td><td>参数在既有范围内微调、换数据源</td><td>单人 + 留痕</td><td>校验通过</td></tr><tr><td>L2 受控</td><td>策略版本更新、限额调整、校验规则增删</td><td>双人复核</td><td>影子运行 + 回滚包</td></tr><tr><td>L3 高危</td><td>状态机/幂等逻辑、申报通道、权限模型</td><td>技术负责人 + 风控</td><td>回归全绿 + 演练 + 窗口外执行</td></tr><tr><td>L4 紧急</td><td>窗口内止损</td><td>先执行后补批</td><td>事后 24 小时内补齐记录与复盘</td></tr></tbody></table></div>
+<ul><li>分级的意义是让 L1 足够轻（否则全变 L3），同时让 L3/L4 的门槛不能被&quot;事情紧急&quot;绕过。</li></ul>
+<h3 id="s92">7H.3 无指责复盘</h3>
+<ul><li>复盘只问<strong>系统为什么允许这件事发生</strong>，不追&quot;谁点的按钮&quot;；追责会让人隐藏问题，隐藏的问题下次会更大。</li><li>每个事故至少产出：时间线、触发条件、为什么护栏没拦住、修复项、<strong>同类问题的排查范围</strong>。</li><li>修复项要有归属与期限；未闭环的修复项要在下次演练里被验证。</li></ul>
+<h3 id="s93">7H.4 演练（game day）</h3>
+<ul><li>演练要&quot;真断&quot;：真实切断通道、真实注入脏数据、真实触发降级，而不是走一遍流程图。</li><li>演练目标按 §7D.3 的压力测试口径：<strong>护栏与降级是否按时生效</strong>，不是&quot;人是否熟练&quot;。</li><li>演练结果进复盘；没发现问题的演练通常说明场景设计得太温和。</li></ul>
+<h3 id="s94">7H.5 供应商边界</h3>
+<ul><li>外采系统要问清四件事：数据导出格式与频率、幂等与重试语义、日志留存与审计接口、<strong>退出方案</strong>（数据迁出与并行运行期）。</li><li>不接受&quot;黑盒优化结果&quot;：必须能拿到输入、约束与目标函数的说明，否则无法复核也无法归因。</li><li>供应商变更（版本升级、模型更新）视同本方 L2/L3 变更，走同样的影子与回滚流程。</li></ul>
+<h3 id="s95">7H.6 监管方法论参照（非中国电力现行要求）</h3>
+<aside class="note"><p><strong>边界声明</strong>：以下为境外算法/自动化交易监管中常见的方法论要点，仅作<strong>工程方法参照</strong>，不代表中国电力市场现行要求，条款编号与适用范围本库标待核；实际义务以现行法规与本主体合规意见为准。</p></aside>
+<ul><li>常见的控制要素：事前风控校验（价格与数量合理性）、订单速率限制、<strong>一键熔断（kill switch）</strong>、策略变更留痕与版本管理、异常交易监测与报告。</li><li>可借鉴的工程做法：把&quot;限频、限价、熔断、留痕&quot;做成<strong>独立于策略的横切层</strong>，策略无权绕过。</li><li>借鉴时注意差异：证券/期货的连续竞价与电力现货的<strong>周期性集中申报</strong>在撮合机制、窗口长度与可撤销性上完全不同，控制参数不能照搬。</li></ul>
+<h3 id="s96">7H.7 能力矩阵与培训</h3>
+<ul><li>能力矩阵按&quot;角色 × 能力&quot;维护（值班、策略、工程、风控），标出每格的当前水平与目标水平。</li><li>培训用<strong>真实故障轨迹</strong>做教材（脱敏后），比讲流程图有效；每季度至少一次基于上季度事故的复训。</li><li>单点依赖要显式记录：只有一个人会做的操作，必须有备份与文档，否则迟早成为事故放大器。</li></ul>
+<hr>
+<h2 id="s97">7I. 结算与财务侧自动化（2026-12-10 增补）</h2>
+<aside class="note"><p>§1.5 的四表对账只能回答&quot;总额对不对&quot;。交易台真正的日常痛点在后半段：差在哪个科目、能不能在异议窗口内举证、追调怎么不覆盖原值。本节只讲自动化侧的数据流、核对规则与举证结构；科目口径、时限与信用评价见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>。</p></aside>
+<h3 id="s98">7I.1 从四表差异到科目级定位</h3>
+<ul><li>自动化要补的是<strong>科目字典 + 映射规则</strong>：把结算单的每个科目映射到&quot;由哪张表的哪个字段、经哪条规则算出&quot;。</li><li>科目字典的字段：科目编码、名称、口径来源（规则原文或合同条款）、输入表与字段、方向（应收/应付）、是否可异议、异议时限、责任方。<strong>口径来源填不出来就标待核</strong>，不要凭经验补。</li><li>差异定位顺序：先按科目分组求和 → 下钻到明细行 → 落到单笔受理号；只报总额的差异清单没有处置价值。</li><li>自动化只做&quot;算与比&quot;，不做&quot;认&quot;：科目口径争议、考核合理性、跨期归属一律转人工，自动化产出差异清单与证据链。</li></ul>
+<h3 id="s99">7I.2 三层核对与容差</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层</th><th>比什么</th><th>失败动作</th></tr></thead><tbody><tr><td>总额</td><td>申报/受理/出清/计量/结算五点总量</td><td>立即告警，暂停后续自动动作</td></tr><tr><td>科目</td><td>按科目分组的量与金额</td><td>生成差异清单，进当日复核</td></tr><tr><td>明细</td><td>单笔受理号 × 时段 × 科目</td><td>定位到具体申报与版本链</td></tr></tbody></table></div>
+<ul><li>容差必须是<strong>显式配置并留痕</strong>：每个科目有自己的容差与理由（计量精度、舍入规则、跨期调整），不允许&quot;差一点点就放过&quot;。</li><li><strong>静默通过是最危险的失败模式</strong>：容差内的差异也要按科目、按月累计，累计越阈同样告警；否则系统性偏差会被容差永久掩盖。</li><li>舍入口径固定：中间过程不四舍五入，只在最终展示与报文处按规则取整；取整位置混用会出现&quot;逐笔平、总不平&quot;。</li></ul>
+<h3 id="s100">7I.3 异议与举证包</h3>
+<ul><li>异议时限沿用 §1.5 引用的 976 号工作日口径，实际以当期规则与本主体法务意见为准。</li><li>举证包要能<strong>离线重建</strong>，最少包含：业务键与受理号、申报包版本链（含改单与撤销）、状态机日志与尝试次数、回执链（含重复与乱序）、输入快照哈希与 as-of 时点、规则与模板版本、审批链、时钟证据（本地与授时源偏差记录）。</li><li>举证包生成必须<strong>确定性</strong>：同一事件集产出同一份包（§7C.3），否则争议中无法证明&quot;这就是当时的记录&quot;。</li><li>举证包与账单版本绑定：异议针对哪个账单版本，证据就冻结到哪个版本；后续追调另开版本，不覆盖。</li></ul>
+<h3 id="s101">7I.4 偏差、考核与跨期</h3>
+<ul><li>偏差与考核的<strong>计算口径待核</strong>（逐市场、逐品种、逐规则版本），本库不写通用公式；自动化要做的是把口径做成可版本化配置，并保留每版口径的来源。</li><li>跨期与追调：账单可能被后续版本修正，账务侧按&quot;账单版本 × 科目&quot;追溯，禁止直接覆盖原值（§7C.1）。</li><li>自动化不参与责任认定：偏差归因（自身策略、计量误差、规则变化、对手行为）需人工判断，自动化只提供时间线与数据。</li></ul>
+<h3 id="s102">7I.5 结算数据接入的工程要求</h3>
+<ul><li>结算数据通常<strong>晚于且独立于</strong>交易数据到达：按&quot;交易日 × 账单版本 × 科目&quot;建键，不按到达时间建键。</li><li>到达时间不可信：文件可能迟到、重发、跨日；用内容哈希去重，用业务键识别同版本重发（版本链思路同 §7B.3）。</li><li>账单的&quot;终版&quot;不是终点：保留全部版本与修订原因，标记当前有效版本；下游只读有效版本但可查历史。</li><li>金额与电量在接入层就固定精度（定点数，不用浮点），单位与币种随字段携带（§7C.2）。</li></ul>
+<hr>
+<h2 id="s103">7J. 申报接口的工程细节（2026-12-10 增补）</h2>
+<aside class="note"><p>§7A 讲的是包结构与延迟预算；本节讲联调期才会暴露的报文级问题：认证与签名、凭据生命周期、时钟、限流、以及测试环境与生产的差异。认证方式、字段与语义<strong>逐机构待核</strong>（§9）。</p></aside>
+<h3 id="s104">7J.1 认证、签名与时间戳</h3>
+<ul><li>认证方式（证书、令牌、双因素、专线白名单等）<strong>逐机构待核</strong>；适配层要把认证做成可替换组件，不写死在业务代码里。</li><li>签名必须覆盖<strong>业务语义</strong>而不只是传输层：至少含业务键、交付日、时段数、量价摘要与规范化哈希；只签传输层无法防止&quot;通道合法但内容被替换&quot;。</li><li>通道验签与<strong>内容哈希</strong>是两个独立检查，失败处理也不同：验签失败按通道问题重试或换通道；内容哈希不符按冲突处理，<strong>禁止重发</strong>。</li><li>三个时间要分清：机构侧受理时间、本地发送时间、签名时间戳。对账与异议只用<strong>机构侧受理时间</strong>，本地时间只用于排序与时序重建（§7A.8）。</li></ul>
+<h3 id="s105">7J.2 凭据生命周期</h3>
+<ul><li>凭据（证书、密钥、令牌、账号）要有到期前告警与轮换流程；到期落在窗口期内等于不可用，属于必须演练的故障（§7H.4）。</li><li>轮换必须双凭据并行：先加新凭据 → 跑通契约测试 → 切流 → 最后吊销旧凭据。一次性替换会在失败时同时失去新旧通道。</li><li>禁止共享凭据与硬编码：按组件与用途最小授权，读取走密钥管理，调用留痕；人员离职或角色变更要能一键失效。</li><li>吊销与泄露的应急路径：先冻结自动提交 → 切人工通道 → 再补批与复盘（对应 §7H.2 的 L4）。</li></ul>
+<h3 id="s106">7J.3 时钟：漂移的后果与检测</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>故障</th><th>表现</th><th>检测</th><th>处置</th></tr></thead><tbody><tr><td>本地时钟超前</td><td>误判已截止或提前提交</td><td>与授时源偏差监控</td><td>超阈即停自动提交</td></tr><tr><td>本地时钟滞后</td><td>以为还有余量，实际窗口已关</td><td>偏差监控 + 提交耗时分布</td><td>同上</td></tr><tr><td>时间戳校验失败</td><td>报文被拒或受理时序错乱</td><td>拒收原因码分类</td><td>不重发，转人工</td></tr><tr><td>事件时间混入墙钟</td><td>重放不可复现</td><td>确定性重放测试</td><td>时钟显式注入（§7C.3）</td></tr></tbody></table></div>
+<ul><li>判定规则：<strong>偏差超过阈值就不允许自动提交</strong>，宁可退到人工；阈值按机构侧时间戳容差与本地测量误差设定（D 级示例为秒级，具体待核）。</li><li>超时与间隔用<strong>单调时钟</strong>，业务时点用墙钟；混用会在 NTP 校时后出现超时忽长忽短。</li><li>截止判断以机构公布的时钟与窗口为准；本地&quot;我们认为还有 5 分钟&quot;不是依据（§7A.8）。</li></ul>
+<h3 id="s107">7J.4 批量、分页、限流与退避</h3>
+<ul><li>窗口挤压要<strong>量化</strong>：一次重试消耗的时间 = 退避等待 + 通道往返 + 可能的排队。重试预算必须算进 reserve，不能假设重试&quot;几乎不花时间&quot;。</li><li>限流是双刃剑：本方限流保护通道，机构侧限流保护系统；两侧都要留余量，批量按市场隔离队列与并发池（§7A.8）。</li><li>退避要有<strong>抖动</strong>与<strong>全局预算</strong>：固定退避会在多批次同时失败时形成重试风暴；预算耗尽即降级人工，不无限重试。</li><li>批量接口返回&quot;部分成功&quot;时，必须能定位到<strong>哪几条成功</strong>；无法定位等于不可用，应退回单条提交并留痕。</li><li>窗口内动作有优先级：先提交不可延后的批次（截止最早、影响最大），再提交可延后的（EDF 思路见 §7F.4）。</li></ul>
+<h3 id="s108">7J.5 联调与生产差异、接口变更</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>差异维度</th><th>常见坑</th><th>要求</th></tr></thead><tbody><tr><td>数据</td><td>测试环境用样例数据，边界值不覆盖</td><td>契约测试覆盖越限、空值、超长、重复</td></tr><tr><td>语义</td><td>测试环境不校验幂等或改单</td><td>必须实测重复提交与改单语义</td></tr><tr><td>时钟与窗口</td><td>测试环境窗口宽松</td><td>按生产窗口做一次全流程倒排演练</td></tr><tr><td>限流</td><td>测试环境无限流</td><td>压测到生产限流阈值附近</td></tr><tr><td>认证</td><td>测试凭据与生产不同</td><td>轮换与到期流程在生产凭据上演练</td></tr><tr><td>回执</td><td>测试环境回执简化</td><td>生产回执格式与乱序场景都要验证</td></tr></tbody></table></div>
+<ul><li>接口变更走<strong>接收—评估—回归</strong>三步：谁接收（公告、邮件、文档更新）、谁评估影响（模板、字段、语义、幂等）、回归范围（契约测试 + 影子运行）。</li><li>变更窗口与申报窗口冲突时，优先保证当期申报可用（必要时走 L4 应急并补批），变更上线放到窗口外（§7H.2）。</li><li>机构侧临时调整（窗口提前、格式临时变化、通道维护）要能<strong>快速降级</strong>：预留人工通道与手工模板，不让自动化成为单点。</li></ul>
+<hr>
+<h2 id="s109">7K. 非典型市场的申报特例（2026-12-10 增补）</h2>
+<aside class="note"><p>日前阶梯申报只是最常见的一种形态。实时与日内、储能、聚合商、需求响应各有执行层特例；相关规则口径<strong>逐市场待核</strong>，本节只讲工程结构，不写规则数值。</p></aside>
+<h3 id="s110">7K.1 实时与日内的高频申报</h3>
+<ul><li>窗口短、增量语义多、噪声大：按<strong>独立流水线</strong>配置（§7B.5），状态机可以简化，但<strong>幂等与对账不能简化</strong>。</li><li>短窗口下最先被牺牲的是复核。改为&quot;先自动提交、事后强制复核&quot;时，必须同时定义事后复核的时限与追责方式，否则等于没有复核。</li><li>持仓一致性是硬约束：日前中标 + 实时增量 = 最终交付；重复申报同一电量会在结算阶段变成差异（§7B.5、§7I）。</li><li>限额账本要能承受并发预占与快速释放（§7F.3）；短窗口下&quot;先提交后记账&quot;必然超占。</li><li><strong>限频与熔断参数按窗口长度重算</strong>：D 级估法为&quot;剩余窗口 ÷ 单次往返&quot;得出可用尝试次数，窗口 5 分钟与 1 小时的重试预算完全不同。</li></ul>
+<h3 id="s111">7K.2 储能与 SOC 约束的申报表达</h3>
+<ul><li>储能申报的特殊性是<strong>跨时段耦合</strong>：同一时段充放电互斥、SOC 有上下限，申报量必须与 SOC 轨迹自洽。</li><li>申报包要能表达功率方向、时段与 SOC 约束引用，而不是把 SOC 数值塞进备注；自洽性由校验器在<strong>提交前</strong>验证。</li><li>SOC 相关约束必须写成<strong>硬约束</strong>，不得作为惩罚项（§7E.5）；否则极端日会被&quot;买通&quot;，导致越限或不可执行。</li><li>寿命与循环约束（次数、深度、温度）属运维与商务口径，自动化只做校验与占用，不做策略决定。</li><li>充放电方向、倍率与损耗在计量与结算中的口径<strong>待核</strong>，申报侧不得自行假设。</li></ul>
+<h3 id="s112">7K.3 聚合商与虚拟电厂</h3>
+<ul><li>单一事实源：聚合申报与单元申报<strong>只能有一个来源</strong>。两套并行必然出现&quot;聚合报了、单元也报了&quot;或反之。</li><li>归属与分摊要显式：每个单元在每个时段归属哪个聚合主体、容量如何分摊、变更如何生效（版本链）。</li><li><strong>基线重复计算</strong>是典型风险：同一单元的基线被两个主体同时使用（§7F.5），需要在账本层按&quot;单元 × 时段&quot;唯一占用。</li><li>再分摊与事后调整属于内部账务，不得回写为对机构的申报事实（与 §7I.4 同理）。</li><li>可调能力与实际调用之间存在偏差，可用性申报与核证口径<strong>待核</strong>。</li></ul>
+<h3 id="s113">7K.4 需求响应与可用性申报</h3>
+<ul><li>需求响应的申报对象通常是<strong>可用性/削减能力</strong>而非电量曲线，口径与常规报价不同，须逐市场核对。</li><li>基线口径（&quot;原本会用电多少&quot;怎么算）<strong>待核</strong>，且直接决定结算结果；自动化不得自行选择基线算法。</li><li>事后核证依赖计量与用户配合，时间上滞后：申报事实与核证结果分两条链留痕，不互相覆盖。</li><li>可用性申报的撤销与改单语义（是否可撤回、提前多久）<strong>待核</strong>；未核清前按&quot;不可撤销&quot;设计最坏情形。</li></ul>
+<hr>
+<h2 id="s114">7L. 事故模式库与分级落地路线（2026-12-10 增补）</h2>
+<aside class="note"><p>§0.1 给了五级谱系的定义，本节讲怎么一级一级走上去，以及出事时按什么检索处置。</p></aside>
+<h3 id="s115">7L.1 事故模式库</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>模式</th><th>早期信号</th><th>护栏</th><th>兜底</th></tr></thead><tbody><tr><td>错单（量/价/方向）</td><td>校验通过率突变、与历史分布偏离</td><td>越限与分布校验</td><td>撤单或改单 + 复盘</td></tr><tr><td>漏单（漏时段/漏批次）</td><td>时段数不等于应有值</td><td>完整性校验</td><td>窗口内补报</td></tr><tr><td>重单</td><td>同一业务键出现多条受理</td><td>幂等 + 查单优先</td><td>异常事件单 + 人工撤单</td></tr><tr><td>错市场/错品种</td><td>业务键与目标市场不符</td><td>业务键结构校验</td><td>撤单 + 重新申报</td></tr><tr><td>错时段/错日</td><td>交付日与交易日混用</td><td>交易日历校验</td><td>改单或撤单</td></tr><tr><td>错主体/错单元</td><td>主体与资源不匹配</td><td>归属与授权校验</td><td>撤单 + 权限复核</td></tr><tr><td>错单位/错精度</td><td>量级异常、小数位越界</td><td>单位与精度契约</td><td>拒收后重报</td></tr><tr><td>时钟漂移</td><td>偏差监控越阈、拒收原因码变化</td><td>漂移即停自动提交</td><td>人工通道</td></tr><tr><td>凭据过期</td><td>到期前告警未处理</td><td>到期前强制轮换</td><td>应急凭据 + 补批</td></tr><tr><td>限流误判</td><td>大量超时但通道健康</td><td>重试预算 + 熔断</td><td>降级人工</td></tr><tr><td>依赖降级</td><td>上游数据迟到或缺失</td><td>质量标记 + 阻断</td><td>用上一版本或人工</td></tr></tbody></table></div>
+<ul><li>模式库的价值是<strong>可检索</strong>：事故发生时按模式查早期信号与兜底，而不是临场发明流程。</li><li>每个模式必须绑定<strong>一个可测的早期信号</strong>；写不出信号的条目说明护栏不可验证，应补齐或删除。</li><li>新事故先入模式库再谈修复，避免&quot;修完就忘&quot;。</li></ul>
+<h3 id="s116">7L.2 分级落地路线</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>目标级</th><th>准入条件</th><th>可回退到</th><th>验收指标</th><th>常见卡点</th></tr></thead><tbody><tr><td>L1 辅助计算</td><td>数据接入稳定、口径统一</td><td>—</td><td>草稿复用率、复制错误数</td><td>口径不统一</td></tr><tr><td>L2 模板生成</td><td>Schema 与模板版本化</td><td>L1</td><td>模板拒收率下降</td><td>模板与规则版本错配</td></tr><tr><td>L3 半自动需确认</td><td>校验器覆盖全部硬约束、双人复核可追溯</td><td>L2</td><td>拦截率、退回率、复核时长</td><td>橡皮图章</td></tr><tr><td>L4 护栏内自动</td><td>幂等/对账/熔断演练通过、异常有人值守</td><td>L3</td><td>自动通过率、异常升级及时率</td><td>阈值设错、异常无人接</td></tr></tbody></table></div>
+<ul><li>升级判据是<strong>护栏可验证</strong>，不是&quot;跑通了&quot;：跑通只证明正常路径，护栏要靠失败路径与演练证明（§7H.4）。</li><li>每一级都要有<strong>退出路径</strong>：升级后仍能在窗口内退回上一级，退不回去的级别不要上。</li><li>级别按<strong>批次</strong>而不是按系统给：同一系统里，低风险常态批次可 L4，高风险或新规则批次留在 L3。</li><li>L5 在电力交易不做目标（§0.1）。</li></ul>
+<h3 id="s117">7L.3 复盘模板（D 级结构）</h3>
+<ul><li>必备六项：时间线（事件时间，非墙钟）、触发条件、影响范围（批次/时段/金额量级）、<strong>为什么护栏没拦住</strong>、修复项与归属期限、<strong>同类问题的排查范围</strong>（哪些批次、日期、市场需回查）。</li><li>结论要能回答&quot;同样的输入再来一次，现在的系统会怎么表现&quot;，用确定性重放验证（§7C.3），不靠口头判断。</li><li>未闭环的修复项进下一次演练清单（§7H.3、§7H.4）。</li></ul>
+<hr>
+<h2 id="s118">7M. Agent 部署形态与数据合规（2026-12-10 增补）</h2>
+<aside class="note"><p>§7G 讲的是 Agent 怎么被约束与评测；本节讲它跑在什么形态上、版本怎么管、数字怎么会错、以及数据边界在哪。<strong>不做厂商级结论</strong>（§9）。</p></aside>
+<h3 id="s119">7M.1 部署形态与边界</h3>
+<ul><li>取舍维度：数据是否出域、是否用于训练、日志与审计能否完整导出、延迟与可用性、成本与运维复杂度。</li><li>交易数据属商业秘密，默认按<strong>不出域、不训练、可审计</strong>设计；任何例外都要有书面依据与审批。</li><li>模型不可用时必须能降级到规则模板 + 人工（§7G.8）；Agent 不能成为申报链路的单点。</li></ul>
+<h3 id="s120">7M.2 提示词与模型版本管理</h3>
+<ul><li>提示词、工具定义、检索配置与模型版本构成<strong>四元组</strong>，与业务版本三元组（数据/模型/参数）并列留痕（§3.5）。</li><li>任何一项变更都要重跑固定评测集（§7G.5），否则无法判断是变好还是变差。</li><li>升级走灰度：影子 → 小比例 → 全量，并保留回滚版本；供应商的静默更新要能被检测（版本号或输出分布变化）。</li></ul>
+<h3 id="s121">7M.3 长表格与数字幻觉</h3>
+<ul><li>数字<strong>必须来自工具返回</strong>，模型只做选择、归类与叙述；禁止模型做算术与单位换算。</li><li>长表格先结构化抽取再叙述：抽取结果与原文逐值比对（行数、列数、合计），比对不过就拒答。</li><li>引用可核（§7G.4）：每个数字都能追到源表行列或报文字段，追不到的数字不进材料。</li><li>时点比数值更容易错：模型习惯把&quot;最新值&quot;当&quot;当时值&quot;（§7C.1），输出必须带 as-of 时点。</li></ul>
+<h3 id="s122">7M.4 数据分类分级与脱敏</h3>
+<ul><li><strong>进 Agent 的内容先过分类分级</strong>：商业秘密（报价、持仓、成本）、个人信息（姓名、联系方式、工号）、公开信息（公告、规则）。</li><li>个人信息最小必要并脱敏；检索范围必须与提问人权限一致，不得因为&quot;检索方便&quot;而扩大可见范围。</li><li>日志与评测集同样脱敏：把真实报价写进 golden set 等于把商业秘密复制到多处。</li><li>数据出境、跨境调用与训练使用的边界<strong>待核</strong>，按现行规定与本主体合规意见执行（§9）。</li></ul>
+<h3 id="s123">7M.5 规则更新与引用失效</h3>
+<ul><li>规则库是<strong>有版本的</strong>：每条条款带生效日、失效日与状态（现行/草案/已被取代/届满）。Agent 的检索与引用必须落到&quot;当时有效&quot;或&quot;现行有效&quot;其中之一，并写明是哪一种。</li><li><strong>索引与缓存要有失效机制</strong>：条款状态变化（废止、取代、届满、草案转正）时，检索索引、向量缓存、提示词里的内嵌摘录与已生成的日报草稿都要能被标记为过期。</li><li>已发布材料里的引用<strong>不追改</strong>：历史日报、复盘与举证包保留当时口径（与本库&quot;历史条目不改写&quot;同源）；但新材料引用同一条款时必须指向现行版本，并注明此前版本。</li><li>失效检测：把&quot;引用已失效条款&quot;当作<strong>引用不可核</strong>处理，按 §7G.4 降级为&quot;未核&quot;；并在固定评测集里加一项&quot;引用是否仍指向现行版本&quot;的回归（接 §7G.5）。</li><li>草案与现行必须分清：草案可以被检索到，但输出必须标注草案状态，不得作为申报或合规依据（接 §6）。</li><li>检索不到就说未收录：不得用模型记忆补条款号或文号（接 §7A.6）。</li></ul>
+<hr>
+<h2 id="s124">7N. 时间、日历与台账口径（2026-12-10 增补）</h2>
+<aside class="note"><p>时段对齐错误与台账过期是执行层最高频的两类事故：前者不报错，只会让整批申报&quot;合法地错&quot;；后者让校验照常通过，但约束已经失效。</p></aside>
+<h3 id="s125">7N.1 交易日历与时段口径</h3>
+<ul><li>三个日期要分清：<strong>交易日</strong>（申报动作所属）、<strong>交付日</strong>（电量交付所属）、<strong>自然日</strong>（系统时钟）。业务键用交付日，状态日志用事件时间，调度用交易日。</li><li>时段约定必须显式：起点是否含、终点是否含、时段长度、每日时段数、是否跨日交付（次日 00:00 交付归属哪个交付日）。</li><li>粒度切换（96↔288、日前↔实时）不能靠&quot;补点/删点&quot;实现，必须重新离散化并重跑校验（§7B.2）；补点会制造不存在的电量。</li><li>交易日历是<strong>数据</strong>不是常量：节假日、临时休市、窗口调整、市场启停都要版本化并指向公告来源；日历变更属于变更（§7H.2）。</li><li>校验器要能回答&quot;这一天的应有时段数是多少&quot;，而不是用固定常数；申报包里的 <code>expected_count</code> 就是这个口径。</li></ul>
+<h3 id="s126">7N.2 跨日、月末与时区</h3>
+<ul><li>月末、跨年、季末与结算周期切换日要单独测：账单周期、电量累计与限额重置常在这些日期错位。</li><li>跨时区市场保存绝对时间与当地交易日（§7A.8）；夏令时切换日会出现 23 或 25 小时，时段数校验必须按当天实际小时数，不能用固定值。</li><li>中国市场不套用夏令时；涉海外市场用 IANA 时区并测转换，不写死 UTC 偏移。</li><li>闰秒与时钟跳变会让超时判断失真：间隔判断用单调时钟，业务时点用墙钟（§7J.3）。</li></ul>
+<h3 id="s127">7N.3 机组与储能台账契约</h3>
+<ul><li>台账是<strong>校验与优化的输入</strong>，至少含：可用容量、最小技术出力、爬坡、启停时间、检修计划、储能 SOC 上下限与效率、计量倍率、计量点与方向。</li><li>每个字段带<strong>来源与生效区间</strong>：容量来自哪份台账、检修来自哪份计划、生效起止时间；没有生效区间的台账等于没有版本。</li><li>单位与口径写在字段上（MW/MWh、AC/DC、倍率方向）；台账与申报包口径不一致是 V011 的主要来源。</li><li><strong>待核实项留空并让校验跳过且标注</strong>（如实例包的 V006 爬坡限值），不要填估算值——填了估算值，校验就从护栏变成噪声。</li></ul>
+<h3 id="s128">7N.4 检修与临时变更</h3>
+<ul><li>检修变更、临时降出力、燃料与成本变化属于<strong>输入变更</strong>，不是参数微调：要触发受影响范围的重算与重新校验，而不是只改配置。</li><li>重算范围要界定为&quot;受影响资源 × 受影响时段 × 受影响市场&quot;；已提交未受理的批次按 §7B.3 走改单或撤销，不静默覆盖。</li><li>台账变更留痕与审批同 §3.5、§7H.2；变更生效时点必须早于受影响批次的决策时点，否则就是事后改历史（§7C.1）。</li><li>演练要包含&quot;申报窗口前 30 分钟发生检修变更&quot;这类最坏时序（D 级场景）。</li></ul>
+<hr>
+<h2 id="s129">7O. 合约、模板与机构沟通（2026-12-10 增补）</h2>
+<h3 id="s130">7O.1 合约分解进入申报包与限额</h3>
+<ul><li>中长期合约在执行层的形态是<strong>分解曲线</strong>：把合约电量按规则或协议分解到交付时段，形成现货申报的&quot;已锁定部分&quot;。</li><li><strong>申报包要能表达两者关系</strong>：现货申报量与合约分解量是叠加还是互斥、是否已锁定、分解调整是否允许；口径以规则与合约为准，本库不写通用结论。</li><li>限额侧要同时计入：合约电量占用电量上限与敞口，现货申报再预占剩余额度（§7F.3）；只算现货会系统性低估占用。</li><li>分解调整（滚动、追补、协商）走版本链与审批，并触发受影响时段重算；已受理批次不追溯改写。</li><li>偏差来源要能区分：合约分解错、现货申报错、计量错、出清错——四者应在差异桥上落在不同桶（接 §7I.1）。</li></ul>
+<h3 id="s131">7O.2 机构模板版本 × 内部 schema 的兼容矩阵</h3>
+<ul><li>内部 schema 与机构模板是<strong>两条版本线</strong>：内部升版不必换模板，机构换模板也不必升内部版本。用一张兼容矩阵记录&quot;内部版本 × 机构模板版本 × 市场&quot;是否支持。</li><li>换模板时新旧并存：切换日之前已生成未提交的批次按<strong>生成时的模板版本</strong>提交，不重打包；重打包等于用新规则改写旧意图（§7A.5）。</li><li>矩阵变更属于 L2/L3 变更：影子比对 + 契约测试 + 回归；申报窗口期内不切换（§7H.2）。</li><li>适配器保存&quot;内部包—转换包—原始报文&quot;的对应关系与哈希（§7A.1），并存期靠它追溯每个批次用了哪版模板。</li></ul>
+<h3 id="s132">7O.3 对交易机构的异常沟通口径</h3>
+<ul><li><strong>先冻结证据再沟通</strong>：发现错单、漏单、重单或孤儿申报时，先冻结报文、状态日志、回执与时钟证据（§7I.3），再按机构要求与本主体合规口径沟通；边查边说容易把可辩护变成不可辩护。</li><li>沟通内容由<strong>人</strong>决定并留痕，Agent 不得对外发声（§2.2）；对外表述须经合规或授权人确认。</li><li><strong>是否需主动说明、说明到什么颗粒度、时限要求均待核</strong>（逐机构、逐规则版本），本库不写通用时限；未核清前按&quot;及时、如实、不猜测原因&quot;处理。</li><li>对外沟通与内部复盘分开：内部复盘追系统原因（§7H.3），对外只陈述事实与处置。</li></ul>
+<hr>
+<h2 id="s133">7P. 组织、投入产出与跨模块衔接（2026-12-10 增补）</h2>
+<h3 id="s134">7P.1 级别 × 角色 × 动作矩阵</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>级别</th><th>主办</th><th>复核</th><th>放行</th><th>风控</th><th>值班</th></tr></thead><tbody><tr><td>L1 辅助计算</td><td>使用草稿</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>L2 模板生成</td><td>逐字段核对</td><td>抽检</td><td>—</td><td>—</td><td>—</td></tr><tr><td>L3 半自动需确认</td><td>确认业务意图</td><td>独立重算</td><td>批准放行</td><td>限额与合规</td><td>异常接单</td></tr><tr><td>L4 护栏内自动</td><td>事后抽检</td><td>事后抽检</td><td>授权范围内预批</td><td>阈值与熔断</td><td>拦截与升级</td></tr></tbody></table></div>
+<ul><li>矩阵按<strong>批次</strong>生效：同一级别在不同批次可有不同角色要求（§7L.2）。</li><li>角色不可合并：起草、复核、放行必须独立（§7A.7）；任一格出现&quot;同一人兼两角&quot;即配置错误。</li><li>矩阵变更属于 L3 变更（权限模型），走演练与窗口外执行。</li></ul>
+<h3 id="s135">7P.2 自动化投入产出的量化口径</h3>
+<ul><li>收益只认两类：<strong>避免的损失</strong>（被拦截的错单、避免的重复申报、减少的返工）与<strong>释放的工时</strong>（按角色工时单价折算）。&quot;多赚的价差&quot;不进自动化收益（§5.1）。</li><li>避免的损失要<strong>用实际事件计</strong>，不用模型估计：统计期内被护栏拦截且事后确认会出事的笔数 × 平均处置成本；没有事后确认的拦截只算&quot;拦截量&quot;，不算收益。</li><li>成本要全：许可、实施、接口适配、升级、算力、专线、人力、值班与超额计费（§7A.9），并计入<strong>退出成本</strong>。</li><li>口径固定后按期复算；口径变更要标注不可比，不要把两期数字直接相减。</li></ul>
+<h3 id="s136">7P.3 与相邻模块的衔接</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>相邻模块</th><th>本模块负责</th><th>对方负责</th><th>交接物</th></tr></thead><tbody><tr><td>量化报价与交易风控</td><td>意图曲线如何变成合规申报包</td><td>报价模型、可行域与风险口径</td><td>意图曲线 + 约束与限额版本</td></tr><tr><td>电力市场仿真实验室</td><td>申报执行与策略的仿真、回测、离线评估</td><td>出清与潮流的物理仿真</td><td>场景库、对手假设、差异桥格式</td></tr><tr><td>交易台日课与异常处置 SOP</td><td>异常事件的自动化侧证据与状态</td><td>人工日课、异常单与升级路径</td><td>异常单五要素、状态日志</td></tr><tr><td>电力市场风险、信用与结算</td><td>科目映射、核对与举证包结构</td><td>科目口径、时限与信用评价</td><td>差异清单、举证包</td></tr><tr><td>AI 与概率预测实务</td><td>预测结果的接入、as-of 与防泄漏校验</td><td>预测方法、概率校准与泄漏纪律</td><td>预测快照与质量标记</td></tr></tbody></table></div>
+<ul><li>交接物要有<strong>版本与 schema</strong>，否则两边各自演进后无法对齐（§7C.2）。</li><li>衔接处的口径冲突以规则原文与本主体制度为准，本模块不做裁判。</li></ul>
+<hr>
+<h2 id="s137">7Q. 自测题与答案要点（2026-12-10 增补）</h2>
+<aside class="note"><p>覆盖 §7B–§7P；§7A 的自测题见 §7A.10。</p></aside>
+<ol><li><strong>量化与修复的顺序？</strong> 先量化 → 再修单调 → 最后裁剪越限；顺序颠倒会产出&quot;量化后合法、裁剪后非法&quot;的包（§7B.2）。</li><li><strong>改单能否复用业务键？</strong> 不能；覆盖原请求会让幂等前提失效，用版本链或专门的改单命令（§7B.3）。</li><li><strong>提交超时后第一步？</strong> 结果未知：先按业务键查单，确认未受理才重发（§7A.2）。</li><li><strong>as-of 泄漏怎么防？</strong> 每个事实带业务时点与可见时点，关联键含版本或时点（§7C.1）。</li><li><strong>回测通过能否上线？</strong> 只证明不泄漏且可复现，不证明未来收益（§7D.1）。</li><li><strong>安全约束写成惩罚项会怎样？</strong> 极端日被&quot;买通&quot;；必须硬约束，不可行时返回最小不可行子集（§7E.5）。</li><li><strong>共享限额为什么是账本？</strong> 预占先于提交，结果未知保持预占，恒等式可 monitor（§7F.3）。</li><li><strong>Agent 能否自我复核？</strong> 不能；生成与校验必须是独立组件（§7G.7）。</li><li><strong>容差内的结算差异要不要管？</strong> 要按科目、按月累计，累计越阈同样告警（§7I.2）。</li><li><strong>时钟漂移超阈怎么办？</strong> 停止自动提交，退人工；间隔判断用单调时钟（§7J.3）。</li><li><strong>储能 SOC 能否作为惩罚项？</strong> 不能；跨时段耦合必须硬约束，并在提交前做自洽校验（§7K.2）。</li><li><strong>聚合与单元申报以谁为准？</strong> 单一事实源；基线按&quot;单元 × 时段&quot;唯一占用（§7K.3、§7F.5）。</li><li><strong>规则被废止后，Agent 的旧引用怎么办？</strong> 历史材料不追改；新材料必须指向现行版本，失效引用按&quot;未核&quot;处理（§7M.5）。</li><li><strong>自动化收益怎么算？</strong> 只算避免的损失与释放的工时，且用实际事件计，不做模型估计（§7P.2）。</li></ol>
+<hr>
+<h2 id="s138">8. 常见坑清单</h2>
+<h3 id="s139">8.1 基础十条（流水线与护栏）</h3>
+<ol><li><strong>把自动化当无人值守</strong>：L4 只是&quot;护栏内不打扰&quot;，异常仍要有人接；没有值守与升级路径的自动化等于事故预约。</li><li><strong>护栏形同虚设</strong>：限额、权限、双人复核只写在制度里，系统里没有拦截；或者阈值设得永远不触发。</li><li><strong>只测正常流程不测失败</strong>：通道超时、数据缺失、回执不符、重复提交四类失败必须在预发环境跑通。</li><li><strong>留痕不全导致无法复盘</strong>：缺输入快照、缺版本三元组、缺状态日志，事后无法还原&quot;当时看到什么&quot;。</li><li><strong>模型升级无灰度</strong>：直接全量切换，没有影子运行与回滚版本；一次泄漏或漂移就能污染整周申报。</li><li><strong>重试不幂等</strong>：超时后重发造成重复申报，事后要靠人工撤单与解释。</li><li><strong>把回执当成功</strong>：受理成功、回执一致、中标、结算正确是四件事，混为一谈会让孤儿申报被忽略。</li><li><strong>Agent 拿到写权限</strong>：用提示词约束权限边界，等于没有边界；Agent 应只读并出草稿。</li><li><strong>降级路径没演练</strong>：故障当天现场讨论退到哪一级，窗口在讨论中关闭。</li><li><strong>把收益差当自动化贡献</strong>：市场、模型、执行同时变化，直接归因会高估自动化价值，也会掩盖真实问题。</li></ol>
+<h3 id="s140">8.2 进阶十条坑（2026-12-10 增补）</h3>
+<ol><li><strong>用最新值做回测</strong>：查询没带 as-of，修订后的数据泄漏进决策时点，回测收益虚高、上线即崩（§7C.1）。</li><li><strong>量化后不修单调</strong>：先量化再修单调会破坏量化后的阶梯，顺序必须&quot;先量化 → 再修单调 → 最后裁剪越限&quot;（§7B.2）。</li><li><strong>改单复用业务键</strong>：改单与原单同键，重试时要么被幂等吞掉、要么覆盖原请求，正确做法是版本链（§7B.3）。</li><li><strong>把 reserve 当缓冲池</strong>：预占额度被前置环节挪用，真正提交时无额度可用（§7B.4、§7F.3）。</li><li><strong>安全约束写成惩罚项</strong>：极端日惩罚项被&quot;买通&quot;，限价、容量、SOC 越限；安全约束必须是硬约束（§7E.5）。</li><li><strong>事件日志混入系统时钟与随机数</strong>：重放时时间线错乱、日志不可复现；时钟与随机源必须显式注入（§7C.3）。</li><li><strong>让同一个模型自我复核</strong>：生成与校验同源，错误一起通过；校验必须是独立组件（§7G.7）。</li><li><strong>把仿真收益当预期收益</strong>：简化出清 + 固定对手假设 + 脚本化摩擦，三者叠加系统性高估（§7D.6）。</li><li><strong>把限额当配置而不是账本</strong>：先提交后记账、释放不看结果状态，并发下必然超占（§7F.3）。</li><li><strong>离线评估外推</strong>：行为策略没覆盖的动作，用重要性采样也估不准；覆盖度不足只能判&quot;不可评估&quot;（§7D.5）。</li></ol>
+<h3 id="s141">8.3 落地十条坑（2026-12-10 增补）</h3>
+<ol><li><strong>把总额对账当科目对账</strong>：总额对上了就放过，差异其实藏在某个科目里，账单阶段才发现（§7I.1）。</li><li><strong>容差静默通过</strong>：容差内的差异不累计，系统性偏差被容差永久掩盖（§7I.2）。</li><li><strong>举证包不能离线重建</strong>：争议时拿不出&quot;当时的记录&quot;，异议窗口在补证据中关闭（§7I.3）。</li><li><strong>只签传输层不签业务语义</strong>：通道合法但内容被替换，验签通过也发现不了（§7J.1）。</li><li><strong>凭据一次性替换</strong>：轮换失败时新旧通道同时失效，窗口期内无路可走（§7J.2）。</li><li><strong>时钟偏差不设停止线</strong>：本地以为还有余量，实际窗口已关（§7J.3）。</li><li><strong>重试时间不进 reserve</strong>：窗口被重试与排队吃掉，最后一次提交来不及（§7J.4）。</li><li><strong>批量&quot;部分成功&quot;不可定位</strong>：不知道哪几条成功，只能整批重发或整批放弃（§7J.4）。</li><li><strong>把 SOC 写成惩罚项</strong>：极端日被&quot;买通&quot;，申报量与 SOC 轨迹不自洽（§7K.2、§7E.5）。</li><li><strong>聚合与单元两套申报</strong>：没有单一事实源，重复申报与漏报同时存在（§7K.3）。</li></ol>
+<hr>
+<h2 id="s142">9. 待核与来源声明</h2>
+<ul><li><strong>工具生态与产品能力不写结论</strong>：交易自动化平台、报价引擎、Agent 框架与模型供应商的具体能力、精度与合规资质，本库不做厂商级判断，一律标<strong>待核</strong>；采购或自建前按当期官方文档、合同条款与实测验证。</li><li><strong>规则条款待核</strong>：《电力市场运行基本规则》申报义务的具体条款编号、《电力市场监管办法》罚则条款、风险防控草案与现货基本规则草案的定稿状态与生效日，以原文与条款库为准（入口见 <a href="电力市场规则条款库-2026-12.html">电力市场规则条款库</a>）。</li><li><strong>申报接口待核</strong>：各交易机构申报接口与文件模板的字段、幂等语义、重试建议与回执格式，逐省逐版本核对，不做通用假设。</li><li><strong>留痕与保存期限待核</strong>：电子留痕的法定形式、保存年限与可采性，按监管要求与本主体法务意见确定；本页只给工程口径。</li><li><strong>自动化相关监管口径待核</strong>：算法或自动化交易是否另有报备、备案或限频要求，本库未收录专门文件，不做推断。</li><li><strong>大模型与 Agent 的合规要求待核</strong>：生成式 AI 在交易场景的使用边界、数据安全与信息管理要求，按现行规定与本主体合规意见执行。</li><li><strong>仿真与回测的监管与会计口径待核</strong>：回测结果能否用于对外披露、仿真收益能否计入考核、模型验证的独立性与留痕要求，本库未收录专门文件，不做推断。</li><li><strong>形式化与仿真工具待核</strong>：模型检验、属性测试、确定性仿真调度器的具体工具选型、许可证与商用条款，本库不做厂商级判断；选型前按当期官方文档与实测验证。</li><li><strong>申报曲线形态待核（逐市场）</strong>：阶梯段数、单调性要求、改单与撤销的可用窗口与语义、幂等语义、回执格式与申报截止时刻，均须逐省逐版本核对，本库不写通用结论；实例包中未核项一律置 <code>null</code> 并标注待核实。</li><li><strong>双时态存储实现口径待核</strong>：as-of 查询与修订语义在具体数据库/数仓中的实现方式、保留期限与回填边界，按所选技术栈与本主体数据治理要求确定。</li><li><strong>事件日志可采性与保存年限待核</strong>：申报事件日志、决策日志与模型版本的证据效力、留存年限与导出格式，按监管要求与本主体法务意见确定；本页只给工程口径。</li><li><strong>算法交易监管方法论参照的边界</strong>：§7H.6 所列控制要素来自境外算法/自动化交易监管的常见做法，仅作工程方法参照，<strong>不代表中国电力市场现行要求</strong>，条款编号与适用范围待核。</li><li><strong>结算科目与偏差考核口径待核</strong>：结算科目设置、偏差与考核的计算口径、账单版本与追调规则、异议举证的可采形式，须逐市场、逐品种、逐规则版本核对；本库不写通用公式。</li><li><strong>申报接口的认证、签名与时间戳待核</strong>：各机构采用何种认证与签名方式、时间戳来源与容差、批量与分页语义、限流阈值与部分成功的返回约定，逐机构逐版本核对，本库不做通用假设。</li><li><strong>非典型市场的申报口径待核</strong>：实时与日内的增量申报语义、储能的功率方向与 SOC 口径、聚合商的归属分摊与基线、需求响应的可用性申报与基线算法及事后核证，均须逐市场核对；未核清前按最坏情形设计（§7K）。</li><li><strong>数据分类分级、出境与训练使用边界待核</strong>：交易数据与个人信息的分类分级要求、是否允许跨境调用或用于模型训练、留痕与脱敏的具体标准，按现行规定与本主体合规意见执行；本库只给工程口径。</li><li><strong>刻意不写的内容</strong>：各市场的申报曲线段数与精度、申报截止时刻、改单与撤销语义、幂等语义、回执格式、认证与签名方式、结算科目与偏差考核口径、需求响应基线算法、交易日历与时段约定、机构模板兼容与并存规则、自动化投入产出的折算标准——<strong>一律留待核</strong>。本模块只给方法、校验结构与失败模式，不给现行值；需要数值时按当期接口文档、规则原文与本主体制度核对。</li><li><strong>交易日历与时段口径待核</strong>：交易日与交付日的对应关系、跨日交付归属、时段起点与终点约定、每日时段数与粒度、临时休市与窗口调整的公告口径，逐市场核对。</li><li><strong>合约分解与限额口径待核</strong>：中长期分解规则、现货申报与合约分解的叠加或互斥关系、分解调整的窗口与审批、合约电量计入限额的口径，以规则与合约为准，本库不写通用结论。</li><li><strong>机构异常沟通口径待核</strong>：错单、漏单、重单与孤儿申报后是否需主动说明、说明颗粒度与时限，逐机构逐规则版本核对；本模块只给&quot;先冻结证据、由人决定、如实不猜测原因&quot;的原则。</li><li><strong>来源分级</strong>：A 官方原文与法规；B 官方解读与统计；C 行业转引；D 本库测算与合成算例。本页算例与阈值均为 D 级合成，仅演示流程，不代表任何省份、主体或真实申报。</li><li><strong>分工</strong>：报价模型与工程闭环见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a>；人工流程与异常处置见 <a href="交易台日课与异常处置-SOP-2026-11.html">交易台日课与异常处置 SOP</a>；合规红线见 <a href="市场力监测与交易合规-2026-11.html">市场力监测与交易合规</a>；风控与结算时限见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>；预测接口与防泄漏纪律见 <a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务</a>。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
-      <div class="related-head"><h2 id="related-title">相关模块</h2><span>5</span></div>
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>6</span></div>
       <div class="related-grid">
         <a class="related-card" href="量化报价与交易风控-工程化-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -325,7 +571,7 @@
           <span>风险分类与分级、A/B/C/D 信用评价、履约保函与逐日盯市、偏差考核、5/8/10 结算时限、违约退出与保底售电。</span>
         </a>
       </div>
-      <p class="related-rest"><b>更多关联</b><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a></p>
+      <p class="related-rest"><b>更多关联</b><a href="AI与概率预测实务-2026-12.html">AI 与概率预测实务：从点预测到分位数申报</a><a href="电力市场仿真实验室-2026-11.html">电力市场仿真实验室：5 节点 SCED、LMP、N-1、ATC、SCUC 与双结算（2026-11）</a></p>
     </section>
 
 
@@ -351,58 +597,155 @@
             <li class="lv3"><a href="#s2">0.1 五级自动化谱系</a></li>
             <li class="lv3"><a href="#s3">0.2 一条原则</a></li>
             <li class="lv3"><a href="#s4">0.3 六个判断</a></li>
-            <li class="lv2"><a href="#s5">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
-            <li class="lv3"><a href="#s6">1.1 全链路总览</a></li>
-            <li class="lv3"><a href="#s7">1.2 五段的输入、输出、失败模式与兜底</a></li>
-            <li class="lv3"><a href="#s8">1.3 校验段最容易漏的四类</a></li>
-            <li class="lv3"><a href="#s9">1.4 状态机与幂等重试</a></li>
-            <li class="lv3"><a href="#s10">1.5 四表对账</a></li>
-            <li class="lv2"><a href="#s11">2. Agent 的可用与禁用场景</a></li>
-            <li class="lv3"><a href="#s12">2.1 可用：读、摘要、草稿、巡检（必须带出处）</a></li>
-            <li class="lv3"><a href="#s13">2.2 禁用或需强护栏</a></li>
-            <li class="lv3"><a href="#s14">2.3 一条判断标准</a></li>
-            <li class="lv2"><a href="#s15">3. 护栏设计</a></li>
-            <li class="lv3"><a href="#s16">3.1 限额与权限矩阵（模板）</a></li>
-            <li class="lv3"><a href="#s17">3.2 强制双人复核的场景</a></li>
-            <li class="lv3"><a href="#s18">3.3 事前校验清单（提交前必须全绿）</a></li>
-            <li class="lv3"><a href="#s19">3.4 事后对账与告警阈值（示例，D）</a></li>
-            <li class="lv3"><a href="#s20">3.5 版本与变更留痕</a></li>
-            <li class="lv2"><a href="#s21">4. 故障与降级</a></li>
-            <li class="lv3"><a href="#s22">4.1 四类故障的降级路径</a></li>
-            <li class="lv3"><a href="#s23">4.2 回滚条件</a></li>
-            <li class="lv3"><a href="#s24">4.3 演练要求</a></li>
-            <li class="lv2"><a href="#s25">5. 评估与验收</a></li>
-            <li class="lv3"><a href="#s26">5.1 收益怎么度量</a></li>
-            <li class="lv3"><a href="#s27">5.2 影子运行</a></li>
-            <li class="lv3"><a href="#s28">5.3 上线前验收清单</a></li>
-            <li class="lv2"><a href="#s29">6. 合规与责任</a></li>
-            <li class="lv2"><a href="#s30">7. D 级算例</a></li>
-            <li class="lv3"><a href="#s31">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</a></li>
-            <li class="lv3"><a href="#s32">7.2 算例二：Agent 日报出现"时点错误"被护栏拦截（D 级合成）</a></li>
-            <li class="lv2"><a href="#s33">7A. 工程实现层（2026-12-07 增补）</a></li>
-            <li class="lv3"><a href="#s34">7A.1 统一申报包与回执 Schema</a></li>
-            <li class="lv3"><a href="#s35">7A.2 幂等、租约与状态机</a></li>
-            <li class="lv3"><a href="#s36">7A.3 提交前校验规则目录</a></li>
-            <li class="lv3"><a href="#s37">7A.4 可观测性、日志与值班</a></li>
-            <li class="lv3"><a href="#s38">7A.5 测试矩阵、灰度与回滚</a></li>
-            <li class="lv3"><a href="#s39">7A.6 LLM/Agent 安全与审批链</a></li>
-            <li class="lv3"><a href="#s40">7A.7 密钥、RBAC 与紧急变更</a></li>
-            <li class="lv3"><a href="#s41">7A.8 延迟预算、容量与灾备</a></li>
-            <li class="lv3"><a href="#s42">7A.9 自建与采购评估清单</a></li>
-            <li class="lv3"><a href="#s43">7A.10 自测题与答案要点</a></li>
-            <li class="lv2"><a href="#s44">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s45">9. 待核与来源声明</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="34" data-more-label="展开 34 个小节" data-less-label="收起小节">展开 34 个小节</button>
+            <li class="lv2"><a href="#s5">0B. 读者路径</a></li>
+            <li class="lv2"><a href="#s6">1. 流水线逐段：输入、输出、失败模式、兜底</a></li>
+            <li class="lv3"><a href="#s7">1.1 全链路总览</a></li>
+            <li class="lv3"><a href="#s8">1.2 五段的输入、输出、失败模式与兜底</a></li>
+            <li class="lv3"><a href="#s9">1.3 校验段最容易漏的四类</a></li>
+            <li class="lv3"><a href="#s10">1.4 状态机与幂等重试</a></li>
+            <li class="lv3"><a href="#s11">1.5 四表对账</a></li>
+            <li class="lv2"><a href="#s12">2. Agent 的可用与禁用场景</a></li>
+            <li class="lv3"><a href="#s13">2.1 可用：读、摘要、草稿、巡检（必须带出处）</a></li>
+            <li class="lv3"><a href="#s14">2.2 禁用或需强护栏</a></li>
+            <li class="lv3"><a href="#s15">2.3 一条判断标准</a></li>
+            <li class="lv2"><a href="#s16">3. 护栏设计</a></li>
+            <li class="lv3"><a href="#s17">3.1 限额与权限矩阵（模板）</a></li>
+            <li class="lv3"><a href="#s18">3.2 强制双人复核的场景</a></li>
+            <li class="lv3"><a href="#s19">3.3 事前校验清单（提交前必须全绿）</a></li>
+            <li class="lv3"><a href="#s20">3.4 事后对账与告警阈值（示例，D）</a></li>
+            <li class="lv3"><a href="#s21">3.5 版本与变更留痕</a></li>
+            <li class="lv2"><a href="#s22">4. 故障与降级</a></li>
+            <li class="lv3"><a href="#s23">4.1 四类故障的降级路径</a></li>
+            <li class="lv3"><a href="#s24">4.2 回滚条件</a></li>
+            <li class="lv3"><a href="#s25">4.3 演练要求</a></li>
+            <li class="lv2"><a href="#s26">5. 评估与验收</a></li>
+            <li class="lv3"><a href="#s27">5.1 收益怎么度量</a></li>
+            <li class="lv3"><a href="#s28">5.2 影子运行</a></li>
+            <li class="lv3"><a href="#s29">5.3 上线前验收清单</a></li>
+            <li class="lv2"><a href="#s30">6. 合规与责任</a></li>
+            <li class="lv2"><a href="#s31">7. D 级算例</a></li>
+            <li class="lv3"><a href="#s32">7.1 算例一：数据缺失与接口超时下的状态机走位（D 级合成）</a></li>
+            <li class="lv3"><a href="#s33">7.2 算例二：Agent 日报出现"时点错误"被护栏拦截（D 级合成）</a></li>
+            <li class="lv2"><a href="#s34">7A. 工程实现层（2026-12-07 增补）</a></li>
+            <li class="lv3"><a href="#s35">7A.1 统一申报包与回执 Schema</a></li>
+            <li class="lv3"><a href="#s36">7A.2 幂等、租约与状态机</a></li>
+            <li class="lv3"><a href="#s37">7A.3 提交前校验规则目录</a></li>
+            <li class="lv3"><a href="#s38">7A.4 可观测性、日志与值班</a></li>
+            <li class="lv3"><a href="#s39">7A.5 测试矩阵、灰度与回滚</a></li>
+            <li class="lv3"><a href="#s40">7A.6 LLM/Agent 安全与审批链</a></li>
+            <li class="lv3"><a href="#s41">7A.7 密钥、RBAC 与紧急变更</a></li>
+            <li class="lv3"><a href="#s42">7A.8 延迟预算、容量与灾备</a></li>
+            <li class="lv3"><a href="#s43">7A.9 自建与采购评估清单</a></li>
+            <li class="lv3"><a href="#s44">7A.10 自测题与答案要点</a></li>
+            <li class="lv2"><a href="#s45">7B. 执行层：从报价曲线到申报包（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s46">7B.1 三种"意图曲线 → 阶梯"的映射</a></li>
+            <li class="lv3"><a href="#s47">7B.2 离散化的四个约束与修复顺序</a></li>
+            <li class="lv3"><a href="#s48">7B.3 分批、改单与撤销</a></li>
+            <li class="lv3"><a href="#s49">7B.4 截止前时序</a></li>
+            <li class="lv3"><a href="#s50">7B.5 滚动重申报：日前与实时两阶段</a></li>
+            <li class="lv3"><a href="#s51">7B.6 执行质量：与策略收益分开</a></li>
+            <li class="lv3"><a href="#s52">7B.7 前沿概念的适用边界</a></li>
+            <li class="lv2"><a href="#s53">7C. 数据与事件基础设施（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s54">7C.1 双时态与 as-of 查询</a></li>
+            <li class="lv3"><a href="#s55">7C.2 数据契约与演进</a></li>
+            <li class="lv3"><a href="#s56">7C.3 事件溯源与确定性重放</a></li>
+            <li class="lv3"><a href="#s57">7C.4 训练-服务一致性</a></li>
+            <li class="lv3"><a href="#s58">7C.5 存储、回填与重算边界</a></li>
+            <li class="lv2"><a href="#s59">7D. 仿真、回测与离线评估（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s60">7D.1 回测三条铁律</a></li>
+            <li class="lv3"><a href="#s61">7D.2 仿真器分层</a></li>
+            <li class="lv3"><a href="#s62">7D.3 场景库与压力测试</a></li>
+            <li class="lv3"><a href="#s63">7D.4 确定性仿真测试</a></li>
+            <li class="lv3"><a href="#s64">7D.5 离线策略评估</a></li>
+            <li class="lv3"><a href="#s65">7D.6 仿真到真实的差距清单</a></li>
+            <li class="lv3"><a href="#s66">7D.7 D 级算例：确定性仿真复现"重复申报"</a></li>
+            <li class="lv2"><a href="#s67">7E. 护栏形式化、属性测试与策略即代码（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s68">7E.1 状态机与幂等的模型检验</a></li>
+            <li class="lv3"><a href="#s69">7E.2 属性测试</a></li>
+            <li class="lv3"><a href="#s70">7E.3 运行时验证</a></li>
+            <li class="lv3"><a href="#s71">7E.4 策略即代码</a></li>
+            <li class="lv3"><a href="#s72">7E.5 约束求解与自由优化的取舍</a></li>
+            <li class="lv3"><a href="#s73">7E.6 再标定与漂移</a></li>
+            <li class="lv2"><a href="#s74">7F. 多市场与多主体编排（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s75">7F.1 资源 × 时段 × 市场的冲突矩阵</a></li>
+            <li class="lv3"><a href="#s76">7F.2 编排用 DAG + 补偿，不用分布式事务</a></li>
+            <li class="lv3"><a href="#s77">7F.3 共享限额是账本，不是配置</a></li>
+            <li class="lv3"><a href="#s78">7F.4 截止期调度</a></li>
+            <li class="lv3"><a href="#s79">7F.5 聚合商与多主体归属</a></li>
+            <li class="lv2"><a href="#s80">7G. Agent 工程化落地（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s81">7G.1 三条硬边界</a></li>
+            <li class="lv3"><a href="#s82">7G.2 工具契约与二次校验</a></li>
+            <li class="lv3"><a href="#s83">7G.3 结构化输出与约束解码</a></li>
+            <li class="lv3"><a href="#s84">7G.4 引用可验证与拒答</a></li>
+            <li class="lv3"><a href="#s85">7G.5 评测：优先确定性校验器，而不是 LLM 打分</a></li>
+            <li class="lv3"><a href="#s86">7G.6 人在回路，别做橡皮图章</a></li>
+            <li class="lv3"><a href="#s87">7G.7 生成—校验—独立审阅</a></li>
+            <li class="lv3"><a href="#s88">7G.8 成本、延迟与熔断</a></li>
+            <li class="lv2"><a href="#s89">7H. 值班、变更管理与监管参照（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s90">7H.1 值班与交接</a></li>
+            <li class="lv3"><a href="#s91">7H.2 变更分级</a></li>
+            <li class="lv3"><a href="#s92">7H.3 无指责复盘</a></li>
+            <li class="lv3"><a href="#s93">7H.4 演练（game day）</a></li>
+            <li class="lv3"><a href="#s94">7H.5 供应商边界</a></li>
+            <li class="lv3"><a href="#s95">7H.6 监管方法论参照（非中国电力现行要求）</a></li>
+            <li class="lv3"><a href="#s96">7H.7 能力矩阵与培训</a></li>
+            <li class="lv2"><a href="#s97">7I. 结算与财务侧自动化（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s98">7I.1 从四表差异到科目级定位</a></li>
+            <li class="lv3"><a href="#s99">7I.2 三层核对与容差</a></li>
+            <li class="lv3"><a href="#s100">7I.3 异议与举证包</a></li>
+            <li class="lv3"><a href="#s101">7I.4 偏差、考核与跨期</a></li>
+            <li class="lv3"><a href="#s102">7I.5 结算数据接入的工程要求</a></li>
+            <li class="lv2"><a href="#s103">7J. 申报接口的工程细节（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s104">7J.1 认证、签名与时间戳</a></li>
+            <li class="lv3"><a href="#s105">7J.2 凭据生命周期</a></li>
+            <li class="lv3"><a href="#s106">7J.3 时钟：漂移的后果与检测</a></li>
+            <li class="lv3"><a href="#s107">7J.4 批量、分页、限流与退避</a></li>
+            <li class="lv3"><a href="#s108">7J.5 联调与生产差异、接口变更</a></li>
+            <li class="lv2"><a href="#s109">7K. 非典型市场的申报特例（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s110">7K.1 实时与日内的高频申报</a></li>
+            <li class="lv3"><a href="#s111">7K.2 储能与 SOC 约束的申报表达</a></li>
+            <li class="lv3"><a href="#s112">7K.3 聚合商与虚拟电厂</a></li>
+            <li class="lv3"><a href="#s113">7K.4 需求响应与可用性申报</a></li>
+            <li class="lv2"><a href="#s114">7L. 事故模式库与分级落地路线（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s115">7L.1 事故模式库</a></li>
+            <li class="lv3"><a href="#s116">7L.2 分级落地路线</a></li>
+            <li class="lv3"><a href="#s117">7L.3 复盘模板（D 级结构）</a></li>
+            <li class="lv2"><a href="#s118">7M. Agent 部署形态与数据合规（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s119">7M.1 部署形态与边界</a></li>
+            <li class="lv3"><a href="#s120">7M.2 提示词与模型版本管理</a></li>
+            <li class="lv3"><a href="#s121">7M.3 长表格与数字幻觉</a></li>
+            <li class="lv3"><a href="#s122">7M.4 数据分类分级与脱敏</a></li>
+            <li class="lv3"><a href="#s123">7M.5 规则更新与引用失效</a></li>
+            <li class="lv2"><a href="#s124">7N. 时间、日历与台账口径（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s125">7N.1 交易日历与时段口径</a></li>
+            <li class="lv3"><a href="#s126">7N.2 跨日、月末与时区</a></li>
+            <li class="lv3"><a href="#s127">7N.3 机组与储能台账契约</a></li>
+            <li class="lv3"><a href="#s128">7N.4 检修与临时变更</a></li>
+            <li class="lv2"><a href="#s129">7O. 合约、模板与机构沟通（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s130">7O.1 合约分解进入申报包与限额</a></li>
+            <li class="lv3"><a href="#s131">7O.2 机构模板版本 × 内部 schema 的兼容矩阵</a></li>
+            <li class="lv3"><a href="#s132">7O.3 对交易机构的异常沟通口径</a></li>
+            <li class="lv2"><a href="#s133">7P. 组织、投入产出与跨模块衔接（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s134">7P.1 级别 × 角色 × 动作矩阵</a></li>
+            <li class="lv3"><a href="#s135">7P.2 自动化投入产出的量化口径</a></li>
+            <li class="lv3"><a href="#s136">7P.3 与相邻模块的衔接</a></li>
+            <li class="lv2"><a href="#s137">7Q. 自测题与答案要点（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s138">8. 常见坑清单</a></li>
+            <li class="lv3"><a href="#s139">8.1 基础十条（流水线与护栏）</a></li>
+            <li class="lv3"><a href="#s140">8.2 进阶十条坑（2026-12-10 增补）</a></li>
+            <li class="lv3"><a href="#s141">8.3 落地十条坑（2026-12-10 增补）</a></li>
+            <li class="lv2"><a href="#s142">9. 待核与来源声明</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="114" data-more-label="展开 114 个小节" data-less-label="收起小节">展开 114 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.20" data-cutoff="2026-12-09" data-latest="2026-12-09" data-count="149">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.20）" title="查看更新记录（当前 v2.20）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-09" data-latest="2026-12-10" data-count="150">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.20</span>
+    <span class="cl-badge-ver">v2.21</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -411,8 +754,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.20</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.20 · 数据截止 2026-12-09 · 149 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-09 · 150 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -429,7 +772,7 @@
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.20 · 2026-12-09 · 149 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-09 · 150 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

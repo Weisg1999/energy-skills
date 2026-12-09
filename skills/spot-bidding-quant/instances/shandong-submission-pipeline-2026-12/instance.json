@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "instance_id": "shandong-submission-pipeline-2026-12",
+    "province": "山东",
+    "market": "山东省级电力市场（现货日前申报 · 执行层样板）",
+    "entity_type": "独立新型储能（申报执行流水线样板）",
+    "rule_version": "《山东电力市场规则（试行）》（2026-01-01 实施）；执行层字段未核，见 rules.submission",
+    "data_cutoff": "2026-12-09",
+    "grade": "B/C/D",
+    "scope": "v1 只覆盖执行层：意图曲线 → 阶梯化与修复 → 申报包与规范化哈希 → 提交前校验 → 模拟网关提交与回执 → 幂等状态机与租约 → 回执对账 → 四表差异桥 → 不变量检查；不做策略优化、不做出清仿真、不含辅助服务与中长期分解",
+    "currency": "CNY",
+    "units": {
+      "power": "MW",
+      "energy": "MWh",
+      "price": "CNY/MWh",
+      "time": "ISO 8601（+08:00）",
+      "slot": "0-95（15 分钟一点）"
+    },
+    "disclaimer": "本实例包是 D 级合成样板，不构成报价、投资或法律建议；申报接口、曲线形态、改单语义与截止时刻以交易机构当期接口文档、模板与公告为准。"
+  },
+  "rules": {
+    "spot": {
+      "status": "正式运行（2024-06-17）",
+      "market_time_unit_min": 15,
+      "points_per_day": 96,
+      "declare_floor_cny_per_mwh": -80,
+      "declare_cap_cny_per_mwh": 1300,
+      "clear_floor_cny_per_mwh": -100,
+      "clear_cap_cny_per_mwh": 1500,
+      "grade": "B/C",
+      "source": "山东省现行省级现货限价（中国能源网 2026 报道）；2026-08-28 下限草案未生效",
+      "note": "本包只用到申报限价与 96 点粒度；出清限价仅作背景，不参与执行层计算"
+    },
+    "curve_requirements": {
+      "max_segments": null,
+      "monotonic_required": null,
+      "price_precision_cny_per_mwh": null,
+      "quantity_precision_mw": null,
+      "status": "待核实：段数上限、单调性要求、价量精度须逐市场逐版本核对；本包用 execution.demo_precision 的 D 级占位值演示流程",
+      "grade": "—",
+      "source": "本库未收录可核实的申报曲线形态条款"
+    },
+    "submission": {
+      "deadline_local": null,
+      "amend_semantics": null,
+      "withdraw_semantics": null,
+      "idempotency_semantics": null,
+      "receipt_format": null,
+      "query_by_business_key_supported": null,
+      "status": "待核实：申报截止时刻、改单与撤销语义、机构侧幂等语义、回执格式与按业务键查单能力，均以交易机构当期接口文档与公告为准",
+      "grade": "—",
+      "source": "本库未收录可核实的申报接口口径"
+    }
+  },
+  "execution": {
+    "subject_id": "demo-subject",
+    "resource_id": "demo-unit-01",
+    "batch_id": "batch-01",
+    "market_id": "DEMO-SD-DA",
+    "product": "DAY_AHEAD",
+    "schema_version": "declaration.v1",
+    "receipt_schema_version": "receipt.v1",
+    "template_version": "da-96-v1",
+    "model_version": "curve-demo-1.0.0",
+    "params_version": "execution-demo-01",
+    "data_snapshot": "sha256:demo-not-a-real-digest",
+    "timezone": "+08:00",
+    "business_key_template": "{subject}|{market_id}|{product}|{delivery_date}|{resource}|{batch}",
+    "segments_per_slot": 3,
+    "payload_decimals": {
+      "volume": 3,
+      "price": 3
+    },
+    "delivery_date": "2026-12-10",
+    "decision_time_local": "2026-12-09T09:05:00+08:00",
+    "demo_deadline_local": "2026-12-09T10:00:00+08:00",
+    "deadline_note": "D 级占位，非山东现行申报截止时刻；真实截止见 rules.submission.deadline_local（待核实）",
+    "deadline_reserve_min": 10,
+    "limits": {
+      "max_quantity_mw_per_slot": 100,
+      "min_quantity_mw_per_segment": 0.1,
+      "daily_energy_limit_mwh": 1200
+    },
+    "demo_precision": {
+      "price_cny_per_mwh": 0.01,
+      "quantity_mw": 0.1,
+      "monotonic_tolerance_cny_per_mwh": 0.01,
+      "grade": "D",
+      "note": "占位精度，仅用于演示『先量化 → 再修单调 → 最后裁剪越限』；真实精度见 rules.curve_requirements（待核实）"
+    },
+    "approval": {
+      "required": true,
+      "dual_review": true,
+      "approval_id": "APR-DEMO-2026-12-09-01",
+      "reviewer_a": "demo-reviewer-a",
+      "reviewer_b": "demo-reviewer-b",
+      "approver": "demo-approver",
+      "approved_at": "2026-12-09T09:00:00+08:00"
+    },
+    "warn_acknowledgements": {
+      "V013": {
+        "by": "demo-reviewer-a",
+        "at": "2026-12-09T09:02:00+08:00",
+        "note": "负价在申报下限内，属策略选择，保留不拦截"
+      }
+    },
+    "grade": "D",
+    "source": "示例占位；真实主体、资源、批次、审批与限额按本主体台账与授权链填写"
+  },
+  "gateway": {
+    "mode": "simulated",
+    "timeout_seconds": 5,
+    "submit_latency_seconds": 2,
+    "query_latency_seconds": 1,
+    "max_attempts": 3,
+    "backoff_base_seconds": 1,
+    "backoff_max_seconds": 8,
+    "jitter_max_seconds": 2,
+    "lease_ttl_seconds": 30,
+    "rate_limit_per_minute": 20,
+    "dedupe_by_business_key": false,
+    "dedupe_note": "D 级占位：模拟『机构侧不按业务键去重』的最坏情形；真实语义见 rules.submission.idempotency_semantics（待核实）",
+    "grade": "D",
+    "source": "模拟网关参数，不对应任何真实通道"
+  },
+  "faults": {
+    "seed": 20261210,
+    "grade": "D",
+    "source": "本包自带的确定性故障脚本（D 级合成），不对应任何真实通道或机构行为",
+    "note": "确定性故障脚本：同一 seed 与同一脚本必然复现同一轨迹；时钟为虚拟时钟，不读系统时钟，不使用随机数发生器",
+    "events": [
+      {
+        "id": "F1",
+        "target": "submit",
+        "attempt": 1,
+        "kind": "server_5xx",
+        "note": "服务端明确未受理"
+      },
+      {
+        "id": "F2",
+        "target": "submit",
+        "attempt": 2,
+        "kind": "timeout_after_accept",
+        "note": "服务端已受理但不返回受理号，结果未知"
+      },
+      {
+        "id": "F3",
+        "target": "ack",
+        "kind": "duplicate_ack",
+        "note": "同一受理号的回执重复到达"
+      },
+      {
+        "id": "F4",
+        "target": "ack",
+        "kind": "orphan_ack",
+        "note": "收到不属于本批次的回执（业务键无法匹配）"
+      },
+      {
+        "id": "F5",
+        "target": "ack",
+        "kind": "out_of_order_ack",
+        "note": "回执乱序到达"
+      }
+    ]
+  },
+  "data_contract": {
+    "grade": "D",
+    "source": "示例占位；字段名与真实申报接口无关，真实字段以交易机构当期模板为准",
+    "curve": {
+      "file": "data/curve_demo.csv",
+      "required_fields": [
+        "date",
+        "slot",
+        "start",
+        "end",
+        "published_at",
+        "side",
+        "q1_mw",
+        "p1_cny_per_mwh",
+        "q2_mw",
+        "p2_cny_per_mwh",
+        "q3_mw",
+        "p3_cny_per_mwh"
+      ],
+      "side_enum": ["DISCHARGE", "CHARGE"],
+      "note": "意图曲线：每时段 3 段增量量与价格；published_at 是该行数据的可得时点，用于时标前视检查；end 仅供阅读，申报包的时间由 start + 粒度计算"
+    },
+    "clearing": {
+      "file": "data/clearing_demo.csv",
+      "required_fields": [
+        "date",
+        "slot",
+        "cleared_discharge_mw",
+        "cleared_charge_mw",
+        "cleared_price_cny_per_mwh"
+      ],
+      "note": "出清表：分方向给出中标功率与出清价；缺省时不做市场层差异桶"
+    },
+    "meter": {
+      "file": "data/meter_demo.csv",
+      "required_fields": [
+        "date",
+        "slot",
+        "metered_discharge_mwh",
+        "metered_charge_mwh"
+      ],
+      "note": "计量表：分方向给出时段电量；缺省时不做计量层差异桶"
+    }
+  }
+}

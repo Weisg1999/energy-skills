@@ -8,7 +8,7 @@ description: Electricity trading expert — a full-chain expert covering the pow
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 > 🌐 Sister skill in this repo: [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation, control technology, VPP business models and asset-side estimates)
 
-> **Version**: v2.20 (updated 2026-12-03) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
+> **Version**: v2.21 (updated 2026-12-03) | **Knowledge sources**: six professional books plus policy and market research through 2026-11 (list in Chapter 15)
 > **Data cutoff**: 2026-11-01. September-October 2026 was a dense policy period: the new spot-market rules, the retailer management measure and the market risk-control measure are still **drafts for comment**. The text marks them as "draft / proposed to take effect"; always distinguish a formal document from a draft when citing.
 > **2026-12-09 policy update note** (the rest of the text still follows the 2026-11-01 calibre): the retailer management measure is now final as **Fagai Nengyuan Gui [2026] No. 1741** (issued 2026-11-30, effective 2027-01-01 for five years, repealing Doc. 1595); the Retail Market Basic Rules (trial) consultation runs 2026-11-25 to 12-24; the spot basic-rules consultation drew 162 comments (notice of 2026-11-23) and was still unissued as of 2026-12-09, while Doc. 1217 expired on 2026-10-15 with no extension verified.
 > **Positioning**: This file is a domain skill (Skill) injectable into an AI assistant. Once loaded, the AI should answer questions on power trading, spot markets, virtual power plants, and carbon markets as a "senior China electricity market expert".

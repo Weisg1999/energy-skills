@@ -7,7 +7,7 @@ description: Carbon asset management expert — national ETS compliance calendar
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md) (market rules / settlement / carbon overview), [Virtual Power Plant Expert](../virtual-power-plant/SKILL_EN.md) (aggregation / operations), [Spot-Bidding Quant Expert](../spot-bidding-quant/SKILL_EN.md) (price forecasting / bidding). This skill answers only "how to comply, how to model, how to finance and hedge".
 
-> Version v2.20 · data cutoff 2026-11-01
+> Version v2.21 · data cutoff 2026-11-01
 
 > **Maintenance entry points**: `tools/selftest.py` (green means the worked examples still hold), `knowledge/碳资产实务-2026-11.md` (compliance parameters and instrument status), `knowledge/调研-碳管理与碳足迹厂商-2026-11.md` (public information on Carbon Newture and peers, grades B/C), `knowledge/调研-碳市场与CBAM-2026-10增量.md` (2026 fact-update working note).
 > **Topic routing**: for provincial and inter-provincial green-power/green-certificate trading, issuance–trading–cancellation, consumption claims and buyer due diligence, see `knowledge/绿电交易与绿证市场实务-2026-12.md`; for power-carbon linkage, per-kWh carbon cost and carbon-cost pass-through into power prices, see `knowledge/碳资产实务-2026-11.md` §6A. A green certificate is proof of green-power consumption, not an allowance or CCER: it cannot be used for compliance surrender, and the same electricity must not support duplicate environmental claims.

@@ -125,7 +125,7 @@
 <p>description: Renewable project development and grid-connection expert — development process, resource assessment, Document 136 mechanism pricing, LCOE, financial appraisal, grid interconnection and curtailment for centralized wind, utility-scale PV, offshore wind and distributed PV. Use when answering whether a project can pass investment committee, how the mechanism price is settled, what the LCOE is, whether the grid connection can be approved, and how to quantify curtailment. Includes a zero-dependency Python reference implementation.</p>
 <hr>
 <aside class="note"><p>🌐 Chinese version: <a href="skill-renewable-project-development.html">SKILL.md</a> ｜ Sister skills: <a href="skill-renewable-project-development-en.html">Electricity Trading Expert</a> (market rules / settlement / mechanism-price source text), <a href="skill-renewable-project-development-en.html">Spot-Bidding Quant Expert</a> (price forecasting / bidding / backtests), <a href="skill-renewable-project-development-en.html">Storage Investment &amp; Operations Expert</a> (co-located storage economics), <a href="skill-renewable-project-development-en.html">Virtual Power Plant Expert</a> (aggregation / demand response), <a href="skill-renewable-project-development-en.html">Carbon Asset Management Expert</a> (carbon compliance / CCER / CBAM). This skill answers only &quot;can the project be developed, can it connect, can it pass investment committee&quot;.</p></aside>
-<aside class="note"><p>Version v2.20 · data cutoff 2026-11-01</p></aside>
+<aside class="note"><p>Version v2.21 · data cutoff 2026-11-01</p></aside>
 <aside class="note"><p><strong>Maintenance entry points</strong>: <code>tools/selftest.py</code> (green means the worked examples still hold), <a href="新能源项目开发与并网-2026-11.html">renewable project development note</a> (136 auctions, LCOE calibres, grid standards, open items), <a href="中国电价现行政策与查证-2026-11.html">China electricity-price policy</a> (document numbers and retail-side checks), <a href="省级市场状态表-2026-11.html">provincial market status</a> (provincial rules).</p><p><strong>Market-access and green-power topics</strong>: for distributed-PV identities and market routes, behind-the-meter/nearby trading, aggregator agency and feeder/transformer-area constraints, see <code>knowledge/分布式光伏入市-2026-12.md</code>; for provincial/inter-provincial green-power trading, GEC issuance and cancellation, and project environmental-rights ownership, see <code>knowledge/绿电交易与绿证市场实务-2026-12.md</code>. Identity determines the route, and distributed-PV market entry is not the same as green direct connection; whether mechanism energy overlaps with GEC/green-power revenue must be checked under provincial rules.</p><p><strong>Open items 2026-2027</strong>: provincial implementation plans and mechanism-energy ratios under Document 136; auction floors, caps and contract terms for incremental projects; whether green-certificate revenue overlaps with mechanism energy; the effect of the 2027 spot-market rules on capture prices; provincial absorption headroom and grid-standard revisions; offshore-wind and distributed-PV provincial rules.</p></aside>
 <hr>
 <h2 id="s1">0. Role and Conduct</h2>
@@ -505,10 +505,10 @@ print(round(a[&quot;lcoe&quot;], 2), round(finance.npv(0.08, flows)), round(fina
 <nav class="page-aux" aria-label="Page utilities">
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.20" data-cutoff="2026-12-09" data-latest="2026-12-09" data-count="149">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.20)" title="View changelog (current v2.20)">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="en" data-version="v2.21" data-cutoff="2026-12-09" data-latest="2026-12-10" data-count="150">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="View changelog (current v2.21)" title="View changelog (current v2.21)">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.20</span>
+    <span class="cl-badge-ver">v2.21</span>
     <span class="cl-badge-label">Changelog</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -517,8 +517,8 @@ print(round(a[&quot;lcoe&quot;], 2), round(finance.npv(0.08, flows)), round(fina
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.20</span></h2>
-          <p class="cl-sub" id="cl-subtitle">Current v2.20 · data cutoff 2026-12-09 · 149 entries</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">Changelog</span> <span class="cl-pill">v2.21</span></h2>
+          <p class="cl-sub" id="cl-subtitle">Current v2.21 · data cutoff 2026-12-09 · 150 entries</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="Switch language">
@@ -535,7 +535,7 @@ print(round(a[&quot;lcoe&quot;], 2), round(finance.npv(0.08, flows)), round(fina
         </div>
       </div>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.20 · 2026-12-09 · 149 entries</span>
+        <span data-changelog-meta>v2.21 · 2026-12-09 · 150 entries</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG_EN.md" target="_blank" rel="noopener">View full changelog on GitHub ↗</a>
       </footer>
     </div>

@@ -26,7 +26,8 @@ instances/
 ├── mengxi-wind-spot-2026-11/       # 蒙西风电（96 点，全电量实时结算 + 负价弃风 + CfD）
 ├── shanxi-storage-2026-11/         # 山西独立储能（288 点 / 5 分钟，两结算 + 熔断压力）
 ├── zhejiang-storage-2026-11/       # 浙江独立储能（288 点 / 5 分钟，现货转正 + 授权差价合约 + 午间负价压力）
-└── mengxi-windsolar-storage-2026-11/  # 蒙西风光储联合（288 点 / 5 分钟，联合申报 + 禁放 + 循环上限）
+├── mengxi-windsolar-storage-2026-11/  # 蒙西风光储联合（288 点 / 5 分钟，联合申报 + 禁放 + 循环上限）
+└── shandong-submission-pipeline-2026-12/  # 山东申报执行流水线（阶梯化 → 校验 → 幂等提交 → 回执对账 → 四表桥）
 ```
 
 每个实例目录结构一致：`instance.json`（唯一配置入口）、`run.py`（配置校验 → 申报 → 差异桥 → 复盘）、`make_demo.py`（D 级合成数据）、`README.md`、`pitfalls.md`、`data/`、`out/demo/`。
@@ -41,6 +42,7 @@ instances/
 | `shanxi-storage-2026-11` | 独立新型储能 | 288 点 / 5 分钟 | 价差报价、日前 + 实时两结算、熔断窗口压力测试 |
 | `zhejiang-storage-2026-11` | 独立新型储能 | 288 点 / 5 分钟 | 现货 2025-08-07 转正式（463 天试运行后）、授权差价合约约 90% 电量、午间负价压力测试；限价 −200–1,200 元/MWh 为年报/征求意见稿口径（B/C） |
 | `mengxi-windsolar-storage-2026-11` | 风光储联合主体 | 288 点 / 5 分钟 | 风光联合申报、午间深负价 + 禁放（富裕程度 <0 为 C 级征求意见稿的 D 级代理）、循环 1.5 次/日拉格朗日上限、联合 vs 分开加成对比、5 桶差异桥 |
+| `shandong-submission-pipeline-2026-12` | 独立新型储能（执行层样板） | 96 点 / 15 分钟 | 阶梯化修复顺序（量化 → 单调 → 裁剪）、规范化哈希、V001–V016 提交前校验、幂等状态机与租约、回执去重与孤儿、四表差异桥、五条不变量；确定性故障脚本与虚拟时钟 |
 
 ## 3. `instance.json` 六个块
 
@@ -121,6 +123,19 @@ instances/
 
 光储联合包另增 `price_scenario_fields` 与 `pv_scenario_fields` 两组列，按同一情景编号成对使用（低价情景对应高光伏），不能把价格与光伏独立抽样后随意拼配；`t1` 另需 `actual_pv_mw`、`actual_export_mw`、`actual_curtail_mw`，并满足 `光伏 − 充电 + 放电 − 上网 = 弃光`。
 
+### 3.7 执行层实例的块（`shandong-submission-pipeline-2026-12`）
+
+执行层实例不做策略优化，因此**不用 `asset` / `policy` / `contracts`**，改用四个块；`meta` 与 `rules` 的要求不变。
+
+| 块 | 作用 | 关键字段 |
+|---|---|---|
+| `execution` | 主体、资源、批次、版本三元组、限额、精度占位、审批链 | `business_key_template`、`segments_per_slot`、`payload_decimals`、`limits`、`demo_precision`、`approval`、`warn_acknowledgements` |
+| `gateway` | 模拟网关的时延、重试、租约与幂等假设 | `max_attempts`、`backoff_*`、`lease_ttl_seconds`、`dedupe_by_business_key` |
+| `faults` | 确定性故障脚本 | `seed`、`events`（`target` + `kind`） |
+| `data_contract` | `curve` / `clearing` / `meter` 三张输入表 | `required_fields`、`side_enum` |
+
+执行层实例的规则块多两个：`rules.curve_requirements`（段数、单调性、价量精度）与 `rules.submission`（截止时刻、改单与撤销语义、幂等语义、回执格式、查单能力）。这两块当前**全部为 `null`**，配置校验会逐条列为待核实警告；演示用的精度、截止与去重行为都放在 `execution` / `gateway` 并标 D 级占位。
+
 ## 4. 输入格式
 
 ### 4.1 D-1（每时段 × 5 情景）
@@ -193,6 +208,15 @@ python skills/spot-bidding-quant/instances/mengxi-wind-spot-2026-11/run.py --dem
 
 # 蒙西风光储联合 288 点实例（联合申报 + 禁放 + 循环上限）
 python skills/spot-bidding-quant/instances/mengxi-windsolar-storage-2026-11/run.py --demo
+
+# 山东申报执行流水线 96 点实例（阶梯化 → 校验 → 幂等提交 → 回执对账 → 四表桥）
+python skills/spot-bidding-quant/instances/shandong-submission-pipeline-2026-12/run.py --demo
+
+# 同一故障脚本、超时后不查单直接重发（复现重复申报）
+python skills/spot-bidding-quant/instances/shandong-submission-pipeline-2026-12/run.py --demo --retry-policy naive
+
+# 必须被拦截的输入（提交前即停，不产生受理记录）
+python skills/spot-bidding-quant/instances/shandong-submission-pipeline-2026-12/run.py --demo-blocked
 ```
 
 产物（默认 `out/<run>/`）：`bid_sheet.csv`（申报表，96 点或 288 点随实例）、`summary.json`（配置、情景、评估摘要）、`bridge.json` / `bridge.csv`（T+1 差异桥）、`review.md`（复核表）。
