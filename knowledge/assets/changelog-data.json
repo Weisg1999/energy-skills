@@ -2,13 +2,24 @@
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
   "version": "v2.21",
-  "cutoff": "2026-12-09",
-  "latest": "2026-12-10",
-  "count": 150,
+  "cutoff": "2026-12-11",
+  "latest": "2026-12-11",
+  "count": 151,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-11",
+          "label": "接手修订：到期登记编号/主题绑定 + 五项 P0 复核 + 日本 LTDA 草案状态纠偏，版本仍 v2.21",
+          "items": [
+            "<strong>接手与验证</strong>：<code>fetch origin --prune</code> 后确认本地 <code>main</code> 与 <code>origin/main</code> 同为 v2.21（53d3dd4），无远端新提交、无本地未提交遗留；审查 Gushengwei 的 v2.19–v2.21 共 4 个提交。新增 <code>shandong-submission-pipeline-2026-12</code> 实测通过：正常路径 ACKED、1 条受理、差异桥残差 0；naive 重试产生 2 条受理并触发 INV-1/INV-5；阻断路径 4 条 BLOCK、0 受理。两组实验与 9 个技能参考实现自测、33 省矩阵检查均通过。",
+            "<strong>登记错位修复</strong>：<code>INDEX_EN §4</code> 增至 57 项后，<code>§4.1</code> 到期表沿用旧编号，原表 23 行中 18 行指向错误主题；剔除已销项的 #21 后，剩余 22 行中 17 行被重绑，并新增「§4 current topic」精确标题列；<code>credibility.mjs</code> 从“编号存在”升级为“编号 + 主题完全一致”校验。原 #21 欧盟 MARI/TERRE 已销项并移出活动队列（剩余接入归 #34），看板由错误的 6 项到期纠正为 5 项真实逾期；历史复核段保留当时编号。",
+            "<strong>五项 P0 复核（2026-12-09→12-11）</strong>：#2 未检得现货基本规则正式稿、替代文件或 1217 号延长文件；#38 未核到法国 PPI 豁免结果、PL-4 首拍日期或 2027 招标日历；#33 未核到西班牙容量首拍 convocatoria/结果（仅查至 BOE 12-10，12-11 当日索引未能取得）；#31 未核到 LTDA 第 4 回意见结果、修订要纲、最终上限价或日程变更；#40 未核到广东 2026 机制电价正式结果。以上均为限定官方渠道与日期的“未检得”，不证明确定未发布，事项保持开放。",
+            "<strong>日本口径纠偏（A）</strong>：OCCTO 2026-12-09 的他市场收益还付内容是业务规程<strong>修改案</strong>，意见征集至 2027-01-05，并非已修订/已生效；草案施行日为 2027-04-01 或大臣认可日中较晚者，官方说明载 2028 年度起开始还付，不能把施行日当首次退款日。已更新日本模块、INDEX 第 31/33 项与台账，新增 2027-01-05 触发点；日本模块与 INDEX cutoff → 2026-12-11。",
+            "<strong>防再漂移与计数</strong>：<code>check-consistency.mjs</code> 新增更新清单正文基线断言；修正台账页首 89,710 的陈旧基线及“32 张实例卡”为 33。正文最终 <strong>90,583 行</strong>，章节 7,921、表格 2,651、代码/图块 894、chunks 8,101；模块 186、实例包 33、更新记录 150 → <strong>151</strong>；站点 cutoff → 2026-12-11，版本仍 v2.21。"
+          ]
+        },
         {
           "date": "2026-12-10",
           "label": "v2.21 发布：交易自动化执行层与 Agent 工程化增补 §7B–§7Q + 新增申报执行流水线实例包，33 个实例包",
@@ -1819,6 +1830,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-11",
+          "label": "takeover revision: due-register id/topic binding, five P0 reviews, Japan LTDA draft-status correction; version stays v2.21",
+          "items": [
+            "<strong>Takeover and verification</strong>: after <code>fetch origin --prune</code>, local <code>main</code> and <code>origin/main</code> both pointed to v2.21 (53d3dd4), with no new remote commits or local uncommitted work. Reviewed Gushengwei's four commits from v2.19 through v2.21. The new <code>shandong-submission-pipeline-2026-12</code> pack passed its three paths: normal run ACKED with one acceptance and zero bridge residual; naive retry produced two acceptances and tripped INV-1/INV-5; the blocked path emitted four BLOCK findings and zero acceptances. Both simulation labs, all nine skill reference-implementation self-tests and the 33-province matrix check passed.",
+            "<strong>Due-register repair</strong>: after <code>INDEX_EN §4</code> grew to 57 items, the <code>§4.1</code> table kept old ids and the original 23-row table had 18 rows pointing to the wrong topic; after removing the resolved #21, 17 of the remaining 22 rows were rebound to the current titles and an exact <strong>§4 current topic</strong> column was added; <code>credibility.mjs</code> now checks both id existence and exact title match. The resolved EU MARI/TERRE trigger formerly #21 was removed from the active queue (remaining accession work is #34), correcting the board from six apparent due items to five genuinely overdue ones; historical review paragraphs retain their contemporary numbering.",
+            "<strong>Five P0 reviews (2026-12-09 to 12-11)</strong>: #2 no formal spot-rule issuance, replacement or verified extension of Doc. 1217; #38 no French PPI-exemption outcome, PL-4 first-round date or 2027 tender calendar; #33 no Spanish capacity-auction *convocatoria* or result (BOE checked through 12-10 only; the 12-11 daily index was unavailable); #31 no round-4 comment outcome, revised guidelines, final cap or schedule change; #40 no formal Guangdong 2026 mechanism-price result. These are bounded “not found in the checked official sources” results, not proof of non-publication; all remain open.",
+            "<strong>Japan correction (A)</strong>: the 2026-12-09 OCCTO other-market revenue clawback text is a business-rule <strong>amendment draft</strong> under consultation to 2027-01-05, not an amendment already in force. Its proposed effective date is the later of 2027-04-01 or ministerial approval, and the official explainer says actual refund starts in FY2028; the effective date is not the first-refund date. Updated the Japan module, INDEX items 31/33 and the ledger, added the 2027-01-05 trigger, and moved the Japan module and INDEX cutoff to 2026-12-11.",
+            "<strong>Drift prevention and counts</strong>: <code>check-consistency.mjs</code> now asserts the ledger's body-line baseline; corrected its stale 89,710 baseline and “32 instance cards” to 33. Final body <strong>90,583 lines</strong>, sections 7,921, tables 2,651, code/diagram blocks 894, chunks 8,101; 186 modules, 33 instance packs, changelog records 150 → <strong>151</strong>; site cutoff → 2026-12-11, version remains v2.21."
+          ]
+        },
         {
           "date": "2026-12-10",
           "label": "v2.21 release: execution-layer and agent-engineering additions §7B–§7Q plus a new submission-pipeline instance pack; 33 instance packs",

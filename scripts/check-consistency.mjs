@@ -111,6 +111,10 @@ for (const file of versioned) {
   const changelog = read(join(root, 'CHANGELOG.md'));
   const siteCutoff = /当前版本 \*\*v[\d.]+\*\*，数据截止 \*\*(\d{4}-\d{2}-\d{2})\*\*/.exec(changelog)?.[1];
 
+  const ledgerPath = join(root, '更新清单.md');
+  const ledgerBaseline = Number(/正文基线 ([\d,]+) 行/.exec(read(ledgerPath))?.[1]?.replace(/,/g, ''));
+  if (ledgerBaseline !== bodyLines) fail(ledgerPath, 4, `stale body-line baseline ${ledgerBaseline} (actual ${bodyLines})`);
+
   for (const name of ['README.md', 'README_EN.md', 'guides/README.md']) {
     const file = join(root, name);
     const text = read(file);

@@ -163,7 +163,7 @@ export function readOpenItemDues(root) {
   for (const line of seg.split('\n')) {
     if (!/^\|\s*\d+\s*\|/.test(line)) continue;
     const c = cells(line);
-    out.push({ n: Number(c[0]), item: c[1] || '', due: c[2] || '', trigger: c[3] || '', source: c[4] || '', columns: c.length });
+    out.push({ n: Number(c[0]), item: c[1] || '', topic: c[2] || '', due: c[3] || '', trigger: c[4] || '', source: c[5] || '', columns: c.length });
   }
   return out;
 }
@@ -493,14 +493,15 @@ export function checkContent(root) {
     if (!corpus.includes(term)) push('knowledge/' + GLOSSARY, 0, `受控缩写「${term}」未在任何其它模块出现（字典悬空）`);
   }
 
-  // C11 Open-item due register: valid dates, 5 columns, ids must exist in §4.
+  // C11 Open-item due register: valid dates, 6 columns, ids and topic titles must match §4.
   const dues = readOpenItemDues(root);
   if (!dues.length) push('knowledge/' + INDEX_EN, 0, '§4.1 未定事项到期登记册为空');
-  const openNums = new Set(open.items.map((i) => i.n));
+  const openTopics = new Map(open.items.map((i) => [i.n, i.topic]));
   for (const d of dues) {
-    if (d.columns !== 5) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 列数 ${d.columns} != 5`);
+    if (d.columns !== 6) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 列数 ${d.columns} != 6`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.due)) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 日期非法：${d.due}`);
-    if (!openNums.has(d.n)) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 在 §4 Open items 里不存在`);
+    if (!openTopics.has(d.n)) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 在 §4 Open items 里不存在`);
+    else if (d.topic !== openTopics.get(d.n)) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 主题绑定失效：登记为「${d.topic}」，§4 当前为「${openTopics.get(d.n)}」；请按 Item 文本重新绑定编号与主题`);
     if (!d.source) push('knowledge/' + INDEX_EN + '#due', 0, `到期登记册 #${d.n} 缺少查证入口`);
   }
 
