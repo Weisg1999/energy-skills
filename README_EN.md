@@ -30,6 +30,8 @@ Current version **v2.21**, data cutoff **2026-12-22**, 90,740 body lines. The kn
 
 > **What's new in v2.21**: three batches deepen "Trading Automation and AI Agent" — body 547 → 1,356 lines (+809) with new §7B–§7Q (execution layer, data and event infrastructure, simulation/backtest and offline evaluation, guardrail formalisation, multi-market orchestration, agent engineering, on-call change management and regulatory references, settlement and finance automation, submission-interface engineering, non-typical market cases, incident-pattern library and staged rollout, deployment and data compliance, time/calendar/ledger calibres, contracts/templates/agency communication, organisation/ROI/cross-module hand-off, self-test questions), plus a new §0B reader path and a §8.1–§8.3 pitfall list; a new submission-pipeline instance pack takes the total from 32 to 33. See [CHANGELOG_EN](CHANGELOG_EN.md).
 
+> **December review updates**: the 2026-12-14 batch backfilled 2027 annual plans and December rules for nine provinces (Shandong Doc. 868, Shanxi Docs. 174/243, Zhejiang Doc. 243 and rules v4.0, Gansu's 2027 annual trading, Inner Mongolia West Doc. 305, Fujian's 2027 plan, Shaanxi Docs. 1621/1554, Hubei Doc. 277, Shanghai's winter-peak package) and moved to NEA end-October capacity (4.16 TW); the 2026-12-22 batch added No.136 results for seven provinces (Hebei South, Jibei and Chongqing final; Shanghai, Hubei, Sichuan and Shanxi public notices), Anhui's 2027 medium/long-term guides, Jiangsu's distributed-aggregation notice and NEA November consumption (9,816.2 TWh for January–November, +3.7%). See [CHANGELOG_EN](CHANGELOG_EN.md).
+
 ---
 
 ## Why use it
