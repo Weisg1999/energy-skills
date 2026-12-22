@@ -140,6 +140,11 @@ const LABELS = {
     retry: '重试',
     full: '在 GitHub 查看完整更新记录',
     footer: (version, cutoff, count) => `${version} · ${cutoff} · ${count} 条记录`,
+    pager: '更新记录分页',
+    prev: '上一页',
+    next: '下一页',
+    prevAria: '上一页',
+    nextAria: '下一页',
   },
   en: {
     kicker: 'RELEASE NOTES',
@@ -154,6 +159,11 @@ const LABELS = {
     retry: 'Retry',
     full: 'View full changelog on GitHub',
     footer: (version, cutoff, count) => `${version} · ${cutoff} · ${count} entries`,
+    pager: 'Changelog pagination',
+    prev: 'Prev',
+    next: 'Next',
+    prevAria: 'Previous page',
+    nextAria: 'Next page',
   },
 };
 
@@ -192,6 +202,12 @@ export function renderChangelogWidget(changelog, { lang = 'zh', assetPrefix = ''
           <i></i><i></i><i></i><i></i>
         </div>
       </div>
+      <nav class="cl-pager" data-changelog-pager aria-label="${escapeHtml(copy.pager)}" hidden>
+        <button class="cl-page-btn cl-page-prev" type="button" data-cl-prev aria-label="${escapeHtml(copy.prevAria)}">‹ ${escapeHtml(copy.prev)}</button>
+        <div class="cl-page-nums" data-cl-pages></div>
+        <span class="cl-page-info" data-cl-page-info aria-live="polite"></span>
+        <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="${escapeHtml(copy.nextAria)}">${escapeHtml(copy.next)} ›</button>
+      </nav>
       <footer class="cl-foot">
         <span data-changelog-meta>${escapeHtml(copy.footer(changelog.version, changelog.cutoff, count))}</span>
         <a data-changelog-full href="${escapeHtml(repository)}/blob/main/${lang === 'en' ? 'CHANGELOG_EN.md' : 'CHANGELOG.md'}" target="_blank" rel="noopener">${escapeHtml(copy.full)} ↗</a>

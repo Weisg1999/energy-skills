@@ -102,7 +102,7 @@ body.cl-open{overflow:hidden}
   content:"";position:absolute;left:1px;top:23px;width:11px;height:11px;box-sizing:border-box;
   border:2px solid var(--line-strong);border-radius:50%;background:var(--card);
 }
-.cl-entry:first-child::before{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.cl-list-latest .cl-entry:first-child::before{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
 .cl-entry-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:7px}
 .cl-entry time{flex:none;font:600 var(--fs-2xs)/1.5 var(--mono);letter-spacing:.04em;color:var(--teal);white-space:nowrap}
 .cl-entry-label{font-size:var(--fs-sm);line-height:1.6;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
@@ -125,6 +125,24 @@ body.cl-open{overflow:hidden}
 .cl-foot a{font-weight:600;color:var(--teal);text-decoration:none}
 .cl-foot a:hover{text-decoration:underline;text-underline-offset:2px}
 .cl-foot a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.cl-pager{
+  display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;flex:none;
+  padding:10px 24px;border-top:1px solid var(--line);background:var(--card);
+}
+.cl-pager[hidden]{display:none!important}
+.cl-page-btn,.cl-page-nums button{
+  display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:0 9px;
+  border:1px solid var(--control-line);border-radius:7px;background:var(--card);color:var(--ink-2);
+  font:600 var(--fs-2xs)/1 var(--sans);cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+}
+.cl-page-btn:hover:not(:disabled),.cl-page-nums button:hover:not([aria-current="page"]){border-color:var(--teal);color:var(--teal)}
+.cl-page-btn:focus-visible,.cl-page-nums button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.cl-page-btn:disabled{opacity:.45;cursor:not-allowed}
+.cl-page-nums{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.cl-page-nums button[aria-current="page"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.cl-page-ellipsis{padding:0 2px;color:var(--muted);font:var(--fs-xs)/1 var(--sans)}
+.cl-page-info{order:-1;margin-right:4px;font:var(--fs-2xs)/1.5 var(--mono);color:var(--muted);white-space:nowrap}
 
 /* 加载骨架与错误态 */
 .cl-skeleton{display:grid;gap:12px;padding:30px 0 12px}
@@ -160,6 +178,10 @@ body.cl-open{overflow:hidden}
   .cl-list::before{left:5px}
   .cl-entry::before{left:0;top:21px}
   .cl-entry-label{font-size:var(--fs-xs)}
+  .cl-pager{justify-content:space-between;padding:10px 16px;gap:6px}
+  .cl-page-nums{display:none}
+  .cl-page-info{order:0;margin:0 auto}
+  .cl-page-btn{min-width:76px;height:34px}
   .cl-foot{padding:10px 16px}
   .cl-badge{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:32px;padding:0 10px 0 9px}
   .cl-badge-label{display:none}

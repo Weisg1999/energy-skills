@@ -15,6 +15,14 @@
   var langGroup = root.querySelector('.cl-lang');
   var langBtns = root.querySelectorAll('[data-cl-lang]');
   var closeBtn = root.querySelector('.cl-close');
+  var pagerEl = root.querySelector('[data-changelog-pager]');
+  var prevBtn = root.querySelector('[data-cl-prev]');
+  var nextBtn = root.querySelector('[data-cl-next]');
+  var pagesEl = root.querySelector('[data-cl-pages]');
+  var pageInfoEl = root.querySelector('[data-cl-page-info]');
+  var PAGE_SIZE = 10;
+  var page = 1;
+  var totalPages = 1;
   if (!openBtn || !dialog || !panel || !bodyEl) return;
 
   var COPY = {
@@ -30,7 +38,14 @@
       error: '更新记录加载失败。',
       retry: '重试',
       full: '在 GitHub 查看完整更新记录',
-      empty: '暂无更新记录。'
+      empty: '暂无更新记录。',
+      pager: '更新记录分页',
+      prev: '上一页',
+      next: '下一页',
+      prevAria: '上一页',
+      nextAria: '下一页',
+      pageInfo: function (p, n) { return '第 ' + p + ' / ' + n + ' 页'; },
+      pageAria: function (p) { return '第 ' + p + ' 页'; }
     },
     en: {
       title: 'Changelog',
@@ -44,7 +59,14 @@
       error: 'Could not load the changelog.',
       retry: 'Retry',
       full: 'View full changelog on GitHub',
-      empty: 'No entries yet.'
+      empty: 'No entries yet.',
+      pager: 'Changelog pagination',
+      prev: 'Prev',
+      next: 'Next',
+      prevAria: 'Previous page',
+      nextAria: 'Next page',
+      pageInfo: function (p, n) { return 'Page ' + p + ' of ' + n; },
+      pageAria: function (p) { return 'Page ' + p; }
     }
   };
 
@@ -123,6 +145,15 @@
       closeBtn.setAttribute('aria-label', copy.close);
       closeBtn.setAttribute('title', copy.close);
     }
+    if (pagerEl) pagerEl.setAttribute('aria-label', copy.pager);
+    if (prevBtn) {
+      prevBtn.setAttribute('aria-label', copy.prevAria);
+      prevBtn.innerHTML = '‹ ' + esc(copy.prev);
+    }
+    if (nextBtn) {
+      nextBtn.setAttribute('aria-label', copy.nextAria);
+      nextBtn.innerHTML = esc(copy.next) + ' ›';
+    }
     for (var i = 0; i < langBtns.length; i += 1) {
       langBtns[i].setAttribute('aria-pressed', langBtns[i].getAttribute('data-cl-lang') === lang ? 'true' : 'false');
     }
@@ -135,24 +166,85 @@
       '<i></i><i></i><i></i><i></i></div>';
   }
 
+  function hidePager() {
+    if (pagerEl) pagerEl.hidden = true;
+  }
+
+  function entriesForLang() {
+    return data && data.languages && data.languages[lang] ? data.languages[lang].entries || [] : [];
+  }
+
+  function windowPages(current, total) {
+    if (total <= 7) {
+      var all = [];
+      for (var i = 1; i <= total; i += 1) all.push(i);
+      return all;
+    }
+    if (current <= 4) return [1, 2, 3, 4, 5, 0, total];
+    if (current >= total - 3) return [1, 0, total - 4, total - 3, total - 2, total - 1, total];
+    return [1, 0, current - 1, current, current + 1, 0, total];
+  }
+
+  function renderPager(entries) {
+    var total = entries.length;
+    totalPages = total ? Math.ceil(total / PAGE_SIZE) : 1;
+    if (page < 1) page = 1;
+    if (page > totalPages) page = totalPages;
+    if (!total || totalPages <= 1 || !pagerEl) {
+      hidePager();
+      return;
+    }
+    pagerEl.hidden = false;
+    if (prevBtn) prevBtn.disabled = page <= 1;
+    if (nextBtn) nextBtn.disabled = page >= totalPages;
+    if (pageInfoEl) pageInfoEl.textContent = c().pageInfo(page, totalPages);
+    if (!pagesEl) return;
+
+    var restoreFocus = pagesEl.contains(document.activeElement);
+    var nums = windowPages(page, totalPages);
+    var html = '';
+    for (var i = 0; i < nums.length; i += 1) {
+      var n = nums[i];
+      if (!n) {
+        html += '<span class="cl-page-ellipsis" aria-hidden="true">…</span>';
+        continue;
+      }
+      html += '<button type="button" data-cl-page="' + n + '" aria-label="' + esc(c().pageAria(n)) + '"' +
+        (n === page ? ' aria-current="page"' : '') + '>' + n + '</button>';
+    }
+    pagesEl.innerHTML = html;
+    if (restoreFocus) {
+      var active = pagesEl.querySelector('[data-cl-page="' + page + '"]') || pagesEl.querySelector('[aria-current="page"]');
+      if (active) active.focus();
+    }
+  }
+
   function showLoading() {
+    hidePager();
     bodyEl.innerHTML = skeleton();
   }
 
   function showError() {
+    hidePager();
     bodyEl.innerHTML = '<div class="cl-status">' + esc(c().error) +
       ' <a href="' + esc(changesUrl()) + '" target="_blank" rel="noopener">' + esc(c().full) + ' ↗</a>' +
       ' <button class="cl-retry" type="button" data-changelog-retry>' + esc(c().retry) + '</button></div>';
   }
 
   function renderEntries() {
-    var entries = data && data.languages && data.languages[lang] ? data.languages[lang].entries || [] : [];
+    var entries = entriesForLang();
     if (!entries.length) {
+      hidePager();
       bodyEl.innerHTML = '<p class="cl-status">' + esc(c().empty) + '</p>';
       return;
     }
-    var html = '<ol class="cl-list">';
-    for (var i = 0; i < entries.length; i += 1) {
+    totalPages = Math.ceil(entries.length / PAGE_SIZE);
+    if (page > totalPages) page = totalPages;
+    if (page < 1) page = 1;
+    var start = (page - 1) * PAGE_SIZE;
+    var end = Math.min(start + PAGE_SIZE, entries.length);
+    var html = page === 1 ? '<ol class="cl-list cl-list-latest">' : '<ol class="cl-list">';
+    for (var i = start; i < end; i += 1) {
       var entry = entries[i];
       html += '<li class="cl-entry">' +
         '<div class="cl-entry-head"><time datetime="' + esc(entry.date) + '">' + esc(entry.date) + '</time>' +
@@ -167,6 +259,7 @@
     html += '</ol>';
     bodyEl.innerHTML = html;
     bodyEl.scrollTop = 0;
+    renderPager(entries);
   }
 
   function load(force) {
@@ -252,7 +345,8 @@
     var finish = function () {
       dialog.hidden = true;
       closeTimer = 0;
-      if (lastFocus && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) lastFocus.focus();
+      if (lastFocus && lastFocus !== document.body && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) lastFocus.focus();
+      else openBtn.focus();
     };
     if (reduceMotion && reduceMotion.matches) finish();
     else closeTimer = window.setTimeout(finish, 200);
@@ -271,6 +365,36 @@
     if (langBtn) {
       setLang(langBtn.getAttribute('data-cl-lang'), true);
       return;
+    }
+    if (target.closest) {
+      var prev = target.closest('[data-cl-prev]');
+      if (prev) {
+        event.preventDefault();
+        if (!prev.disabled && page > 1) {
+          page -= 1;
+          renderEntries();
+        }
+        return;
+      }
+      var next = target.closest('[data-cl-next]');
+      if (next) {
+        event.preventDefault();
+        if (!next.disabled && page < totalPages) {
+          page += 1;
+          renderEntries();
+        }
+        return;
+      }
+      var numBtn = target.closest('[data-cl-page]');
+      if (numBtn) {
+        event.preventDefault();
+        var nextPage = Number(numBtn.getAttribute('data-cl-page'));
+        if (nextPage >= 1 && nextPage <= totalPages && nextPage !== page) {
+          page = nextPage;
+          renderEntries();
+        }
+        return;
+      }
     }
     if (target.closest && target.closest('[data-changelog-retry]')) load(true);
   });
