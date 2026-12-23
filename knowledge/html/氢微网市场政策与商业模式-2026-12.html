@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12） | energy-skills 知识库</title>
+<meta name="description" content="氢微网从政策到算账：国内氢能/绿氢/源网荷储/绿电直连政策框架，绿氢认证与 RFNBO/绿证/CCER/CBAM 环境权益边界，电价与输配电价/基金附加口径，氢/氨/电/热/辅助服务/容量/碳的收入栈与排他，合同与许可清单，以及 20 MW 电解槽的 LCOH/IRR/NPV 敏感性算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="h2-microgrid" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">12 · H2</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../氢微网市场政策与商业模式-2026-12.md">.md 源文件<small>knowledge/氢微网市场政策与商业模式-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">12 · H2</div>
+    <h2 class="nav-cat"><a href="../index.html#h2-microgrid">氢能与微电网</a></h2>
+    <ul class="nav-list">
+              <li><a href="氢能微电网总览-2026-12.html">氢能微电网总览：角色、拓扑、指标与选型（2026-12）</a></li>
+              <li><a href="电解槽与微网适配-2026-12.html">电解槽与微网适配：ALK/PEM/SOEC/AEM 的负荷边界与控制接口（2026-12）</a></li>
+              <li><a href="风光储氢微网定容-2026-12.html">风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</a></li>
+              <li><a href="储氢与氢电转换-2026-12.html">储氢与氢电转换：路线对比、时长矩阵与 100 h 周储能算例（2026-12）</a></li>
+              <li><a href="氢热电联供与微网多能互补-2026-12.html">氢热电联供与微网多能互补：热电比、热定电与冬夏典型日（2026-12）</a></li>
+              <li><a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理：日前、日内 MPC 与 24 h 调度算例（2026-12）</a></li>
+              <li><a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</a></li>
+              <li class="on" aria-current="page"><a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</a></li>
+              <li><a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收：泄漏扩散、防爆分区、探测联锁与验收清单（2026-12）</a></li>
+              <li><a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与：基线、需求响应、现货与 VPP 聚合（2026-12）</a></li>
+              <li><a href="氢微网项目案例与投决复盘-2026-12.html">氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>13</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>14</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>15</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>16</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">12 · H2<i>知识模块</i></div>
+      <h1 class="doc-title">氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</h1>
+      <p class="lede">氢微网从政策到算账：国内氢能/绿氢/源网荷储/绿电直连政策框架，绿氢认证与 RFNBO/绿证/CCER/CBAM 环境权益边界，电价与输配电价/基金附加口径，氢/氨/电/热/辅助服务/容量/碳的收入栈与排他，合同与许可清单，以及 20 MW 电解槽的 LCOH/IRR/NPV 敏感性算例。</p>
+      <p class="hook">氢能与微电网（P1）</p>
+      <div class="tags"><span class="tag">氢微网</span><span class="tag">绿氢</span><span class="tag">政策</span><span class="tag">绿氢认证</span><span class="tag">RFNBO</span><span class="tag">绿证</span><span class="tag">CCER</span><span class="tag">CBAM</span><span class="tag">电价</span><span class="tag">收入栈</span><span class="tag">LCOH</span><span class="tag">IRR</span><span class="tag">NPV</span><span class="tag">商业模式</span><span class="tag">合同</span><span class="tag">许可</span></div>
+      <div class="doc-meta"><span>约 5.9k 字</span><span>阅读约 11 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 政策框架</a></li>
+            <li class="lv2"><a href="#s6">2. 绿氢认证与环境权益</a></li>
+            <li class="lv2"><a href="#s10">3. 电价与费用口径</a></li>
+            <li class="lv2"><a href="#s11">4. 收入栈与商业模式</a></li>
+            <li class="lv2"><a href="#s12">5. 经济性评价</a></li>
+            <li class="lv2"><a href="#s15">6. 合同与许可</a></li>
+            <li class="lv2"><a href="#s18">7. D 级算例：20 MW 电解槽 LCOH/IRR/NPV（合成）</a></li>
+            <li class="lv2"><a href="#s21">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s22">9. 待核实 / 来源与版本维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-24｜定位：知识模块（h2-microgrid，第 8 篇 / 共 11 篇）</p><p>适用边界：本页讲<strong>政策框架、环境权益、收入与合同结构、投资评价</strong>；不替代法律意见与地方补贴申报指南。绿电直连与园区政策见 <a href="绿电直连-2026-12.html">绿电直连</a>；碳核算与 CBAM 见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理</a> 与 <a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规与储能碳足迹</a>；合同条款见 <a href="合同与条款库-2026-11.html">合同与条款库</a>。</p><p>用途：回答&quot;氢微网能拿哪些政策、绿氢怎么认证、收入怎么叠、LCOH 和 IRR 怎么算、合同和许可要注意什么&quot;五类问题。算例为 D 级合成假设，不构成投资建议。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 一条主线</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>政策与许可 <span class="d-arrow">→</span> 电价/购电结构 <span class="d-arrow">→</span> 制氢/储运/发电 <span class="d-arrow">→</span> 收入（氢/氨/电/热/服务/环境权益）
+                                                    <span class="d-line">│</span>
+                                           LCOH / IRR / NPV 评价
+                                                    <span class="d-line">│</span>
+                                          合同锁定（量/价/认证/排他）</pre>
+    </div>
+  </figure>
+<p>氢微网项目能不能成，不只看技术，更看<strong>三张纸</strong>：<strong>电价纸</strong>（电费构成与购电方式）、<strong>认证纸</strong>（绿氢/绿证/碳足迹/额外性）、<strong>合同纸</strong>（氢/氨/热/电的长期购销与价格联动）。三者缺一，LCOH 算得再漂亮也落不了地。</p>
+<h3 id="s3">0.2 关键数字</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>典型区间/节点</th><th>口径</th><th>级别</th></tr></thead><tbody><tr><td>制氢用电成本</td><td>0.20–0.40 元/kWh</td><td>含输配电价/基金附加后差异大</td><td>C</td></tr><tr><td>电解槽 CAPEX</td><td>3,000–5,000 元/kW（ALK 系统，待核）</td><td>2026 年量级</td><td>C</td></tr><tr><td>电解槽年利用小时</td><td>3,000–6,000 h（并网）；6,000–8,000 h（离网富余）</td><td>第 3 篇</td><td>C</td></tr><tr><td>绿氢成本 LCOH</td><td>20–40 元/kg</td><td>电价、利用率、CAPEX</td><td>C</td></tr><tr><td>绿氢售价（外售/工业）</td><td>20–35 元/kg</td><td>区域与合同差异大</td><td>C</td></tr><tr><td>绿氨/甲醇溢价</td><td>随认证与市场波动</td><td>待核</td><td>C</td></tr><tr><td>折现率</td><td>6–8%</td><td>央企/民企/融资结构不同</td><td>C</td></tr><tr><td>项目资本金 IRR 门槛</td><td>6–10%（部分项目更高）</td><td>投资主体口径</td><td>C</td></tr><tr><td>欧盟 CBAM 正式期</td><td>2026-01-01 起</td><td>覆盖氢等产品</td><td>A/B</td></tr><tr><td>RFNBO 规则</td><td>欧盟 2023 年授权法案</td><td>额外性/时间/地理相关性</td><td>A/B</td></tr><tr><td>国内绿氢认证</td><td>标准与规则仍在推进</td><td>以主管部门/认证机构为准</td><td>待核</td></tr></tbody></table></div>
+<h3 id="s4">0.3 五个判断</h3>
+<ol><li><strong>政策已从&quot;示范补贴&quot;转向&quot;算账 + 认证&quot;。</strong> 靠补贴堆 IRR 的项目越来越难；能把电价、利用率与长期购销合同锁定的项目才可持续。</li><li><strong>绿氢认证是出口与高溢价市场的门票。</strong> 国内绿氢标准与欧盟 RFNBO 的额外性、时间相关性、地理相关性要求不同，不能一套材料通吃。</li><li><strong>环境权益不能重复计算。</strong> 同一度绿电的绿证、碳减排、绿氢溢价、CBAM 抵扣只能在一个口径里主张；合同里要写排他。</li><li><strong>收入多元但每一项都有边界。</strong> 氢/氨/热/电/辅助服务/容量/碳可以叠加，但物理容量、时间与合同排他要一一核对。</li><li><strong>合同比模型重要。</strong> 照付不议、最低采购量、价格联动、认证责任与违约条款，决定项目现金流的下限。</li></ol>
+<hr>
+<h2 id="s5">1. 政策框架</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>文件/方向</th><th>与本项目的关系</th><th>状态/级别</th></tr></thead><tbody><tr><td>法律</td><td>《中华人民共和国能源法》</td><td>氢能纳入能源管理体系，明确氢能开发利用地位</td><td>2024-11-08 通过，2025-01-01 施行（A）</td></tr><tr><td>国家规划</td><td>《氢能产业发展中长期规划（2021—2035 年）》</td><td>氢能定位、产业目标、应用方向</td><td>2022-03 发布（A）</td></tr><tr><td>标准体系</td><td>《氢能产业标准体系建设指南》</td><td>制氢/储运/加注/安全标准框架</td><td>2023 版（A/B，最新版待核）</td></tr><tr><td>源网荷储</td><td>发改能源〔2021〕280 号</td><td>园区/市级源网荷储一体化、多能互补</td><td>A</td></tr><tr><td>绿电直连</td><td>发改体改〔2025〕650 号、688 号等</td><td>绿电直连、源网荷储、零碳园区</td><td>A/B（具体条款以原文为准）</td></tr><tr><td>电力市场</td><td>各省现货/中长期/辅助服务规则</td><td>制氢用电价格、需求响应、辅助服务</td><td>各省差异，待核</td></tr><tr><td>绿证</td><td>绿证全覆盖与核发交易规则</td><td>绿电消费凭证、绿证收益</td><td>A/B（具体文号待核）</td></tr><tr><td>碳市场</td><td>全国碳市场、CCER 方法学</td><td>碳减排/CCER 收益（如适用）</td><td>待核（氢相关方法学）</td></tr><tr><td>地方政策</td><td>各省氢能规划、补贴、加氢站/示范</td><td>地方补贴、用地、电价、审批</td><td>差异大，逐省待核</td></tr></tbody></table></div>
+<aside class="note"><p>引用纪律：文号、发布日期与有效性以国家发改委、国家能源局、地方政府官网原文为准；本页只做框架索引，不替代政策原文。</p></aside>
+<hr>
+<h2 id="s6">2. 绿氢认证与环境权益</h2>
+<h3 id="s7">2.1 绿氢认证的三个核心问题</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>含义</th><th>对项目的要求</th></tr></thead><tbody><tr><td>额外性</td><td>制氢用电是否来自&quot;额外新增&quot;的可再生能源</td><td>新增风光、PPA、绿电交易或直连；不能把存量绿电重复算</td></tr><tr><td>时间相关性</td><td>用电与绿电发电是否同时段匹配</td><td>小时级/15 min 匹配 vs 月度/年度匹配，规则不同</td></tr><tr><td>地理相关性</td><td>用电与绿电是否在同一市场/区域</td><td>同一电力市场/区域；跨省跨区绿电需规则允许</td></tr></tbody></table></div>
+<h3 id="s8">2.2 主要口径对照</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>用途</th><th>关键要求</th><th>备注</th></tr></thead><tbody><tr><td>国内绿氢认定</td><td>国内项目/示范/地方补贴</td><td>以主管部门与认证机构规则为准</td><td>标准仍在推进（待核）</td></tr><tr><td>欧盟 RFNBO</td><td>出口欧盟/合规市场</td><td>额外性、时间相关性、地理相关性、温室气体减排 ≥70%</td><td>授权法案 2023（A/B）</td></tr><tr><td>绿证</td><td>绿电消费凭证/绿电交易</td><td>核发、交易、核销；与绿氢认证衔接需规则明确</td><td>不能与碳减排重复主张</td></tr><tr><td>CCER</td><td>自愿减排交易</td><td>方法学、额外性、监测与核查</td><td>氢相关方法学待核</td></tr><tr><td>CBAM</td><td>出口欧盟的嵌入排放申报</td><td>2026 起正式期；氢的嵌入排放与默认值/实测值</td><td>与绿氢认证衔接需核对</td></tr></tbody></table></div>
+<h3 id="s9">2.3 环境权益排他矩阵</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>权益</th><th>可用于</th><th>不可同时主张</th></tr></thead><tbody><tr><td>绿证</td><td>绿电消费/RE100/客户交付</td><td>同一度电的碳减排/绿氢额外性（除非规则允许拆分）</td></tr><tr><td>绿氢溢价</td><td>氢/氨销售</td><td>绿证已主张的同一环境属性</td></tr><tr><td>碳减排/CCER</td><td>碳市场/自愿抵消</td><td>已用于绿氢溢价或 CBAM 抵扣的部分</td></tr><tr><td>CBAM 抵扣</td><td>欧盟进口申报</td><td>已在其他机制中使用的环境权益</td></tr></tbody></table></div>
+<aside class="note"><p>做法：在合同里写明&quot;环境权益归属与排他&quot;，并保留电量、绿证、氢量、碳量的台账对应关系。</p></aside>
+<hr>
+<h2 id="s10">3. 电价与费用口径</h2>
+<pre tabindex="0"><code>制氢用电成本 = 电能量价格 + 输配电价 + 基金及附加 + 容量/需量电费 + 偏差/考核</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>购电方式</th><th>价格特征</th><th>适用</th><th>注意</th></tr></thead><tbody><tr><td>电网购电（目录/代理购电）</td><td>相对稳定、含输配电价与基金</td><td>小规模、初期</td><td>电价高，LCOH 难低</td></tr><tr><td>中长期+现货</td><td>市场化、波动</td><td>并网大用户</td><td>偏差考核与曲线匹配</td></tr><tr><td>绿电交易/PPA</td><td>含绿电溢价</td><td>需要绿证/绿氢认证</td><td>额外性/时间匹配</td></tr><tr><td>绿电直连</td><td>直连线路、过网费</td><td>园区/大用户</td><td>650/688 门槛与结算</td></tr><tr><td>离网自建风光</td><td>无电网购电，但有弃电与储能成本</td><td>海岛/边远/大型基地</td><td>可靠性成本高</td></tr><tr><td>余电上网/反送</td><td>受并网与政策限制</td><td>有富余电力</td><td>反送电许可与电价</td></tr></tbody></table></div>
+<aside class="note"><p>关键：<strong>用&quot;含输配电价与基金附加&quot;的到户电价算 LCOH</strong>，不要只用现货价或上网价；否则 LCOH 会低估 0.1–0.2 元/kWh 甚至更多（C）。</p></aside>
+<hr>
+<h2 id="s11">4. 收入栈与商业模式</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>收入项</th><th>来源</th><th>约束/排他</th><th>适用场景</th></tr></thead><tbody><tr><td>氢气销售</td><td>工业/交通/化工</td><td>纯度、压力、合同</td><td>并网/离网制氢</td></tr><tr><td>绿氨/甲醇</td><td>出口/化工/船燃</td><td>认证、碳足迹、合成能耗</td><td>海上风电、大型基地</td></tr><tr><td>发电/热电</td><td>燃料电池/氢燃机</td><td>效率、热负荷、并网</td><td>园区 CHP、离网</td></tr><tr><td>辅助服务</td><td>调频/备用/爬坡</td><td>响应速度、持续时间</td><td>并网微网（需规则允许）</td></tr><tr><td>需求响应</td><td>可中断/可调节负荷</td><td>基线、调用次数</td><td>并网微网（第 10 篇）</td></tr><tr><td>容量补偿/容量市场</td><td>可靠容量</td><td>可用率、考核</td><td>视各省规则（待核）</td></tr><tr><td>绿证/碳收益</td><td>绿电/减排</td><td>排他、方法学</td><td>视认证与市场</td></tr><tr><td>设备/EPC/运维</td><td>工程与服务</td><td>与投资模式相关</td><td>产业方</td></tr></tbody></table></div>
+<p><strong>常见商业模式</strong>：</p>
+<ul><li><strong>自建自用</strong>：业主投资，氢进自有工业/园区，收益来自替代外购氢/气/热。</li><li><strong>合资/联营</strong>：发电方 + 化工/工业用户 + 设备方合资，锁定量与价。</li><li><strong>第三方运营</strong>：专业运营方投资/运维，业主签长期购销合同。</li><li><strong>离网供电+制氢</strong>：为海岛/矿区提供电、水、氢综合服务，按服务费/合同收费。</li><li><strong>绿氨/甲醇出口</strong>：与贸易商/进口方签长协，认证与碳足迹条款前置。</li></ul>
+<hr>
+<h2 id="s12">5. 经济性评价</h2>
+<h3 id="s13">5.1 指标</h3>
+<pre tabindex="0"><code>LCOH = (CAPEX × CRF + O&amp;M + 电费 + 水费 + 储运) ÷ 年产氢量
+NPV = −CAPEX + Σ (年净现金流_t ÷ (1+r)^t)
+IRR：使 NPV = 0 的折现率</code></pre>
+<h3 id="s14">5.2 敏感性</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>变化</th><th>对 LCOH/IRR 的影响</th></tr></thead><tbody><tr><td>电价</td><td>+0.10 元/kWh</td><td>LCOH +约 5.5 元/kg；IRR 显著下降</td></tr><tr><td>氢价</td><td>20 → 25 → 30 元/kg</td><td>LCOH 不变；IRR 从负 → 17% → 37%</td></tr><tr><td>利用小时</td><td>6,000 → 8,000 h</td><td>LCOH 小幅下降（电费随产量变）</td></tr><tr><td>CAPEX</td><td>±30%</td><td>LCOH ±约 1 元/kg（8,000 h 口径）</td></tr><tr><td>折现率</td><td>6% → 8%</td><td>影响 CAPEX 重的方案排序</td></tr></tbody></table></div>
+<hr>
+<h2 id="s15">6. 合同与许可</h2>
+<h3 id="s16">6.1 合同要点</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>合同</th><th>关键条款</th></tr></thead><tbody><tr><td>购电合同/PPA</td><td>电量曲线、价格公式、偏差、绿电属性、额外性、期限</td></tr><tr><td>氢气/氨销售合同</td><td>照付不议/最低量、纯度/压力、价格联动、认证责任、违约</td></tr><tr><td>EPC/设备合同</td><td>性能保证（电耗、最低负荷、效率、可用率）、质保、延误赔偿</td></tr><tr><td>O&amp;M 合同</td><td>可用率、响应时间、备件、考核与奖惩</td></tr><tr><td>土地/海域/屋顶租赁</td><td>期限、用途、退出、续租</td></tr><tr><td>融资/担保</td><td>现金流质押、完工担保、保险</td></tr></tbody></table></div>
+<h3 id="s17">6.2 许可与审批（清单）</h3>
+<ul><li>项目备案/核准、用地/用海、规划选址。</li><li>环评、安评、消防、防爆、职业卫生。</li><li>用水/取水/排水（海水淡化浓水排放）许可。</li><li>并网/接入系统批复、涉网测试与验收。</li><li>危化品/氢气生产/储存/运输相关许可（按当地规定，待核）。</li><li>绿氢/绿证/碳相关认证与核查（如申请）。</li></ul>
+<aside class="note"><p>合同与许可的具体条款模板见 <a href="合同与条款库-2026-11.html">合同与条款库</a>；并网测试见 <a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单</a>。</p></aside>
+<hr>
+<h2 id="s18">7. D 级算例：20 MW 电解槽 LCOH/IRR/NPV（合成）</h2>
+<p><strong>假设（D 级合成，仅演示口径）</strong>：电解槽 20 MW，年利用 8,000 h，用电 160 GWh，系统电耗 55 kWh/kg，年产氢 2,909.1 t；CAPEX 8,000 万元（4,000 元/kW），O&amp;M 2%/年，寿命 15 年，折现率 8%；到户电价 0.35 元/kWh；不考虑储运、认证与碳收益。</p>
+<h3 id="s19">7.1 LCOH</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">数值</th></tr></thead><tbody><tr><td>年化 CAPEX（CRF 0.1168）</td><td style="text-align:right">934.6 万元</td></tr><tr><td>O&amp;M</td><td style="text-align:right">160.0 万元</td></tr><tr><td>电费（160 GWh × 0.35 元/kWh）</td><td style="text-align:right">5,600.0 万元</td></tr><tr><td>年总成本</td><td style="text-align:right">6,694.6 万元</td></tr><tr><td>年产氢量</td><td style="text-align:right">2,909.1 t</td></tr><tr><td><strong>LCOH</strong></td><td style="text-align:right"><strong>2.30 万元/t ≈ 23.0 元/kg</strong></td></tr></tbody></table></div>
+<h3 id="s20">7.2 不同氢价下的 IRR/NPV</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">氢价（元/kg）</th><th style="text-align:right">年收入（万元）</th><th style="text-align:right">年净现金流（万元）</th><th style="text-align:right">IRR</th><th style="text-align:right">NPV@8%（万元）</th></tr></thead><tbody><tr><td style="text-align:right">20</td><td style="text-align:right">5,818.2</td><td style="text-align:right">58.2</td><td style="text-align:right">约 −20%</td><td style="text-align:right">−7,502</td></tr><tr><td style="text-align:right">25</td><td style="text-align:right">7,272.7</td><td style="text-align:right">1,512.7</td><td style="text-align:right">17.1%</td><td style="text-align:right">4,948</td></tr><tr><td style="text-align:right">30</td><td style="text-align:right">8,727.3</td><td style="text-align:right">2,967.3</td><td style="text-align:right">36.8%</td><td style="text-align:right">17,398</td></tr><tr><td style="text-align:right">35</td><td style="text-align:right">10,181.8</td><td style="text-align:right">4,421.8</td><td style="text-align:right">55.2%</td><td style="text-align:right">29,848</td></tr></tbody></table></div>
+<p><strong>读法</strong>：</p>
+<ul><li>到户电价 0.35 元/kWh 时 LCOH 23.0 元/kg；氢价 25 元/kg 时 IRR 17.1%，氢价 20 元/kg 时项目亏损。</li><li>若到户电价降到 0.25 元/kWh，LCOH 降至约 17.5 元/kg，氢价 25 元/kg 时 IRR 显著改善；若电价升到 0.45 元/kWh，LCOH 约 28.5 元/kg，氢价 25 元/kg 时无法覆盖成本。</li><li>以上未计储运、压缩、认证、碳收益与补贴；实际项目要把这些逐项加入现金流，并核对环境权益排他。</li></ul>
+<hr>
+<h2 id="s21">8. 常见坑（10 条）</h2>
+<ol><li><strong>用现货价代替到户电价算 LCOH</strong>：漏掉输配电价、基金附加与容量电费，LCOH 低估。</li><li><strong>把绿证、碳减排、绿氢溢价重复卖</strong>：同一环境属性多处主张，合同违约与认证失效风险。</li><li><strong>认证规则混用</strong>：用国内绿电交易材料套欧盟 RFNBO 额外性/时间相关性要求。</li><li><strong>收入栈重复计算</strong>：同一容量既算备用又算调峰/需求响应，未做排他。</li><li><strong>没有照付不议/最低量</strong>：氢价或氢量波动直接击穿现金流。</li><li><strong>合同不写认证责任</strong>：认证不通过时谁承担、如何补救没有约定。</li><li><strong>忽略许可周期</strong>：环评/安评/消防/用水/并网审批延误导致投产推迟。</li><li><strong>补贴按确定收入入账</strong>：补贴未到账/退坡/条件不满足，IRR 虚高。</li><li><strong>折现率与融资结构不匹配</strong>：用低折现率掩盖高风险项目。</li><li><strong>只算 LCOH 不算 IRR/NPV</strong>：LCOH 低不等于项目可投，还要看氢价、消纳与现金流。</li></ol>
+<hr>
+<h2 id="s22">9. 待核实 / 来源与版本维护</h2>
+<ul><li>政策文号、发布日期、有效性与地方补贴标准以国家发改委、国家能源局、地方政府官网原文为准；本页政策表只作框架索引（待核）。</li><li>国内绿氢认证标准、CCER 氢相关方法学、绿证与绿氢衔接规则仍在推进，具体口径以主管部门/认证机构最新文件为准（待核）。</li><li>欧盟 RFNBO 授权法案、CBAM 实施细则与默认值/实测值规则以欧盟官方公报为准（待核）。</li><li>电价、输配电价、基金附加、容量电价与辅助服务规则以项目所在地现行政策为准（待核）。</li><li>算例中的 CAPEX、电价、氢价与折现率为 D 级假设，不构成投资建议。</li></ul>
+<aside class="note"><p>维护：cutoff 2026-12-24；政策与认证规则变化快，建议每季度复核。关联篇目：<a href="风光储氢微网定容-2026-12.html">风光储氢微网定容</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与</a>、<a href="氢微网项目案例与投决复盘-2026-12.html">氢微网项目案例与投决复盘</a>。</p></aside>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>9</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="氢能微电网总览-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>氢能微电网总览：角色、拓扑、指标与选型（2026-12）</b>
+          <span>氢能与微电网分区的总入口：先拆清氢在微网中的四个角色（柔性负荷、长时储能、热电联供、离网燃料），再给典型拓扑、关键指标口径（RTE/LCOH/LPSP/自给率/弃电率）、选型决策树，以及一套 10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池的 D 级日平衡算例。</span>
+        </a>
+        <a class="related-card" href="风光储氢微网定容-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</b>
+          <span>风光储氢微网的定容方法：并网按经济性、离网按可靠性，先定负荷与 LPSP/自给率/弃电率目标，再依次定风光、电池、电解槽、储氢与燃料电池；给 LCOH/LCOE 公式、季节平衡与机会成本处理、敏感性框架，以及 60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢的 D 级定容算例。</span>
+        </a>
+        <a class="related-card" href="离网海岛与海上风电制氢-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</b>
+          <span>离网氢微网与海上风电制氢的工程要点：海岛/矿区/边远园区的负荷与可靠性、海水淡化与制氢水平衡、储氢/液氨/甲醇储运、海上风电集中式与分布式制氢对比、台风腐蚀与运维可达性；附海岛 100% 新能源与 300 MW 海上风电制绿氨两个 D 级算例。</span>
+        </a>
+        <a class="related-card" href="电解槽灵活负荷与市场参与-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>电解槽灵活负荷与市场参与：基线、需求响应、现货与 VPP 聚合（2026-12）</b>
+          <span>把电解槽当可调节负荷参与市场：可上调/下调能力与响应时长边界，基线方法与计量认定，现货价格响应与负价用电，需求响应（削峰/填谷/可中断/可调节），辅助服务的适用性与排他，VPP 聚合门槛与责任，以及 10 MW 电解槽参与需求响应与负价用电的 D 级算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a><a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理：从清单到降碳路径</a><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a><a href="欧盟电池法规与储能碳足迹-2026-12.html">欧盟电池法规与储能碳足迹：从 2023/1542 到出口合规</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="离网海岛与海上风电制氢-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</span></a>
+          <a class="next" href="氢微网安全标准与验收-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">氢微网安全标准与验收：泄漏扩散、防爆分区、探测联锁与验收清单（2026-12）</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../氢微网市场政策与商业模式-2026-12.md">knowledge/氢微网市场政策与商业模式-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
+            <li class="lv2"><a href="#s5">1. 政策框架</a></li>
+            <li class="lv2"><a href="#s6">2. 绿氢认证与环境权益</a></li>
+            <li class="lv3"><a href="#s7">2.1 绿氢认证的三个核心问题</a></li>
+            <li class="lv3"><a href="#s8">2.2 主要口径对照</a></li>
+            <li class="lv3"><a href="#s9">2.3 环境权益排他矩阵</a></li>
+            <li class="lv2"><a href="#s10">3. 电价与费用口径</a></li>
+            <li class="lv2"><a href="#s11">4. 收入栈与商业模式</a></li>
+            <li class="lv2"><a href="#s12">5. 经济性评价</a></li>
+            <li class="lv3"><a href="#s13">5.1 指标</a></li>
+            <li class="lv3"><a href="#s14">5.2 敏感性</a></li>
+            <li class="lv2"><a href="#s15">6. 合同与许可</a></li>
+            <li class="lv3"><a href="#s16">6.1 合同要点</a></li>
+            <li class="lv3"><a href="#s17">6.2 许可与审批（清单）</a></li>
+            <li class="lv2"><a href="#s18">7. D 级算例：20 MW 电解槽 LCOH/IRR/NPV（合成）</a></li>
+            <li class="lv3"><a href="#s19">7.1 LCOH</a></li>
+            <li class="lv3"><a href="#s20">7.2 不同氢价下的 IRR/NPV</a></li>
+            <li class="lv2"><a href="#s21">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s22">9. 待核实 / 来源与版本维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <nav class="cl-pager" data-changelog-pager aria-label="更新记录分页" hidden>
+        <button class="cl-page-btn cl-page-prev" type="button" data-cl-prev aria-label="上一页">‹ 上一页</button>
+        <div class="cl-page-nums" data-cl-pages></div>
+        <span class="cl-page-info" data-cl-page-info aria-live="polite"></span>
+        <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
+      </nav>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

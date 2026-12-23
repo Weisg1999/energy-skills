@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>氢能微电网总览：角色、拓扑、指标与选型（2026-12） | energy-skills 知识库</title>
+<meta name="description" content="氢能与微电网分区的总入口：先拆清氢在微网中的四个角色（柔性负荷、长时储能、热电联供、离网燃料），再给典型拓扑、关键指标口径（RTE/LCOH/LPSP/自给率/弃电率）、选型决策树，以及一套 10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池的 D 级日平衡算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="h2-microgrid" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">12 · H2</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">氢能微电网总览：角色、拓扑、指标与选型（2026-12）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../氢能微电网总览-2026-12.md">.md 源文件<small>knowledge/氢能微电网总览-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">12 · H2</div>
+    <h2 class="nav-cat"><a href="../index.html#h2-microgrid">氢能与微电网</a></h2>
+    <ul class="nav-list">
+              <li class="on" aria-current="page"><a href="氢能微电网总览-2026-12.html">氢能微电网总览：角色、拓扑、指标与选型（2026-12）</a></li>
+              <li><a href="电解槽与微网适配-2026-12.html">电解槽与微网适配：ALK/PEM/SOEC/AEM 的负荷边界与控制接口（2026-12）</a></li>
+              <li><a href="风光储氢微网定容-2026-12.html">风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</a></li>
+              <li><a href="储氢与氢电转换-2026-12.html">储氢与氢电转换：路线对比、时长矩阵与 100 h 周储能算例（2026-12）</a></li>
+              <li><a href="氢热电联供与微网多能互补-2026-12.html">氢热电联供与微网多能互补：热电比、热定电与冬夏典型日（2026-12）</a></li>
+              <li><a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理：日前、日内 MPC 与 24 h 调度算例（2026-12）</a></li>
+              <li><a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</a></li>
+              <li><a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</a></li>
+              <li><a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收：泄漏扩散、防爆分区、探测联锁与验收清单（2026-12）</a></li>
+              <li><a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与：基线、需求响应、现货与 VPP 聚合（2026-12）</a></li>
+              <li><a href="氢微网项目案例与投决复盘-2026-12.html">氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>13</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>14</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>15</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>16</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">12 · H2<i>知识模块</i></div>
+      <h1 class="doc-title">氢能微电网总览：角色、拓扑、指标与选型（2026-12）</h1>
+      <p class="lede">氢能与微电网分区的总入口：先拆清氢在微网中的四个角色（柔性负荷、长时储能、热电联供、离网燃料），再给典型拓扑、关键指标口径（RTE/LCOH/LPSP/自给率/弃电率）、选型决策树，以及一套 10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池的 D 级日平衡算例。</p>
+      <p class="hook">氢能与微电网（P1）</p>
+      <div class="tags"><span class="tag">氢能</span><span class="tag">微电网</span><span class="tag">电解槽</span><span class="tag">储氢</span><span class="tag">燃料电池</span><span class="tag">长时储能</span><span class="tag">离网</span><span class="tag">热电联供</span></div>
+      <div class="doc-meta"><span>约 5.3k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s6">1. 氢在微网中的四个角色</a></li>
+            <li class="lv2"><a href="#s7">2. 典型拓扑</a></li>
+            <li class="lv2"><a href="#s8">3. 关键指标与口径</a></li>
+            <li class="lv2"><a href="#s9">4. 选型决策树</a></li>
+            <li class="lv2"><a href="#s10">5. 与既有模块的接口</a></li>
+            <li class="lv2"><a href="#s11">6. 边界与适用条件</a></li>
+            <li class="lv2"><a href="#s12">7. D 级算例：10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池日平衡（合成）</a></li>
+            <li class="lv2"><a href="#s13">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s14">9. 待核实 / 来源与版本维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-24｜定位：知识模块（h2-microgrid，第 1 篇 / 共 11 篇）</p><p>适用边界：本页只做<strong>总览与选型入口</strong>——氢在微网里承担什么角色、有哪些拓扑、用什么指标判断好坏、先看哪一篇。电解槽、定容、储氢、热电联供、调度、离网、市场、安全、灵活负荷与案例分别见本分区第 2–11 篇；氢的成本与电力系统接口基础见 <a href="氢能与电力系统-2026-12.html">氢能与电力系统</a>。</p><p>用途：回答&quot;微网要不要上氢、上哪一段、怎么算账、下一步读哪篇&quot;四个入口问题。所有算例为 D 级合成假设，不构成设计或投资意见。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 一条主线</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>风光/水电/电网 <span class="d-line">─</span><span class="d-line">─</span>► 电解槽 <span class="d-line">─</span><span class="d-line">─</span>► 储氢 <span class="d-line">─</span><span class="d-line">─</span>► 燃料电池/氢燃机 <span class="d-line">─</span><span class="d-line">─</span>► 电负荷
+     <span class="d-line">│</span>              <span class="d-line">│</span>            <span class="d-line">│</span>              <span class="d-line">│</span>
+     <span class="d-line">│</span>           柔性负荷      长时储能        热电联供 <span class="d-line">─</span><span class="d-line">─</span>► 热负荷
+     <span class="d-line">└</span><span class="d-line">─</span><span class="d-line">─</span> 弃电/负价 <span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┘</span>            <span class="d-line">└</span><span class="d-line">─</span><span class="d-line">─</span> 跨日/跨周/跨季 <span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┘</span></pre>
+    </div>
+  </figure>
+<p>氢在微网里不是&quot;一种电池&quot;，而是<strong>一条可跨日、跨周甚至跨季的能量链</strong>：电 → 氢 → 储 → 电/热/工业原料。它的优势在<strong>时长</strong>与<strong>多能耦合</strong>，劣势在<strong>往返效率低</strong>（30–40%）与<strong>单位投资高</strong>。判断要不要上氢，先问三个问题：弃电是否多到电池接不住？负荷是否需要跨天以上保供？是否有热/工业用氢需求？</p>
+<h3 id="s3">0.2 关键数字</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>典型区间</th><th>口径</th><th>级别</th></tr></thead><tbody><tr><td>电解系统电耗</td><td>50–60 kWh/kg H₂</td><td>含辅助电耗，不含压缩</td><td>B/C</td></tr><tr><td>电—氢—电往返效率</td><td>30–40%</td><td>电解 + 压缩 + 燃料电池</td><td>B/C</td></tr><tr><td>燃料电池发电效率</td><td>45–60% (LHV)</td><td>PEMFC/SOFC，随负荷下降</td><td>B/C</td></tr><tr><td>氢热电联供综合效率</td><td>80–90% (LHV)</td><td>电 + 可回收热</td><td>B/C</td></tr><tr><td>电解槽最低负荷</td><td>ALK 30–40%；PEM 5–10%</td><td>额定功率占比</td><td>B/C</td></tr><tr><td>电解槽寿命</td><td>60,000–90,000 h</td><td>启停与波动会折减</td><td>C</td></tr><tr><td>制氢水耗</td><td>10–20 L/kg H₂</td><td>含冷却与纯水制备</td><td>C</td></tr><tr><td>储氢时长</td><td>小时—季节</td><td>取决于储罐/盐穴规模</td><td>A</td></tr><tr><td>绿氢成本（中国量级）</td><td>20–40 元/kg</td><td>电价、利用率、CAPEX 差异大</td><td>C</td></tr><tr><td>微网自给率目标</td><td>并网 50–80%；离网 95–100%</td><td>电量口径，非瞬时</td><td>B/C</td></tr></tbody></table></div>
+<aside class="note"><p>口径纪律：<strong>RTE 必须写清边界</strong>（含不含压缩、含不含辅机、用 LHV 还是 HHV）；<strong>LCOH 必须写清分母</strong>（卖出的氢还是产出的氢、含不含储运）。</p></aside>
+<h3 id="s4">0.3 五个判断</h3>
+<ol><li><strong>先电池、后氢，还是直接上氢，取决于时长。</strong> 日内的秒级—4 小时调节用锂电更划算；跨日、跨周、季节性缺口与&quot;连续阴雨/无风&quot;保供才是氢的战场。</li><li><strong>电解槽首先是柔性负荷，其次才是储能。</strong> 它的第一价值是把弃电、负价电和低谷电吃进去；把它当&quot;电池&quot;按秒级响应建模会高估收益。</li><li><strong>离网微网比并网微网更需要氢。</strong> 并网微网有电网兜底，氢的保供价值有限；离网海岛、矿区、边远园区没有电网兜底，长时储能的保险价值才显性化。</li><li><strong>有热负荷时，氢的热电联供价值高于纯发电。</strong> 纯发电 RTE 只有 30–40%，但把 40–50% 的余热用起来，综合效率可到 80–90%。</li><li><strong>先算&quot;不配氢的基准&quot;，再算&quot;配氢的增量&quot;。</strong> 很多项目把弃电按零成本、把氢按高价卖出，两头都占便宜；正确做法是同一电价、同一负荷、同一可靠性口径下做增量对比。</li></ol>
+<h3 id="s5">0.4 一句话</h3>
+<p><strong>氢能微网不是&quot;把电存起来&quot;的生意，而是&quot;把弃电、长时保供与热/工业需求接在一起&quot;的系统工程；先定时长，再定规模，最后算 LCOH 与 LPSP。</strong></p>
+<hr>
+<h2 id="s6">1. 氢在微网中的四个角色</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>角色</th><th>做什么</th><th>关键约束</th><th>适用场景</th></tr></thead><tbody><tr><td>柔性负荷</td><td>跟踪风光出力、吃弃电/负价电、参与需求响应</td><td>最低负荷、爬坡、启停次数、纯度</td><td>并网/离网风光基地、园区</td></tr><tr><td>长时储能</td><td>跨日/跨周/跨季转移电量，替代柴油保供</td><td>RTE 低、储氢投资、自放率</td><td>离网海岛、矿区、边远园区</td></tr><tr><td>热电联供</td><td>同时供电与供热/蒸汽，提升综合效率</td><td>热电比、热负荷连续性、余热回收</td><td>园区、北方微网、数据中心</td></tr><tr><td>离网燃料/原料</td><td>合成氨、甲醇、直接外售或供氢能车</td><td>储运成本、认证、下游合同</td><td>海上风电制氢、绿氨出口</td></tr></tbody></table></div>
+<aside class="note"><p>四个角色可以叠加，但<strong>不要在同一套容量上重复计算收益</strong>：同一度电既算&quot;消纳弃电收益&quot;又算&quot;调峰收益&quot;又算&quot;容量补偿&quot;，是氢能微网测算最常见的虚增来源。</p></aside>
+<hr>
+<h2 id="s7">2. 典型拓扑</h2>
+<figure class="tree-diagram" aria-label="结构总览结构图">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构图 · STRUCTURE</span>
+        <span class="diagram-meta">3 个部分</span>
+      </span>
+      <span class="tree-root-title">结构总览</span>
+
+    </figcaption>
+    <div class="tree-groups"><section class="tree-group">
+      <div class="tree-group-head">
+        <span class="tree-group-index" aria-hidden="true">01</span>
+        <span class="tree-group-title">并网型</span>
+        <span class="tree-group-detail">电网 ── 变压器 ── 母线 ── 负荷</span>
+      </div>
+      <div class="tree-grid"><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">01</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">风光 ──► 电解槽 ──► 储氢 ──► 燃料电池 ──► 母线</span>
+
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">02</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">电池（日内）──┘</span>
+
+      </span>
+    </div>
+
+  </article></div>
+    </section><section class="tree-group">
+      <div class="tree-group-head">
+        <span class="tree-group-index" aria-hidden="true">02</span>
+        <span class="tree-group-title">离网型</span>
+        <span class="tree-group-detail">风光 ──► 母线 ──► 负荷/海水淡化</span>
+      </div>
+      <div class="tree-grid"><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">01</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">电池（秒—小时）</span>
+
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">02</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">电解槽 ──► 储氢 ──► 燃料电池/氢燃机（跨日—季节）</span>
+
+      </span>
+    </div>
+
+  </article></div>
+    </section><section class="tree-group">
+      <div class="tree-group-head">
+        <span class="tree-group-index" aria-hidden="true">03</span>
+        <span class="tree-group-title">园区热电型</span>
+        <span class="tree-group-detail">风光/电网 ──► 电解槽 ──► 储氢 ──► 燃料电池 CHP ──► 电 + 热/蒸汽</span>
+      </div>
+      <div class="tree-grid"><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">01</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">余热锅炉/热泵/蓄热</span>
+
+      </span>
+    </div>
+
+  </article></div>
+    </section></div>
+    <p class="diagram-note">海上风电型：海上风场 ──► 海上升压/直流 ──► 陆上电解槽 ──► 储氢/合成氨 ──► 港口/外售</p>
+  </figure>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>拓扑</th><th>并网/离网</th><th>氢的主要作用</th><th>本分区对应篇目</th></tr></thead><tbody><tr><td>并网型园区微网</td><td>并网</td><td>柔性负荷 + 备用 + 热电</td><td>第 2、5、6、10 篇</td></tr><tr><td>离网海岛/矿区</td><td>离网</td><td>长时保供 + 淡化 + 燃料</td><td>第 7 篇</td></tr><tr><td>风光储氢一体化</td><td>并网/离网</td><td>弃电消纳 + 容量支撑</td><td>第 3、4 篇</td></tr><tr><td>海上风电制氢/绿氨</td><td>并网（送端）</td><td>电力外送替代 + 燃料</td><td>第 7、8 篇</td></tr><tr><td>氢热电联供园区</td><td>并网</td><td>热电联供 + 调峰</td><td>第 5 篇</td></tr></tbody></table></div>
+<hr>
+<h2 id="s8">3. 关键指标与口径</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>公式/口径</th><th>说明</th></tr></thead><tbody><tr><td>电—氢—电往返效率 RTE</td><td>输出电能 ÷ 输入电能</td><td>含电解、压缩、储氢自放、发电；常见 30–40%</td></tr><tr><td>系统制氢电耗</td><td>交流输入电量 ÷ 产氢质量</td><td>写清含不含压缩、含不含辅机</td></tr><tr><td>LCOH</td><td>(年化 CAPEX + O&amp;M + 电费 + 水费) ÷ 年产氢量</td><td>分母是&quot;卖出氢&quot;还是&quot;产出氢&quot;要固定</td></tr><tr><td>失负荷概率 LPSP</td><td>失负荷电量 ÷ 总负荷电量</td><td>离网保供核心指标，常见目标 0.1–1%</td></tr><tr><td>自给率</td><td>本地电源供负荷电量 ÷ 总负荷电量</td><td>与弃电率成对出现，防止&quot;高自给+高弃电&quot;</td></tr><tr><td>弃电率</td><td>弃风弃光电量 ÷ 可发新能源电量</td><td>配氢后应显著下降，否则氢没起作用</td></tr><tr><td>氢利用率</td><td>实际产氢 ÷ 电解槽额定产能</td><td>反映利用率与投资摊薄</td></tr><tr><td>热电综合效率</td><td>(发电 + 回收热) ÷ 输入氢 LHV</td><td>纯发电 45–60%，联供 80–90%</td></tr></tbody></table></div>
+<hr>
+<h2 id="s9">4. 选型决策树</h2>
+<figure class="tree-diagram" aria-label="有稳定热/蒸汽负荷？结构图">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构图 · STRUCTURE</span>
+        <span class="diagram-meta">2 个一级分支</span>
+      </span>
+      <span class="tree-root-title">有稳定热/蒸汽负荷？</span>
+
+    </figcaption>
+    <div class="tree-grid"><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">01</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">是 ──► 优先评估燃料电池 CHP / 氢燃机（第 5 篇）</span>
+
+      </span>
+    </div>
+
+  </article><article class="tree-node">
+    <div class="tree-node-head">
+      <span class="tree-node-index" aria-hidden="true">02</span>
+      <span class="tree-node-copy">
+        <span class="tree-node-title">否 ──► 是否离网或需要跨日以上保供？</span>
+
+      </span>
+    </div>
+    <ul class="tree-children"><li>
+    <span class="tree-child-title">是 ──► 氢长时储能 + 燃料电池（第 4、7 篇）</span>
+
+
+  </li><li>
+    <span class="tree-child-title">否 ──► 弃电率是否 &gt; 10% 或频繁负价？</span>
+
+    <ul class="tree-children"><li>
+    <span class="tree-child-title">是 ──► 电解槽柔性负荷 + 外售/工业用氢（第 2、8、10 篇）</span>
+
+
+  </li><li>
+    <span class="tree-child-title">否 ──► 先用锂电/需求响应，暂缓上氢</span>
+
+
+  </li></ul>
+  </li></ul>
+  </article></div>
+
+  </figure>
+<aside class="note"><p>决策树只是初筛：最终仍要用同一负荷、同一电价、同一可靠性口径做全生命周期测算（第 3、8 篇）。</p></aside>
+<hr>
+<h2 id="s10">5. 与既有模块的接口</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>去哪里看</th></tr></thead><tbody><tr><td>绿氢成本、电解槽负荷与 Power-to-X 基础</td><td><a href="氢能与电力系统-2026-12.html">氢能与电力系统</a></td></tr><tr><td>微网 EMS 优化调度算法</td><td><a href="微网EMS优化调度-算法与工程-2026-11.html">微网 EMS 优化调度</a></td></tr><tr><td>并离网切换、黑启动与运行方式</td><td><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换</a></td></tr><tr><td>冷热电三联供与能源站</td><td><a href="综合能源与多能互补-2026-12.html">综合能源与多能互补</a></td></tr><tr><td>储能技术路线与构网型并网</td><td><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a></td></tr><tr><td>需求响应与灵活性资源</td><td><a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="s11">6. 边界与适用条件</h2>
+<ul><li><strong>并网微网</strong>：电网可以兜底，氢的价值主要来自消纳、套利、需求响应与热电联供；不要按离网保供给氢算&quot;容量价值&quot;。</li><li><strong>离网微网</strong>：氢的容量价值来自&quot;避免失负荷&quot;，但需要按 LPSP 目标配足储氢与备用机组（第 3、7 篇）。</li><li><strong>化工/工业耦合</strong>：如果氢直接进合成氨/甲醇/炼化，评价指标从 LCOH 变成&quot;全链条成本 + 碳足迹 + 认证&quot;（第 8 篇）。</li><li><strong>不适用</strong>：只做日内 2–4 小时移峰、没有弃电也没有热负荷的并网园区，氢通常打不过锂电与需求响应。</li></ul>
+<hr>
+<h2 id="s12">7. D 级算例：10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池日平衡（合成）</h2>
+<p><strong>假设（D 级合成，仅演示口径）</strong>：风电 10 MW、CF 0.40；光伏 10 MW、CF 0.18；负荷 2.5 MW 恒定；电解槽 2 MW，日运行 20 h，系统电耗 55 kWh/kg；储氢罐可用 1,000 kg；燃料电池 0.5 MW，运行 6 h，发电效率 50% (LHV)，耗氢 16.65 kWh/kg。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">电量/质量</th><th>计算</th></tr></thead><tbody><tr><td>风电日发电</td><td style="text-align:right">96.0 MWh</td><td>10 × 24 × 0.40</td></tr><tr><td>光伏日发电</td><td style="text-align:right">43.2 MWh</td><td>10 × 24 × 0.18</td></tr><tr><td>风光合计</td><td style="text-align:right">139.2 MWh</td><td>96.0 + 43.2</td></tr><tr><td>日负荷</td><td style="text-align:right">60.0 MWh</td><td>2.5 × 24</td></tr><tr><td>电解槽用电</td><td style="text-align:right">40.0 MWh</td><td>2 × 20</td></tr><tr><td>制氢量</td><td style="text-align:right">727.3 kg</td><td>40,000 ÷ 55</td></tr><tr><td>燃料电池发电</td><td style="text-align:right">3.0 MWh</td><td>0.5 × 6</td></tr><tr><td>燃料电池耗氢</td><td style="text-align:right">180.2 kg</td><td>3,000 ÷ 16.65</td></tr><tr><td>净入库氢</td><td style="text-align:right">547.1 kg</td><td>727.3 − 180.2</td></tr><tr><td>弃电</td><td style="text-align:right">42.2 MWh</td><td>139.2 − 57.0 − 40.0</td></tr><tr><td>自给率</td><td style="text-align:right">100%</td><td>直接 57.0 + 燃料电池 3.0 = 60.0</td></tr></tbody></table></div>
+<p><strong>读法</strong>：</p>
+<ul><li>当日电—氢—电只放出了 3 MWh，路径效率 3.0 ÷ 40.0 = 7.5%，<strong>不能</strong>拿这个数当 RTE；RTE 要按完整循环（制氢 + 压缩 + 储氢 + 发电）算，约 30%。</li><li>净入库 547 kg 氢按 33.3 kWh/kg LHV 约合 18.2 MWh 化学能，是&quot;存起来的跨日余量&quot;，不是当日收益。</li><li>若没有氢，弃电为 79.2 MWh（139.2 − 60）；配氢后弃电降至 42.2 MWh，<strong>弃电消纳 37.0 MWh</strong>（40.0 − 3.0 的循环损失）。</li><li><strong>氢的机会成本</strong>：若外售氢价 20 元/kg，180.2 kg 耗氢机会成本 3,604 元；当日节省的购电/弃电价值若低于此数，燃料电池就不该放电。</li></ul>
+<hr>
+<h2 id="s13">8. 常见坑（10 条）</h2>
+<ol><li><strong>把氢当电池按秒级响应算收益</strong>：电解槽爬坡、启停与热循环受限，无法提供秒级调频。</li><li><strong>RTE 口径混用</strong>：30–40% 是含压缩和发电的全链效率；只算电解效率会得到 60–70%，严重高估。</li><li><strong>弃电按零成本、氢按高价卖</strong>：同一度电两头占便宜，IRR 虚高。</li><li><strong>重复计算收益</strong>：消纳、调峰、容量、辅助服务、绿证同时叠加，未做排他。</li><li><strong>忽略最低负荷</strong>：ALK 30–40% 最低负荷导致小风时段要么停机要么从电网买电。</li><li><strong>忽略水与纯水</strong>：离网海岛没有稳定淡水时，制氢水耗与海水淡化能耗要计入。</li><li><strong>储氢只算体积不算压缩能耗</strong>：压缩到 20–35 MPa 的能耗约 2–4 kWh/kg，必须计入系统电耗。</li><li><strong>燃料电池寿命按额定小时线性外推</strong>：启停、低负荷与频繁变载会显著折减寿命。</li><li><strong>离网按并网口径配储氢</strong>：离网必须按 LPSP 与连续无风/阴雨天数校核，不能只看日均平衡。</li><li><strong>安全与验收后置</strong>：氢的泄漏、防爆分区、通风、探测器与 ESD 要在设计阶段就进总图（第 9 篇）。</li></ol>
+<hr>
+<h2 id="s14">9. 待核实 / 来源与版本维护</h2>
+<ul><li>本页数字为公开资料常用区间的归纳（B/C 级），用于口径框架；具体项目须以设备厂商样本、可研与当地标准复核。</li><li>氢热电联供综合效率、电解槽寿命与最低负荷随厂商和工况变化大，投标前应要求厂家提供<strong>同一工况</strong>下的性能保证曲线。</li><li>标准清单、检测与验收要求见第 9 篇，标准版本号与现行状态以全国标准信息公共服务平台与主管部门发布为准（待核）。</li><li>政策、绿氢认证与市场规则见第 8 篇；涉及补贴、电价、绿证与碳市场时，以项目所在地最新文件为准（待核）。</li></ul>
+<aside class="note"><p>维护：本分区 cutoff 2026-12-24；设备价格、效率与标准版本建议每半年复核一次。关联篇目：<a href="电解槽与微网适配-2026-12.html">电解槽与微网适配</a>、<a href="风光储氢微网定容-2026-12.html">风光储氢微网定容</a>、<a href="储氢与氢电转换-2026-12.html">储氢与氢电转换</a>、<a href="氢热电联供与微网多能互补-2026-12.html">氢热电联供与微网多能互补</a>、<a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a>、<a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收</a>、<a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与</a>、<a href="氢微网项目案例与投决复盘-2026-12.html">氢微网项目案例与投决复盘</a>。</p></aside>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>7</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="氢能与电力系统-2026-12.html">
+          <span class="related-type">跨区对照</span>
+          <b>氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</b>
+          <span>从电解槽负荷特性、绿氢成本与电价敏感性出发，讨论氢在电力系统中的位置：可再生能源消纳、长时储能、调峰、工业耦合与 Power-to-X；给出可复核的测算框架和常见误区。</span>
+        </a>
+        <a class="related-card" href="电解槽与微网适配-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>电解槽与微网适配：ALK/PEM/SOEC/AEM 的负荷边界与控制接口（2026-12）</b>
+          <span>把电解槽当微网柔性负荷来选型：横向对照 ALK、PEM、SOEC、AEM 的最低负荷、爬坡、启停、热循环、纯度、压力与辅机电耗，讲清弱电网/构网型控制、整流谐波与无功、直流耦合与交流耦合的适配要点，并给一套 5 MW ALK 与 PEM 消纳弃电的 D 级对比算例。</span>
+        </a>
+        <a class="related-card" href="风光储氢微网定容-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</b>
+          <span>风光储氢微网的定容方法：并网按经济性、离网按可靠性，先定负荷与 LPSP/自给率/弃电率目标，再依次定风光、电池、电解槽、储氢与燃料电池；给 LCOH/LCOE 公式、季节平衡与机会成本处理、敏感性框架，以及 60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢的 D 级定容算例。</span>
+        </a>
+        <a class="related-card" href="储氢与氢电转换-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>储氢与氢电转换：路线对比、时长矩阵与 100 h 周储能算例（2026-12）</b>
+          <span>把氢作为长时储能拆成两段：储氢（高压气态、液氢、液氨、甲醇、金属氢化物、盐穴）与氢电转换（PEMFC、SOFC、氢内燃机、氢燃机），比较能量密度、自放/蒸发、RTE、寿命与成本；给储氢时长矩阵与锂电/液流/CAES/飞轮对照，并用 100 MWh/100 h 周储能算例复算氢与锂电的 LCOS 边界。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理：日前、日内 MPC 与 24 h 调度算例（2026-12）</a><a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换：从状态机到黑启动</a><a href="综合能源与多能互补-2026-12.html">综合能源与多能互补：冷热电、源网荷储与园区能源站</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <span class="spacer"></span>
+          <a class="next" href="电解槽与微网适配-2026-12.html"><span class="dir">下一篇 →</span><span class="ttl">电解槽与微网适配：ALK/PEM/SOEC/AEM 的负荷边界与控制接口（2026-12）</span></a>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../氢能微电网总览-2026-12.md">knowledge/氢能微电网总览-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
+            <li class="lv3"><a href="#s5">0.4 一句话</a></li>
+            <li class="lv2"><a href="#s6">1. 氢在微网中的四个角色</a></li>
+            <li class="lv2"><a href="#s7">2. 典型拓扑</a></li>
+            <li class="lv2"><a href="#s8">3. 关键指标与口径</a></li>
+            <li class="lv2"><a href="#s9">4. 选型决策树</a></li>
+            <li class="lv2"><a href="#s10">5. 与既有模块的接口</a></li>
+            <li class="lv2"><a href="#s11">6. 边界与适用条件</a></li>
+            <li class="lv2"><a href="#s12">7. D 级算例：10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池日平衡（合成）</a></li>
+            <li class="lv2"><a href="#s13">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s14">9. 待核实 / 来源与版本维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="4" data-more-label="展开 4 个小节" data-less-label="收起小节">展开 4 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <nav class="cl-pager" data-changelog-pager aria-label="更新记录分页" hidden>
+        <button class="cl-page-btn cl-page-prev" type="button" data-cl-prev aria-label="上一页">‹ 上一页</button>
+        <div class="cl-page-nums" data-cl-pages></div>
+        <span class="cl-page-info" data-cl-page-info aria-live="polite"></span>
+        <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
+      </nav>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

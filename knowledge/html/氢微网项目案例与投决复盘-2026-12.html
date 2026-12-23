@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12） | energy-skills 知识库</title>
+<meta name="description" content="氢微网项目的案例索引与投决复盘方法：按离网海岛、工业替代、绿氨/绿氢基地、海外 PEM 示范四类梳理公开项目（规模与数据均标待核），给出一页式投决框架、20 项复盘清单、常见失败模式，以及用基准/中值/实际三组假设回测 20 MW 电解槽 IRR 的 D 级算例。">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
+<script>
+(function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/knowledge.css">
+<link rel="stylesheet" href="../assets/theme-menu.css">
+<link rel="stylesheet" href="../assets/changelog.css">
+</head>
+<body data-cat="h2-microgrid" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="scrim"></div>
+
+<header class="topbar">
+  <a class="back" href="../index.html" data-home-link aria-label="返回知识库"><span aria-hidden="true">←</span><span class="back-label">知识库</span></a>
+  <div class="crumb">
+    <span class="crumb-cat">12 · H2</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-doc">氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12）</span>
+  </div>
+  <div class="topbar-act">
+    <div class="theme-picker" data-theme-picker>
+      <button class="theme-toggle" type="button" data-theme-menu aria-label="选择主题" title="选择主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+      </button>
+    </div>
+    <details class="more">
+      <summary class="more-btn" aria-label="更多" title="更多"><span class="more-label">更多</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></summary>
+      <div class="more-menu">
+        <a class="src" href="../氢微网项目案例与投决复盘-2026-12.md">.md 源文件<small>knowledge/氢微网项目案例与投决复盘-2026-12.md</small></a>
+        <a class="src" href="../index.html#method">使用与口径</a>
+      </div>
+    </details>
+    <button class="toc-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="nav">目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="nav">
+    <div class="nav-kicker">当前分类</div>
+    <div class="nav-num">12 · H2</div>
+    <h2 class="nav-cat"><a href="../index.html#h2-microgrid">氢能与微电网</a></h2>
+    <ul class="nav-list">
+              <li><a href="氢能微电网总览-2026-12.html">氢能微电网总览：角色、拓扑、指标与选型（2026-12）</a></li>
+              <li><a href="电解槽与微网适配-2026-12.html">电解槽与微网适配：ALK/PEM/SOEC/AEM 的负荷边界与控制接口（2026-12）</a></li>
+              <li><a href="风光储氢微网定容-2026-12.html">风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</a></li>
+              <li><a href="储氢与氢电转换-2026-12.html">储氢与氢电转换：路线对比、时长矩阵与 100 h 周储能算例（2026-12）</a></li>
+              <li><a href="氢热电联供与微网多能互补-2026-12.html">氢热电联供与微网多能互补：热电比、热定电与冬夏典型日（2026-12）</a></li>
+              <li><a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理：日前、日内 MPC 与 24 h 调度算例（2026-12）</a></li>
+              <li><a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</a></li>
+              <li><a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</a></li>
+              <li><a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收：泄漏扩散、防爆分区、探测联锁与验收清单（2026-12）</a></li>
+              <li><a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与：基线、需求响应、现货与 VPP 聚合（2026-12）</a></li>
+              <li class="on" aria-current="page"><a href="氢微网项目案例与投决复盘-2026-12.html">氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12）</a></li>
+    </ul>
+    <div class="nav-others">
+      <div class="nav-kicker">其他分类</div>
+      <ul>
+              <li><a href="../index.html#foundation"><b>01</b>通识与经济学</a></li>
+              <li><a href="../index.html#spot"><b>02</b>电力现货与省间交易</a></li>
+              <li><a href="../index.html#forecast"><b>03</b>预测与气象</a></li>
+              <li><a href="../index.html#province"><b>04</b>中国省级市场</a></li>
+              <li><a href="../index.html#intl"><b>05</b>海外市场</a></li>
+              <li><a href="../index.html#cross"><b>06</b>横向专题</a></li>
+              <li><a href="../index.html#price"><b>07</b>电价</a></li>
+              <li><a href="../index.html#renewable"><b>08</b>新能源与并网</a></li>
+              <li><a href="../index.html#storage"><b>09</b>储能与 EMS</a></li>
+              <li><a href="../index.html#storage-trading"><b>10</b>储能电力交易</a></li>
+              <li><a href="../index.html#park"><b>11</b>综合能源与零碳园区</a></li>
+              <li><a href="../index.html#carbon"><b>13</b>碳市场与碳管理</a></li>
+              <li><a href="../index.html#vpp"><b>14</b>虚拟电厂</a></li>
+              <li><a href="../index.html#index"><b>15</b>索引、查证与工具</a></li>
+              <li><a href="../index.html#research"><b>16</b>调研底稿</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="doc-head">
+      <div class="kicker">12 · H2<i>知识模块</i></div>
+      <h1 class="doc-title">氢微网项目案例与投决复盘：案例索引、投决框架与假设回测（2026-12）</h1>
+      <p class="lede">氢微网项目的案例索引与投决复盘方法：按离网海岛、工业替代、绿氨/绿氢基地、海外 PEM 示范四类梳理公开项目（规模与数据均标待核），给出一页式投决框架、20 项复盘清单、常见失败模式，以及用基准/中值/实际三组假设回测 20 MW 电解槽 IRR 的 D 级算例。</p>
+      <p class="hook">氢能与微电网（P2）</p>
+      <div class="tags"><span class="tag">氢微网</span><span class="tag">项目案例</span><span class="tag">投决</span><span class="tag">复盘</span><span class="tag">IRR</span><span class="tag">NPV</span><span class="tag">LCOH</span><span class="tag">离网海岛</span><span class="tag">绿氨</span><span class="tag">PEM</span><span class="tag">尽职调查</span><span class="tag">风险</span></div>
+      <div class="doc-meta"><span>约 5.4k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>本页目录（10）</summary>
+      <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv2"><a href="#s5">1. 案例类型与代表项目（公开报道索引，数据待核）</a></li>
+            <li class="lv2"><a href="#s6">2. 投决七问</a></li>
+            <li class="lv2"><a href="#s7">3. 投决复盘清单（20 项）</a></li>
+            <li class="lv2"><a href="#s13">4. 常见失败模式</a></li>
+            <li class="lv2"><a href="#s14">5. 成功要素</a></li>
+            <li class="lv2"><a href="#s15">6. 与现有模块的接口</a></li>
+            <li class="lv2"><a href="#s16">7. D 级算例：20 MW 电解槽投决假设回测（合成）</a></li>
+            <li class="lv2"><a href="#s17">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s18">9. 待核实 / 来源与版本维护</a></li>
+      </ol>
+    </details>
+
+    <article class="prose">
+<aside class="note note-head"><p>数据截止：2026-12-24｜定位：知识模块（h2-microgrid，第 11 篇 / 共 11 篇）</p><p>适用边界：本页是<strong>案例索引与投决复盘方法</strong>，不是项目数据库；所有项目规模、投资、投产时间、LCOH 与运行数据均以业主/政府/权威媒体公告为准，本页不写未经核实的数字，统一标注&quot;待核&quot;。经济性方法见第 8 篇；定容见第 3 篇；离网与海上见第 7 篇。</p><p>用途：回答&quot;有哪些类型的氢微网项目、投决要看什么、复盘怎么找出假设偏差、常见失败模式是什么&quot;四类问题。算例为 D 级合成假设，不构成投资建议。</p></aside>
+<hr>
+<h2 id="s1">0. 一页看懂</h2>
+<h3 id="s2">0.1 一条主线</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>案例类型（海岛/工业/基地/海外）<span class="d-arrow">→</span> 投决七问 <span class="d-arrow">→</span> 假设表 <span class="d-arrow">→</span> 现金流/IRR/NPV
+        <span class="d-arrow">→</span> 建设/运行 <span class="d-arrow">→</span> 复盘：基准 vs 实际 <span class="d-arrow">→</span> 修正下一版假设</pre>
+    </div>
+  </figure>
+<p>氢微网项目的失败，很少是&quot;电解槽不好&quot;，多数是<strong>假设错了</strong>：电价低估、利用率高估、下游合同没签、储运/认证/安全成本漏算、许可延期。投决复盘的价值，就是把&quot;可研假设&quot;与&quot;实际运行&quot;逐项对照，找出偏差来源并修正下一版模型。</p>
+<h3 id="s3">0.2 关键数字（通用评价口径）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>典型区间/口径</th><th>说明</th><th>级别</th></tr></thead><tbody><tr><td>电解槽年利用小时</td><td>3,000–6,000 h（并网）；6,000–8,000 h（离网富余）</td><td>实际常低于可研</td><td>C</td></tr><tr><td>系统制氢电耗</td><td>50–60 kWh/kg</td><td>含辅机、不含压缩</td><td>B/C</td></tr><tr><td>绿氢 LCOH</td><td>20–40 元/kg</td><td>电价/利用率/CAPEX</td><td>C</td></tr><tr><td>到户电价</td><td>0.20–0.45 元/kWh</td><td>含输配电价/基金附加</td><td>C</td></tr><tr><td>电解槽 CAPEX</td><td>3,000–5,000 元/kW（系统，待核）</td><td>2026 年量级</td><td>C</td></tr><tr><td>折现率</td><td>6–8%</td><td>投资主体差异</td><td>C</td></tr><tr><td>资本金 IRR 门槛</td><td>6–10%（部分更高）</td><td>视投资主体</td><td>C</td></tr><tr><td>储氢时长</td><td>跨日 10–100 h；跨周 100 h+</td><td>第 4 篇</td><td>B/C</td></tr><tr><td>许可/建设周期</td><td>6–24 个月（差异大）</td><td>用地/环评/安评/并网</td><td>C</td></tr></tbody></table></div>
+<aside class="note"><p>项目层面的规模、投资额、LCOH、投产时间等具体数字，本页不列；请以项目公告与可研为准（待核）。</p></aside>
+<h3 id="s4">0.3 五个判断</h3>
+<ol><li><strong>案例只能证明&quot;技术可行&quot;，不能证明&quot;经济可行&quot;。</strong> 多数公开项目是示范/首台套，有补贴、低价电或战略投资，不能直接当商业基准。</li><li><strong>投决第一问是&quot;为什么是氢&quot;。</strong> 如果电池/需求响应/电网直供能更便宜地解决，氢项目的必要性就不成立。</li><li><strong>电价与利用率是 IRR 的一号、二号变量。</strong> 电价 ±0.10 元/kWh 或利用小时 8,000 → 5,000 h，足以把 17% IRR 打到负值。</li><li><strong>没有下游合同的制氢项目，本质是&quot;赌氢价&quot;。</strong> 有照付不议/最低量/价格联动的项目，现金流下限才可测。</li><li><strong>复盘要对比&quot;假设—实际—偏差原因&quot;，而不是只算结果。</strong> 是电价、利用率、CAPEX、氢价、还是许可/停机导致偏差，决定下一版模型怎么改。</li></ol>
+<hr>
+<h2 id="s5">1. 案例类型与代表项目（公开报道索引，数据待核）</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类型</th><th>代表项目（公开报道）</th><th>公开报道的典型特征</th><th>待核项</th></tr></thead><tbody><tr><td>离网海岛/多能互补</td><td>浙江台州大陈岛氢能综合利用示范（待核）；苏格兰 Orkney Surf 'n' Turf（待核）</td><td>风光/潮汐 + 电解槽 + 储氢 + 燃料电池，面向海岛/离网保供与交通</td><td>装机、储氢规模、投产时间、运行数据</td></tr><tr><td>工业替代（炼化/化工）</td><td>新疆库车绿氢示范（中石化，待核）；宁夏宝丰能源绿氢示范（待核）</td><td>光伏/风电制氢替代化石制氢，下游自有炼化/化工消纳</td><td>产能、投资、电耗、LCOH、投产时间</td></tr><tr><td>绿氨/绿氢基地</td><td>吉林大安风光制绿氢合成氨一体化（待核）；内蒙古鄂尔多斯风光制氢一体化（待核）</td><td>大型风光 + 制氢 + 合成氨/外售，追求规模经济</td><td>装机、制氢规模、合成氨产能、投产</td></tr><tr><td>海外 PEM 示范</td><td>德国 REFHYNE（Shell Rheinland，待核）；法国 Air Liquide Normand'Hy（待核）</td><td>MW—百 MW 级 PEM 示范，验证波动电源与工业耦合</td><td>规模、扩建计划、运行小时、成本</td></tr><tr><td>海外大型基地</td><td>沙特 NEOM Green Hydrogen（待核）</td><td>风光 + 电解 + 绿氨，面向出口</td><td>融资、装机、投产、承购协议</td></tr><tr><td>研发/示范</td><td>日本 FH2R（福岛，待核）</td><td>MW 级制氢/储氢/发电一体化研究</td><td>规模、运行模式、数据</td></tr><tr><td>海上风电制氢</td><td>欧洲北海/波罗的海多个示范（待核）</td><td>海上风电 + 陆上/平台电解 + 绿氨/管道</td><td>技术路线、成本、许可</td></tr></tbody></table></div>
+<aside class="note"><p>说明：上表只作<strong>类型索引</strong>，不构成对项目规模、进度或经济性的确认；引用具体数字前必须核对业主公告、政府批复或权威媒体原文（待核）。国内项目名称与状态变化快，建议每季度复核。</p></aside>
+<hr>
+<h2 id="s6">2. 投决七问</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>关键判断</th><th>不通过的信号</th></tr></thead><tbody><tr><td>1. 为什么是氢？</td><td>电池/需求响应/电网直供是否已能更便宜解决？</td><td>只有&quot;氢能是方向&quot;没有具体场景</td></tr><tr><td>2. 电从哪里来、多少钱？</td><td>到户电价（含输配电价/基金附加）、曲线匹配、绿电属性</td><td>用弃电零成本或现货价代替到户电价</td></tr><tr><td>3. 氢到哪里去？</td><td>下游合同/照付不议/最低量/价格联动</td><td>没有承购方，靠现货氢价</td></tr><tr><td>4. 技术路线是什么？</td><td>ALK/PEM/混合、储氢路线、FC/燃机、并网/离网</td><td>参数来自宣传册，无性能保证</td></tr><tr><td>5. 经济性如何？</td><td>LCOH、IRR、NPV、敏感性、盈亏平衡氢价/电价</td><td>单一情景、无敏感性、补贴当收入</td></tr><tr><td>6. 风险与许可？</td><td>电价/氢价/利用率/政策/安全/许可/对手方</td><td>许可周期、安全距离、防爆分区未评估</td></tr><tr><td>7. 退出与融资？</td><td>融资结构、担保、保险、退出路径</td><td>无追索/无担保，现金流不可测</td></tr></tbody></table></div>
+<hr>
+<h2 id="s7">3. 投决复盘清单（20 项）</h2>
+<h3 id="s8">3.1 资源与电价（4 项）</h3>
+<ul><li>[ ] 风光资源实测/长期订正数据，CF 与可研偏差。</li><li>[ ] 到户电价构成（电能量、输配电价、基金附加、容量/需量）。</li><li>[ ] 购电曲线与制氢曲线匹配度、偏差考核。</li><li>[ ] 绿电属性/绿证/额外性与认证成本。</li></ul>
+<h3 id="s9">3.2 技术与运行（5 项）</h3>
+<ul><li>[ ] 电解槽实际利用小时 vs 可研。</li><li>[ ] 系统电耗（含辅机/压缩）vs 保证值。</li><li>[ ] 启停次数、最低负荷运行小时、衰减/更换。</li><li>[ ] 储氢/压缩机/FC 可用率与故障停机。</li><li>[ ] 产氢纯度/压力与下游要求匹配。</li></ul>
+<h3 id="s10">3.3 市场与合同（4 项）</h3>
+<ul><li>[ ] 氢/氨承购合同（量/价/期限/照付不议）。</li><li>[ ] 认证/碳足迹/环境权益排他与成本。</li><li>[ ] 需求响应/辅助服务收益是否实际拿到。</li><li>[ ] 补贴/奖励到账条件与退坡风险。</li></ul>
+<h3 id="s11">3.4 经济性（4 项）</h3>
+<ul><li>[ ] CAPEX 超支/节约及原因。</li><li>[ ] O&amp;M 实际 vs 预算（含备件、人工、保险）。</li><li>[ ] LCOH 实际 vs 可研（分解电价/利用率/CAPEX）。</li><li>[ ] IRR/NPV 回测与盈亏平衡氢价。</li></ul>
+<h3 id="s12">3.5 安全、许可与组织（3 项）</h3>
+<ul><li>[ ] 许可/审批周期与延误原因。</li><li>[ ] 安全事故/未遂事件/联锁动作记录。</li><li>[ ] 运维团队能力、备件与响应时间。</li></ul>
+<hr>
+<h2 id="s13">4. 常见失败模式</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>失败模式</th><th>表现</th><th>根因</th><th>预防</th></tr></thead><tbody><tr><td>电价假设过低</td><td>LCOH 低估、投产后亏损</td><td>用弃电零成本/现货价</td><td>用到户电价、同口径基准</td></tr><tr><td>利用率高估</td><td>产氢量/收入不达标</td><td>忽略弃电功率分布/检修/停机</td><td>全年时序仿真 + 可用率折减</td></tr><tr><td>无下游合同</td><td>氢卖不掉/价格被压</td><td>先建后卖</td><td>先签承购/意向再投决</td></tr><tr><td>储运/认证漏算</td><td>全链成本超支</td><td>只算制氢 LCOH</td><td>全链成本 + 认证费用</td></tr><tr><td>许可/安全延误</td><td>投产推迟、投资超支</td><td>安全/消防/环评后置</td><td>前期做 HAZOP/防爆分区/许可清单</td></tr><tr><td>补贴依赖</td><td>补贴退坡后现金流断裂</td><td>把补贴当确定收入</td><td>无补贴情景做压力测试</td></tr><tr><td>设备性能不达标</td><td>电耗/最低负荷/寿命低于承诺</td><td>技术协议口径不清</td><td>同一工况性能保证 + 违约金</td></tr><tr><td>下游连续性冲突</td><td>需求响应/停机导致断供赔偿</td><td>合同未约定优先级</td><td>供氢合同与聚合合同联动</td></tr></tbody></table></div>
+<hr>
+<h2 id="s14">5. 成功要素</h2>
+<ol><li><strong>低价且匹配的电力</strong>：到户电价低、曲线与制氢匹配、绿电属性可认证。</li><li><strong>确定的下游</strong>：照付不议/最低量/价格联动，或自有工业消纳。</li><li><strong>不过度乐观的利用率</strong>：按弃电分布、检修与可用率折减。</li><li><strong>成熟的储氢/转换路线</strong>：与规模、时长、运输距离匹配。</li><li><strong>安全与许可前置</strong>：防爆分区、通风、探测联锁、消防与环评早期介入。</li><li><strong>专业运维</strong>：远程监控、备件、响应时间与培训。</li><li><strong>可复盘的假设管理</strong>：基准/中值/压力三组情景，投产后逐项对照。</li></ol>
+<hr>
+<h2 id="s15">6. 与现有模块的接口</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>主题</th><th>去哪里看</th></tr></thead><tbody><tr><td>绿氢成本与 Power-to-X 基础</td><td><a href="氢能与电力系统-2026-12.html">氢能与电力系统</a></td></tr><tr><td>定容与经济性公式</td><td><a href="风光储氢微网定容-2026-12.html">风光储氢微网定容</a></td></tr><tr><td>市场政策、认证与合同</td><td><a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a></td></tr><tr><td>安全标准与验收</td><td><a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收</a></td></tr><tr><td>合同条款模板</td><td><a href="合同与条款库-2026-11.html">合同与条款库</a></td></tr><tr><td>绿电直连与园区</td><td><a href="绿电直连-2026-12.html">绿电直连</a>、<a href="园区碳核算与碳管理-2026-12.html">园区碳核算与碳管理</a></td></tr><tr><td>海外并网与合规</td><td><a href="海外并网与合规-2026-11.html">海外并网与合规</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="s16">7. D 级算例：20 MW 电解槽投决假设回测（合成）</h2>
+<p><strong>假设（D 级合成，仅演示口径）</strong>：电解槽 20 MW，CAPEX 8,000 万元，O&amp;M 160 万元/年，寿命 15 年，折现率 8%；系统电耗 55 kWh/kg；三组情景如下：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th style="text-align:right">年利用小时</th><th style="text-align:right">到户电价（元/kWh）</th><th style="text-align:right">氢价（元/kg）</th><th style="text-align:right">年产氢（t）</th><th style="text-align:right">年收入（万元）</th><th style="text-align:right">年现金成本（万元）</th><th style="text-align:right">年净现金流（万元）</th><th style="text-align:right">IRR</th><th style="text-align:right">NPV@8%（万元）</th></tr></thead><tbody><tr><td>基准（可研）</td><td style="text-align:right">8,000</td><td style="text-align:right">0.35</td><td style="text-align:right">25</td><td style="text-align:right">2,909.1</td><td style="text-align:right">7,272.7</td><td style="text-align:right">5,760.0</td><td style="text-align:right">1,512.7</td><td style="text-align:right">17.1%</td><td style="text-align:right">4,948</td></tr><tr><td>中值</td><td style="text-align:right">6,000</td><td style="text-align:right">0.38</td><td style="text-align:right">23</td><td style="text-align:right">2,181.8</td><td style="text-align:right">5,018.2</td><td style="text-align:right">4,720.0</td><td style="text-align:right">298.2</td><td style="text-align:right">约 −6.5%</td><td style="text-align:right">−5,448</td></tr><tr><td>实际（复盘）</td><td style="text-align:right">5,000</td><td style="text-align:right">0.42</td><td style="text-align:right">22</td><td style="text-align:right">1,818.2</td><td style="text-align:right">4,000.0</td><td style="text-align:right">4,360.0</td><td style="text-align:right">−360.0</td><td style="text-align:right">无正 IRR</td><td style="text-align:right">−11,081</td></tr></tbody></table></div>
+<aside class="note"><p>年现金成本 = O&amp;M 160 + 电费；电费 = 20 MW × 小时数 × 电价。基准电费 = 20 × 8,000 × 0.35 = 5,600 万元；中值 = 20 × 6,000 × 0.38 = 4,560 万元；实际 = 20 × 5,000 × 0.42 = 4,200 万元。</p></aside>
+<p><strong>复盘读法</strong>：</p>
+<ul><li>基准 IRR 17.1% 看起来可投；但利用率从 8,000 降到 6,000 h、电价从 0.35 升到 0.38、氢价从 25 降到 23，IRR 就转为负值（NPV −5,448 万元）。</li><li>实际情景（5,000 h、0.42 元/kWh、22 元/kg）年净现金流 −360 万元，<strong>项目无法覆盖现金成本</strong>；说明可研对利用率与电价同时乐观是致命组合。</li><li>反向看：若电价能锁到 0.25 元/kWh（基准其他不变），IRR 约 38.6%；若氢价 30 元/kg，IRR 约 36.8%。<strong>锁定低价电与承购合同，比提高氢价假设更可控。</strong></li><li>复盘时应把偏差拆成&quot;电价偏差 × 利用率偏差 × 氢价偏差 × CAPEX 偏差&quot;，分别归因，再修正下一版模型。</li></ul>
+<hr>
+<h2 id="s17">8. 常见坑（10 条）</h2>
+<ol><li><strong>拿示范项目当商业基准</strong>：示范项目有补贴/低价电/战略投资，不可直接复制。</li><li><strong>可研用弃电零成本</strong>：到户电价才是真实成本。</li><li><strong>利用率按额定或 8,000 h 拍板</strong>：忽略弃电分布、检修与停机。</li><li><strong>先建后卖</strong>：没有承购合同就投决，投产即亏损。</li><li><strong>只算制氢 LCOH</strong>：漏掉压缩、储运、合成、认证与安全成本。</li><li><strong>把补贴当确定收入</strong>：补贴退坡/未到账直接击穿现金流。</li><li><strong>忽略许可与安全周期</strong>：环评/安评/消防/并网/用水许可延误。</li><li><strong>技术协议口径不清</strong>：电耗、最低负荷、效率、寿命的测试条件不一致。</li><li><strong>需求响应/辅助服务收益按顶格算</strong>：实际调用次数与补偿低于预期。</li><li><strong>复盘只报结果不拆偏差</strong>：不知道是电价、利用率还是 CAPEX 出问题，下一版还会错。</li></ol>
+<hr>
+<h2 id="s18">9. 待核实 / 来源与版本维护</h2>
+<ul><li>本页项目名称、规模、投资、投产时间与运行数据<strong>均未在本页给出确定数字</strong>，引用前须核对业主公告、政府批复、权威媒体或项目可研（待核）。</li><li>通用区间（利用小时、LCOH、CAPEX、电价、折现率）为公开资料归纳（B/C 级），项目层面应以实际报价、融资条件与当地政策为准（待核）。</li><li>算例为 D 级合成，仅用于演示&quot;假设偏差如何影响 IRR&quot;，不构成投资建议。</li><li>政策、认证与市场规则变化快，建议每季度复核项目索引与关键假设（待核）。</li></ul>
+<aside class="note"><p>维护：cutoff 2026-12-24；关联篇目：<a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a>、<a href="风光储氢微网定容-2026-12.html">风光储氢微网定容</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收</a>。</p></aside>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head"><h2 id="related-title">相关模块</h2><span>8</span></div>
+      <div class="related-grid">
+        <a class="related-card" href="氢能微电网总览-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>氢能微电网总览：角色、拓扑、指标与选型（2026-12）</b>
+          <span>氢能与微电网分区的总入口：先拆清氢在微网中的四个角色（柔性负荷、长时储能、热电联供、离网燃料），再给典型拓扑、关键指标口径（RTE/LCOH/LPSP/自给率/弃电率）、选型决策树，以及一套 10 MW 风光 + 2 MW 电解槽 + 储氢 + 燃料电池的 D 级日平衡算例。</span>
+        </a>
+        <a class="related-card" href="氢微网市场政策与商业模式-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>氢微网市场政策与商业模式：绿氢认证、收入栈、LCOH 与 IRR（2026-12）</b>
+          <span>氢微网从政策到算账：国内氢能/绿氢/源网荷储/绿电直连政策框架，绿氢认证与 RFNBO/绿证/CCER/CBAM 环境权益边界，电价与输配电价/基金附加口径，氢/氨/电/热/辅助服务/容量/碳的收入栈与排他，合同与许可清单，以及 20 MW 电解槽的 LCOH/IRR/NPV 敏感性算例。</span>
+        </a>
+        <a class="related-card" href="风光储氢微网定容-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>风光储氢微网定容：并网/离网、LPSP、季节平衡与 LCOH（2026-12）</b>
+          <span>风光储氢微网的定容方法：并网按经济性、离网按可靠性，先定负荷与 LPSP/自给率/弃电率目标，再依次定风光、电池、电解槽、储氢与燃料电池；给 LCOH/LCOE 公式、季节平衡与机会成本处理、敏感性框架，以及 60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢的 D 级定容算例。</span>
+        </a>
+        <a class="related-card" href="离网海岛与海上风电制氢-2026-12.html">
+          <span class="related-type">同区延伸</span>
+          <b>离网海岛与海上风电制氢：淡化、储运、可靠性与 100% 新能源算例（2026-12）</b>
+          <span>离网氢微网与海上风电制氢的工程要点：海岛/矿区/边远园区的负荷与可靠性、海水淡化与制氢水平衡、储氢/液氨/甲醇储运、海上风电集中式与分布式制氢对比、台风腐蚀与运维可达性；附海岛 100% 新能源与 300 MW 海上风电制绿氨两个 D 级算例。</span>
+        </a>
+      </div>
+      <p class="related-rest"><b>更多关联</b><a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收：泄漏扩散、防爆分区、探测联锁与验收清单（2026-12）</a><a href="氢能与电力系统-2026-12.html">氢能与电力系统：绿氢成本、电解槽负荷与 Power-to-X</a><a href="绿电直连-2026-12.html">绿电直连：650/688/1192 号文、结算分摊与项目开发</a><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a></p>
+    </section>
+
+
+    <nav class="pager" aria-label="上下篇">
+          <a class="prev" href="电解槽灵活负荷与市场参与-2026-12.html"><span class="dir">← 上一篇</span><span class="ttl">电解槽灵活负荷与市场参与：基线、需求响应、现货与 VPP 聚合（2026-12）</span></a>
+          <span class="spacer"></span>
+    </nav>
+
+    <footer class="doc-foot">
+      <div class="lic">本页由 <a href="../氢微网项目案例与投决复盘-2026-12.md">knowledge/氢微网项目案例与投决复盘-2026-12.md</a> 构建，内容与源文件同步；若两者不一致，以 .md 为准。除另有说明外，算例均为合成数据。</div>
+      <div class="doc-foot-links">
+        <a href="https://github.com/Weisg1999/energy-skills" target="_blank" rel="noopener">GitHub 仓库：github.com/Weisg1999/energy-skills ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html" data-home-link>返回知识库总览 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ol>
+            <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
+            <li class="lv3"><a href="#s2">0.1 一条主线</a></li>
+            <li class="lv3"><a href="#s3">0.2 关键数字（通用评价口径）</a></li>
+            <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
+            <li class="lv2"><a href="#s5">1. 案例类型与代表项目（公开报道索引，数据待核）</a></li>
+            <li class="lv2"><a href="#s6">2. 投决七问</a></li>
+            <li class="lv2"><a href="#s7">3. 投决复盘清单（20 项）</a></li>
+            <li class="lv3"><a href="#s8">3.1 资源与电价（4 项）</a></li>
+            <li class="lv3"><a href="#s9">3.2 技术与运行（5 项）</a></li>
+            <li class="lv3"><a href="#s10">3.3 市场与合同（4 项）</a></li>
+            <li class="lv3"><a href="#s11">3.4 经济性（4 项）</a></li>
+            <li class="lv3"><a href="#s12">3.5 安全、许可与组织（3 项）</a></li>
+            <li class="lv2"><a href="#s13">4. 常见失败模式</a></li>
+            <li class="lv2"><a href="#s14">5. 成功要素</a></li>
+            <li class="lv2"><a href="#s15">6. 与现有模块的接口</a></li>
+            <li class="lv2"><a href="#s16">7. D 级算例：20 MW 电解槽投决假设回测（合成）</a></li>
+            <li class="lv2"><a href="#s17">8. 常见坑（10 条）</a></li>
+            <li class="lv2"><a href="#s18">9. 待核实 / 来源与版本维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="8" data-more-label="展开 8 个小节" data-less-label="收起小节">展开 8 个小节</button>
+  </aside>
+</div>
+
+<nav class="page-aux" aria-label="页面辅助">
+  <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
+</nav>
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+    <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-label">更新记录</span>
+  </button>
+  <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
+    <div class="cl-backdrop" data-changelog-close></div>
+    <div class="cl-panel" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-subtitle" tabindex="-1">
+      <header class="cl-head">
+        <div class="cl-head-main">
+          <span class="cl-kicker">RELEASE NOTES</span>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+        </div>
+        <div class="cl-actions">
+          <div class="cl-lang" role="group" aria-label="切换语言">
+            <button type="button" data-cl-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-cl-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="cl-close" type="button" data-changelog-close aria-label="关闭更新记录" title="关闭更新记录">×</button>
+        </div>
+      </header>
+      <div class="cl-body" data-changelog-body>
+        <div class="cl-skeleton" data-changelog-status role="status">
+          <span class="cl-sr">正在读取更新记录…</span>
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <nav class="cl-pager" data-changelog-pager aria-label="更新记录分页" hidden>
+        <button class="cl-page-btn cl-page-prev" type="button" data-cl-prev aria-label="上一页">‹ 上一页</button>
+        <div class="cl-page-nums" data-cl-pages></div>
+        <span class="cl-page-info" data-cl-page-info aria-live="polite"></span>
+        <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
+      </nav>
+      <footer class="cl-foot">
+        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/changelog.js"></script>
+</body>
+</html>

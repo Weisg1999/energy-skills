@@ -86,7 +86,7 @@ const versioned = [
 ];
 for (const file of versioned) {
   const text = read(file);
-  if (!/v2\.22/.test(text)) fail(file, 1, 'missing current version marker v2.22');
+  if (!/v2\.23/.test(text)) fail(file, 1, 'missing current version marker v2.23');
   if (/v1\.1\s*[（(]\s*(updated|更新)/i.test(text)) {
     fail(file, 1, 'stale version header v1.1');
   }
@@ -186,12 +186,12 @@ for (const file of versioned) {
     'README.md': {
       foundation: '基础', spot: '现货', forecast: '预测与气象', province: '省级市场', intl: '海外市场',
       cross: '横向专题', price: '电价', renewable: '新能源', storage: '储能', 'storage-trading': '储能交易',
-      park: '零碳园区', carbon: '碳市场', vpp: '虚拟电厂', index: '索引与决策', research: '调研底稿',
+      park: '零碳园区', 'h2-microgrid': '氢能与微电网', carbon: '碳市场', vpp: '虚拟电厂', index: '索引与决策', research: '调研底稿',
     },
     'README_EN.md': {
       foundation: 'Foundations', spot: 'Spot market', forecast: 'Forecasting & weather', province: 'Provincial markets', intl: 'Overseas markets',
       cross: 'Cross-cutting topics', price: 'Tariffs', renewable: 'Renewables', storage: 'Storage', 'storage-trading': 'Storage trading',
-      park: 'Zero-carbon parks', carbon: 'Carbon markets', vpp: 'Virtual power plants', index: 'Indexes and decisions', research: 'Research logs',
+      park: 'Zero-carbon parks', 'h2-microgrid': 'Hydrogen & microgrids', carbon: 'Carbon markets', vpp: 'Virtual power plants', index: 'Indexes and decisions', research: 'Research logs',
     },
   };
   for (const [readme, labels] of Object.entries(sectionLabels)) {

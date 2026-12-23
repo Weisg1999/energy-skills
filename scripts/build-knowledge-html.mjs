@@ -1118,6 +1118,10 @@ function renderContentPanorama() {
       desc: '新能源开发与涉网考核、水与抽蓄、海上风电，以及零碳园区与绿电直连的指标、结算与算账。',
     },
     {
+      title: '氢能与微电网', count: get('h2-microgrid'), href: '#h2-microgrid',
+      desc: '氢在微网中的四个角色、电解槽适配、风光储氢定容、储氢与氢电转换、热电联供、日前/日内调度、离网海岛与海上风电制氢、绿氢认证与商业模式、安全验收、灵活负荷与投决复盘。',
+    },
+    {
       title: '储能与 VPP', count: get('storage') + get('storage-trading') + get('vpp'), href: '#storage',
       desc: '储能技术路线与投资收益、AGC/AVC 控制、EMS 与 SCADA 数据链路及网络安全、储能电力交易（现货报价、各省规则对照、收益堆叠），到虚拟电厂聚合运营、需求响应与车网互动。',
     },

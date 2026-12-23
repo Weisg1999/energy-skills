@@ -1,14 +1,25 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.22",
-  "cutoff": "2026-12-22",
+  "version": "v2.23",
+  "cutoff": "2026-12-24",
   "latest": "2026-12-24",
-  "count": 156,
+  "count": 157,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.23 发布：新增「氢能与微电网」分区 11 篇，v2.22 → v2.23",
+          "items": [
+            "<strong>新增分区</strong>：<code>h2-microgrid</code>「氢能与微电网」11 篇（P1 9 篇 + P2 2 篇），cutoff 2026-12-24，顺序为：①总览（四个角色、拓扑、RTE/LCOH/LPSP/自给率/弃电率、选型树）；②电解槽与微网适配（ALK/PEM/SOEC/AEM 负荷边界、爬坡/启停/热循环、纯度/压力/辅机、弱电网与构网、选型矩阵）；③风光储氢微网定容（并网/离网、LPSP、季节平衡、机会成本、LCOH/LCOE、敏感性）；④储氢与氢电转换（高压气态/液氢/液氨/甲醇/金属氢化物/盐穴、PEMFC/SOFC/氢内燃机/氢燃机、时长矩阵）；⑤氢热电联供与多能互补（热电比、热定电/电定热/电价驱动、热泵/蓄热/锅炉协同）；⑥运行调度与能量管理（日前 MILP、日内 MPC、实时规则、电解槽状态机、储氢库存/压力、FC 寿命、不确定性、弱电网/黑启动）；⑦离网海岛与海上风电制氢（淡化与水平衡、储运、集中式/分布式、台风腐蚀与运维）；⑧市场政策与商业模式（政策框架、绿氢认证/RFNBO/绿证/CCER/CBAM 排他、电价与基金附加、收入栈、合同与许可、LCOH/IRR/NPV）；⑨安全标准与验收（LEL/UEL、点火能、扩散、氢脆、通风/探测/防爆分区/ESD、标准清单版本待核、验收测试）；⑩电解槽灵活负荷与市场参与（可调能力、基线/计量、现货/需求响应/辅助服务/VPP 聚合、评估与结算）；⑪项目案例与投决复盘（四类公开项目索引数据均待核、投决七问、20 项复盘清单、失败模式、假设回测）。",
+            "<strong>D 级算例复核（11 个，均合成假设）</strong>：①日平衡 139.2/60/40/727.3 kg/180.2 kg/42.2 MWh；②5 MW ALK vs PEM 吸收 60.0 vs 65.8 MWh、产氢差 105.5 kg/日、约 2,636 元/日（96.2 万元/年）；③60 MW 风电+40 MW 光伏 240.0 GWh、负荷 87.6 GWh、电解 152.0 GWh、2,763.6 t、LCOH 20.5 元/kg（敏感性 15.0/20.5/26.0/21.5/20.3）；④100 h 储能 6,006 kg、342.3 MWh、RTE 29.2%、261 m³@35 MPa、LCOS 1.07 vs 0.67/0.86 元/kWh；⑤冬季热定电 51.4 MWh/28,591 元 vs 电定热 40 MWh+热泵/24,824 元，夏季 15,997 vs 19,974 元；⑥24 h 调度 66/48/24/4 MWh、制氢 436.4 kg、FC 耗氢 360.4 kg、净增 76.0 kg、购电 2,800 vs 6,250 元（节省 3,450 元，氢机会成本 7,207 元）；⑦海岛 33.6/26.3/7.4 GWh、109.1 t H2、5 t 氢 83.3 MWh/83.3 h、弃电率 4.2%；海上 1,182.6/1,100 GWh、20,000 t H2、约 11.3 万 t NH₃；⑧LCOH 23.0 元/kg，氢价 20/25/30/35 元/kg 对应 IRR −20%/17.1%/36.8%/55.2%、NPV −7,502/4,948/17,398/29,848 万元；⑨通风 1 Nm³/h、500 m³、6 ACH → 0.0333 vol%（0.83% LEL），无通风 5 h 达 25% LEL、10 h 达 50% LEL；⑩需求响应 8 MWh×800=6,400 元、少产氢机会成本 2,909 元、净 3,491 元；负价 40 MWh 得 4,000 元、产氢 727.3 kg；⑪基准/中值/实际 IRR 17.1%/−6.5%/无正 IRR、NPV 4,948/−5,448/−11,081 万元。",
+            "<strong>结构同步</strong>：<code>knowledge.config.mjs</code> 新增 <code>h2-microgrid</code>（第 12 分区），原碳市场/虚拟电厂/索引/调研顺延为 13–16；首页模板计数 15 分区/186 模块 → 16 分区/197 模块；知识地图新增「氢能与微电网」组；<code>更新清单.md</code> 新增 11 行（P1 65→74、P2 80→82）、正文基线 94,619；<code>check-consistency.mjs</code> 版本断言 v2.23 与分区标签；README/README_EN 分区表、徽章、版本行、更新摘要、页脚；24 个 SKILL 头部；<code>badge-version.svg</code>/<code>badge-cutoff.svg</code>/<code>badge-modules.svg</code>。",
+            "<strong>版本发布</strong>：v2.22 → <strong>v2.23</strong>；数据截止 2026-12-22 → <strong>2026-12-24</strong>。",
+            "<strong>计数</strong>：正文 92,263 → <strong>94,619 行</strong>（+2,356）；章节 8,034 → <strong>8,247</strong>；表格 2,724 → <strong>2,808</strong>；代码/图块 904 → <strong>932</strong>；chunks 8,214 → <strong>8,438</strong>；模块 186 → <strong>197</strong>、分区 15 → <strong>16</strong>、实例包 33；更新记录 156 → <strong>157</strong>。"
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.22 发布：正确性复核与收尾，v2.21 → v2.22",
@@ -1886,6 +1897,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.23 release: new \"Hydrogen & microgrids\" section with 11 modules, v2.22 → v2.23",
+          "items": [
+            "<strong>New section</strong>: <code>h2-microgrid</code> &quot;Hydrogen &amp; microgrids&quot;, 11 modules (9 P1 + 2 P2), cutoff 2026-12-24: (1) overview (four roles, topologies, RTE/LCOH/LPSP/self-sufficiency/curtailment, selection tree); (2) electrolyser adaptation (ALK/PEM/SOEC/AEM load limits, ramp, start-stop, thermal cycling, purity/pressure/auxiliary power, weak-grid and grid-forming, selection matrix); (3) wind-PV-hydrogen sizing (grid-connected/off-grid, LPSP, seasonal balance, opportunity cost, LCOH/LCOE, sensitivity); (4) hydrogen storage and power conversion (high-pressure gas, liquid H₂, ammonia, methanol, metal hydrides, salt caverns; PEMFC/SOFC/H₂ engines/turbines; duration matrix); (5) hydrogen CHP and multi-energy complementarity (heat-to-power ratio, heat-led/power-led/price-led, heat pump/thermal storage/boiler coordination); (6) dispatch and EMS (day-ahead MILP, intraday MPC, real-time rules, electrolyser state machine, H₂ inventory/pressure, fuel-cell lifetime, uncertainty, weak grid/black start); (7) off-grid islands and offshore wind-to-hydrogen (desalination and water balance, storage/transport, centralised/distributed, typhoon/corrosion and O&amp;M); (8) market policy and business models (policy frame, green-H₂ certification/RFNBO/GEC/CCER/CBAM exclusions, tariffs and surcharges, revenue stack, contracts and permits, LCOH/IRR/NPV); (9) safety standards and acceptance (LEL/UEL, ignition energy, dispersion, embrittlement, ventilation/detection/hazardous areas/ESD, standards list with versions pending verification, acceptance tests); (10) electrolyser flexible loads and market participation (adjustable capability, baseline/metering, spot/demand response/ancillary/VPP aggregation, assessment and settlement); (11) project cases and investment review (four public project types with all data pending verification, seven investment questions, 20-item review checklist, failure modes, assumption back-test).",
+            "<strong>Grade-D examples verified (11, synthetic)</strong>: (1) daily balance 139.2/60/40 MWh, 727.3 kg/180.2 kg, 42.2 MWh curtailment; (2) 5 MW ALK vs PEM absorb 60.0 vs 65.8 MWh, 105.5 kg/day difference, ≈2,636 CNY/day (962k CNY/yr); (3) 60 MW wind + 40 MW PV 240.0 GWh, load 87.6 GWh, electrolysis 152.0 GWh, 2,763.6 t, LCOH 20.5 CNY/kg (sensitivity 15.0/20.5/26.0/21.5/20.3); (4) 100 h storage 6,006 kg, 342.3 MWh, RTE 29.2%, 261 m³ at 35 MPa, LCOS 1.07 vs 0.67/0.86 CNY/kWh; (5) winter heat-led 51.4 MWh/28,591 CNY vs power-led 40 MWh + heat pump/24,824 CNY; summer 15,997 vs 19,974 CNY; (6) 24 h dispatch 66/48/24/4 MWh, H₂ production 436.4 kg, FC use 360.4 kg, net +76.0 kg, grid purchase 2,800 vs 6,250 CNY (saving 3,450 CNY, H₂ opportunity cost 7,207 CNY); (7) island 33.6/26.3/7.4 GWh, 109.1 t H₂, 5 t H₂ = 83.3 MWh/83.3 h, curtailment 4.2%; offshore 1,182.6/1,100 GWh, 20,000 t H₂, ≈113,000 t NH₃; (8) LCOH 23.0 CNY/kg; at H₂ prices 20/25/30/35 CNY/kg, IRR −20%/17.1%/36.8%/55.2%, NPV −7,502/4,948/17,398/29,848 万元; (9) ventilation 1 Nm³/h, 500 m³, 6 ACH → 0.0333 vol% (0.83% LEL); without ventilation 5 h to 25% LEL and 10 h to 50% LEL; (10) demand response 8 MWh × 800 = 6,400 CNY, lost-H₂ opportunity cost 2,909 CNY, net 3,491 CNY; negative price 40 MWh earns 4,000 CNY and 727.3 kg H₂; (11) base/mid/actual IRR 17.1%/−6.5%/no positive IRR, NPV 4,948/−5,448/−11,081 万元.",
+            "<strong>Structure sync</strong>: <code>knowledge.config.mjs</code> adds <code>h2-microgrid</code> as section 12 and renumbers carbon/VPP/index/research to 13–16; homepage template 15 sections/186 modules → 16 sections/197 modules; knowledge map adds a &quot;Hydrogen &amp; microgrids&quot; group; <code>更新清单.md</code> adds 11 rows (P1 65→74, P2 80→82) and the 94,619-line baseline; <code>check-consistency.mjs</code> version assertion v2.23 and section labels; README/README_EN section tables, badges, version lines, what's-new and footer; 24 SKILL headers; <code>badge-version.svg</code>/<code>badge-cutoff.svg</code>/<code>badge-modules.svg</code>.",
+            "<strong>Release</strong>: v2.22 → <strong>v2.23</strong>; data cutoff 2026-12-22 → <strong>2026-12-24</strong>.",
+            "<strong>Counts</strong>: body 92,263 → <strong>94,619 lines</strong> (+2,356); sections 8,034 → <strong>8,247</strong>; tables 2,724 → <strong>2,808</strong>; code/diagram blocks 904 → <strong>932</strong>; chunks 8,214 → <strong>8,438</strong>; modules 186 → <strong>197</strong>, sections 15 → <strong>16</strong>, 33 instance packs; changelog records 156 → <strong>157</strong>."
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.22 release: correctness review and wrap-up, v2.21 → v2.22",
