@@ -3135,18 +3135,21 @@
       "cutoff": "2026-12-02",
       "confidence": "mixed",
       "confidenceInferred": true,
-      "examples": null,
+      "examples": "synthetic",
       "historical": false,
-      "summaryEn": "EMS data-interface reference architecture: upgrading the storage-EMS interface observations into a formal contract for device, dispatch, market and metering/settlement interfaces, the same-source-same-timestamp rule, metering-point mapping, six design principles and an evolution watchlist, with a metering-deviation example.",
+      "summaryEn": "EMS data-interface reference architecture: upgrading the storage-EMS interface observations into a formal contract for device, dispatch, market and metering/settlement interfaces, field-level contract quick reference, dispatch/market message examples, non-functional requirements, change management, integration/acceptance checklist, same-source-same-timestamp rule, metering-point mapping, six design principles and an evolution watchlist, with metering-deviation and time-tag-misalignment examples.",
       "titleEn": null,
       "marks": {
         "gradeC": 2,
         "draft": 0,
         "pending": 1,
-        "example": 2
+        "example": 11
       },
       "exampleSections": [
-        "## 8. 合成算例（D 级）：计量点映射错误的隐性亏损"
+        "### 3.5 调度接口字段与报文示例",
+        "### 4.5 申报/中标报文示例",
+        "## 8. 合成算例（D 级）：计量点映射错误的隐性亏损",
+        "### 8.4 算例二（D 级）：时标错位 15 min 的收益偏差"
       ]
     },
     {
@@ -3557,15 +3560,18 @@
       "confidenceInferred": false,
       "examples": "synthetic",
       "historical": false,
-      "summaryEn": "EMS cybersecurity is not a firewall bolt-on but five things: the control chain, identity, remote vendor access, cloud-edge degradation and supply chain. Building on generic SCADA protection, this module focuses on EMS specifics: how market/dispatch commands traverse cloud and edge to PCS/BMS, how vendor maintenance is governed, how accounts and dual approval are set, how multi-tenant cloud EMS is isolated, how safety is preserved when cloud/network is lost, how firmware and SBOM are managed, how incidents are audited and responded to, and what contracts must say. Includes a grade-D tabletop case and a control checklist.",
+      "summaryEn": "EMS cybersecurity is not a firewall bolt-on but five things: the control chain, identity, remote vendor access, cloud-edge degradation and supply chain. Building on generic SCADA protection, this module focuses on EMS specifics: how market/dispatch commands traverse cloud and edge to PCS/BMS, how vendor maintenance is governed, how accounts and dual approval are set, how multi-tenant cloud EMS is isolated, how safety is preserved when cloud/network is lost, how firmware and SBOM are managed, how incidents are audited and responded to, and what contracts must say. Includes a grade-D tabletop case and a control checklist; the 2026-12-23 update adds a remote-maintenance work-order field set/approval matrix and sequence, a role-by-action control matrix, a key-operation log schema, a 30-minute cloud-loss edge degradation state machine, and a multi-tenant cross-tenant audit checklist.",
       "titleEn": null,
       "marks": {
-        "gradeC": 2,
+        "gradeC": 3,
         "draft": 0,
-        "pending": 2,
-        "example": 7
+        "pending": 3,
+        "example": 18
       },
       "exampleSections": [
+        "### 4.6 角色×动作控制矩阵（示例）",
+        "### 4.7 关键操作日志字段（schema 示例）",
+        "### 5.6 断云 30 分钟边缘降级状态机（D 级工程示例）",
         "## 9. D 级算例：云 EMS 远程运维风险链"
       ]
     },
@@ -4188,16 +4194,19 @@
       "confidenceInferred": true,
       "examples": null,
       "historical": false,
-      "summaryEn": "Cluster and centralized-control EMS architecture: the layered hierarchy from single-station EMS to plant clusters, control authority and time scales, communication topology and latency budget, cluster dispatch/control and shared storage pools, security, with a shared-storage scale-economy example.",
+      "summaryEn": "Cluster and centralized-control EMS architecture: layered hierarchy from single-station EMS to plant clusters, a tiered control-authority matrix and time scales, communication topology with a quantified latency budget, a cluster-level optimization model and section/shared-storage allocation algorithms, failure-degradation scenarios and security; includes two grade-D reproducible examples (shared-storage sizing and three-station section-limited dispatch) plus investment, operations and trading implications.",
       "titleEn": null,
       "marks": {
-        "gradeC": 1,
+        "gradeC": 2,
         "draft": 0,
-        "pending": 1,
-        "example": 3
+        "pending": 2,
+        "example": 17
       },
       "exampleSections": [
-        "## 7. 合成算例（D 级）：共享储能池的规模效应"
+        "### 5.4 时延预算量化表（D 级工程示例）",
+        "## 7. 合成算例（D 级）：共享储能池的规模效应",
+        "### 7.5 算例二（D 级）：共享储能定容复算——同时率与净出力波动",
+        "### 7.6 算例三（D 级）：三站断面压限的功率分配"
       ]
     },
     {

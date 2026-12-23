@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>储能 EMS 网络安全与云边协同：远程运维、账号与降级 | energy-skills 知识库</title>
-<meta name="description" content="储能 EMS 的安全问题不是“装个防火墙”，而是控制链、身份、远程运维、云边降级和供应链五件事。本页在 SCADA 通用防护之上，专讲 EMS 场景：市场/调度指令如何穿过云边到 PCS/BMS、厂商远程维护怎么管、账号与双人复核怎么设、云 EMS 多租户怎么隔离、断网/断云时怎么保安全、固件与 SBOM 怎么管、事故怎么审计与响应、合同怎么写。含一份 D 级合成演练算例和一张控制点清单。">
+<meta name="description" content="储能 EMS 的安全问题不是“装个防火墙”，而是控制链、身份、远程运维、云边降级和供应链五件事。本页在 SCADA 通用防护之上，专讲 EMS 场景：市场/调度指令如何穿过云边到 PCS/BMS、厂商远程维护怎么管、账号与双人复核怎么设、云 EMS 多租户怎么隔离、断网/断云时怎么保安全、固件与 SBOM 怎么管、事故怎么审计与响应、合同怎么写。含一份 D 级合成演练算例和一张控制点清单；2026-12-23 增补厂商远程运维工单字段/审批矩阵与回收时序、角色×动作控制矩阵、关键操作日志字段 schema、断云 30 分钟边缘降级状态机与多租户越权审计检查清单。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -91,30 +91,30 @@
     <header class="doc-head">
       <div class="kicker">09 · STORAGE<i>知识模块</i></div>
       <h1 class="doc-title">储能 EMS 网络安全与云边协同：远程运维、账号与降级（2026-11）</h1>
-      <p class="lede">储能 EMS 的安全问题不是“装个防火墙”，而是控制链、身份、远程运维、云边降级和供应链五件事。本页在 SCADA 通用防护之上，专讲 EMS 场景：市场/调度指令如何穿过云边到 PCS/BMS、厂商远程维护怎么管、账号与双人复核怎么设、云 EMS 多租户怎么隔离、断网/断云时怎么保安全、固件与 SBOM 怎么管、事故怎么审计与响应、合同怎么写。含一份 D 级合成演练算例和一张控制点清单。</p>
+      <p class="lede">储能 EMS 的安全问题不是“装个防火墙”，而是控制链、身份、远程运维、云边降级和供应链五件事。本页在 SCADA 通用防护之上，专讲 EMS 场景：市场/调度指令如何穿过云边到 PCS/BMS、厂商远程维护怎么管、账号与双人复核怎么设、云 EMS 多租户怎么隔离、断网/断云时怎么保安全、固件与 SBOM 怎么管、事故怎么审计与响应、合同怎么写。含一份 D 级合成演练算例和一张控制点清单；2026-12-23 增补厂商远程运维工单字段/审批矩阵与回收时序、角色×动作控制矩阵、关键操作日志字段 schema、断云 30 分钟边缘降级状态机与多租户越权审计检查清单。</p>
       <p class="hook">2026-11 · 云可以优化，安全必须留在边缘</p>
-      <div class="tags"><span class="tag">储能EMS</span><span class="tag">网络安全</span><span class="tag">云边协同</span><span class="tag">远程运维</span><span class="tag">多租户</span><span class="tag">身份认证</span><span class="tag">MFA</span><span class="tag">最小权限</span><span class="tag">双人复核</span><span class="tag">零信任</span><span class="tag">IEC62443</span><span class="tag">IEC62351</span><span class="tag">等保2.0</span><span class="tag">27号令</span><span class="tag">供应链</span><span class="tag">SBOM</span><span class="tag">固件</span><span class="tag">降级</span><span class="tag">审计</span><span class="tag">事件响应</span></div>
-      <div class="doc-meta"><span>约 10.6k 字</span><span>阅读约 19 分钟</span><span>15 节</span><span>数据截止 2026-11-27</span></div>
+      <div class="tags"><span class="tag">储能EMS</span><span class="tag">网络安全</span><span class="tag">云边协同</span><span class="tag">远程运维</span><span class="tag">多租户</span><span class="tag">身份认证</span><span class="tag">MFA</span><span class="tag">最小权限</span><span class="tag">双人复核</span><span class="tag">零信任</span><span class="tag">IEC62443</span><span class="tag">IEC62351</span><span class="tag">等保2.0</span><span class="tag">27号令</span><span class="tag">供应链</span><span class="tag">SBOM</span><span class="tag">固件</span><span class="tag">降级</span><span class="tag">审计</span><span class="tag">事件响应</span><span class="tag">工单审批</span><span class="tag">控制矩阵</span><span class="tag">日志字段</span><span class="tag">状态机</span><span class="tag">越权审计</span></div>
+      <div class="doc-meta"><span>约 15.2k 字</span><span>阅读约 27 分钟</span><span>15 节</span><span>数据截止 2026-11-27</span></div>
     </header>
 
     <details class="toc-mobile">
       <summary>本页目录（15）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
-            <li class="lv2"><a href="#s6">1. EMS 的控制链与资产</a></li>
-            <li class="lv2"><a href="#s10">2. 合规框架：把要求落到控制点</a></li>
-            <li class="lv2"><a href="#s14">3. 远程运维治理</a></li>
-            <li class="lv2"><a href="#s20">4. 账号、授权与关键指令</a></li>
-            <li class="lv2"><a href="#s26">5. 云边协同与多租户</a></li>
-            <li class="lv2"><a href="#s32">6. 供应链、固件与漏洞</a></li>
-            <li class="lv2"><a href="#s37">7. 监测、审计与事件响应</a></li>
-            <li class="lv2"><a href="#s43">8. 合同条款清单</a></li>
-            <li class="lv2"><a href="#s49">9. D 级算例：云 EMS 远程运维风险链</a></li>
-            <li class="lv2"><a href="#s55">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s56">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s57">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s58">13. 资料来源与口径</a></li>
-            <li class="lv2"><a href="#s59">14. 更新记录</a></li>
+            <li class="lv2"><a href="#s7">1. EMS 的控制链与资产</a></li>
+            <li class="lv2"><a href="#s11">2. 合规框架：把要求落到控制点</a></li>
+            <li class="lv2"><a href="#s15">3. 远程运维治理</a></li>
+            <li class="lv2"><a href="#s22">4. 账号、授权与关键指令</a></li>
+            <li class="lv2"><a href="#s30">5. 云边协同与多租户</a></li>
+            <li class="lv2"><a href="#s38">6. 供应链、固件与漏洞</a></li>
+            <li class="lv2"><a href="#s43">7. 监测、审计与事件响应</a></li>
+            <li class="lv2"><a href="#s49">8. 合同条款清单</a></li>
+            <li class="lv2"><a href="#s55">9. D 级算例：云 EMS 远程运维风险链</a></li>
+            <li class="lv2"><a href="#s61">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s62">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s63">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s64">13. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s65">14. 更新记录</a></li>
       </ol>
     </details>
 
@@ -130,147 +130,193 @@
 <ol><li><strong>身份</strong>：人、服务、设备都有独立身份，禁止共享账号；</li><li><strong>授权</strong>：最小权限 + 角色分离 + 关键指令双人复核；</li><li><strong>通道</strong>：远程运维走堡垒机/受控 VDI，禁止直连生产；</li><li><strong>边界</strong>：云侧只做优化/监视，控制指令必须经边缘网关鉴权、限幅、互锁；</li><li><strong>证据</strong>：指令、回读、告警、登录、配置变更全量留痕，能还原时间线。</li></ol>
 <h3 id="s5">0.4 本文不做什么</h3>
 <ul><li>不提供渗透测试、漏洞利用、绕过认证、提权、持久化等攻击方法；</li><li>不推荐具体安全厂商、产品型号或价格；</li><li>不替代等保测评、调度接入评审、关键信息基础设施保护要求和企业安全制度。</li></ul>
+<h3 id="s6">0.5 本版新增（2026-12-23）</h3>
+<ul><li>§3.6 远程运维工单字段、风险分级审批矩阵与回收时序；</li><li>§4.6 角色×动作控制矩阵；</li><li>§4.7 关键操作日志字段 schema；</li><li>§5.6 断云 30 分钟边缘降级状态机（D 级）；</li><li>§5.7 多租户越权审计检查清单。</li></ul>
 <hr>
-<h2 id="s6">1. EMS 的控制链与资产</h2>
-<h3 id="s7">1.1 一条指令的旅程</h3>
+<h2 id="s7">1. EMS 的控制链与资产</h2>
+<h3 id="s8">1.1 一条指令的旅程</h3>
 <p>以“日前市场中标→EMS 下发充放电计划”为例：</p>
 <p><code>交易/调度系统 → 云 EMS（优化/计划） → 边缘 EMS/网关（分解/校验） → PPC（功率控制） → PCS（变流器） → 电池簇/BMS</code></p>
 <p>反向回读：</p>
 <p><code>BMS → PCS → PPC → 边缘 EMS → 云 EMS → 交易/调度/看板</code></p>
 <p>每一跳都可能被篡改、重放、延迟、丢弃。安全设计要回答：</p>
 <ul><li>指令从哪来？谁签发的？有没有时效？</li><li>中间能否被修改？修改后能否被发现？</li><li>设备侧是否有限幅/互锁/本地保护？</li><li>回读与指令是否一致？不一致时谁报警、谁停机？</li></ul>
-<h3 id="s8">1.2 关键资产</h3>
+<h3 id="s9">1.2 关键资产</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资产</th><th>为什么重要</th><th>典型风险</th></tr></thead><tbody><tr><td>控制指令与设定值</td><td>直接改变功率/SOC</td><td>篡改、重放、越权下发</td></tr><tr><td>遥测/状态</td><td>优化与结算的依据</td><td>伪造、延迟、丢失</td></tr><tr><td>账号/密钥/证书</td><td>进入系统的钥匙</td><td>共享、弱口令、长期不换</td></tr><tr><td>市场/调度接口</td><td>申报、中标、结算</td><td>伪造申报、篡改中标</td></tr><tr><td>配置/定值</td><td>保护、限幅、通信参数</td><td>未授权变更</td></tr><tr><td>日志/审计</td><td>事后追责与取证</td><td>删除、覆盖、时间不同步</td></tr><tr><td>固件/软件</td><td>设备与系统底座</td><td>后门、漏洞、供应链污染</td></tr></tbody></table></div>
-<h3 id="s9">1.3 安全影响分级</h3>
+<h3 id="s10">1.3 安全影响分级</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>影响</th><th>例子</th><th>要求</th></tr></thead><tbody><tr><td>人身/设备安全</td><td>过充过放、热失控、误分合闸</td><td>设备侧硬保护优先，软件不可替代</td></tr><tr><td>电网安全</td><td>大规模功率误动、频率/电压扰动</td><td>调度接入评审、限幅、互锁、可切除</td></tr><tr><td>市场/结算</td><td>虚假申报、结算数据篡改</td><td>交易接口鉴权、对账、审计</td></tr><tr><td>数据/隐私</td><td>用户用电数据、商业数据</td><td>分类分级、最小化、脱敏</td></tr></tbody></table></div>
 <p><strong>安全设计的第一原则是“失效安全”</strong>：当通信中断、身份异常、指令越界时，系统应回到安全状态（保持/限功率/停机），而不是“按最后一条指令继续跑”。</p>
 <hr>
-<h2 id="s10">2. 合规框架：把要求落到控制点</h2>
-<h3 id="s11">2.1 中国法规与标准</h3>
+<h2 id="s11">2. 合规框架：把要求落到控制点</h2>
+<h3 id="s12">2.1 中国法规与标准</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件</th><th>作用</th><th>对 EMS 的含义</th></tr></thead><tbody><tr><td>《电力监控系统安全防护规定》（2024 年第 27 号令，2025-01-01 施行）</td><td>电力监控安全顶层规章</td><td>分区、隔离、纵向认证、监测、全生命周期</td></tr><tr><td>《网络安全法》《数据安全法》《个人信息保护法》《密码法》</td><td>上位法</td><td>等级保护、数据分类、密码合规</td></tr><tr><td>《关键信息基础设施安全保护条例》（国务院令第 745 号）</td><td>关基保护</td><td>专门安全管理机构、检测评估、事件报告</td></tr><tr><td>GB/T 22239-2019 等保 2.0</td><td>等级保护</td><td>定级、备案、测评、整改</td></tr><tr><td>GB/T 36572-2018</td><td>电力监控网络安全防护导则</td><td>技术防护框架</td></tr><tr><td>国能安全〔2015〕36 号等</td><td>电力监控安全防护总体方案</td><td>分区/接入/监测的技术支撑</td></tr><tr><td>IEC 62443 系列</td><td>工业自动化与控制系统安全</td><td>区域/管道、安全等级、生命周期</td></tr><tr><td>IEC 62351 系列</td><td>电力系统通信安全</td><td>104/61850 的身份、加密、完整性</td></tr><tr><td>NIST SP 800-82 Rev.3</td><td>OT 安全指南</td><td>风险评估、架构、运维控制</td></tr><tr><td>ISO/IEC 27001</td><td>信息安全管理体系</td><td>制度、风险、持续改进</td></tr></tbody></table></div>
-<h3 id="s12">2.2 合规不是“买设备”</h3>
+<h3 id="s13">2.2 合规不是“买设备”</h3>
 <p>等保测评看的是“制度 + 技术 + 运维 + 审计”是否一起落地：</p>
 <ul><li>有没有安全管理制度、责任人、应急预案；</li><li>分区/边界是否真实有效，不是纸面画图；</li><li>账号/权限/日志是否可审计；</li><li>漏洞/补丁/供应链是否有流程；</li><li>演练/备份/恢复是否有记录。</li></ul>
 <p><strong>只做管理信息区、不做生产控制区，等于没做</strong>；只买防火墙、不改默认口令，也等于没做。</p>
-<h3 id="s13">2.3 与调度接入的衔接</h3>
+<h3 id="s14">2.3 与调度接入的衔接</h3>
 <p>储能电站并网/调度接入通常要求：</p>
 <ul><li>调度数据网、纵向加密、安全接入区；</li><li>AGC/AVC 指令的接收、回读、异常闭锁；</li><li>功率/电压/频率响应性能；</li><li>遥测/遥信点表与调度主站一致；</li><li>网络安全监测告警能送到调度机构。</li></ul>
 <p>EMS 安全方案必须与接入评审同步，不要等验收前才补。</p>
 <hr>
-<h2 id="s14">3. 远程运维治理</h2>
-<h3 id="s15">3.1 为什么远程运维是最大入口</h3>
+<h2 id="s15">3. 远程运维治理</h2>
+<h3 id="s16">3.1 为什么远程运维是最大入口</h3>
 <ul><li>厂商需要远程升级、排障、改参数；</li><li>现场人员不足，习惯开远程桌面/VPN；</li><li>账号共用、离职不回收、项目结束不关通道；</li><li>测试/调试通道直接连生产；</li><li>第三方分包商再转包，权限链条不清。</li></ul>
 <p><strong>攻击者不需要“黑”进 EMS，拿到一个长期不用的厂商 VPN 账号就够了。</strong></p>
-<h3 id="s16">3.2 远程接入的五条硬规则</h3>
+<h3 id="s17">3.2 远程接入的五条硬规则</h3>
 <ol><li><strong>无直连</strong>：厂商不得从公网直接连生产 EMS/PPC/PCS；必须经堡垒机/受控 VDI/安全接入区。</li><li><strong>无共享</strong>：一人一账号，绑定实名、设备、时效；禁止 <code>admin</code> 共用。</li><li><strong>多因素</strong>：登录堡垒机 + 目标系统都要 MFA；关键操作再加一次性审批。</li><li><strong>最小权限 + 时限</strong>：只开本次工单需要的系统/命令/时段；工单结束自动回收。</li><li><strong>全程留痕</strong>：录屏、命令日志、文件传输记录、配置变更 diff；日志异地留存。</li></ol>
-<h3 id="s17">3.3 远程运维流程</h3>
+<h3 id="s18">3.3 远程运维流程</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>动作</th><th>证据</th></tr></thead><tbody><tr><td>申请</td><td>厂商提交工单：目的、系统、时间、命令范围</td><td>工单号、审批人</td></tr><tr><td>审批</td><td>业主运行/安全双人审批；高风险操作升级</td><td>审批记录</td></tr><tr><td>开通</td><td>临时账号、临时网络策略、时限</td><td>账号/策略变更日志</td></tr><tr><td>操作</td><td>经堡垒机/VDI，录屏；关键命令双人复核</td><td>录屏、命令日志</td></tr><tr><td>验证</td><td>操作后检查设备状态、回读、告警</td><td>验证记录</td></tr><tr><td>回收</td><td>关闭账号/策略，删除临时文件</td><td>回收记录</td></tr><tr><td>复盘</td><td>异常/变更纳入变更管理</td><td>变更单</td></tr></tbody></table></div>
-<h3 id="s18">3.4 高风险操作清单</h3>
+<h3 id="s19">3.4 高风险操作清单</h3>
 <ul><li>修改保护定值、限幅、死区、通信参数；</li><li>升级 PCS/BMS/EMS 固件；</li><li>开放/关闭端口、修改防火墙策略；</li><li>新增/删除账号、修改角色；</li><li>批量下发功率/电压设定值；</li><li>导出历史数据/配置文件；</li><li>远程重启/停机。</li></ul>
 <p>这些操作应<strong>双人复核 + 时间窗 + 回滚方案</strong>，不能在“顺手调一下”的场景里做。</p>
-<h3 id="s19">3.5 第三方/分包商</h3>
+<h3 id="s20">3.5 第三方/分包商</h3>
 <ul><li>合同里写清分包商名单、准入、审计权、保密与事故责任；</li><li>分包商账号同样一人一账号、时限、最小权限；</li><li>禁止厂商把业主账号转借给第三方；</li><li>项目结束/人员离职，24 小时内回收全部权限。</li></ul>
+<h3 id="s21">3.6 远程运维工单字段、审批矩阵与回收时序</h3>
+<p>§3.2–§3.5 给了规则；落地要落到工单字段、审批矩阵与时序。以下为 D 级工程示例，具体以业主制度与合同为准（待核）。</p>
+<p><strong>工单必填字段</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>工单号</td><td>唯一编号，贯穿申请—审批—操作—回收—复盘</td></tr><tr><td>申请人/厂商/实际执行人</td><td>实名到人；分包商要列实际执行人</td></tr><tr><td>设备范围</td><td>站/设备/系统/账号，写到对象级</td></tr><tr><td>操作内容与命令范围</td><td>做什么、允许哪些命令、禁止哪些</td></tr><tr><td>风险等级</td><td>低/中/高/紧急（见下表）</td></tr><tr><td>时间窗</td><td>起止时间；到期自动回收</td></tr><tr><td>回滚方案</td><td>失败/异常时如何恢复</td></tr><tr><td>审批人/审批记录</td><td>运行长、安全管理员、业主负责人</td></tr><tr><td>临时账号/策略</td><td>账号、网络策略、时限</td></tr><tr><td>操作记录</td><td>录屏、命令日志、文件传输记录</td></tr><tr><td>验证与回读</td><td>操作后设备状态、回读、告警核对</td></tr><tr><td>回收确认</td><td>账号/策略关闭、临时文件清理</td></tr><tr><td>复盘</td><td>异常/变更纳入变更管理</td></tr></tbody></table></div>
+<p><strong>风险分级审批矩阵</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>风险等级</th><th>典型操作</th><th>审批人</th><th>是否双人</th><th>时限/备注</th></tr></thead><tbody><tr><td>低</td><td>只读查询、脱敏日志导出</td><td>运行长</td><td>否</td><td>工单时间窗</td></tr><tr><td>中</td><td>参数查看、非关键配置、重启单站通信</td><td>运行长 + 安全管理员</td><td>是（操作+复核）</td><td>时间窗</td></tr><tr><td>高</td><td>修改保护定值/限幅、固件升级、批量功率设定</td><td>业主运行负责人 + 安全负责人</td><td>是（双人双岗）</td><td>时间窗 + 回滚方案</td></tr><tr><td>紧急</td><td>事故抢修/紧急停机</td><td>运行负责人（可先处置后补审）</td><td>是（break-glass）</td><td>24 h 内补审/留痕（待核）</td></tr></tbody></table></div>
+<p><strong>回收时序（文本时序图）</strong></p>
+<pre tabindex="0"><code>厂商 → 工单系统：提交申请（范围/命令/时间窗/回滚方案）
+工单系统 → 运行长：风险分级 + 审批
+运行长 → 安全管理员：高风险复核（双人）
+安全管理员 → 堡垒机/VDI：开通临时账号与策略（限时）
+厂商 → 堡垒机：MFA 登录 → 受控环境操作（录屏）
+运行长 → 设备：关键命令双人复核 + 回读验证
+工单系统 → 安全管理员：到期自动回收账号/策略
+安全管理员 → 审计档案：录屏/命令日志/变更 diff 归档 → 复盘</code></pre>
+<ul><li>工单关闭前必须&quot;回收确认 + 回读验证&quot;；超时未回收自动断开会话并告警。</li><li>分包商工单要列出实际执行人，禁止厂商把业主账号转借第三方（§3.5）。</li><li>紧急 break-glass 事后必须补审、留痕、复盘（§4.3）；补审时限按制度/合同（待核）。</li></ul>
 <hr>
-<h2 id="s20">4. 账号、授权与关键指令</h2>
-<h3 id="s21">4.1 身份体系</h3>
+<h2 id="s22">4. 账号、授权与关键指令</h2>
+<h3 id="s23">4.1 身份体系</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>身份类型</th><th>例子</th><th>管理要点</th></tr></thead><tbody><tr><td>人员</td><td>运行值班、调度、厂商工程师</td><td>实名、MFA、角色、时限</td></tr><tr><td>服务账号</td><td>EMS 与 PPC/BMS 通信、市场接口</td><td>专用、最小权限、密钥轮换</td></tr><tr><td>设备身份</td><td>网关、PCS、BMS、表计</td><td>证书/密钥、准入白名单</td></tr><tr><td>租户</td><td>云 EMS 上的多个业主/项目</td><td>隔离、独立密钥、配额</td></tr></tbody></table></div>
-<h3 id="s22">4.2 RBAC + 属性约束</h3>
+<h3 id="s24">4.2 RBAC + 属性约束</h3>
 <p>角色示例：</p>
 <ul><li><strong>观察者</strong>：只看遥测/告警，不能下发；</li><li><strong>运行员</strong>：按计划下发，限幅内；</li><li><strong>运行长</strong>：审批异常/越限指令；</li><li><strong>安全管理员</strong>：账号/策略/审计，不参与运行；</li><li><strong>厂商工程师</strong>：只访问工单指定系统，不能改保护定值；</li><li><strong>审计员</strong>：只读日志，不能改配置。</li></ul>
 <p>属性约束：站点、设备类型、时段、指令范围、是否需要双人。</p>
-<h3 id="s23">4.3 关键指令双人复核</h3>
+<h3 id="s25">4.3 关键指令双人复核</h3>
 <p>“双人复核”不是两个人一起点鼠标，而是：</p>
 <ul><li>一人发起，一人独立审批；</li><li>审批人能看到指令的设备、方向、幅值、时段、原因；</li><li>高风险指令（超限、保护定值、批量）必须二次确认；</li><li>紧急情况可用 break-glass，但事后必须补审、留痕、复盘。</li></ul>
-<h3 id="s24">4.4 服务账号与密钥</h3>
+<h3 id="s26">4.4 服务账号与密钥</h3>
 <ul><li>禁止把服务账号当人员账号用；</li><li>密钥/证书有归属人、有效期、轮换计划；</li><li>禁止硬编码在脚本/镜像/配置文件；</li><li>使用密钥管理服务/硬件模块，按最小权限发放；</li><li>离职/项目结束立即吊销。</li></ul>
-<h3 id="s25">4.5 零信任的落地边界</h3>
+<h3 id="s27">4.5 零信任的落地边界</h3>
 <p>零信任（NIST SP 800-207）强调“永不信任、持续验证、最小权限”。在 EMS 场景落地时要注意：</p>
 <ul><li>零信任不能替代物理隔离/电力监控分区；</li><li>控制指令的“持续验证”不能引入不可接受的时延；</li><li>边缘/设备侧要有本地兜底，不能因为身份服务不可用就停机；</li><li>先做身份、权限、微隔离、审计，再谈动态策略。</li></ul>
+<h3 id="s28">4.6 角色×动作控制矩阵（示例）</h3>
+<p>下表为 D 级工程示例，落地要按业主制度、调度协议与合同裁剪；核心是<strong>职责分离（SoD）</strong>：管账号的不参与运行，审批的不自己操作，厂商只在工单范围内执行。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>动作</th><th>观察者</th><th>运行员</th><th>运行长</th><th>安全管理员</th><th>厂商工程师</th><th>审计员</th></tr></thead><tbody><tr><td>查看遥测/告警</td><td>允许</td><td>允许</td><td>允许</td><td>允许</td><td>工单内允许</td><td>允许（只读）</td></tr><tr><td>计划内功率设定</td><td>禁止</td><td>允许（限幅内）</td><td>允许/审批</td><td>禁止</td><td>禁止</td><td>禁止</td></tr><tr><td>越限/异常指令</td><td>禁止</td><td>禁止</td><td>审批后允许</td><td>禁止</td><td>禁止</td><td>禁止</td></tr><tr><td>修改保护定值/限幅</td><td>禁止</td><td>禁止</td><td>申请</td><td>审批（不操作）</td><td>禁止</td><td>禁止</td></tr><tr><td>修改账号/角色</td><td>禁止</td><td>禁止</td><td>申请</td><td>允许</td><td>禁止</td><td>禁止</td></tr><tr><td>修改防火墙/端口</td><td>禁止</td><td>禁止</td><td>申请</td><td>允许（双人）</td><td>禁止</td><td>禁止</td></tr><tr><td>固件升级</td><td>禁止</td><td>禁止</td><td>申请</td><td>审批</td><td>工单内执行</td><td>禁止</td></tr><tr><td>导出历史数据</td><td>禁止</td><td>申请</td><td>审批</td><td>审批（脱敏）</td><td>工单内允许</td><td>禁止</td></tr><tr><td>查看审计日志</td><td>禁止</td><td>禁止</td><td>允许</td><td>允许</td><td>禁止</td><td>允许</td></tr><tr><td>修改审计配置</td><td>禁止</td><td>禁止</td><td>禁止</td><td>允许（双人）</td><td>禁止</td><td>禁止</td></tr></tbody></table></div>
+<ul><li>角色互斥要在系统里配置并定期复核（账号清单 + 权限矩阵），不能只靠制度文本。</li><li>运行长审批异常指令但不改账号；安全管理员管账号/策略但不参与运行；审计员只读；厂商工程师不碰保护定值与账号。</li><li>紧急 break-glass 走临时授权，事后补审（§4.3）；所有&quot;允许&quot;都要留日志（§4.7）。</li></ul>
+<h3 id="s29">4.7 关键操作日志字段（schema 示例）</h3>
+<p>日志要能回答&quot;谁、在什么授权下、对什么设备、做了什么、结果如何、如何回放&quot;。字段示例（D 级），实际按等保/审计要求与 SIEM 字段映射。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td>event_id</td><td>string(UUID)</td><td>是</td><td>全局唯一事件 ID</td><td>550e8400-...</td></tr><tr><td>ts</td><td>ISO8601 + 时区/毫秒</td><td>是</td><td>事件时间（统一时钟）</td><td>2026-12-23T10:15:01.234+08:00</td></tr><tr><td>actor_type</td><td>enum</td><td>是</td><td>human/service/device</td><td>human</td></tr><tr><td>actor_id</td><td>string</td><td>是</td><td>实名账号/服务账号/设备 ID</td><td>zhang.san</td></tr><tr><td>tenant_id / site_id</td><td>string</td><td>是</td><td>租户/站点</td><td>T-001 / ST-001</td></tr><tr><td>device_id</td><td>string</td><td>否</td><td>目标设备</td><td>PCS-01</td></tr><tr><td>action</td><td>enum</td><td>是</td><td>登录/下发/审批/改配置/导出</td><td>CMD_SETPOINT</td></tr><tr><td>target</td><td>string</td><td>是</td><td>对象与范围</td><td>PCS-01 / P / 42 MW</td></tr><tr><td>params_hash</td><td>string</td><td>否</td><td>参数摘要（避免存敏感原文）</td><td>sha256:...</td></tr><tr><td>result</td><td>enum</td><td>是</td><td>allow/deny/error/success</td><td>deny</td></tr><tr><td>reason</td><td>string</td><td>否</td><td>拒绝/异常原因</td><td>越权：超出角色限幅</td></tr><tr><td>approval_id / workorder_id</td><td>string</td><td>否</td><td>审批/工单关联</td><td>WO-20261223-007</td></tr><tr><td>session_id / src_ip</td><td>string</td><td>否</td><td>会话与来源</td><td>S-8821 / 10.20.3.15</td></tr><tr><td>seq</td><td>integer</td><td>是</td><td>单调序号（防重放/排序）</td><td>10231</td></tr></tbody></table></div>
+<ul><li>日志不可篡改（WORM/异地备份/哈希链）；时间同步（§7.2）；敏感参数只存哈希。</li><li>跨租户访问必须单独告警；保留期限按法规/合同（待核）；日志缺失/断档要能被监测发现。</li></ul>
 <hr>
-<h2 id="s26">5. 云边协同与多租户</h2>
-<h3 id="s27">5.1 分层职责</h3>
+<h2 id="s30">5. 云边协同与多租户</h2>
+<h3 id="s31">5.1 分层职责</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层</th><th>典型功能</th><th>时间尺度</th><th>安全要求</th></tr></thead><tbody><tr><td>云 EMS</td><td>市场优化、预测、报表、多站协同</td><td>分钟–日</td><td>租户隔离、数据分类、访问审计</td></tr><tr><td>边缘 EMS</td><td>计划分解、指令校验、限幅、互锁</td><td>秒–分钟</td><td>本地自治、断云可用、防篡改</td></tr><tr><td>PPC</td><td>功率闭环、一次调频/AVC 接口</td><td>毫秒–秒</td><td>实时性、限幅、回读</td></tr><tr><td>PCS/BMS</td><td>变流、电池管理、保护</td><td>微秒–毫秒</td><td>硬保护、失效安全</td></tr></tbody></table></div>
 <p><strong>原则</strong>：越靠近设备，控制越本地、越硬、越不依赖云；云只做“慢变量”和“全局优化”。</p>
-<h3 id="s28">5.2 断云/断网降级</h3>
+<h3 id="s32">5.2 断云/断网降级</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>应有行为</th><th>禁止行为</th></tr></thead><tbody><tr><td>云 EMS 不可用</td><td>边缘按最后确认的计划/本地策略运行，限幅保护生效</td><td>无计划乱发、无限等待</td></tr><tr><td>调度通道中断</td><td>按并网/调度协议进入指定模式，记录时标</td><td>擅自离网/超限运行</td></tr><tr><td>市场接口中断</td><td>保持安全运行，不执行未确认的申报/中标</td><td>用缓存指令继续交易</td></tr><tr><td>时钟失步</td><td>告警、降级、禁止依赖时间的控制</td><td>用错误时标结算/审计</td></tr><tr><td>身份服务不可用</td><td>本地应急账号/break-glass，事后补审</td><td>放开匿名访问</td></tr></tbody></table></div>
 <p>降级策略要写成<strong>状态机</strong>：正常、降级、安全停机、黑启动/恢复，每个状态的进入条件、动作、退出条件、责任人清楚。</p>
-<h3 id="s29">5.3 多租户隔离</h3>
+<h3 id="s33">5.3 多租户隔离</h3>
 <p>云 EMS 服务多个业主/项目时：</p>
 <ul><li><strong>数据隔离</strong>：独立数据库 schema/租户 ID/加密密钥；查询强制带租户上下文；</li><li><strong>网络隔离</strong>：租户 VPC/微隔离，禁止跨租户东西向流量；</li><li><strong>计算隔离</strong>：容器/虚机隔离，资源配额，防止一个租户拖垮平台；</li><li><strong>身份隔离</strong>：租户管理员只能管本租户；平台管理员也要分权；</li><li><strong>审计隔离</strong>：租户只能看自己的日志；平台保留全量；</li><li><strong>退出/迁移</strong>：数据可导出、可删除、有销毁证明。</li></ul>
 <p><strong>多租户不是“加个 tenant_id 字段”</strong>：没有密钥隔离、网络隔离和审计隔离，一次越权就能看到所有业主的 SOC、价格和运行数据。</p>
-<h3 id="s30">5.4 数据分类与出境</h3>
+<h3 id="s34">5.4 数据分类与出境</h3>
 <ul><li>运行数据、市场数据、用户数据分类分级；</li><li>敏感数据脱敏/加密；</li><li>数据出境按《数据安全法》《个人信息保护法》和行业要求评估；</li><li>云服务商的地区/司法管辖、备份位置、子处理者要披露。</li></ul>
-<h3 id="s31">5.5 SLA 与责任边界</h3>
+<h3 id="s35">5.5 SLA 与责任边界</h3>
 <p>云 EMS 的 SLA 要写清：</p>
 <ul><li>可用性、时延、数据完整性；</li><li>故障响应/恢复时间；</li><li>降级模式与业主可操作范围；</li><li>数据归属、导出、删除；</li><li>安全事件通知与配合调查；</li><li>责任限额与保险。</li></ul>
 <p><strong>“云不可用”不能成为安全责任的全部挡箭牌</strong>：边缘降级、本地保护、应急预案仍是业主/集成商的责任。</p>
+<h3 id="s36">5.6 断云 30 分钟边缘降级状态机（D 级工程示例）</h3>
+<p>§5.2 给了降级原则；这里给一个可运行的 30 分钟状态机示例。时限、动作与停机策略均为 D 级工程假设，实际以并网协议、调度规程与业主预案为准（待核）。</p>
+<pre tabindex="0"><code>正常 Normal
+  │ 云心跳连续丢失 &gt; 30 s
+  ▼
+降级 Degraded（用最后确认计划；本地限幅/SOC 保护；禁止新申报）
+  │ 云失联 &gt; 30 min 或 本地计划到期/SOC 越限
+  ▼
+扩展降级/安全模式（按并网协议本地运行，或安全停机）
+  │ 云恢复 + 状态/计划核对通过
+  ▼
+恢复 Recovery（状态同步 → 未确认指令处理 → 补传 → 对账）
+  │ 核对通过 + 人工确认（如需要）
+  ▼
+正常 Normal</code></pre>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th>进入条件</th><th>关键动作</th><th>禁止</th><th>退出条件</th><th>责任人</th></tr></thead><tbody><tr><td>正常 Normal</td><td>云心跳正常、计划有效</td><td>云计划 + 边缘校验；心跳 5 s；计划 15 min 刷新</td><td>—</td><td>心跳连续丢失 &gt; 30 s</td><td>运行/平台</td></tr><tr><td>降级 Degraded</td><td>云心跳连续丢失 &gt; 30 s</td><td>用最后确认计划；本地限幅/SOC/爬坡保护；禁止新申报；每 30 s 重连；告警</td><td>用缓存指令继续交易；无计划乱发</td><td>云恢复，或进入扩展降级</td><td>站级运行</td></tr><tr><td>扩展降级/安全模式</td><td>云失联 &gt; 30 min，或本地计划到期/SOC 越限</td><td>按并网协议本地运行（跟踪 AGC/本地设定/保 SOC），或安全停机（PCS 待机/停机）；人工确认</td><td>超限运行；擅自离网</td><td>云恢复并核对通过，或人工恢复</td><td>业主运行负责人</td></tr><tr><td>恢复 Recovery</td><td>云恢复</td><td>身份/通道验证；状态与计划版本同步；未确认指令处理；补传；四表对账</td><td>直接覆盖本地状态；不标记补数</td><td>核对通过 + 人工确认</td><td>运行/平台/审计</td></tr></tbody></table></div>
+<ul><li><strong>时间线（示例）</strong>：t0 云失联；t0+30 s 进入降级并告警；t0+30 min 进入扩展降级/安全模式；恢复后 0–30 min 完成同步、补传与对账（时限为示例，待核）。</li><li>心跳周期 5 s、降级阈值 30 s、扩展阈值 30 min 均为示例；心跳周期越短误判风险越高（网络抖动），要设&quot;连续 N 次失败&quot;才触发。</li><li>边缘必须本地闭环：频率响应、SOC 保护、过流/过压/过温保护、紧急停机（§5.1）。</li><li>恢复不能&quot;一键自动回正常&quot;：必须核对计划版本、SOC、未确认指令与对账结果；必要时人工确认。</li><li>演练：每季度桌面演练 + 每年一次断云实战；记录切换时间、恢复时间、数据缺口（§7.5）。</li></ul>
+<h3 id="s37">5.7 多租户越权审计检查清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>检查项</th><th>通过判据</th><th>证据</th><th>频率</th></tr></thead><tbody><tr><td>数据隔离</td><td>查询强制 tenant 上下文；跨租户查询被拒</td><td>代码/配置审计、越权测试</td><td>上线前 + 年度</td></tr><tr><td>密钥隔离</td><td>每租户独立密钥/KMS；轮换记录</td><td>密钥清单、轮换日志</td><td>季度</td></tr><tr><td>网络隔离</td><td>VPC/微隔离；东西向禁止</td><td>网络策略、流量日志</td><td>上线前 + 变更后</td></tr><tr><td>计算隔离</td><td>容器/虚机隔离、资源配额</td><td>资源配额、压测</td><td>上线前</td></tr><tr><td>身份隔离</td><td>租户管理员仅本租户；平台管理员分权</td><td>角色矩阵、账号清单</td><td>季度</td></tr><tr><td>审计隔离</td><td>租户只看本租户日志；平台全量</td><td>日志查询测试</td><td>季度</td></tr><tr><td>跨租户访问告警</td><td>任何跨租户访问实时告警</td><td>告警规则、演练</td><td>月度</td></tr><tr><td>导出/删除</td><td>租户可导出/删除；销毁证明</td><td>导出/删除记录</td><td>退出时</td></tr><tr><td>备份隔离</td><td>备份加密、租户级恢复测试</td><td>恢复演练报告</td><td>年度</td></tr><tr><td>越权测试</td><td>横向/纵向越权用例</td><td>渗透/红队报告</td><td>年度</td></tr></tbody></table></div>
+<ul><li>多租户不是加 tenant_id（§5.3）；审计日志不可篡改；发现越权按事件响应六步处置（§7.4）；合同里写审计权与通知时限（§8）。</li></ul>
 <hr>
-<h2 id="s32">6. 供应链、固件与漏洞</h2>
-<h3 id="s33">6.1 供应链风险</h3>
+<h2 id="s38">6. 供应链、固件与漏洞</h2>
+<h3 id="s39">6.1 供应链风险</h3>
 <ul><li>设备/软件含第三方开源组件，漏洞不可见；</li><li>固件升级包被篡改/植入；</li><li>厂商远程维护工具自带后门/弱口令；</li><li>停产设备不再打补丁；</li><li>分包商/代理商转手，责任不清。</li></ul>
-<h3 id="s34">6.2 准入与 SBOM</h3>
+<h3 id="s40">6.2 准入与 SBOM</h3>
 <ul><li>要求厂商提供 SBOM（软件物料清单）、版本、许可证、已知漏洞；</li><li>关键组件来源可追溯，禁止不明来源二进制；</li><li>固件签名 + 安全启动 + 回滚保护；</li><li>升级包校验（哈希/签名），拒绝未签名包；</li><li>新设备入网前做安全基线核查。</li></ul>
-<h3 id="s35">6.3 漏洞与补丁</h3>
+<h3 id="s41">6.3 漏洞与补丁</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>环节</th><th>要求</th></tr></thead><tbody><tr><td>披露</td><td>厂商应在约定时限内报告高危漏洞</td></tr><tr><td>评估</td><td>业主评估影响范围、可利用性、缓解措施</td></tr><tr><td>修补</td><td>按风险分级设定补丁窗口；不能停机的先加补偿控制</td></tr><tr><td>验证</td><td>补丁后在测试环境/备用系统验证，再上生产</td></tr><tr><td>记录</td><td>漏洞、补丁、验证、例外审批全留痕</td></tr></tbody></table></div>
 <p><strong>“不能停机”不是不打补丁的理由</strong>：可以用补偿控制（隔离、限权、监测、虚拟补丁）降低风险，但要有明确期限和审批。</p>
-<h3 id="s36">6.4 退役与数据销毁</h3>
+<h3 id="s42">6.4 退役与数据销毁</h3>
 <ul><li>设备退役前清除账号、密钥、配置、历史数据；</li><li>存储介质销毁/消磁，出具证明；</li><li>云租户退出时数据导出、删除、备份清理；</li><li>保留必要的审计记录，按法规期限。</li></ul>
 <hr>
-<h2 id="s37">7. 监测、审计与事件响应</h2>
-<h3 id="s38">7.1 日志要留什么</h3>
+<h2 id="s43">7. 监测、审计与事件响应</h2>
+<h3 id="s44">7.1 日志要留什么</h3>
 <ul><li>登录/登出、失败尝试、MFA 结果；</li><li>账号/角色/权限变更；</li><li>指令下发、回读、拒绝、超时；</li><li>配置/定值/策略变更；</li><li>文件传输、固件升级；</li><li>网络连接/会话（堡垒机、VPN、API）；</li><li>告警与处置动作。</li></ul>
-<h3 id="s39">7.2 时间同步</h3>
+<h3 id="s45">7.2 时间同步</h3>
 <ul><li>统一时钟源（GPS/北斗、NTP/PTP），边缘/设备/云一致；</li><li>日志带时区与精度；</li><li>时钟失步告警，禁止用错误时标做结算/取证；</li><li>关键指令带单调序号/防重放标记。</li></ul>
-<h3 id="s40">7.3 监测指标</h3>
+<h3 id="s46">7.3 监测指标</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>含义</th><th>目标示例</th></tr></thead><tbody><tr><td>MFA 覆盖率</td><td>关键系统启用 MFA 的账号比例</td><td>100%</td></tr><tr><td>特权账号数</td><td>长期高权限账号</td><td>最小化、按需</td></tr><tr><td>厂商会话数/时长</td><td>远程运维活跃度</td><td>与工单匹配</td></tr><tr><td>高危漏洞修复时长</td><td>从披露到修复</td><td>按风险分级</td></tr><tr><td>备份恢复时间</td><td>实际演练</td><td>满足 RTO</td></tr><tr><td>平均检测时间</td><td>从事件到发现</td><td>持续缩短</td></tr><tr><td>平均响应时间</td><td>从发现到控制</td><td>持续缩短</td></tr></tbody></table></div>
-<h3 id="s41">7.4 事件响应六步</h3>
+<h3 id="s47">7.4 事件响应六步</h3>
 <ol><li><strong>准备</strong>：预案、联系人、工具、演练；</li><li><strong>识别</strong>：告警/报告，初判影响；</li><li><strong>遏制</strong>：隔离受影响系统，保留证据，防止扩散；</li><li><strong>消除</strong>：修复漏洞、清除恶意代码、恢复配置；</li><li><strong>恢复</strong>：按降级/黑启动流程恢复运行，验证；</li><li><strong>复盘</strong>：根因、责任、改进、演练更新。</li></ol>
 <p><strong>事件报告</strong>：按《网络安全法》《关键信息基础设施安全保护条例》和行业要求，向监管/调度报告；不要隐瞒、不要擅自删除日志。</p>
-<h3 id="s42">7.5 演练</h3>
+<h3 id="s48">7.5 演练</h3>
 <ul><li>桌面演练：厂商账号失窃、云 EMS 不可用、调度通道中断、固件升级失败；</li><li>实战演练：备份恢复、切换、降级、黑启动；</li><li>红蓝对抗/渗透测试：必须授权、限范围、不影响生产；</li><li>演练后更新预案、权限、监测规则。</li></ul>
 <hr>
-<h2 id="s43">8. 合同条款清单</h2>
-<h3 id="s44">8.1 安全要求</h3>
+<h2 id="s49">8. 合同条款清单</h2>
+<h3 id="s50">8.1 安全要求</h3>
 <ul><li>遵守 27 号令、等保 2.0、GB/T 36572、IEC 62443/62351（按适用）；</li><li>安全设计、开发、测试、交付、运维全生命周期要求；</li><li>不得设置后门、恶意代码、未披露的远程访问；</li><li>默认安全配置、禁止默认口令。</li></ul>
-<h3 id="s45">8.2 访问与审计</h3>
+<h3 id="s51">8.2 访问与审计</h3>
 <ul><li>业主有审计权，可查看厂商访问日志；</li><li>厂商远程访问必须经业主审批、堡垒机、MFA、时限；</li><li>禁止转借账号、禁止分包商未经批准接入；</li><li>业主可随时吊销权限。</li></ul>
-<h3 id="s46">8.3 漏洞与事件</h3>
+<h3 id="s52">8.3 漏洞与事件</h3>
 <ul><li>漏洞披露时限、修复 SLA、补偿控制；</li><li>安全事件通知时限（如 24 小时内）、配合调查；</li><li>因厂商产品/服务导致的事故责任；</li><li>监管处罚/第三方索赔的分担。</li></ul>
-<h3 id="s47">8.4 数据与知识产权</h3>
+<h3 id="s53">8.4 数据与知识产权</h3>
 <ul><li>运行数据、业主数据归业主；</li><li>厂商仅可为履约使用，不得用于训练/转售；</li><li>数据导出、删除、销毁、迁移；</li><li>源代码/固件托管（escrow）安排；</li><li>子处理者名单与变更通知。</li></ul>
-<h3 id="s48">8.5 退出与过渡</h3>
+<h3 id="s54">8.5 退出与过渡</h3>
 <ul><li>合同终止后的过渡期、数据导出、账号回收；</li><li>固件/软件继续支持期限；</li><li>备件/补丁/文档移交；</li><li>违约责任与争议解决。</li></ul>
 <hr>
-<h2 id="s49">9. D 级算例：云 EMS 远程运维风险链</h2>
+<h2 id="s55">9. D 级算例：云 EMS 远程运维风险链</h2>
 <aside class="note"><p>以下为合成演练，仅用于演示治理思路和成本量级，不对应任何真实电站、厂商、攻击或事故。</p></aside>
-<h3 id="s50">9.1 场景</h3>
+<h3 id="s56">9.1 场景</h3>
 <ul><li>某业主有 3 个储能站，总规模 100 MW/200 MWh；</li><li>云 EMS 负责多站优化、市场申报、报表；</li><li>边缘 EMS 负责指令校验/限幅，PCS/BMS 有本地保护；</li><li>厂商每季度远程升级一次 EMS，平时可远程排障；</li><li>当前：厂商 VPN 账号共用、无 MFA、可直接 RDP 到 EMS 服务器；日志仅本地保留 7 天。</li></ul>
-<h3 id="s51">9.2 风险链（高层描述）</h3>
+<h3 id="s57">9.2 风险链（高层描述）</h3>
 <p><code>厂商共享账号泄露 → 公网 VPN 登录 → 直接 RDP 到云 EMS → 修改某站功率设定值 → 边缘 EMS 限幅未覆盖该指令 → PCS 执行 → 调度/市场偏差</code></p>
 <p>关键失效点：</p>
 <ol><li>共享账号 + 无 MFA：无法定位到人；</li><li>公网 VPN 直连 + RDP：绕过堡垒机；</li><li>边缘限幅规则不完整：只限幅有功，不限 SOC/持续时间；</li><li>日志 7 天：事后无法还原；</li><li>无变更审批：升级/排障与运行操作混在一起。</li></ol>
-<h3 id="s52">9.3 控制措施与成本（合成）</h3>
+<h3 id="s58">9.3 控制措施与成本（合成）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>措施</th><th style="text-align:right">一次性成本</th><th style="text-align:right">年成本</th><th>作用</th></tr></thead><tbody><tr><td>堡垒机/受控 VDI</td><td style="text-align:right">30 万元</td><td style="text-align:right">8 万元</td><td>收敛远程入口</td></tr><tr><td>MFA + 一人一账号</td><td style="text-align:right">5 万元</td><td style="text-align:right">2 万元</td><td>身份可追溯</td></tr><tr><td>边缘限幅/互锁加固</td><td style="text-align:right">20 万元</td><td style="text-align:right">3 万元</td><td>防越界指令</td></tr><tr><td>日志集中留存 180 天</td><td style="text-align:right">10 万元</td><td style="text-align:right">5 万元</td><td>取证与审计</td></tr><tr><td>变更/双人审批流程</td><td style="text-align:right">—</td><td style="text-align:right">2 万元</td><td>降低误操作/越权</td></tr><tr><td>年度演练/培训</td><td style="text-align:right">—</td><td style="text-align:right">3 万元</td><td>提升响应</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right"><strong>65 万元</strong></td><td style="text-align:right"><strong>23 万元</strong></td><td></td></tr></tbody></table></div>
-<h3 id="s53">9.4 成本有效性（合成）</h3>
+<h3 id="s59">9.4 成本有效性（合成）</h3>
 <ul><li>假设一次非计划停运/偏差事故的综合损失 300 万元；</li><li>当前年发生概率 0.10，措施后 0.02；</li><li>年避免期望损失 = (0.10 − 0.02) × 300 = 24 万元；</li><li>年控制成本 23 万元；</li><li>净收益约 1 万元/年，基本打平；</li><li>若计入监管处罚、声誉、保险折扣、停机恢复时间，净收益更高；</li><li>若事故损失只有 100 万元，则措施不经济，应优先做低成本项（MFA、账号回收、日志留存）。</li></ul>
 <p><strong>结论</strong>：安全投入不是“越多越好”，要按风险排序：先做低成本高杠杆（账号、MFA、堡垒机、日志），再做高成本加固（边缘限幅、冗余、演练）。具体金额因项目而异，本算例只演示方法。</p>
-<h3 id="s54">9.5 演练后的改进</h3>
+<h3 id="s60">9.5 演练后的改进</h3>
 <ul><li>厂商账号全部实名、MFA、时限；</li><li>远程入口只留堡垒机，关闭直接 RDP/VPN；</li><li>边缘限幅覆盖有功、无功、SOC、持续时间、爬坡；</li><li>日志集中留存 180 天，关键操作双人复核；</li><li>每季度桌面演练，每年一次断云/断网实战演练；</li><li>合同补充漏洞披露、事件通知、审计权、退出条款。</li></ul>
 <hr>
-<h2 id="s55">10. 常见错误（10 条）</h2>
+<h2 id="s61">10. 常见错误（10 条）</h2>
 <ol><li><strong>把 EMS 安全当 IT 安全</strong>：OT 的首要目标是可用性和安全停机，不是“重启试试”。</li><li><strong>只做边界防火墙</strong>：没有身份、授权、审计，内部横向移动照样失控。</li><li><strong>厂商远程直连生产</strong>：VPN/RDP 一开，等于把钥匙交给外部。</li><li><strong>共享账号</strong>：出事后无法定位到人，也无法回收单个人权限。</li><li><strong>云 EMS 直接控设备</strong>：断云/时延/越权都会变成现场风险；控制必须在边缘闭环。</li><li><strong>多租户只加 tenant_id</strong>：没有密钥/网络/审计隔离，一次越权看全部。</li><li><strong>限幅只限有功</strong>：SOC、持续时间、爬坡、无功都可能越界。</li><li><strong>日志只留 7 天</strong>：事件发现时已经没证据。</li><li><strong>“不能停机”就不打补丁</strong>：没有补偿控制和期限，漏洞长期敞口。</li><li><strong>合同不写安全条款</strong>：出事后责任不清，厂商访问权收不回。</li></ol>
 <hr>
-<h2 id="s56">11. 待核实与未定事项</h2>
-<ul><li>27 号令配套技术支撑文件的最新版本/替代关系，以国家能源局正式发布为准；</li><li>储能电站并网/调度接入对网络安全的具体测试项、告警上送要求，分省/分调度机构差异较大；</li><li>云 EMS 多租户的监管要求（数据出境、关基认定、云服务商资质）需按项目所在地核实；</li><li>IEC 62443 安全等级（SL）与等保级别的对应关系，需按行业实践和测评机构意见确定；</li><li>储能 EMS 供应商的 SBOM/固件签名现状参差不齐，采购时应逐项核实，不能默认具备；</li><li>本文的损失/概率/成本均为合成假设，不能用于项目投资决策。</li></ul>
+<h2 id="s62">11. 待核实与未定事项</h2>
+<ul><li>27 号令配套技术支撑文件的最新版本/替代关系，以国家能源局正式发布为准；</li><li>储能电站并网/调度接入对网络安全的具体测试项、告警上送要求，分省/分调度机构差异较大；</li><li>云 EMS 多租户的监管要求（数据出境、关基认定、云服务商资质）需按项目所在地核实；</li><li>IEC 62443 安全等级（SL）与等保级别的对应关系，需按行业实践和测评机构意见确定；</li><li>储能 EMS 供应商的 SBOM/固件签名现状参差不齐，采购时应逐项核实，不能默认具备；</li><li>本文的损失/概率/成本均为合成假设，不能用于项目投资决策。</li><li>断云降级时限（30 s / 30 min）、心跳周期与停机策略与并网协议/调度规程的一致性（待核）；</li><li>远程运维审批矩阵、双人复核范围与 break-glass 补审时限（逐项目制度/合同）；</li><li>多租户审计频率、证据留存期限与渗透/红队测试要求（逐项目/监管）；</li><li>关键操作日志字段标准、留存期限与 SIEM 映射（等保/审计要求 + 合同）；</li><li>安全事件分级与上报时限/对象（网络安全法/关基条例/行业要求）。</li></ul>
 <hr>
-<h2 id="s57">12. 与技能和其他笔记的分工</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>SCADA 数据链路、协议、分区、等保通用要求</td><td><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a> §8</td></tr><tr><td>EMS 与设备/调度/市场/计量的接口契约</td><td><a href="EMS数据接口参考架构-2026-11.html">EMS 数据接口参考架构</a></td></tr><tr><td>储能 EMS 优化调度算法</td><td><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a></td></tr><tr><td>场站群/集控 EMS 架构</td><td><a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a></td></tr><tr><td>BMS 与 EMS 的状态边界</td><td><a href="BMS与储能EMS的状态边界-2026-11.html">BMS 与储能 EMS 的状态边界</a></td></tr><tr><td>储能技术、热失控、消防</td><td><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a></td></tr><tr><td>VPP 云边架构与聚合</td><td><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a></td></tr><tr><td>合同条款、责任、审计权</td><td><a href="合同与条款库-2026-11.html">合同与条款库</a></td></tr><tr><td>信用、结算、违约</td><td><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td></tr></tbody></table></div>
+<h2 id="s63">12. 与技能和其他笔记的分工</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>问题</th><th>去哪里</th></tr></thead><tbody><tr><td>SCADA 数据链路、协议、分区、等保通用要求</td><td><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a> §8</td></tr><tr><td>EMS 与设备/调度/市场/计量的接口契约</td><td><a href="EMS数据接口参考架构-2026-11.html">EMS 数据接口参考架构</a></td></tr><tr><td>储能 EMS 优化调度算法</td><td><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS 优化调度</a></td></tr><tr><td>场站群/集控 EMS 架构</td><td><a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a></td></tr><tr><td>BMS 与 EMS 的状态边界</td><td><a href="BMS与储能EMS的状态边界-2026-11.html">BMS 与储能 EMS 的状态边界</a></td></tr><tr><td>储能技术、热失控、消防</td><td><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a></td></tr><tr><td>VPP 云边架构与聚合</td><td><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂聚合调度与商业模式</a></td></tr><tr><td>合同条款、责任、审计权</td><td><a href="合同与条款库-2026-11.html">合同与条款库</a></td></tr><tr><td>信用、结算、违约</td><td><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a></td></tr><tr><td>远程运维工单字段/审批矩阵/回收时序</td><td>本文 §3.6</td></tr><tr><td>角色×动作控制矩阵、关键操作日志字段</td><td>本文 §4.6–§4.7</td></tr><tr><td>断云 30 分钟边缘降级状态机</td><td>本文 §5.6；群级—站级降级见 <a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a> §6.4</td></tr><tr><td>多租户越权审计检查清单</td><td>本文 §5.7</td></tr></tbody></table></div>
 <hr>
-<h2 id="s58">13. 资料来源与口径</h2>
+<h2 id="s64">13. 资料来源与口径</h2>
 <ul><li>《电力监控系统安全防护规定》（国家发展改革委 2024 年第 27 号令，2025-01-01 施行）；<a href="https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202412/t20241211_1394960.html" target="_blank" rel="noopener">国家发改委</a>（2026-11-30 实测 200）。A 级规章。</li><li>《关键信息基础设施安全保护条例》（国务院令第 745 号）；<a href="https://www.gov.cn/zhengce/content/2021-08/17/content_5631671.htm" target="_blank" rel="noopener">中国政府网</a>（2026-11-30 实测 200）。A 级行政法规。</li><li>GB/T 22239-2019 网络安全等级保护基本要求、GB/T 36572-2018 电力监控系统网络安全防护导则。A 级国家标准；版本以现行有效版本为准。</li><li>IEC 62443 系列（工业自动化与控制系统安全）、IEC 62351 系列（电力系统通信安全）。A 级国际标准；具体部分与版本按适用范围选择。</li><li>NIST SP 800-82 Rev.3《Guide to Operational Technology (OT) Security》；<a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener">NIST</a>（2026-11-30 实测 200）。B 级技术指南。</li><li>NIST SP 800-207《Zero Trust Architecture》。B 级技术指南；本文只引用原则，不展开产品实现。</li><li>国家能源局《电力监控系统安全防护总体方案》（国能安全〔2015〕36 号）等配套文件。A 级行业文件；后续版本状态以国家能源局正式发布为准。</li><li>本文所有电站规模、成本、概率、损失、控制措施均为 <strong>D 级合成算例</strong>，不对应任何真实电站、厂商、项目或事故。</li></ul>
 <hr>
-<h2 id="s59">14. 更新记录</h2>
-<ul><li><strong>2026-11-27</strong>：初版。在 SCADA 通用防护之上，聚焦 EMS 控制链、远程运维、账号/双人复核、云边降级、多租户隔离、供应链/固件、审计/响应、合同条款；加入一份 D 级远程运维风险链与成本有效性算例。</li><li><strong>待核实</strong>：27 号令配套文件最新版本；各省储能调度接入网络安全测试项；云 EMS 数据出境/关基认定要求；IEC 62443 SL 与等保级别对应。</li><li><strong>下一版优先补</strong>：一份“断云 30 分钟”的边缘降级状态机；一张厂商远程运维工单/审批/回收的时序图；一份多租户越权审计的检查清单。</li></ul>
+<h2 id="s65">14. 更新记录</h2>
+<ul><li><strong>2026-11-27</strong>：初版。在 SCADA 通用防护之上，聚焦 EMS 控制链、远程运维、账号/双人复核、云边降级、多租户隔离、供应链/固件、审计/响应、合同条款；加入一份 D 级远程运维风险链与成本有效性算例。</li><li><strong>待核实</strong>：27 号令配套文件最新版本；各省储能调度接入网络安全测试项；云 EMS 数据出境/关基认定要求；IEC 62443 SL 与等保级别对应。</li><li><strong>下一版优先补</strong>：一份“断云 30 分钟”的边缘降级状态机；一张厂商远程运维工单/审批/回收的时序图；一份多租户越权审计的检查清单。</li><li><strong>2026-12-23</strong>：按「下一版优先补」补齐三项——§3.6 远程运维工单字段、风险分级审批矩阵与回收时序；§5.6 断云 30 分钟边缘降级状态机（D 级）；§5.7 多租户越权审计检查清单；另增 §4.6 角色×动作控制矩阵、§4.7 关键操作日志字段 schema，并补 §11 待核实与 §12 分工条目。数据截止仍为 2026-11-27，新增内容为工程归纳与 D 级示例。</li><li><strong>说明</strong>：上条「下一版优先补」中的三项已于 2026-12-23 补齐（见 §3.6、§5.6、§5.7）。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -284,7 +330,7 @@
         <a class="related-card" href="EMS数据接口参考架构-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>EMS 数据接口参考架构：设备、调度、市场与计量结算的契约</b>
-          <span>把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差算例。</span>
+          <span>把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、字段级契约速查、调度/市场报文示例、接口非功能契约与变更管理、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口联调验收与断网自治约定、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差与时标错位两个 D 级算例。</span>
         </a>
         <a class="related-card" href="储能EMS优化调度-算法与工程-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -294,7 +340,7 @@
         <a class="related-card" href="场站群与集控EMS架构-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>场站群与集控 EMS 架构：分级调度、通信拓扑与群调群控</b>
-          <span>从单站 EMS 到场站群集控的分层架构、控制权限与时间尺度、通信拓扑与时延预算、群调群控与共享储能池、安全防护，附共享储能规模效应算例。</span>
+          <span>从单站 EMS 到场站群集控的分层架构、分级控制权限矩阵与时间尺度、通信拓扑与量化时延预算、群级优化模型与断面/共享储能分配算法、故障降级场景、安全防护；附共享储能定容与三站断面压限两个 D 级可复算算例，以及对投资、运营与交易的含义。</span>
         </a>
       </div>
       <p class="related-rest"><b>更多关联</b><a href="BMS与储能EMS的状态边界-2026-11.html">BMS 与储能 EMS 的状态边界：SOC/SOH/SOP、均衡与安全联锁</a><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线、安全与构网型并网</a><a href="虚拟电厂聚合调度与商业模式-2026-11.html">虚拟电厂：聚合、调度与商业模式（2026 版）</a><a href="合同与条款库-2026-11.html">合同与条款库：五类合同的条款矩阵与谈判红线</a><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算（2026 版）</a><a href="直流输电与柔性直流-2026-11.html">直流输电与柔性直流：LCC、VSC 与故障边界</a></p>
@@ -339,68 +385,74 @@
             <li class="lv3"><a href="#s3">0.2 EMS 与 SCADA 安全的边界</a></li>
             <li class="lv3"><a href="#s4">0.3 五个控制点</a></li>
             <li class="lv3"><a href="#s5">0.4 本文不做什么</a></li>
-            <li class="lv2"><a href="#s6">1. EMS 的控制链与资产</a></li>
-            <li class="lv3"><a href="#s7">1.1 一条指令的旅程</a></li>
-            <li class="lv3"><a href="#s8">1.2 关键资产</a></li>
-            <li class="lv3"><a href="#s9">1.3 安全影响分级</a></li>
-            <li class="lv2"><a href="#s10">2. 合规框架：把要求落到控制点</a></li>
-            <li class="lv3"><a href="#s11">2.1 中国法规与标准</a></li>
-            <li class="lv3"><a href="#s12">2.2 合规不是“买设备”</a></li>
-            <li class="lv3"><a href="#s13">2.3 与调度接入的衔接</a></li>
-            <li class="lv2"><a href="#s14">3. 远程运维治理</a></li>
-            <li class="lv3"><a href="#s15">3.1 为什么远程运维是最大入口</a></li>
-            <li class="lv3"><a href="#s16">3.2 远程接入的五条硬规则</a></li>
-            <li class="lv3"><a href="#s17">3.3 远程运维流程</a></li>
-            <li class="lv3"><a href="#s18">3.4 高风险操作清单</a></li>
-            <li class="lv3"><a href="#s19">3.5 第三方/分包商</a></li>
-            <li class="lv2"><a href="#s20">4. 账号、授权与关键指令</a></li>
-            <li class="lv3"><a href="#s21">4.1 身份体系</a></li>
-            <li class="lv3"><a href="#s22">4.2 RBAC + 属性约束</a></li>
-            <li class="lv3"><a href="#s23">4.3 关键指令双人复核</a></li>
-            <li class="lv3"><a href="#s24">4.4 服务账号与密钥</a></li>
-            <li class="lv3"><a href="#s25">4.5 零信任的落地边界</a></li>
-            <li class="lv2"><a href="#s26">5. 云边协同与多租户</a></li>
-            <li class="lv3"><a href="#s27">5.1 分层职责</a></li>
-            <li class="lv3"><a href="#s28">5.2 断云/断网降级</a></li>
-            <li class="lv3"><a href="#s29">5.3 多租户隔离</a></li>
-            <li class="lv3"><a href="#s30">5.4 数据分类与出境</a></li>
-            <li class="lv3"><a href="#s31">5.5 SLA 与责任边界</a></li>
-            <li class="lv2"><a href="#s32">6. 供应链、固件与漏洞</a></li>
-            <li class="lv3"><a href="#s33">6.1 供应链风险</a></li>
-            <li class="lv3"><a href="#s34">6.2 准入与 SBOM</a></li>
-            <li class="lv3"><a href="#s35">6.3 漏洞与补丁</a></li>
-            <li class="lv3"><a href="#s36">6.4 退役与数据销毁</a></li>
-            <li class="lv2"><a href="#s37">7. 监测、审计与事件响应</a></li>
-            <li class="lv3"><a href="#s38">7.1 日志要留什么</a></li>
-            <li class="lv3"><a href="#s39">7.2 时间同步</a></li>
-            <li class="lv3"><a href="#s40">7.3 监测指标</a></li>
-            <li class="lv3"><a href="#s41">7.4 事件响应六步</a></li>
-            <li class="lv3"><a href="#s42">7.5 演练</a></li>
-            <li class="lv2"><a href="#s43">8. 合同条款清单</a></li>
-            <li class="lv3"><a href="#s44">8.1 安全要求</a></li>
-            <li class="lv3"><a href="#s45">8.2 访问与审计</a></li>
-            <li class="lv3"><a href="#s46">8.3 漏洞与事件</a></li>
-            <li class="lv3"><a href="#s47">8.4 数据与知识产权</a></li>
-            <li class="lv3"><a href="#s48">8.5 退出与过渡</a></li>
-            <li class="lv2"><a href="#s49">9. D 级算例：云 EMS 远程运维风险链</a></li>
-            <li class="lv3"><a href="#s50">9.1 场景</a></li>
-            <li class="lv3"><a href="#s51">9.2 风险链（高层描述）</a></li>
-            <li class="lv3"><a href="#s52">9.3 控制措施与成本（合成）</a></li>
-            <li class="lv3"><a href="#s53">9.4 成本有效性（合成）</a></li>
-            <li class="lv3"><a href="#s54">9.5 演练后的改进</a></li>
-            <li class="lv2"><a href="#s55">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s56">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s57">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s58">13. 资料来源与口径</a></li>
-            <li class="lv2"><a href="#s59">14. 更新记录</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="44" data-more-label="展开 44 个小节" data-less-label="收起小节">展开 44 个小节</button>
+            <li class="lv3"><a href="#s6">0.5 本版新增（2026-12-23）</a></li>
+            <li class="lv2"><a href="#s7">1. EMS 的控制链与资产</a></li>
+            <li class="lv3"><a href="#s8">1.1 一条指令的旅程</a></li>
+            <li class="lv3"><a href="#s9">1.2 关键资产</a></li>
+            <li class="lv3"><a href="#s10">1.3 安全影响分级</a></li>
+            <li class="lv2"><a href="#s11">2. 合规框架：把要求落到控制点</a></li>
+            <li class="lv3"><a href="#s12">2.1 中国法规与标准</a></li>
+            <li class="lv3"><a href="#s13">2.2 合规不是“买设备”</a></li>
+            <li class="lv3"><a href="#s14">2.3 与调度接入的衔接</a></li>
+            <li class="lv2"><a href="#s15">3. 远程运维治理</a></li>
+            <li class="lv3"><a href="#s16">3.1 为什么远程运维是最大入口</a></li>
+            <li class="lv3"><a href="#s17">3.2 远程接入的五条硬规则</a></li>
+            <li class="lv3"><a href="#s18">3.3 远程运维流程</a></li>
+            <li class="lv3"><a href="#s19">3.4 高风险操作清单</a></li>
+            <li class="lv3"><a href="#s20">3.5 第三方/分包商</a></li>
+            <li class="lv3"><a href="#s21">3.6 远程运维工单字段、审批矩阵与回收时序</a></li>
+            <li class="lv2"><a href="#s22">4. 账号、授权与关键指令</a></li>
+            <li class="lv3"><a href="#s23">4.1 身份体系</a></li>
+            <li class="lv3"><a href="#s24">4.2 RBAC + 属性约束</a></li>
+            <li class="lv3"><a href="#s25">4.3 关键指令双人复核</a></li>
+            <li class="lv3"><a href="#s26">4.4 服务账号与密钥</a></li>
+            <li class="lv3"><a href="#s27">4.5 零信任的落地边界</a></li>
+            <li class="lv3"><a href="#s28">4.6 角色×动作控制矩阵（示例）</a></li>
+            <li class="lv3"><a href="#s29">4.7 关键操作日志字段（schema 示例）</a></li>
+            <li class="lv2"><a href="#s30">5. 云边协同与多租户</a></li>
+            <li class="lv3"><a href="#s31">5.1 分层职责</a></li>
+            <li class="lv3"><a href="#s32">5.2 断云/断网降级</a></li>
+            <li class="lv3"><a href="#s33">5.3 多租户隔离</a></li>
+            <li class="lv3"><a href="#s34">5.4 数据分类与出境</a></li>
+            <li class="lv3"><a href="#s35">5.5 SLA 与责任边界</a></li>
+            <li class="lv3"><a href="#s36">5.6 断云 30 分钟边缘降级状态机（D 级工程示例）</a></li>
+            <li class="lv3"><a href="#s37">5.7 多租户越权审计检查清单</a></li>
+            <li class="lv2"><a href="#s38">6. 供应链、固件与漏洞</a></li>
+            <li class="lv3"><a href="#s39">6.1 供应链风险</a></li>
+            <li class="lv3"><a href="#s40">6.2 准入与 SBOM</a></li>
+            <li class="lv3"><a href="#s41">6.3 漏洞与补丁</a></li>
+            <li class="lv3"><a href="#s42">6.4 退役与数据销毁</a></li>
+            <li class="lv2"><a href="#s43">7. 监测、审计与事件响应</a></li>
+            <li class="lv3"><a href="#s44">7.1 日志要留什么</a></li>
+            <li class="lv3"><a href="#s45">7.2 时间同步</a></li>
+            <li class="lv3"><a href="#s46">7.3 监测指标</a></li>
+            <li class="lv3"><a href="#s47">7.4 事件响应六步</a></li>
+            <li class="lv3"><a href="#s48">7.5 演练</a></li>
+            <li class="lv2"><a href="#s49">8. 合同条款清单</a></li>
+            <li class="lv3"><a href="#s50">8.1 安全要求</a></li>
+            <li class="lv3"><a href="#s51">8.2 访问与审计</a></li>
+            <li class="lv3"><a href="#s52">8.3 漏洞与事件</a></li>
+            <li class="lv3"><a href="#s53">8.4 数据与知识产权</a></li>
+            <li class="lv3"><a href="#s54">8.5 退出与过渡</a></li>
+            <li class="lv2"><a href="#s55">9. D 级算例：云 EMS 远程运维风险链</a></li>
+            <li class="lv3"><a href="#s56">9.1 场景</a></li>
+            <li class="lv3"><a href="#s57">9.2 风险链（高层描述）</a></li>
+            <li class="lv3"><a href="#s58">9.3 控制措施与成本（合成）</a></li>
+            <li class="lv3"><a href="#s59">9.4 成本有效性（合成）</a></li>
+            <li class="lv3"><a href="#s60">9.5 演练后的改进</a></li>
+            <li class="lv2"><a href="#s61">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s62">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s63">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s64">13. 资料来源与口径</a></li>
+            <li class="lv2"><a href="#s65">14. 更新记录</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="50" data-more-label="展开 50 个小节" data-less-label="收起小节">展开 50 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-22" data-count="153">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -413,7 +465,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 153 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -436,7 +488,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 153 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

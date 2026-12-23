@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>EMS 数据接口参考架构：设备、调度、市场与计量结算的契约 | energy-skills 知识库</title>
-<meta name="description" content="把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差算例。">
+<meta name="description" content="把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、字段级契约速查、调度/市场报文示例、接口非功能契约与变更管理、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口联调验收与断网自治约定、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差与时标错位两个 D 级算例。">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -91,28 +91,30 @@
     <header class="doc-head">
       <div class="kicker">09 · STORAGE<i>知识模块</i></div>
       <h1 class="doc-title">EMS 数据接口参考架构：设备、调度、市场与计量结算的契约（2026-11）</h1>
-      <p class="lede">把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差算例。</p>
+      <p class="lede">把储能 EMS 的接口观察升级为正式参考架构：四类接口契约、字段级契约速查、调度/市场报文示例、接口非功能契约与变更管理、四遥点表映射与协议选型、时标与质量码分层、四表逐日对账、接口联调验收与断网自治约定、接口安全边界、同源同时标铁律与演进观察清单，附计量偏差与时标错位两个 D 级算例。</p>
       <p class="hook">EMS 数据接口参考架构</p>
-      <div class="tags"><span class="tag">EMS接口</span><span class="tag">数据契约</span><span class="tag">点表映射</span><span class="tag">四表对账</span><span class="tag">计量结算</span><span class="tag">同源同时标</span></div>
-      <div class="doc-meta"><span>约 9.0k 字</span><span>阅读约 16 分钟</span><span>13 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="tags"><span class="tag">EMS接口</span><span class="tag">数据契约</span><span class="tag">点表映射</span><span class="tag">四表对账</span><span class="tag">计量结算</span><span class="tag">同源同时标</span><span class="tag">报文示例</span><span class="tag">非功能契约</span><span class="tag">联调验收</span></div>
+      <div class="doc-meta"><span>约 16.4k 字</span><span>阅读约 28 分钟</span><span>15 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（13）</summary>
+      <summary>本页目录（15）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 接口全景</a></li>
             <li class="lv2"><a href="#s8">2. 设备接口契约</a></li>
-            <li class="lv2"><a href="#s14">3. 调度接口契约</a></li>
-            <li class="lv2"><a href="#s19">4. 市场/交易接口契约</a></li>
-            <li class="lv2"><a href="#s24">5. 计量结算接口契约</a></li>
-            <li class="lv2"><a href="#s29">6. 接口设计六原则</a></li>
-            <li class="lv2"><a href="#s31">7. 接口演进观察清单</a></li>
-            <li class="lv2"><a href="#s32">8. 合成算例（D 级）：计量点映射错误的隐性亏损</a></li>
-            <li class="lv2"><a href="#s36">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s37">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s38">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s39">速查</a></li>
+            <li class="lv2"><a href="#s15">3. 调度接口契约</a></li>
+            <li class="lv2"><a href="#s21">4. 市场/交易接口契约</a></li>
+            <li class="lv2"><a href="#s29">5. 计量结算接口契约</a></li>
+            <li class="lv2"><a href="#s35">6. 接口设计六原则</a></li>
+            <li class="lv2"><a href="#s39">7. 接口演进观察清单</a></li>
+            <li class="lv2"><a href="#s40">8. 合成算例（D 级）：计量点映射错误的隐性亏损</a></li>
+            <li class="lv2"><a href="#s45">9. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s46">10. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s47">11. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s48">12. 标准、文件与术语</a></li>
+            <li class="lv2"><a href="#s49">13. 版本与维护</a></li>
+            <li class="lv2"><a href="#s50">速查</a></li>
       </ol>
     </details>
 
@@ -157,73 +159,143 @@
 <h3 id="s13">2.5 协议选型对照（与 SCADA 篇同口径）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>协议</th><th>适用层</th><th>实时性</th><th>时标/质量码</th><th>安全注意</th></tr></thead><tbody><tr><td>Modbus RTU/TCP</td><td>设备级（BMS/PCS/仪表 → 网关）</td><td>秒级轮询</td><td>无标准时标/质量码</td><td>无内建认证与加密，502 端口不得暴露公网</td></tr><tr><td>IEC 60870-5-104</td><td>站端 ↔ 调度/EMS 前置</td><td>秒级，k/w、t1–t3 两侧一致</td><td>CP56Time2a（本地时间），有质量描述词</td><td>本身不加密，叠加 TLS/VPN/纵向加密，默认 2404 端口</td></tr><tr><td>IEC 61850（MMS/GOOSE/SV）</td><td>变电站/站内间隔层</td><td>MMS 秒级、GOOSE/SV 毫秒级</td><td>UTC 时标，模型自带质量</td><td>SCL 版本须与装置一致；隔离与 62351</td></tr><tr><td>MQTT</td><td>云边遥测、聚合平台上行</td><td>秒–分钟级，受广域网影响</td><td>载荷自定义，必须带 schema+时标+质量码</td><td>TLS+认证+ACL；QoS 不等于控制可靠</td></tr></tbody></table></div>
 <p>选型结论与 SCADA 篇一致：Modbus 止步&quot;设备—网关&quot;最后一段；104 承担调度远动与 EMS 前置通道；61850 解决站内有语义的模型与快速报文；MQTT 只做云侧遥测与计划下发，控制闭环留在边缘。</p>
+<h3 id="s14">2.6 设备接口字段契约速查（索引式）</h3>
+<p>完整字段契约见 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a> §2.6；本表只从接口视角列关键字段、方向、频率与缺失后果，便于点表核对与联调。频率为工程示例（D 级），以设备手册与点表为准。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>方向</th><th>单位/类型</th><th>典型频率</th><th>必填</th><th>缺失/错误后果</th></tr></thead><tbody><tr><td>soc</td><td>BMS → EMS</td><td>%</td><td>1 s–1 min</td><td>是</td><td>无法校核能量，过充/过放风险</td></tr><tr><td>soh</td><td>BMS → EMS</td><td>%</td><td>1 h/日</td><td>是</td><td>退化成本与增容计划失真</td></tr><tr><td>p_avail_ch / p_avail_dis</td><td>BMS/PCS → EMS</td><td>kW/MW</td><td>1 s</td><td>是</td><td>指令越限、被限幅或拒动</td></tr><tr><td>pcs_p / pcs_q</td><td>PCS → EMS</td><td>kW/kvar</td><td>1 s</td><td>是</td><td>无法回读，跟踪偏差不可见</td></tr><tr><td>pcs_status / fault_code</td><td>PCS → EMS</td><td>枚举</td><td>1 s/变位</td><td>是</td><td>状态误判，故障被当可用</td></tr><tr><td>bms_alarm</td><td>BMS → EMS</td><td>枚举/等级</td><td>变位</td><td>是</td><td>安全联锁失效，告警漏报</td></tr><tr><td>t_bat_max / t_bat_min</td><td>BMS → EMS</td><td>℃</td><td>1 s–1 min</td><td>是</td><td>热失控预警与降额缺失</td></tr><tr><td>pcc_p / pcc_q / pcc_u / pcc_f</td><td>并网点测控/计量 → EMS</td><td>kW/kvar/V/Hz</td><td>1 s</td><td>是</td><td>并网控制与考核失据</td></tr><tr><td>p_set / q_set</td><td>EMS → PCS</td><td>kW/kvar</td><td>秒级</td><td>是</td><td>控制无效或误动</td></tr><tr><td>soc_max / soc_min</td><td>EMS → BMS/PCS</td><td>%</td><td>设定/变更</td><td>是</td><td>越限风险，联锁失效</td></tr><tr><td>run_mode</td><td>EMS → PCS/协调控制器</td><td>枚举</td><td>变位</td><td>是</td><td>模式错配（并网/离网/待机）</td></tr><tr><td>comm_ok</td><td>网关 → EMS</td><td>0/1</td><td>1 s</td><td>是</td><td>坏数据进入优化与结算</td></tr></tbody></table></div>
+<ul><li><strong>点表核对三件事</strong>：字段名/单位/倍率一致；方向与权限一致；质量码与时间戳端到端保留（§3.4）。</li><li><strong>缺失后果要写进契约</strong>：不能只写&quot;可选&quot;；可选字段要有默认值或降级策略，否则联调时靠口头约定。</li><li><strong>限值双保险</strong>：设备侧 BMS/PCS 限值优先，EMS 下发前再独立校验（§2.3）；<code>p_avail_*</code> 与 <code>soc_max/min</code> 是双保险的输入，不是可选项。</li></ul>
 <hr>
-<h2 id="s14">3. 调度接口契约</h2>
-<h3 id="s15">3.1 指令与回读</h3>
+<h2 id="s15">3. 调度接口契约</h2>
+<h3 id="s16">3.1 指令与回读</h3>
 <ul><li><strong>接收</strong>：AGC/AVC 指令、计划曲线、调度令（来源/权限/范围校验）；</li><li><strong>执行回读</strong>：实际跟踪结果、偏差、响应时间；</li><li><strong>能力上报</strong>：可用功率/能量包络、SOC 范围、爬坡率、可用率。</li></ul>
-<h3 id="s16">3.2 涉网性能</h3>
+<h3 id="s17">3.2 涉网性能</h3>
 <p>AGC 调节速率/精度/响应时间、一次调频动作合格率、AVC 调节性能须按两个细则考核口径上报。考核公式与免考见 <a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>，涉网试验见 <a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单</a>。</p>
-<h3 id="s17">3.3 时延与时钟</h3>
+<h3 id="s18">3.3 时延与时钟</h3>
 <p>调度接口闭环时延须满足控制周期要求，时钟统一（SOE/计量/调度时标同源）。时延与时间同步见 <a href="SCADA与电力监控数据链路-2026-11.html">SCADA</a> §4。</p>
-<h3 id="s18">3.4 时标分层与坏数据质量码（约定示意）</h3>
+<h3 id="s19">3.4 时标分层与坏数据质量码（约定示意）</h3>
 <p>接口契约要把&quot;什么粒度、什么时标、什么质量可用&quot;写成约定，而不是让每个应用自己猜：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>粒度</th><th>主要用途</th><th>时标口径</th><th>允许的修正</th></tr></thead><tbody><tr><td>秒级</td><td>AGC/AVC 闭环、控制回读、SOE</td><td>设备时标优先，调度/计量/考核同源</td><td>不可补写，时钟跳变即标记</td></tr><tr><td>分钟级</td><td>EMS 滚动优化、预测输入、告警统计</td><td>网关/前置时标可接受，须记录时标来源</td><td>按原时标补数、去重</td></tr><tr><td>15 min</td><td>结算 MTU、申报曲线、四表对账</td><td>计量冻结时标，与关口表一致</td><td>只能按计量口径更正</td></tr></tbody></table></div>
 <p>坏数据质量码取值约定（示意，沿用 SCADA §2.6 统一枚举）：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>平台质量码</th><th>含义</th><th>优化/结算侧处理</th></tr></thead><tbody><tr><td>0 Good</td><td>有效</td><td>正常参与优化与对账</td></tr><tr><td>1 Invalid</td><td>通信中断、超量程</td><td>不参与优化与考核；插值必须留痕</td></tr><tr><td>2 Questionable</td><td>抖动、迟到、替代值</td><td>标记复核，不直接进结算</td></tr><tr><td>3 Substituted</td><td>人工置数</td><td>记录操作人、原因、时限</td></tr><tr><td>4 Test</td><td>调试/检修数据</td><td>不进入结算与考核</td></tr></tbody></table></div>
 <p>时钟源层级：北斗/GPS 主钟 → 站端 PTP/IRIG-B → 保护测控与 PCS/BMS；EMS 与服务器走 NTP，只承担毫秒级应用，不得反向给装置对时。主钟失锁、对时偏差超限必须进点表告警（SCADA §4.4 四条纪律）。</p>
+<h3 id="s20">3.5 调度接口字段与报文示例</h3>
+<p>以下字段名与报文为示意（D 级），实际以区域调度接口规范、点表与并网协议为准（待核）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>报文</th><th>方向</th><th>关键字段</th><th>校验/说明</th></tr></thead><tbody><tr><td>AGC/AVC 设定值</td><td>调度 → EMS</td><td>station_id, seq, ts, p_set, q_set, valid_until, mode</td><td>来源/权限/范围/时效；超时失效</td></tr><tr><td>执行回读</td><td>EMS → 调度</td><td>station_id, seq, ts, p_actual, q_actual, track_error, status</td><td>与指令 seq 对应；带质量码</td></tr><tr><td>能力上报</td><td>EMS → 调度</td><td>p_avail_up, p_avail_down, e_avail, soc, ramp_up, ramp_down, valid_until</td><td>周期/变位；能力变化即报</td></tr><tr><td>计划曲线</td><td>调度 → EMS</td><td>date, period（15 min/96 点）, p_schedule, q_schedule</td><td>版本号；覆盖结算 MTU</td></tr></tbody></table></div>
+<pre tabindex="0"><code>{
+  &quot;type&quot;: &quot;AGC_SETPOINT&quot;,
+  &quot;station_id&quot;: &quot;ST-001&quot;,
+  &quot;seq&quot;: 10231,
+  &quot;ts&quot;: &quot;2026-12-23T10:15:00+08:00&quot;,
+  &quot;p_set_mw&quot;: 42.0,
+  &quot;q_set_mvar&quot;: 0.0,
+  &quot;mode&quot;: &quot;AGC_REMOTE&quot;,
+  &quot;valid_until&quot;: &quot;2026-12-23T10:15:30+08:00&quot;
+}</code></pre>
+<pre tabindex="0"><code>{
+  &quot;type&quot;: &quot;AGC_READBACK&quot;,
+  &quot;station_id&quot;: &quot;ST-001&quot;,
+  &quot;seq&quot;: 10231,
+  &quot;ts&quot;: &quot;2026-12-23T10:15:01+08:00&quot;,
+  &quot;p_actual_mw&quot;: 41.6,
+  &quot;q_actual_mvar&quot;: 0.1,
+  &quot;track_error_mw&quot;: -0.4,
+  &quot;status&quot;: &quot;TRACKING&quot;,
+  &quot;quality&quot;: &quot;GOOD&quot;
+}</code></pre>
+<ul><li><strong>指令校验四步</strong>：来源（通道/证书）、权限（调度机构/角色）、范围（P/Q/SOC/爬坡限值）、时效（valid_until 与序号防重放）；任何一步失败都要拒绝并回执，不能&quot;先执行再补手续&quot;。</li><li><strong>回读三要素</strong>：实际值、时标、质量码；回读的 <code>seq</code> 必须与指令对应，否则无法判断是&quot;没执行&quot;还是&quot;回读错位&quot;。</li><li><strong>能力上报要&quot;报可调，不报额定&quot;</strong>：能力包络随 SOC 窗口、温度降额、检修变化，变化后要及时上报；调度按旧能力调用会触发考核（见 <a href="AGC-AVC与频率电压闭环-2026-11.html">AGC/AVC 与频率电压闭环</a> §5）。</li></ul>
 <hr>
-<h2 id="s19">4. 市场/交易接口契约</h2>
-<h3 id="s20">4.1 价格穿透</h3>
+<h2 id="s21">4. 市场/交易接口契约</h2>
+<h3 id="s22">4.1 价格穿透</h3>
 <p>EMS 优化需要完整价格信号：分时/现货购售价、需量电价、调频容量/里程价/K 值、备用/爬坡价、容量补偿价与时长分母。价格口径与查证见 <a href="../../skills/tariff-bill-optimization/SKILL.md">电价</a> 与各省模块。</p>
-<h3 id="s21">4.2 申报与中标</h3>
+<h3 id="s23">4.2 申报与中标</h3>
 <ul><li><strong>申报曲线</strong>：日前/实时申报功率曲线，时域须覆盖结算 MTU；</li><li><strong>中标曲线</strong>：已中标容量与曲线，避免重复申报；</li><li><strong>能力上报</strong>：向市场申报可用能力包络。</li></ul>
 <p>申报与偏差结算的闭环见 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>。</p>
-<h3 id="s22">4.3 结算时域覆盖</h3>
+<h3 id="s24">4.3 结算时域覆盖</h3>
 <p>控制时域短于结算时域会&quot;局部最优、全天结算变差&quot;。预测、滚动优化与申报点数的时域必须覆盖结算 MTU（多为 15 min，部分市场更细）。</p>
-<h3 id="s23">4.4 联合出清与 SOC 机会成本</h3>
+<h3 id="s25">4.4 联合出清与 SOC 机会成本</h3>
 <p>能量与辅助服务联合出清时，SOC 机会成本从&quot;事后核算&quot;变成&quot;实时定价&quot;，调频/备用/能量在同一目标里排序。接口要能接收联合出清结果并实时反映 SOC 影子价格。</p>
+<h3 id="s26">4.5 申报/中标报文示例</h3>
+<p>字段名与报文为示意（D 级），实际以交易中心接口文档与省级规则为准（待核）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>报文</th><th>方向</th><th>关键字段</th><th>校验/说明</th></tr></thead><tbody><tr><td>能量申报</td><td>EMS → 交易中心</td><td>bid_id, market, delivery_date, version, periods[period, p_mw, price]</td><td>版本递增；截止前可覆盖</td></tr><tr><td>中标/出清</td><td>交易中心 → EMS</td><td>award_id, bid_id, period, p_award, price, status</td><td>与 bid_id 关联；部分中标逐时段记</td></tr><tr><td>结算依据</td><td>交易中心 → EMS</td><td>settlement_version, period, energy, price, amount, adjustments</td><td>版本绑定；调整项单列</td></tr></tbody></table></div>
+<pre tabindex="0"><code>{
+  &quot;type&quot;: &quot;ENERGY_BID&quot;,
+  &quot;bid_id&quot;: &quot;BID-20261223-001&quot;,
+  &quot;market&quot;: &quot;DAY_AHEAD&quot;,
+  &quot;delivery_date&quot;: &quot;2026-12-24&quot;,
+  &quot;version&quot;: 1,
+  &quot;periods&quot;: [
+    { &quot;period&quot;: 1, &quot;p_mw&quot;: 20.0, &quot;price_cny_mwh&quot;: 380 },
+    { &quot;period&quot;: 2, &quot;p_mw&quot;: 20.0, &quot;price_cny_mwh&quot;: 420 }
+  ]
+}</code></pre>
+<ul><li><strong>幂等</strong>：<code>bid_id + version</code> 唯一；重复提交返回原回执，不产生第二笔申报；版本递增覆盖未截止申报。</li><li><strong>中标要逐时段落库</strong>：部分中标、价格差异、弃标都要记录；进入 EMS 计划前先校验 SOC/能力包络（§3.5），否则&quot;中标了但发不出&quot;。</li><li><strong>结算版本绑定</strong>：结算/调整不覆盖原值，追退补单独列；对账口径见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §7。</li></ul>
+<h3 id="s27">4.6 接口非功能契约（NFR）</h3>
+<p>接口能不能用，不只看字段，还看超时、重试、幂等、版本与错误码。下表为工程示例，不构成 SLA；实际以并网协议、调度规程与合同为准（待核）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>示例要求（D 级/待核）</th><th>说明/验证</th></tr></thead><tbody><tr><td>指令时延（调度→EMS→回读）</td><td>≤ 1 s（秒级闭环）</td><td>以调度规程为准；端到端打时标</td></tr><tr><td>市场接口时延</td><td>申报/中标在截止前完成；查询分钟级</td><td>截止前预留重试预算</td></tr><tr><td>可用性</td><td>按并网协议/SLA</td><td>主备/双通道；切换演练</td></tr><tr><td>超时</td><td>3 s 未回执视为超时</td><td>可配置；按接口分级</td></tr><tr><td>重试</td><td>指数退避，最多 3 次；仅对可重试错误</td><td>不可重试错误立即告警</td></tr><tr><td>幂等</td><td>业务键唯一（seq / bid_id+version）</td><td>重复请求返回原结果</td></tr><tr><td>乱序/去重</td><td>序号+时标窗口；窗口外丢弃并告警</td><td>防止旧指令覆盖新指令</td></tr><tr><td>错误码</td><td>参数/权限/状态/限流/内部五类</td><td>可重试 vs 不可重试；带 request_id</td></tr><tr><td>版本兼容</td><td>主版本不兼容、次版本向后兼容</td><td>schema 版本号；灰度/回滚</td></tr><tr><td>数据留存</td><td>原始报文/回执/对账记录按合同与法规留存（待核）</td><td>不可篡改/异地备份</td></tr></tbody></table></div>
+<h3 id="s28">4.7 接口变更管理流程</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>责任人</th><th>产出</th><th>准入/退出</th></tr></thead><tbody><tr><td>需求提出</td><td>业务/运行</td><td>变更单（原因/影响接口/兼容性）</td><td>影响评估完成</td></tr><tr><td>契约评审</td><td>架构/运行/安全/交易</td><td>字段/语义/版本/安全评审记录</td><td>四方签字</td></tr><tr><td>版本发布</td><td>开发/厂商</td><td>schema、接口文档、测试用例</td><td>评审通过</td></tr><tr><td>联调回归</td><td>集成/测试</td><td>联调报告、差异清单</td><td>用例全过/差异有结论</td></tr><tr><td>灰度/回滚</td><td>运行/厂商</td><td>灰度窗口、回滚方案</td><td>观察期无异常</td></tr><tr><td>下线公告</td><td>架构/业务</td><td>下线时间表、迁移方案</td><td>使用方确认</td></tr></tbody></table></div>
+<ul><li>接口字段&quot;定义了却未实现就删&quot;（§6 原则 6）；版本变更要同步点表、测试用例与文档，不能只改一端。</li><li>安全相关变更（账号/端口/远程接入）走高风险操作审批（见 <a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a> §3.4）。</li></ul>
 <hr>
-<h2 id="s24">5. 计量结算接口契约</h2>
-<h3 id="s25">5.1 计量点是最易忽略的字段</h3>
+<h2 id="s29">5. 计量结算接口契约</h2>
+<h3 id="s30">5.1 计量点是最易忽略的字段</h3>
 <p>EMS 优化用<strong>站内量测</strong>（PCS 侧站用表），结算用<strong>关口表</strong>（并网点）。两者精度、时标、拓扑不同，必须在契约里写清映射关系。</p>
-<h3 id="s26">5.2 映射三要素</h3>
+<h3 id="s31">5.2 映射三要素</h3>
 <ul><li><strong>精度</strong>：站用表与关口表精度等级差异；</li><li><strong>时标</strong>：采集/冻结时标对齐，15 min 冻结口径一致；</li><li><strong>拓扑</strong>：站用变损、线损、多计量点分摊的归属。</li></ul>
-<h3 id="s27">5.3 对账</h3>
+<h3 id="s32">5.3 对账</h3>
 <p>结算电量与 EMS 计划电量逐时段对账，差异归因到计量映射/损耗/时标/考核。对账与收益归因见 <a href="量化报价与交易风控-工程化-2026-11.html">量化报价与交易风控</a> §8。</p>
-<h3 id="s28">5.4 四表逐日对账流程（示意）</h3>
+<h3 id="s33">5.4 四表逐日对账流程（示意）</h3>
 <p>把 §5.3 的对账展开为<strong>申报表、出清表、计量表、结算表</strong>四表闭环。时限锚点用国家结算规则的公共口径，省级差异以省规则为准：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>核对对象</th><th>关键字段</th><th>参考时限</th><th>差异分级</th><th>处理责任</th></tr></thead><tbody><tr><td>1 申报 ↔ 出清</td><td>申报曲线 vs 中标/出清曲线</td><td>时段、功率、价格、MTU</td><td>出清发布当日</td><td>未成交/部分成交/曲线错位</td><td>交易员，当日修正次日申报</td></tr><tr><td>2 出清 ↔ 计量</td><td>出清电量 vs 关口表冻结电量</td><td>冻结时标、计量点、方向</td><td>逐日，T+1</td><td>时标错位/损耗/计量异常</td><td>EMS 数据负责人 + 计量</td></tr><tr><td>3 计量 ↔ 结算</td><td>关口表电量 vs 结算依据</td><td>电量、单价、科目、考核项</td><td>核对版第 5 个工作日、正式版第 8 个、账单第 10 个（976 号，A）</td><td>金额差/科目差/考核差</td><td>结算对账岗，异议 15 个工作日内提出</td></tr><tr><td>4 结算 ↔ EMS 账</td><td>结算表 vs EMS 收益核算</td><td>净收益、考核、分摊返还</td><td>月度考核/结算公示期</td><td>模型口径差/考核漏算</td><td>交易负责人，月度复盘</td></tr></tbody></table></div>
 <ul><li>步骤 3 的时限锚点来自《电力市场计量结算基本规则》（发改能源规〔2025〕976 号）：第 5/8/10 个工作日、异议 15 个工作日（A，见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §7）；<strong>差异处理与更正的省级时限以省规则为准（B/待核）</strong>。</li><li><strong>差异处理建议</strong>：Ⅰ 类（时标/映射错位）当日挂起并修复源头；Ⅱ 类（损耗/精度争议）按计量口径先行结算、留痕复核；Ⅲ 类（考核/规则口径）走异议与追退补，下一结算周期更正。</li><li>四表对不上时先查&quot;同源同时标&quot;：时区、冻结口径、计量点归属三类问题占日常差异的大头（工程经验，D 级）。</li></ul>
+<h3 id="s34">5.5 计量结算字段契约与差异码（索引式）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>来源</th><th>口径</th><th>用途</th><th>常见问题</th></tr></thead><tbody><tr><td>计量点编号/类型</td><td>计量自动化/关口表</td><td>关口表/站用表</td><td>映射与对账</td><td>站用表当关口表</td></tr><tr><td>冻结时标</td><td>计量表</td><td>15 min MTU</td><td>时段对齐</td><td>时标错位/时区</td></tr><tr><td>正向/反向有功电量</td><td>关口表</td><td>MWh</td><td>结算</td><td>方向/符号</td></tr><tr><td>无功电量</td><td>关口表</td><td>Mvarh</td><td>力调/考核</td><td>漏计</td></tr><tr><td>CT/PT 倍率</td><td>计量档案</td><td>—</td><td>换算</td><td>倍率错</td></tr><tr><td>表底/读数</td><td>表计</td><td>kWh</td><td>复核</td><td>抄表状态</td></tr><tr><td>数据质量/抄表状态</td><td>计量系统</td><td>枚举</td><td>可用性</td><td>坏数据入账</td></tr><tr><td>结算版本/账单编号</td><td>交易中心</td><td>—</td><td>版本绑定</td><td>多版本混用</td></tr><tr><td>考核项/分摊项</td><td>交易中心</td><td>元/MWh 等</td><td>结算</td><td>科目漏项</td></tr><tr><td>调整/退补</td><td>交易中心</td><td>—</td><td>追退补</td><td>覆盖原值</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>代码</th><th>差异类型</th><th>典型原因</th><th>处理</th></tr></thead><tbody><tr><td>D1</td><td>时标错位</td><td>站用表/关口表冻结时标不一致</td><td>当日挂起，统一时标重算</td></tr><tr><td>D2</td><td>计量点/倍率错</td><td>映射错误、CT/PT 倍率错</td><td>按计量档案更正，留痕</td></tr><tr><td>D3</td><td>损耗/线损</td><td>站用变损、线损归属</td><td>按合同/计量口径分摊</td></tr><tr><td>D4</td><td>方向/符号</td><td>充/放、正/反向</td><td>核对方向，重算</td></tr><tr><td>D5</td><td>考核/分摊</td><td>科目、分摊比例</td><td>按规则复核，异议追退补</td></tr><tr><td>D6</td><td>版本/口径</td><td>结算版本、规则版本</td><td>绑定版本，不覆盖原值</td></tr></tbody></table></div>
+<ul><li>差异分级（Ⅰ 当日挂起/Ⅱ 先行结算留痕/Ⅲ 异议追退补）沿用 §5.4；对账前先查&quot;同源同时标&quot;三件事：时区、冻结口径、计量点归属。</li><li>差异码只是排查索引，不是结算规则；省级时限与更正流程以省规则为准（待核）。</li></ul>
 <hr>
-<h2 id="s29">6. 接口设计六原则</h2>
+<h2 id="s35">6. 接口设计六原则</h2>
 <ol><li><strong>同源同时标</strong>：优化输入与结算数据同源、同时标、同计量点。</li><li><strong>优化与控制分离</strong>：EMS 出计划，PCS/协调控制器快速跟踪。</li><li><strong>限值双保险</strong>：模型约束 + 下发前独立校验。</li><li><strong>断网自治</strong>：与市场/云断开时按本地保底策略运行（安全优先、避免越限），恢复后对账。</li><li><strong>指令可追溯</strong>：每条计划/设定值/执行结果/越限告警可回放，支持事后归因。</li><li><strong>契约最小可用</strong>：定义了却未实现的字段必须删除，不留隐式约定。</li></ol>
 <p>详见 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a> §2.4 五条架构经验（本文补&quot;契约最小可用&quot;为第六条）。</p>
-<h3 id="s30">6.1 接口安全边界（接口视角）</h3>
+<h3 id="s36">6.1 接口安全边界（接口视角）</h3>
 <p>六原则之外，接口契约还要写清每类接口过哪道安全边界。本文只写接口视角，分区、账号体系、远程运维与加固的完整展开见 <a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a> 与 <a href="SCADA与电力监控数据链路-2026-11.html">SCADA</a> §8，不在此重复：</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>接口</th><th>边界口径</th><th>契约上要写什么</th></tr></thead><tbody><tr><td>设备接口</td><td>站内网络，不经公网；遥控/遥调必须过网关鉴权与互锁</td><td>控制权限、互锁条件、超时与回执</td></tr><tr><td>调度接口</td><td>专用通道 + 纵向加密，2404 等端口不暴露公网</td><td>通道冗余、对时源、加密方式</td></tr><tr><td>市场/云接口</td><td>管理信息区经安全接入区/隔离装置受控交换：只上行遥测与申报数据、下行计划，不得回写生产实时库</td><td>API 鉴权、幂等键、指令有效期</td></tr><tr><td>计量结算接口</td><td>关口表数据走计量通道，不经 SCADA 转发改动</td><td>计量点、冻结时标、更正流程</td></tr></tbody></table></div>
 <p>账号最小化在接口上的落点：每类接口独立服务账号、最小权限、凭证到期提醒、操作全留痕；跨区不共享账号、不复用测试账号。正向/反向隔离装置与账号治理细节不在本文展开。</p>
+<h3 id="s37">6.2 接口联调与验收清单</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>检查项</th><th>通过判据</th><th>证据</th></tr></thead><tbody><tr><td>点对点</td><td>遥测/遥信/遥控/遥调逐点核对</td><td>点表一致、变位/回读正确、无错位</td><td>点表核对表、报文记录</td></tr><tr><td>对时</td><td>主钟/站端/装置时标</td><td>偏差在阈值内、SOE 可复现</td><td>对时记录</td></tr><tr><td>断链</td><td>拔线/断网/主备切换</td><td>告警、数据标记、恢复后补传/对账</td><td>断链试验记录</td></tr><tr><td>雪崩</td><td>批量变位/高频上送</td><td>不丢关键事件、资源正常</td><td>雪崩试验记录</td></tr><tr><td>回读</td><td>指令-执行-回读</td><td>一致、超时/拒绝有记录</td><td>回读日志</td></tr><tr><td>计量</td><td>冻结、映射、四表对账</td><td>差异可归因、在容差内</td><td>对账表</td></tr><tr><td>安全</td><td>账号/证书/权限/审计</td><td>无共享账号、越权被拒、日志完整</td><td>安全测试报告</td></tr></tbody></table></div>
+<ul><li>联调前冻结点表版本；联调中记录&quot;接口版本 + 点表版本 + 用例版本&quot;；联调后形成差异清单与关闭结论。</li><li>验收判据要可量化（时延、丢包、回读一致率），不要只写&quot;功能正常&quot;。</li></ul>
+<h3 id="s38">6.3 断网自治的接口约定</h3>
+<ul><li><strong>断网/断云时</strong>：EMS 按本地保底策略运行（安全优先、限幅、SOC 窗口），不执行未确认的申报/中标；缓存未上送数据并标记时标；恢复后先状态同步、再补传、再对账（云边状态机见 <a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a> §5.6）。</li><li><strong>接口字段（示意）</strong>：<code>local_mode</code>（枚举）、<code>last_valid_plan</code>（版本/时标）、<code>cache_ts</code>、<code>resync_flag</code>、<code>pending_cmd</code>（未确认指令列表）。</li><li><strong>恢复握手顺序</strong>：① 通道/身份验证；② 状态与版本同步（计划版本、SOC、设备状态）；③ 未确认指令处理（作废/重发/人工确认）；④ 补传缓存数据；⑤ 四表对账；⑥ 解除降级。</li><li>禁止：断网期间用缓存指令继续交易；恢复后直接覆盖本地状态；不标记时标地补数据。</li><li>具体降级时限/策略以并网协议与项目预案为准（待核）。</li></ul>
 <hr>
-<h2 id="s31">7. 接口演进观察清单</h2>
+<h2 id="s39">7. 接口演进观察清单</h2>
 <p>以下六件事会改变接口设计，均为 B/C 级判断，用观察指标触发复核（规则发布后 1 个月内更新），不是承诺。升级自 <a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a> §1.10。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变化</th><th>对接口契约的影响</th><th>观察指标</th></tr></thead><tbody><tr><td>现货连续运行与更细结算粒度</td><td>预测/优化/申报时域覆盖结算 MTU</td><td>本省现货连续运行公告、结算 MTU</td></tr><tr><td>能量与辅助服务联合出清</td><td>SOC 机会成本实时定价，多品种同目标排序</td><td>出清规则是否联合优化、实时市场上线</td></tr><tr><td>分布式/户用入市、VPP 扩大</td><td>站端退化为执行末梢，能力包络/基线/分解指令成主接口</td><td>分布式入市规则、聚合商注册结算规则</td></tr><tr><td>绿电直连/源网荷储/微网内部结算</td><td>内部结算价与外部市场价并行，按成员/合同拆分计量分摊</td><td>650/688 号后续细则、直连合同范式</td></tr><tr><td>负电价常态化与弃电成本</td><td>充电从套利变避免考核/消纳，合约分解与充电来源限制重算</td><td>本省负价小时数、现货限价与负价规则</td></tr><tr><td>容量补偿与辅助服务考核细化</td><td>可用率/K 值/恢复电量/考核周期进目标，容量资格动态约束</td><td>114 号文省级细则、辅助服务考核修订</td></tr></tbody></table></div>
 <hr>
-<h2 id="s32">8. 合成算例（D 级）：计量点映射错误的隐性亏损</h2>
-<h3 id="s33">8.1 场景</h3>
+<h2 id="s40">8. 合成算例（D 级）：计量点映射错误的隐性亏损</h2>
+<h3 id="s41">8.1 场景</h3>
 <p>储能电站某日放电，PCS 侧站用表计放电 100 MWh，并网点关口表计 97 MWh（站用变损 + 线损约 3%，D 级假设）。结算按关口表，放电结算价 900 元/MWh。</p>
-<h3 id="s34">8.2 两种算法的收益差</h3>
+<h3 id="s42">8.2 两种算法的收益差</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>口径</th><th>计量电量（MWh）</th><th>放电收益（元）</th></tr></thead><tbody><tr><td>EMS 按站用表（错）</td><td>100</td><td>90,000</td></tr><tr><td>结算按关口表（对）</td><td>97</td><td>87,300</td></tr><tr><td>差额</td><td>3</td><td><strong>2,700</strong></td></tr></tbody></table></div>
-<h3 id="s35">8.3 读图</h3>
+<h3 id="s43">8.3 读图</h3>
 <ul><li>EMS 若按站用表算收益，每日高估 2,700 元——&quot;模型里赚钱、结算时亏钱&quot;。</li><li>根源是计量点映射缺失：站用表 ≠ 关口表，差 3% 损耗。</li><li>修正：契约里写清计量点映射，EMS 优化与收益核算统一用关口表口径（或显式扣损耗）。</li><li>若再叠加时标错位（如站用表与关口表冻结时标差 15 min），偏差还会进入考核，亏损放大。</li></ul>
+<h3 id="s44">8.4 算例二（D 级）：时标错位 15 min 的收益偏差</h3>
+<p>场景：100 MW/200 MWh 储能，某 1 h 内 4 个 15 min 时段各放电 25 MWh（平均 100 MW）；关口表结算价 <code>[400, 600, 800, 500]</code> 元/MWh。EMS 用站用表时标滞后 15 min，把每个时段电量记到下一时段（第 5 时段价格 300 元/MWh）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">关口表电量（MWh）</th><th style="text-align:right">结算价（元/MWh）</th><th style="text-align:right">结算收入（元）</th><th>EMS 记账时段</th><th style="text-align:right">EMS 价格（元/MWh）</th><th style="text-align:right">EMS 账面收入（元）</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">25</td><td style="text-align:right">400</td><td style="text-align:right">10,000</td><td>2</td><td style="text-align:right">600</td><td style="text-align:right">15,000</td></tr><tr><td>2</td><td style="text-align:right">25</td><td style="text-align:right">600</td><td style="text-align:right">15,000</td><td>3</td><td style="text-align:right">800</td><td style="text-align:right">20,000</td></tr><tr><td>3</td><td style="text-align:right">25</td><td style="text-align:right">800</td><td style="text-align:right">20,000</td><td>4</td><td style="text-align:right">500</td><td style="text-align:right">12,500</td></tr><tr><td>4</td><td style="text-align:right">25</td><td style="text-align:right">500</td><td style="text-align:right">12,500</td><td>5</td><td style="text-align:right">300</td><td style="text-align:right">7,500</td></tr><tr><td>合计</td><td style="text-align:right">100</td><td style="text-align:right">—</td><td style="text-align:right">57,500</td><td>—</td><td style="text-align:right">—</td><td style="text-align:right">55,000</td></tr></tbody></table></div>
+<ul><li><strong>差额</strong>：EMS 账面比关口表结算少 <strong>2,500 元（4.35%）</strong>；逐时段价差为 +200、+200、−300、−200 元/MWh，合计 −100 元/MWh × 25 MWh = −2,500 元。EMS 账面把时段 2/3 的高价电量错配，复盘时会误判各时段收益。</li><li><strong>读法</strong>：按 EMS 账面复盘会误判&quot;时段 1 收益低、时段 4 收益高&quot;；若用错位曲线做申报或考核，收益与偏差双失真。若再叠加 §8.1 的 3% 计量点损耗，误差还会放大。</li><li><strong>修正</strong>：结算基准用关口表冻结时标；EMS 优化/复盘统一映射到关口表口径；时标偏差超阈值告警；四表对账步骤 2 增加时标校验；保存原始时标与质量码，不补写控制类数据。</li><li><strong>边界</strong>：D 级合成，价格为教学假设；实际以省级结算细则与计量口径为准（待核）。</li></ul>
 <hr>
-<h2 id="s36">9. 常见错误（10 条）</h2>
+<h2 id="s45">9. 常见错误（10 条）</h2>
 <ol><li>优化用站用表、结算用关口表，不写计量点映射。</li><li>优化输入与结算数据不同时标，对账差归因不清。</li><li>控制时域短于结算 MTU，局部最优全天亏。</li><li>定义未实现的接口字段，留隐式约定。</li><li>EMS 绕过 BMS/PCS 限值下发指令。</li><li>把秒级控制塞进优化模型，优化与控制不分。</li><li>断网无自治策略，与市场断开即失控。</li><li>指令不可追溯，事后无法归因。</li><li>联合出清下仍事后核算 SOC 机会成本，多品种排序错。</li><li>接口凭空预留，不用观察指标触发复核。</li></ol>
 <hr>
-<h2 id="s37">10. 待核实与未定事项</h2>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省结算 MTU 与冻结口径</td><td>分省、会调整</td><td>各省现货结算细则</td></tr><tr><td>关口表/站用表精度与损耗映射</td><td>逐项目</td><td>计量设计 + 供用电合同</td></tr><tr><td>联合出清与实时市场上线进度</td><td>分省演进</td><td>各省出清规则公告</td></tr><tr><td>分布式入市与聚合接口规范</td><td>演进中</td><td>分布式入市规则、聚合商注册规则</td></tr><tr><td>调度接口协议与时延指标</td><td>分区域</td><td>区域调度规程</td></tr><tr><td>四表对账的省级差异处理与更正时限</td><td>分省、会调整</td><td>各省结算细则 + 交易中心公告（B/待核）</td></tr></tbody></table></div>
+<h2 id="s46">10. 待核实与未定事项</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各省结算 MTU 与冻结口径</td><td>分省、会调整</td><td>各省现货结算细则</td></tr><tr><td>关口表/站用表精度与损耗映射</td><td>逐项目</td><td>计量设计 + 供用电合同</td></tr><tr><td>联合出清与实时市场上线进度</td><td>分省演进</td><td>各省出清规则公告</td></tr><tr><td>分布式入市与聚合接口规范</td><td>演进中</td><td>分布式入市规则、聚合商注册规则</td></tr><tr><td>调度接口协议与时延指标</td><td>分区域</td><td>区域调度规程</td></tr><tr><td>四表对账的省级差异处理与更正时限</td><td>分省、会调整</td><td>各省结算细则 + 交易中心公告（B/待核）</td></tr><tr><td>调度接口报文格式/字段与版本</td><td>分区域</td><td>区域调度规程/接口规范</td></tr><tr><td>市场接口申报/中标/结算字段与幂等要求</td><td>分省/分机构</td><td>交易中心接口文档</td></tr><tr><td>接口非功能指标（时延/可用性/留存期限）</td><td>逐项目/合同</td><td>并网协议 + SLA</td></tr><tr><td>联调验收测试项与判据</td><td>分区域/项目</td><td>调度接入评审 + 验收大纲</td></tr><tr><td>断网自治的本地策略与恢复对账时限</td><td>分省/项目</td><td>并网协议 + 调度规程</td></tr><tr><td>数据质量码与 IEC 104 质量描述词映射</td><td>逐项目</td><td>点表/网关手册</td></tr></tbody></table></div>
 <hr>
-<h2 id="s38">11. 与技能和其他笔记的分工</h2>
-<ul><li><strong>本文</strong>：四类接口契约 + 同源同时标 + 计量点映射 + 设计六原则 + 演进观察，是 EMS 接口的正式参考架构。</li><li><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>：单站算法、数学模型、§2.6 字段契约、§1.10 观察源头。</li><li><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>：点表、协议、时延、安全防护工程细节。</li><li><a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a>：接口安全边界、账号与远程运维的完整展开（本文 §6.1 只写接口视角）。</li><li><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>：四表对账的结算时限与异议追退补口径。</li><li><a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a>：多站集控接口扩展。</li><li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>：市场接口的申报—结算闭环。</li><li><a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单</a>：调度接口的涉网试验验证。</li><li>技能正文引用本文，不复述契约字段表。</li></ul>
-<h2 id="s39">速查</h2>
+<h2 id="s47">11. 与技能和其他笔记的分工</h2>
+<ul><li><strong>本文</strong>：四类接口契约 + 同源同时标 + 计量点映射 + 设计六原则 + 演进观察，是 EMS 接口的正式参考架构。</li><li><a href="储能EMS优化调度-算法与工程-2026-11.html">储能 EMS</a>：单站算法、数学模型、§2.6 字段契约、§1.10 观察源头。</li><li><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>：点表、协议、时延、安全防护工程细节。</li><li><a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a>：接口安全边界、账号与远程运维的完整展开（本文 §6.1 只写接口视角）。</li><li><a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a>：四表对账的结算时限与异议追退补口径。</li><li><a href="场站群与集控EMS架构-2026-11.html">场站群与集控 EMS 架构</a>：多站集控接口扩展。</li><li><a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与 EMS 闭环</a>：市场接口的申报—结算闭环。</li><li><a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单</a>：调度接口的涉网试验验证。</li><li>技能正文引用本文，不复述契约字段表。</li><li>本文新增 §2.6（设备字段契约速查）、§3.5（调度报文示例）、§4.5–§4.7（申报/中标报文、NFR、变更管理）、§5.5（计量字段与差异码）、§6.2–§6.3（联调验收、断网自治约定）、§8.4（时标错位算例）、§12–§13（标准术语、版本维护）；完整字段契约与单站算法仍以储能 EMS 为准。</li><li>断网降级的状态机与账号/审计见 <a href="储能EMS网络安全与云边协同-2026-11.html">储能 EMS 网络安全与云边协同</a> §4–§5；计量对账时限与异议追退补见 <a href="电力市场风险、信用与结算-2026-11.html">电力市场风险、信用与结算</a> §7。</li></ul>
+<h2 id="s48">12. 标准、文件与术语</h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>文件/标准</th><th>用途</th><th>级别/备注</th></tr></thead><tbody><tr><td>《电力市场计量结算基本规则》（发改能源规〔2025〕976 号）</td><td>结算时限、对账与异议</td><td>部门规范性文件，A（省级差异待核）</td></tr><tr><td>IEC 60870-5-104 / DL/T 634.5104</td><td>调度/集控远动</td><td>国际/行业标准，A（按现行版本）</td></tr><tr><td>IEC 61850（MMS/GOOSE/SV）</td><td>站内模型与快速报文</td><td>国际标准，A（按适用部分）</td></tr><tr><td>IEC 62443 / IEC 62351</td><td>工控安全 / 电力通信安全</td><td>国际标准，A（按适用部分）</td></tr><tr><td>GB/T 36572-2018</td><td>电力监控网络安全防护导则</td><td>国家标准，A</td></tr><tr><td>国家发改委 2024 年第 27 号令</td><td>电力监控系统安全防护规定（2025-01-01 施行）</td><td>部门规章，A</td></tr><tr><td>调度接口规范、交易中心接口文档</td><td>报文、字段、时限</td><td>分区域/分机构，待核</td></tr></tbody></table></div>
+<aside class="note"><p>版本、字段与时限以现行文件、调度规程与交易中心公告为准；本页的字段名与报文为示意，不替代接口文档。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody><tr><td>四类接口</td><td>设备 / 调度 / 市场 / 计量结算</td></tr><tr><td>四遥</td><td>遥测/遥信/遥控/遥调</td></tr><tr><td>ASDU / IOA</td><td>应用服务数据单元 / 信息对象地址</td></tr><tr><td>MTU</td><td>最小结算时间单元（多为 15 min）</td></tr><tr><td>质量码</td><td>数据有效性标记（Good/Invalid/Questionable/Substituted/Test）</td></tr><tr><td>同源同时标</td><td>优化输入与结算数据同源、同时标、同计量点</td></tr><tr><td>能力包络</td><td>上报调度的可用功率/能量/SOC 范围</td></tr><tr><td>幂等键</td><td>重复请求返回同一结果的业务唯一键</td></tr><tr><td>断网自治</td><td>与市场/云断开时按本地保底策略运行</td></tr><tr><td>四表对账</td><td>申报表、出清表、计量表、结算表逐日闭环</td></tr></tbody></table></div>
+<hr>
+<h2 id="s49">13. 版本与维护</h2>
+<ul><li><strong>2026-11-19 / 2026-12-02</strong>：初版与四表对账增补（四类接口、四遥点表、时标/质量码、四表逐日对账、六原则、演进清单、计量偏差算例）。</li><li><strong>2026-12-23</strong>：增补 §2.6 设备字段契约速查、§3.5 调度报文示例、§4.5–§4.7 申报/中标报文与 NFR/变更管理、§5.5 计量字段与差异码、§6.2–§6.3 联调验收与断网自治约定、§8.4 时标错位算例、§12–§13 标准术语与版本维护。数据截止仍为 2026-12-02，新增算例为 D 级合成。</li><li><strong>下次复核触发</strong>：调度接口规范/交易中心接口文档更新、976 号配套或省级结算细则变化、并网协议/SLA 调整；复核时优先核对 §10 表列项与 §4.6 的 NFR 假设。</li></ul>
+<h2 id="s50">速查</h2>
 <pre tabindex="0"><code>四类接口：设备 / 调度 / 市场 / 计量结算
 铁律：优化输入与结算数据同源、同时标、同计量点
 计量点：站用表(PCS侧) ≠ 关口表(并网点)，写清精度/时标/拓扑映射
@@ -252,7 +324,7 @@
         <a class="related-card" href="场站群与集控EMS架构-2026-11.html">
           <span class="related-type">同区延伸</span>
           <b>场站群与集控 EMS 架构：分级调度、通信拓扑与群调群控</b>
-          <span>从单站 EMS 到场站群集控的分层架构、控制权限与时间尺度、通信拓扑与时延预算、群调群控与共享储能池、安全防护，附共享储能规模效应算例。</span>
+          <span>从单站 EMS 到场站群集控的分层架构、分级控制权限矩阵与时间尺度、通信拓扑与量化时延预算、群级优化模型与断面/共享储能分配算法、故障降级场景、安全防护；附共享储能定容与三站断面压限两个 D 级可复算算例，以及对投资、运营与交易的含义。</span>
         </a>
         <a class="related-card" href="微网EMS优化调度-算法与工程-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -310,40 +382,51 @@
             <li class="lv3"><a href="#s11">2.3 限值双保险</a></li>
             <li class="lv3"><a href="#s12">2.4 四遥点表映射示意（D 级）</a></li>
             <li class="lv3"><a href="#s13">2.5 协议选型对照（与 SCADA 篇同口径）</a></li>
-            <li class="lv2"><a href="#s14">3. 调度接口契约</a></li>
-            <li class="lv3"><a href="#s15">3.1 指令与回读</a></li>
-            <li class="lv3"><a href="#s16">3.2 涉网性能</a></li>
-            <li class="lv3"><a href="#s17">3.3 时延与时钟</a></li>
-            <li class="lv3"><a href="#s18">3.4 时标分层与坏数据质量码（约定示意）</a></li>
-            <li class="lv2"><a href="#s19">4. 市场/交易接口契约</a></li>
-            <li class="lv3"><a href="#s20">4.1 价格穿透</a></li>
-            <li class="lv3"><a href="#s21">4.2 申报与中标</a></li>
-            <li class="lv3"><a href="#s22">4.3 结算时域覆盖</a></li>
-            <li class="lv3"><a href="#s23">4.4 联合出清与 SOC 机会成本</a></li>
-            <li class="lv2"><a href="#s24">5. 计量结算接口契约</a></li>
-            <li class="lv3"><a href="#s25">5.1 计量点是最易忽略的字段</a></li>
-            <li class="lv3"><a href="#s26">5.2 映射三要素</a></li>
-            <li class="lv3"><a href="#s27">5.3 对账</a></li>
-            <li class="lv3"><a href="#s28">5.4 四表逐日对账流程（示意）</a></li>
-            <li class="lv2"><a href="#s29">6. 接口设计六原则</a></li>
-            <li class="lv3"><a href="#s30">6.1 接口安全边界（接口视角）</a></li>
-            <li class="lv2"><a href="#s31">7. 接口演进观察清单</a></li>
-            <li class="lv2"><a href="#s32">8. 合成算例（D 级）：计量点映射错误的隐性亏损</a></li>
-            <li class="lv3"><a href="#s33">8.1 场景</a></li>
-            <li class="lv3"><a href="#s34">8.2 两种算法的收益差</a></li>
-            <li class="lv3"><a href="#s35">8.3 读图</a></li>
-            <li class="lv2"><a href="#s36">9. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s37">10. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s38">11. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s39">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="26" data-more-label="展开 26 个小节" data-less-label="收起小节">展开 26 个小节</button>
+            <li class="lv3"><a href="#s14">2.6 设备接口字段契约速查（索引式）</a></li>
+            <li class="lv2"><a href="#s15">3. 调度接口契约</a></li>
+            <li class="lv3"><a href="#s16">3.1 指令与回读</a></li>
+            <li class="lv3"><a href="#s17">3.2 涉网性能</a></li>
+            <li class="lv3"><a href="#s18">3.3 时延与时钟</a></li>
+            <li class="lv3"><a href="#s19">3.4 时标分层与坏数据质量码（约定示意）</a></li>
+            <li class="lv3"><a href="#s20">3.5 调度接口字段与报文示例</a></li>
+            <li class="lv2"><a href="#s21">4. 市场/交易接口契约</a></li>
+            <li class="lv3"><a href="#s22">4.1 价格穿透</a></li>
+            <li class="lv3"><a href="#s23">4.2 申报与中标</a></li>
+            <li class="lv3"><a href="#s24">4.3 结算时域覆盖</a></li>
+            <li class="lv3"><a href="#s25">4.4 联合出清与 SOC 机会成本</a></li>
+            <li class="lv3"><a href="#s26">4.5 申报/中标报文示例</a></li>
+            <li class="lv3"><a href="#s27">4.6 接口非功能契约（NFR）</a></li>
+            <li class="lv3"><a href="#s28">4.7 接口变更管理流程</a></li>
+            <li class="lv2"><a href="#s29">5. 计量结算接口契约</a></li>
+            <li class="lv3"><a href="#s30">5.1 计量点是最易忽略的字段</a></li>
+            <li class="lv3"><a href="#s31">5.2 映射三要素</a></li>
+            <li class="lv3"><a href="#s32">5.3 对账</a></li>
+            <li class="lv3"><a href="#s33">5.4 四表逐日对账流程（示意）</a></li>
+            <li class="lv3"><a href="#s34">5.5 计量结算字段契约与差异码（索引式）</a></li>
+            <li class="lv2"><a href="#s35">6. 接口设计六原则</a></li>
+            <li class="lv3"><a href="#s36">6.1 接口安全边界（接口视角）</a></li>
+            <li class="lv3"><a href="#s37">6.2 接口联调与验收清单</a></li>
+            <li class="lv3"><a href="#s38">6.3 断网自治的接口约定</a></li>
+            <li class="lv2"><a href="#s39">7. 接口演进观察清单</a></li>
+            <li class="lv2"><a href="#s40">8. 合成算例（D 级）：计量点映射错误的隐性亏损</a></li>
+            <li class="lv3"><a href="#s41">8.1 场景</a></li>
+            <li class="lv3"><a href="#s42">8.2 两种算法的收益差</a></li>
+            <li class="lv3"><a href="#s43">8.3 读图</a></li>
+            <li class="lv3"><a href="#s44">8.4 算例二（D 级）：时标错位 15 min 的收益偏差</a></li>
+            <li class="lv2"><a href="#s45">9. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s46">10. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s47">11. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s48">12. 标准、文件与术语</a></li>
+            <li class="lv2"><a href="#s49">13. 版本与维护</a></li>
+            <li class="lv2"><a href="#s50">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="35" data-more-label="展开 35 个小节" data-less-label="收起小节">展开 35 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-22" data-count="153">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -356,7 +439,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 153 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -379,7 +462,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 153 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
