@@ -89,22 +89,23 @@
       <p class="lede">把供应链碳从'问卷'做成'数据资产'：供应商数据分级（实测/缺省/推算）、TfS 与客户问卷体系、CBAM 申报的设施数据链路（嵌入排放→前体→证书）、数据质量评分与缺口补救、披露与跨境合规、平台六模块与一次采集多处复用；问卷字段级模板、CDP/EcoVadis/TfS 字段映射、TfS/PACT/Catena-X 交换格式、缺省值误差传导、申报整改时序与治理 RACI；D 级算例两条。</p>
       <p class="hook">碳市场与碳管理（P2）</p>
       <div class="tags"><span class="tag">供应链碳管理</span><span class="tag">CBAM 申报</span><span class="tag">供应商数据</span><span class="tag">TfS</span><span class="tag">数据质量</span><span class="tag">嵌入排放</span><span class="tag">披露</span><span class="tag">碳数据跨境</span><span class="tag">RACI</span><span class="tag">PACT</span><span class="tag">Catena-X</span></div>
-      <div class="doc-meta"><span>约 6.5k 字</span><span>阅读约 12 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 7.4k 字</span><span>阅读约 13 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（10）</summary>
+      <summary>本页目录（11）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s2">1. 供应商数据三级与采集机制</a></li>
             <li class="lv2"><a href="#s4">2. 客户问卷与行业体系</a></li>
             <li class="lv2"><a href="#s6">3. CBAM 申报的数据链路</a></li>
-            <li class="lv2"><a href="#s8">4. 数据质量评分与缺口补救</a></li>
-            <li class="lv2"><a href="#s13">5. 披露、跨境与平台架构</a></li>
-            <li class="lv2"><a href="#s15">6. 算例（D 级：缺口补救排序）</a></li>
-            <li class="lv2"><a href="#s16">7. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s17">8. 观察点</a></li>
-            <li class="lv2"><a href="#s18">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s10">4. 数据质量评分与缺口补救</a></li>
+            <li class="lv2"><a href="#s15">5. 披露、跨境与平台架构</a></li>
+            <li class="lv2"><a href="#s17">6. 算例（D 级：缺口补救排序）</a></li>
+            <li class="lv2"><a href="#s18">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">8. 观察点</a></li>
+            <li class="lv2"><a href="#s20">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s21">10. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -169,42 +170,52 @@
 <h3 id="s7">3.1 交换格式：TfS/PACT 与 Catena-X PCF（概念级，B/C，细节待核）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>要点</th><th>TfS PCF 指南 3.0</th><th>WBCSD PACT</th><th>Catena-X PCF 规则</th></tr></thead><tbody><tr><td>定位</td><td>化工行业 PCF 计算与交换指南</td><td>跨行业 PCF 数据交换框架（Pathfinder）</td><td>汽车供应链数据空间中的 PCF 交换</td></tr><tr><td>关键字段</td><td>声明单位、边界、初级数据占比、计算路径</td><td>kgCO2e/声明单位、边界代码、地理与时点、PCR/规则引用、DQR 数据质量评级</td><td>统一物料/零件 ID、PCF 值与版本、核查声明标记（已核查/未核查）</td></tr><tr><td>数据质量</td><td>计算路径（实际/行业平均/混合）</td><td>数据质量评级（DQR）与初级数据占比字段</td><td>要求 schema 校验与版本管理（概念级，细节待核）</td></tr><tr><td>本库用法</td><td>化工供应商问卷模板对齐</td><td>交换文件字段最小集参考</td><td>汽车链主对接时的 ID 映射参考</td></tr></tbody></table></div>
 <ul><li><strong>共同纪律</strong>：交换文件必带&quot;单位+边界代码+因子版本+数据质量&quot;四要素，缺一项按不可采信处理（最小字段集见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §7.3）；三体系字段仍有差异，交换前做方法学映射而不是直接翻译。</li></ul>
+<h3 id="s8">3.2 前体多层追溯算例（D 级）</h3>
+<p>以 1 t 钢材为例，链条为 钢材 → 铁水/粗钢 → 烧结矿；假设单耗与直接排放因子如下（合成）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>产品</th><th style="text-align:right">单耗（t/t 上层产品）</th><th style="text-align:right">直接排放因子（tCO₂/t）</th><th style="text-align:right">累计嵌入排放（tCO₂/t）</th></tr></thead><tbody><tr><td>3</td><td>烧结矿</td><td style="text-align:right">1.2（每 t 铁）</td><td style="text-align:right">1.5</td><td style="text-align:right">1.5</td></tr><tr><td>2</td><td>铁水/粗钢</td><td style="text-align:right">1.1（每 t 钢）</td><td style="text-align:right">0.8</td><td style="text-align:right">0.8 + 1.2×1.5 = 2.6</td></tr><tr><td>1</td><td>钢材</td><td style="text-align:right">—</td><td style="text-align:right">0.5</td><td style="text-align:right">0.5 + 1.1×2.6 = <strong>3.36</strong></td></tr></tbody></table></div>
+<ul><li>只追一层（钢材 + 铁水）：0.5 + 1.1×0.8 = 1.38 tCO₂/t，漏掉烧结矿 1.98 tCO₂/t，<strong>低估 59%</strong>。</li><li>前体追溯深度由 CBAM 规则与产品 BOM 决定；每一层都要有供应商实测或可引用缺省值，并在数据包里标级别与因子版本。</li><li>本算例为 D 级合成，不对应任何真实钢铁企业或 CBAM 申报。</li></ul>
+<h3 id="s9">3.3 CBAM 申报数据包字段（设施 → 产品 → 前体 → 碳价）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>层级</th><th>字段</th><th>说明</th><th>证据/来源</th></tr></thead><tbody><tr><td>设施</td><td>installation_id、地址、坐标、主管机关</td><td>设施唯一标识与地理</td><td>营业执照/工厂档案</td></tr><tr><td>设施</td><td>直接/间接排放、活动数据、因子版本</td><td>按设施归集</td><td>计量台账、因子库</td></tr><tr><td>产品</td><td>CN 码、产量、出口量、嵌入排放</td><td>按产品归集</td><td>生产/出口记录</td></tr><tr><td>前体</td><td>前体名称、来源设施、单耗、嵌入排放</td><td>逐层追溯</td><td>供应商数据包</td></tr><tr><td>碳价</td><td>原产国已支付碳价、凭证编号、期间</td><td>可扣减部分</td><td>缴款凭证/官方证明</td></tr><tr><td>申报</td><td>申报期、版本号、核查声明</td><td>版本留痕</td><td>申报回执/核查报告</td></tr></tbody></table></div>
+<ul><li>数据包必须能&quot;从成品倒推到设施与凭证&quot;；只有汇总数、没有前体与碳价凭证，申报时无法通过核查。</li><li>字段名为示意，实际按 CBAM 申报模板与实施细则（待核）。</li></ul>
 <hr>
-<h2 id="s8">4. 数据质量评分与缺口补救</h2>
-<h3 id="s9">4.1 四维评分（示例口径，D）</h3>
+<h2 id="s10">4. 数据质量评分与缺口补救</h2>
+<h3 id="s11">4.1 四维评分（示例口径，D）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>权重示例</th><th>评分要点</th></tr></thead><tbody><tr><td>来源级别</td><td>40%</td><td>实测 100 / 缺省 60 / 推算 30</td></tr><tr><td>完整性</td><td>25%</td><td>关键字段填报率</td></tr><tr><td>时效性</td><td>20%</td><td>数据年度与申报年度差</td></tr><tr><td>可核查性</td><td>15%</td><td>凭证齐套率</td></tr></tbody></table></div>
 <ul><li><strong>先评分再补数</strong>：缺口按&quot;排放占比 × 分值缺口&quot;排序，优先补高排放、低分值项。</li></ul>
-<h3 id="s10">4.2 缺口补救的三条路径</h3>
+<h3 id="s12">4.2 缺口补救的三条路径</h3>
 <ol><li><strong>供应商实测替换</strong>：高排放供应商发模板+辅导，给过渡期；</li><li><strong>行业因子替代</strong>：用可引用的行业平均值并注明版本；</li><li><strong>工艺推算</strong>：仅用于初值，标注&quot;推算，待实测替换&quot;——<strong>禁止把推算值写成实测</strong>。</li></ol>
-<h3 id="s11">4.3 缺省值误差传导算例（D 级，仅演示）</h3>
+<h3 id="s13">4.3 缺省值误差传导算例（D 级，仅演示）</h3>
 <aside class="note"><p>以 <a href="产品碳足迹与EPD-2026-12.html">产品碳足迹</a> §7 的 1 kWh LFP 电芯为底（实测口径合计 62.8 kgCO2e/kWh，其中正极 25.6）。设供应商实测正极因子 8.0 kgCO2e/kg，行业缺省 10.0 kgCO2e/kg（合成值，仅演示）：</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>正极因子</th><th>正极排放</th><th>电芯 PCF（kgCO2e/kWh）</th><th>相对实测偏差</th></tr></thead><tbody><tr><td>供应商实测</td><td>8.0</td><td>25.6</td><td>62.8</td><td>基准</td></tr><tr><td>行业缺省</td><td>10.0</td><td>32.0</td><td>69.2</td><td><strong>+10.2%</strong></td></tr></tbody></table></div>
 <ul><li><strong>传导链</strong>：正极占 PCF 权重 25.6÷62.8 ≈ 40.8%，因子高估 25% → PCF 高估 25%×40.8% ≈ 10.2%——<strong>单一材料的缺省值能传导出两位数的产品级偏差</strong>；</li><li><strong>下游放大</strong>：偏差进入客户报价、欧盟 CF 分级与 CBAM 申报；CBAM 用默认值另有加价（2026 +10%、2027 +20%、2028 起 +30%，A，见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §5）——缺省不是&quot;免费兜底&quot;，是带息负债。数字全部为 D 级合成。</li></ul>
-<h3 id="s12">4.4 申报整改时序（甘特式步骤表，示意）</h3>
+<h3 id="s14">4.4 申报整改时序（甘特式步骤表，示意）</h3>
 <aside class="note"><p>以 2026 进口年 CBAM 申报为锚（证书 2027-02 起购买、季度持有 ≥50%、2027-09-30 首次清缴，A）；T 为距申报截止的月数，非 CBAM 场景可等比前移。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时序</th><th>步骤</th><th>动作</th><th>交付物</th></tr></thead><tbody><tr><td>T-12</td><td>缺口发现</td><td>质量评分 × 排放占比排序，出缺口清单</td><td>整改看板</td></tr><tr><td>T-10</td><td>路径决策</td><td>三选一：补实测 / 缺省加价承受 / 调整供应链</td><td>决策纪要</td></tr><tr><td>T-10→T-4</td><td>路径执行</td><td>高排放供应商辅导收实测；低占比项挂行业因子；长期项切换供应商</td><td>凭证包+因子台账</td></tr><tr><td>T-6</td><td>预核查</td><td>内部复核，差距清单逐项闭环</td><td>复核记录</td></tr><tr><td>T-3</td><td>第三方核查</td><td>配合核查（第三方核查 2026 年 9-10 月起引入，A）</td><td>核查报告</td></tr><tr><td>T-1</td><td>申报窗口</td><td>提交申报、留存证据链与扣减举证</td><td>申报回执</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：三条路径的启动时点不同——补实测要 6 个月以上，缺省加价只是&quot;买时间&quot;的代价（成本随年份递增），供应链调整是跨年度动作；<strong>看板排序逻辑就是 §4.2 的&quot;排放占比 × 分值缺口&quot;</strong>。</li></ul>
 <hr>
-<h2 id="s13">5. 披露、跨境与平台架构</h2>
+<h2 id="s15">5. 披露、跨境与平台架构</h2>
 <ul><li><strong>披露复用</strong>：供应链数据 → 企业清单 → ESG 报告（GRI/ISSB）→ 客户问卷 → CBAM——同一份数据五处使用，映射表与版本管理是核心（同 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §9）；</li><li><strong>碳数据跨境</strong>：产品碳足迹与 CBAM 数据出境需走合规路径（安全评估/标准合同/认证，以现行法规为准，B/C）；境外客户平台直连时要评估数据驻留要求；</li><li><strong>平台六模块</strong>（对标商业碳管理 SaaS）：能耗、碳核算、供应链碳、CBAM 合规、ESG 合规、碳资产——<strong>一条数据底座贯通</strong>，不重复采集（架构见 <a href="园区碳核算与碳管理-2026-12.html">园区碳核算</a> §9.1）；</li><li><strong>上链边界</strong>：区块链证明防篡改，不证明真实性（同 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §4）。</li></ul>
-<h3 id="s14">5.1 数据治理 RACI（四角色 × 七类活动，示例口径）</h3>
+<h3 id="s16">5.1 数据治理 RACI（四角色 × 七类活动，示例口径）</h3>
 <aside class="note"><p>R 执行、A 终责、C 咨询、I 知会；角色命名与 <a href="碳数据平台产品架构-2026-12.html">碳数据平台</a> §5 的工作流三态对齐。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>活动</th><th>数据责任人</th><th>复核（碳管理）</th><th>审批（合规负责人）</th><th>外审（第三方）</th></tr></thead><tbody><tr><td>问卷设计与分发</td><td>R</td><td>A</td><td>C</td><td>—</td></tr><tr><td>活动数据填报与凭证上传</td><td>R</td><td>C</td><td>I</td><td>I</td></tr><tr><td>因子选择与版本登记</td><td>R</td><td>A</td><td>I</td><td>C</td></tr><tr><td>质量评分与缺口清单</td><td>C</td><td>R</td><td>A</td><td>I</td></tr><tr><td>CBAM 申报提交</td><td>C</td><td>R</td><td>A</td><td>C（核查）</td></tr><tr><td>披露指标发布</td><td>C</td><td>R</td><td>A</td><td>C（鉴证）</td></tr><tr><td>缺口整改路径决策</td><td>I</td><td>C</td><td>R</td><td>—</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：填报与因子选择的责任在数据责任人，<strong>审批权集中在合规负责人一处</strong>——多人会签看似稳妥，实则稀释终责；外审只在核查/鉴证两个节点介入，平时保持只读（权限模型同 <a href="碳数据平台产品架构-2026-12.html">碳数据平台</a> §5）。</li></ul>
 <hr>
-<h2 id="s15">6. 算例（D 级：缺口补救排序）</h2>
+<h2 id="s17">6. 算例（D 级：缺口补救排序）</h2>
 <aside class="note"><p>某出口企业 5 家主要供应商，按采购额与排放占比排序（合成数据）：</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>供应商</th><th>排放占比</th><th>当前数据级别</th><th>质量分</th><th>补救动作</th><th>优先级</th></tr></thead><tbody><tr><td>A</td><td>40%</td><td>缺省</td><td>60</td><td>要求实测（辅导+过渡期）</td><td><strong>高</strong></td></tr><tr><td>B</td><td>25%</td><td>推算</td><td>30</td><td>要求实测，临时用行业因子</td><td><strong>高</strong></td></tr><tr><td>C</td><td>20%</td><td>实测</td><td>95</td><td>保持，年度复核</td><td>低</td></tr><tr><td>D</td><td>10%</td><td>缺省</td><td>60</td><td>行业因子替代</td><td>中</td></tr><tr><td>E</td><td>5%</td><td>推算</td><td>30</td><td>暂用推算，明替换</td><td>低</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：A+B 合计 65% 排放且分值低——<strong>两家供应商的整改决定申报质量</strong>；C 已达实测无需投入；D/E 用替代因子即可。这就是&quot;按排放占比×分值缺口排序&quot;的实操含义（D 级合成）。</li></ul>
 <hr>
-<h2 id="s16">7. 十个常见坑</h2>
+<h2 id="s18">7. 十个常见坑</h2>
 <ol><li>发问卷不建台账，每年重收一遍；2. 缺省/推算冒充实测；3. 前体材料只追一层；4. 供应商数据无凭证，核查驳回；5. 问卷字段与内部清单不一致，两套数；6. 忽略碳数据出境合规；7. 平台选型不看既有计量接入能力；8. 把 TfS/客户问卷当&quot;一次性任务&quot;而非数据资产；9. CBAM 申报启动太晚（应提前一个年度周期）；10. 区块链上链当&quot;真实性证明&quot;对外宣称。</li></ol>
 <hr>
-<h2 id="s17">8. 观察点</h2>
+<h2 id="s19">8. 观察点</h2>
 <ol><li>CBAM 2027 年操作细则（CCP 平台、原产国碳价举证）；2. TfS 等体系在国内的采纳与互认；3. 国内产品碳足迹因子数据库与披露平台（如绿色贸易公共服务平台类）进展；4. 碳数据跨境规则的细化；5. 供应链碳数据标准的行业统一（字段与质量分级）。</li></ol>
 <hr>
-<h2 id="s18">9. 来源与口径</h2>
+<h2 id="s20">9. 来源与口径</h2>
 <ul><li><strong>CBAM 时点与规则</strong>：欧盟 (EU) 2023/956 与委员会 FAQ（A，引用链见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §5）；</li><li>TfS/CDP/EcoVadis 为行业体系口径（B），具体问卷字段以各体系现行版本为准；</li><li>平台功能架构为行业产品口径（C，参考商业碳管理 SaaS 的公开业务布局）；</li><li>本页算例为 D 级合成，只演示评分与排序方法。</li></ul>
+<hr>
+<h2 id="s21">10. 版本与维护</h2>
+<ul><li><strong>2026-12-02</strong>：初版（数据分级、问卷模板、三体系映射、CBAM 链路、交换格式、质量评分、缺口补救、RACI、两条算例）。</li><li><strong>2026-12-24</strong>：增补 §3.2 前体多层追溯算例、§3.3 CBAM 申报数据包字段；数据截止仍为 2026-12-02，新增算例为 D 级合成。</li><li><strong>下次复核触发</strong>：CBAM 操作细则/申报模板更新、TfS/PACT/Catena-X 字段版本变化、国内碳足迹因子库与跨境规则更新。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -218,7 +229,7 @@
         <a class="related-card" href="产品碳足迹与EPD-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>产品碳足迹与 EPD：LCA 工程、因子库与核查</b>
-          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法、因子库选择与版本、EPD 环境声明与 PCR、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；PCR 差异对照、因子版本漂移重算、电力三口径、Pedigree 数据质量评分与 EPD 核查不符合项清单；D 级产品碳足迹算例。</span>
+          <span>产品级碳核算的工程层：LCA 四步（目标范围/清单/影响/解释）、系统边界（摇篮到大门/大门到大门/摇篮到坟墓）、分配方法与质量/经济/能量三准则对照算例、因子库选择与版本、EPD 环境声明与 PCR、EPD 声明书最小字段模板、核查与数据质量；与 GB/T 24067、欧盟电池法规 CF、CBAM 嵌入排放三者的数据复用与口径差异；PCR 差异对照、因子版本漂移重算、电力三口径、Pedigree 数据质量评分与 EPD 核查不符合项清单；D 级产品碳足迹算例。</span>
         </a>
         <a class="related-card" href="绿证-CCER-CBAM衔接-2026-11.html">
           <span class="related-type">同区延伸</span>
@@ -260,25 +271,28 @@
             <li class="lv3"><a href="#s5">2.1 CDP/EcoVadis/TfS 三问卷字段映射（B，题号随版本调整）</a></li>
             <li class="lv2"><a href="#s6">3. CBAM 申报的数据链路</a></li>
             <li class="lv3"><a href="#s7">3.1 交换格式：TfS/PACT 与 Catena-X PCF（概念级，B/C，细节待核）</a></li>
-            <li class="lv2"><a href="#s8">4. 数据质量评分与缺口补救</a></li>
-            <li class="lv3"><a href="#s9">4.1 四维评分（示例口径，D）</a></li>
-            <li class="lv3"><a href="#s10">4.2 缺口补救的三条路径</a></li>
-            <li class="lv3"><a href="#s11">4.3 缺省值误差传导算例（D 级，仅演示）</a></li>
-            <li class="lv3"><a href="#s12">4.4 申报整改时序（甘特式步骤表，示意）</a></li>
-            <li class="lv2"><a href="#s13">5. 披露、跨境与平台架构</a></li>
-            <li class="lv3"><a href="#s14">5.1 数据治理 RACI（四角色 × 七类活动，示例口径）</a></li>
-            <li class="lv2"><a href="#s15">6. 算例（D 级：缺口补救排序）</a></li>
-            <li class="lv2"><a href="#s16">7. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s17">8. 观察点</a></li>
-            <li class="lv2"><a href="#s18">9. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="8" data-more-label="展开 8 个小节" data-less-label="收起小节">展开 8 个小节</button>
+            <li class="lv3"><a href="#s8">3.2 前体多层追溯算例（D 级）</a></li>
+            <li class="lv3"><a href="#s9">3.3 CBAM 申报数据包字段（设施 → 产品 → 前体 → 碳价）</a></li>
+            <li class="lv2"><a href="#s10">4. 数据质量评分与缺口补救</a></li>
+            <li class="lv3"><a href="#s11">4.1 四维评分（示例口径，D）</a></li>
+            <li class="lv3"><a href="#s12">4.2 缺口补救的三条路径</a></li>
+            <li class="lv3"><a href="#s13">4.3 缺省值误差传导算例（D 级，仅演示）</a></li>
+            <li class="lv3"><a href="#s14">4.4 申报整改时序（甘特式步骤表，示意）</a></li>
+            <li class="lv2"><a href="#s15">5. 披露、跨境与平台架构</a></li>
+            <li class="lv3"><a href="#s16">5.1 数据治理 RACI（四角色 × 七类活动，示例口径）</a></li>
+            <li class="lv2"><a href="#s17">6. 算例（D 级：缺口补救排序）</a></li>
+            <li class="lv2"><a href="#s18">7. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s19">8. 观察点</a></li>
+            <li class="lv2"><a href="#s20">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s21">10. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -291,7 +305,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -314,7 +328,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

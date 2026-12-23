@@ -89,11 +89,11 @@
       <p class="lede">CCER 项目开发的完整操作链：方法学适用性判断、项目设计文件（PDD）、公示与审定、项目登记、监测计划与监测报告、减排量核算与核查、减排量登记与交易/抵销；关键合规规则（2020-09-22 起算、申请前 5 年、额外性、唯一性与双重计算）、前两批六项方法学逐项要点、PDD 四章模板、监测计划字段表、成本结构与回收测算、保守性原则与 NPV 敏感性示例、六类失败原因；D 级项目开发算例。</p>
       <p class="hook">碳市场与碳管理（P2）</p>
       <div class="tags"><span class="tag">CCER</span><span class="tag">项目开发</span><span class="tag">方法学</span><span class="tag">PDD</span><span class="tag">审定</span><span class="tag">监测</span><span class="tag">核查</span><span class="tag">减排量登记</span><span class="tag">造林碳汇</span><span class="tag">红树林</span><span class="tag">敏感性</span></div>
-      <div class="doc-meta"><span>约 7.5k 字</span><span>阅读约 14 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 8.1k 字</span><span>阅读约 15 分钟</span><span>11 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（10）</summary>
+      <summary>本页目录（11）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 方法学适配：能不能做</a></li>
@@ -102,9 +102,10 @@
             <li class="lv2"><a href="#s12">4. 监测、减排量核算与登记</a></li>
             <li class="lv2"><a href="#s17">5. 成本与回收：算不算得过来</a></li>
             <li class="lv2"><a href="#s21">6. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s22">7. 六类失败原因与十二个坑</a></li>
-            <li class="lv2"><a href="#s23">8. 观察点</a></li>
-            <li class="lv2"><a href="#s24">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s23">7. 六类失败原因与十二个坑</a></li>
+            <li class="lv2"><a href="#s24">8. 观察点</a></li>
+            <li class="lv2"><a href="#s25">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s26">10. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -215,16 +216,23 @@
 <aside class="note"><p>假设：某光伏项目（已投运，减排量产生于 2022 年，满足时间窗口），年上网电量 1.2 亿 kWh，基准线排放因子 0.6 tCO2/MWh（合成演示值，非官方因子），项目排放与泄漏忽略；CCER 价格 80 元/t（合成）；开发+审定 60 万元、每年核查 8 万元、计入期 10 年。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>年减排量</td><td>120,000 MWh × 0.6</td><td>72,000 t/年</td></tr><tr><td>十年减排量</td><td>72,000 × 10</td><td>720,000 t</td></tr><tr><td>收入（不含税）</td><td>720,000 × 80</td><td>5,760 万元</td></tr><tr><td>成本</td><td>60 + 8×10</td><td>140 万元</td></tr><tr><td>机会成本（若放弃绿证）</td><td>按绿证 5 元/张×12 万张×10 年</td><td>600 万元（演示）</td></tr><tr><td>净收益</td><td>5,760 − 140 − 600</td><td><strong>约 5,020 万元</strong></td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：大项目开发成本占比低、收益主要看减排量与价格；小项目（年减排量 &lt;1 万吨）常因固定成本不划算。<strong>基准线因子、价格与机会成本三项必须用最新官方值与实际行情替换</strong>（本页全部 D 级）。</li></ul>
+<h3 id="s22">6.1 小项目 vs 大项目：盈亏平衡减排量（D 级）</h3>
+<p>沿用 §6 参数（CCER 80 元/t、首期 60 万元、年核查 8 万元、10 年、折现率 6%、年金系数 7.36，不计税与机会成本）：<code>NPV =（80×Q − 8 万）× 7.36 − 60 万</code>。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">年减排量 Q（t/年）</th><th style="text-align:right">年收入（万元）</th><th style="text-align:right">NPV（万元）</th><th>判断</th></tr></thead><tbody><tr><td style="text-align:right">1,000</td><td style="text-align:right">8.0</td><td style="text-align:right">−60.0</td><td>不成立（收入只够核查费）</td></tr><tr><td style="text-align:right">2,019</td><td style="text-align:right">16.2</td><td style="text-align:right">≈ 0</td><td><strong>盈亏平衡点</strong></td></tr><tr><td style="text-align:right">5,000</td><td style="text-align:right">40.0</td><td style="text-align:right">+175.5</td><td>成立但薄</td></tr><tr><td style="text-align:right">72,000</td><td style="text-align:right">5,760.0</td><td style="text-align:right">+4,120.5</td><td>大项目，成本占比低</td></tr></tbody></table></div>
+<ul><li>盈亏平衡 Q =（60÷7.36 + 8）÷ 80 ≈ <strong>2,019 t/年</strong>；低于此规模，固定开发成本吃掉全部收益。</li><li>若计入机会成本（如放弃绿证收益），平衡点还会上移；小项目应先算清&quot;绿证 vs CCER 二选一&quot;再决定开发。</li><li>边界：价格为演示值、未计税与融资；实际用最新 CCER 价格、方法学参数与机会成本重算。</li></ul>
 <hr>
-<h2 id="s22">7. 六类失败原因与十二个坑</h2>
+<h2 id="s23">7. 六类失败原因与十二个坑</h2>
 <p><strong>六类失败</strong>：方法学不适用；额外性不成立；时间窗口不合规；双重计算（绿证/其他机制）；基准线不可论证；监测数据不可追溯。</p>
 <p><strong>十二个坑</strong>：1. 先投设备后找方法学，方向错了返工；2. PDD 写&quot;预期&quot;数而非实测；3. 监测计划与现场表计不符；4. 计量校验证书缺失；5. 缺测处理规则事后补；6. 基准线参数用媒体值；7. 忽略泄漏（如生物质来源）；8. 同一电量已卖绿证；9. 计入期起算点搞错；10. 审定与核查由同一家机构承担（违反&quot;不得为同一机构&quot;的规则要求）；11. 减排量集中签发导致价格踩踏；12. 不预留后续核查费用。</p>
 <hr>
-<h2 id="s23">8. 观察点</h2>
+<h2 id="s24">8. 观察点</h2>
 <ol><li>方法学发布节奏与扩围（哪些类型新增、哪些修订）；2. CCER 价格与供需（供给稀缺推高价格，见 <a href="碳资产实务-2026-11.html">碳资产实务</a> §3）；3. 5% 抵销上限与存量资格规则的正式文本；4. 与绿证&quot;二选一&quot;过渡期（2026-10-01 到期）后的衔接规则（见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a> §6）；5. 跨境使用规则（管理办法第 29 条另行制定，未落地）。</li></ol>
 <hr>
-<h2 id="s24">9. 来源与口径</h2>
+<h2 id="s25">9. 来源与口径</h2>
 <ul><li><strong>制度依据</strong>：《温室气体自愿减排交易管理办法（试行）》（2023-10-19，A）与生态环境部方法学公告（A，逐项待核版本）；文号与状态见 <a href="政策列表-2026-11.html">政策列表</a>；</li><li><strong>二选一与唯一性</strong>：国能综通新能〔2024〕124号（A，见 <a href="绿证-CCER-CBAM衔接-2026-11.html">绿证衔接</a>）；</li><li>成本量级与耗时为行业口径（C）；本页算例为 D 级合成，不构成投资建议。</li></ul>
+<hr>
+<h2 id="s26">10. 版本与维护</h2>
+<ul><li><strong>2026-12-02</strong>：初版（七步链、方法学、PDD、公示审定、监测、成本回收、NPV、算例）。</li><li><strong>2026-12-24</strong>：增补 §6.1 小项目/大项目盈亏平衡减排量算例；数据截止仍为 2026-12-02，新增数字为 D 级合成。</li><li><strong>下次复核触发</strong>：生态环境部方法学扩围/修订、CCER 价格与供需变化、绿证二选一衔接规则、跨境使用规则。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -294,17 +302,19 @@
             <li class="lv3"><a href="#s19">5.2 回收测算逻辑</a></li>
             <li class="lv3"><a href="#s20">5.3 NPV 敏感性：碳价 ±20%、开发成本 ±30%（D 级：方法演示）</a></li>
             <li class="lv2"><a href="#s21">6. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s22">7. 六类失败原因与十二个坑</a></li>
-            <li class="lv2"><a href="#s23">8. 观察点</a></li>
-            <li class="lv2"><a href="#s24">9. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="14" data-more-label="展开 14 个小节" data-less-label="收起小节">展开 14 个小节</button>
+            <li class="lv3"><a href="#s22">6.1 小项目 vs 大项目：盈亏平衡减排量（D 级）</a></li>
+            <li class="lv2"><a href="#s23">7. 六类失败原因与十二个坑</a></li>
+            <li class="lv2"><a href="#s24">8. 观察点</a></li>
+            <li class="lv2"><a href="#s25">9. 来源与口径</a></li>
+            <li class="lv2"><a href="#s26">10. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="15" data-more-label="展开 15 个小节" data-less-label="收起小节">展开 15 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -317,7 +327,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -340,7 +350,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

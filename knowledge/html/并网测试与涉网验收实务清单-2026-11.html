@@ -88,11 +88,11 @@
       <p class="lede">从型式试验到并网验收的测试体系，AGC/AVC/一次调频投运试验方法与区间判据门槛，试验组织流程与资料清单，常见不通过项的定位与整改，新能源场站与独立储能试验差异，把两个细则考核点倒推为试验验证项。</p>
       <p class="hook">并网测试与涉网验收</p>
       <div class="tags"><span class="tag">并网测试</span><span class="tag">涉网验收</span><span class="tag">投运试验</span><span class="tag">AGC</span><span class="tag">试验判据</span><span class="tag">储能试验差异</span></div>
-      <div class="doc-meta"><span>约 7.6k 字</span><span>阅读约 14 分钟</span><span>14 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 8.2k 字</span><span>阅读约 15 分钟</span><span>15 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（14）</summary>
+      <summary>本页目录（15）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 测试体系全景</a></li>
@@ -104,10 +104,11 @@
             <li class="lv2"><a href="#s27">7. 验收清单与整改闭环</a></li>
             <li class="lv2"><a href="#s31">8. 两个细则考核点怎么过</a></li>
             <li class="lv2"><a href="#s35">9. 合成算例（D 级）：一次调频频率阶跃试验</a></li>
-            <li class="lv2"><a href="#s40">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s41">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s42">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s43">速查</a></li>
+            <li class="lv2"><a href="#s41">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s42">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s43">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s44">13. 版本与维护</a></li>
+            <li class="lv2"><a href="#s45">速查</a></li>
       </ol>
     </details>
 
@@ -204,16 +205,22 @@
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>理论/判据</th><th>实测</th><th>结论</th></tr></thead><tbody><tr><td>贡献功率</td><td>4 MW</td><td>3.6 MW（90%）</td><td>达 70% 门槛，合格</td></tr><tr><td>响应时间</td><td>≤ 区域门槛</td><td>15 s</td><td>合格（假设门槛内）</td></tr><tr><td>调差 R</td><td>5%</td><td>实测斜率一致</td><td>合格</td></tr></tbody></table></div>
 <h3 id="s39">9.4 读图</h3>
 <ul><li>实测贡献 3.6 MW = 理论的 90%，高于 70% 门槛 → 动作合格；</li><li>若实测仅 2 MW（50%），低于门槛 → 不合格，需整改控制参数/调差；</li><li>试验须覆盖不同工况（负荷率/SOC），单点合格不代表全工况合格。</li></ul>
+<h3 id="s40">9.5 AGC 阶跃试验算例（D 级）</h3>
+<aside class="note"><p>100 MW 机组，AGC 指令 +20 MW 阶跃；实测响应时间 8 s、调节速率 10 MW/min、稳态误差 0.4 MW；判据取响应 ≤60 s（火电）/≤15 s（山东储能）、调节精度 ≤1% Pn（=1 MW）、速率按区域细则。</p></aside>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>判据（示例）</th><th>实测</th><th>结论</th></tr></thead><tbody><tr><td>响应时间</td><td>≤15 s（储能口径示例）</td><td>8 s</td><td>合格</td></tr><tr><td>调节速率</td><td>10 MW/min 量级</td><td>10 MW/min</td><td>合格（按区域细则核对）</td></tr><tr><td>稳态误差</td><td>≤1% Pn = 1 MW</td><td>0.4 MW</td><td>合格</td></tr><tr><td>达到 90% 指令时间</td><td>20 MW × 90% ÷ 10 MW/min = 1.8 min</td><td>约 1.9 min</td><td>接近门槛，需复测</td></tr></tbody></table></div>
+<ul><li><strong>计算</strong>：20 MW 阶跃以 10 MW/min 爬坡，达到 90%（18 MW）需 1.8 min；实测 1.9 min，若区域细则按 2 min 门槛则合格，按 1.5 min 则不合格。</li><li>边界：判据以区域现行细则与调度定值单为准；本算例只演示&quot;阶跃—响应—误差—时间&quot;的核对方法。</li></ul>
 <hr>
-<h2 id="s40">10. 常见错误（10 条）</h2>
+<h2 id="s41">10. 常见错误（10 条）</h2>
 <ol><li>只做单机型式试验，不做场站级并网验收。</li><li>试验判据与区域考核口径不一致，试验过了运行仍考核。</li><li>一次调频只测单工况，不覆盖负荷率/SOC 变化。</li><li>模型不先行，仿真校核失真。</li><li>弱网项目不做弱网实测，强网判据套弱网。</li><li>验收清单缺测试条件/报告版本/保护定值，无法追溯。</li><li>不合格项不整改复测，带病并网。</li><li>试验达标后运行期不复测，性能漂移被考核。</li><li>把免考条款当常态依赖。</li><li>保护定值不与电网配合校验，故障穿越/防孤岛误动。</li></ol>
 <hr>
-<h2 id="s41">11. 待核实与未定事项</h2>
+<h2 id="s42">11. 待核实与未定事项</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>状态</th><th>查证入口</th></tr></thead><tbody><tr><td>各区域 AGC/AVC/一次调频试验判据阈值</td><td>分区域、会调整</td><td>区域两个细则 + 并网调度协议</td></tr><tr><td>故障穿越/电能质量现行国标版本</td><td>标准更新</td><td>国标/行标全文</td></tr><tr><td>构网型储能差异化并网指标</td><td>演进中</td><td>区域并网细则 + 调度规程</td></tr><tr><td>模型验证与参数辨识规范</td><td>分区域</td><td>调度机构模型管理要求</td></tr><tr><td>新能源/储能一次调频强制要求范围</td><td>分地区</td><td>区域并网细则</td></tr><tr><td>§4.5 各省储能试验工况档位（SOC/温度分档）与防孤岛适用性</td><td>逐项目、待核</td><td>并网调度协议 + 省级并网细则</td></tr><tr><td>§4.4 华北 65% 贡献门槛等草案口径的定稿值</td><td>草案</td><td>区域细则定稿公告</td></tr></tbody></table></div>
 <hr>
-<h2 id="s42">12. 与技能和其他笔记的分工</h2>
+<h2 id="s43">12. 与技能和其他笔记的分工</h2>
 <ul><li><strong>本文</strong>：试验体系 + AGC/AVC/一次调频投运试验方法判据 + 验收清单 + 考核点倒推闭环。</li><li><a href="并网运行考核与两个细则-2026-11.html">并网运行考核与两个细则</a>：考核公式、罚则、免考（本文是其试验验证侧）。</li><li><a href="储能技术路线安全与构网型并网-2026-11.html">储能技术路线安全与构网型并网</a> §5：构网型测试与并网指标。</li><li><a href="新能源项目开发与并网-2026-11.html">新能源项目开发与并网</a>：项目并网流程与可研。</li><li><a href="EMS数据接口参考架构-2026-11.html">EMS 数据接口参考架构</a>：调度接口契约（试验验证的对象）。</li><li><a href="SCADA与电力监控数据链路-2026-11.html">SCADA 与电力监控数据链路</a>：试验数据采集与时标。</li><li>技能正文引用本文，不复述试验判据表。</li></ul>
-<h2 id="s43">速查</h2>
+<h2 id="s44">13. 版本与维护</h2>
+<ul><li><strong>2026-12-02</strong>：初版（测试体系、AGC/AVC/一次调频试验、判据汇总、验收清单、整改闭环、一次调频算例）。</li><li><strong>2026-12-24</strong>：增补 §9.5 AGC 阶跃试验算例；数据截止仍为 2026-12-02，新增算例为 D 级合成。</li><li><strong>下次复核触发</strong>：区域两个细则新版、并网调度协议/定值单模板更新、构网型储能并网指标。</li></ul>
+<h2 id="s45">速查</h2>
 <pre tabindex="0"><code>测试体系：型式 -&gt; 出厂 -&gt; 现场调试 -&gt; 并网验收 -&gt; 投运试验 -&gt; 运行期考核
 试验组织：准备(资料/定值/联系人) -&gt; 预演 -&gt; 正式试验 -&gt; 报告 -&gt; 验收归档
 AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s 水电20s；区间口径待核）
@@ -320,18 +327,20 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
             <li class="lv3"><a href="#s37">9.2 理论贡献</a></li>
             <li class="lv3"><a href="#s38">9.3 实测与判据（D 级假设）</a></li>
             <li class="lv3"><a href="#s39">9.4 读图</a></li>
-            <li class="lv2"><a href="#s40">10. 常见错误（10 条）</a></li>
-            <li class="lv2"><a href="#s41">11. 待核实与未定事项</a></li>
-            <li class="lv2"><a href="#s42">12. 与技能和其他笔记的分工</a></li>
-            <li class="lv2"><a href="#s43">速查</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="29" data-more-label="展开 29 个小节" data-less-label="收起小节">展开 29 个小节</button>
+            <li class="lv3"><a href="#s40">9.5 AGC 阶跃试验算例（D 级）</a></li>
+            <li class="lv2"><a href="#s41">10. 常见错误（10 条）</a></li>
+            <li class="lv2"><a href="#s42">11. 待核实与未定事项</a></li>
+            <li class="lv2"><a href="#s43">12. 与技能和其他笔记的分工</a></li>
+            <li class="lv2"><a href="#s44">13. 版本与维护</a></li>
+            <li class="lv2"><a href="#s45">速查</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="30" data-more-label="展开 30 个小节" data-less-label="收起小节">展开 30 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -344,7 +353,7 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -367,7 +376,7 @@ AGC 试验：阶跃/连续/往返，测响应时间/速率/精度（火电60s �
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

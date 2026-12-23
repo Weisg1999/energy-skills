@@ -88,11 +88,11 @@
       <p class="lede">把 ΔRMSE 翻译成偏差费用、考核、报价与储能收益：价值传导链、分主体边际价值公式、精度-价值非线性、数据质控/MOS/模型升级/滚动频次的优先级矩阵、影子运行与 A/B 归因，附新能源场站/售电/储能三个 D 级算例。</p>
       <p class="hook">预测与气象（P2）</p>
       <div class="tags"><span class="tag">预测价值</span><span class="tag">偏差成本</span><span class="tag">影子运行</span></div>
-      <div class="doc-meta"><span>约 8.3k 字</span><span>阅读约 16 分钟</span><span>10 节</span><span>数据截止 2026-12-05</span></div>
+      <div class="doc-meta"><span>约 8.9k 字</span><span>阅读约 17 分钟</span><span>11 节</span><span>数据截止 2026-12-05</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（10）</summary>
+      <summary>本页目录（11）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s2">1. 价值传导链：从气象误差到现金流</a></li>
@@ -101,9 +101,10 @@
             <li class="lv2"><a href="#s12">4. 精度—价值非线性：看决策改变率，而非平均 RMSE</a></li>
             <li class="lv2"><a href="#s14">5. 投入优先级矩阵：没有绝对排序，只有条件排序</a></li>
             <li class="lv2"><a href="#s15">6. 影子运行与归因：证明“是预测带来的钱”</a></li>
-            <li class="lv2"><a href="#s18">7. 预测改进立项书模板</a></li>
-            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s20">9. 待核与来源</a></li>
+            <li class="lv2"><a href="#s19">7. 预测改进立项书模板</a></li>
+            <li class="lv2"><a href="#s20">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s21">9. 待核与来源</a></li>
+            <li class="lv2"><a href="#s22">10. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -199,17 +200,24 @@
 <h3 id="s17">6.2 统计与敏感性</h3>
 <ul><li>以<strong>交易日为配对单位</strong>计算每日损益差，使用按日/周分块的 bootstrap 或配对区间，避免把相邻 15 分钟当作独立样本。</li><li>按天气、月份、峰谷、价格区间和限电状态分层，报告每层样本数与价值置信区间。</li><li>同时报告剔除价格最高/最低 1%、5% 极端日后的结果；可以做敏感性剔除，但不能悄悄删除不利日期。</li><li>检查预测版本、天气预报发布时间、数据延迟和规则版本，保留可复现的输入快照。</li><li>供应商 SLA 与按价值分成的边界沿用 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> §7：nRMSE、及时率和完整率是质量门槛，不等于经济价值；按价值付费须事先冻结基线、分成窗口、归因方法、上限和审计权。</li></ul>
 <p>按价值分成只适合归因清晰、基线稳定且可结算的场景。交易员临时改单、策略调整、设备故障和价格行情都可能盖过预测贡献；不能把改进后的全部利润归给预测供应商，也不能在价值为负时仍按“精度提升”发奖。</p>
+<h3 id="s18">6.3 影子运行配对日度算例（D 级）</h3>
+<p>10 个交易日的配对日度 ΔValue（万元，合成）：1.2、−0.3、0.8、1.5、0.5、−0.2、1.0、0.7、1.4、0.6。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th style="text-align:right">数值</th></tr></thead><tbody><tr><td>10 日合计</td><td style="text-align:right">7.2 万元</td></tr><tr><td>日均 ΔValue</td><td style="text-align:right">0.72 万元/日</td></tr><tr><td>样本标准差</td><td style="text-align:right">0.609 万元</td></tr><tr><td>标准误（SE）</td><td style="text-align:right">0.193 万元</td></tr><tr><td>t 值（均值/SE）</td><td style="text-align:right">3.74</td></tr><tr><td>95% 置信区间（t₉=2.262）</td><td style="text-align:right">[0.28, 1.16] 万元/日</td></tr><tr><td>年化（250 个交易日，线性）</td><td style="text-align:right">约 180 万元/年</td></tr></tbody></table></div>
+<ul><li><strong>读法</strong>：日均 0.72 万元、95% CI 不跨 0，说明在这 10 天里改进预测的正向效应在统计上站得住；但样本只有 10 天，且未覆盖极端日，不能直接外推全年。</li><li>必须按日配对、按日/周分块 bootstrap；不能把 96 个 15 分钟点当独立样本（会把置信区间人为收窄）。</li><li>分层：按天气/峰谷/价格区间分层看 ΔValue；若收益集中在 1–2 个极端日，要单独报告剔除后的稳健值。</li><li>年化只是线性演示；实际按全年滚动影子运行与结算单回填。</li></ul>
 <hr>
-<h2 id="s18">7. 预测改进立项书模板</h2>
+<h2 id="s19">7. 预测改进立项书模板</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>字段</th><th>要写清的内容</th></tr></thead><tbody><tr><td>问题与基线指标</td><td>场站/组合、预测对象、 horizon、分母口径；当前 RMSE/MAE/MBE、DCR、偏差电量与净成本</td></tr><tr><td>决策接口</td><td>谁在何时使用预测，改变哪个申报量、报价、采购量或 SOC；信息截止与执行延迟</td></tr><tr><td>价值假设</td><td>哪类决策、哪些天气/价格日、通过哪项费用或收入产生价值；给出公式与 λ、k、自担比例等参数</td></tr><tr><td>对照与归因</td><td>基线策略、冻结测试集、影子期、是否同时改策略、配对分层与 bootstrap 方法</td></tr><tr><td>验证窗口</td><td>至少覆盖的月份、极端天气与高价格波动事件；样本不足时延长而非硬下结论</td></tr><tr><td>成本与 ROI</td><td>采购/开发、接口、算力、运维、切换和培训；<code>ROI=(ΔValue−年化投入)/年化投入</code></td></tr><tr><td>止损条件</td><td>连续滚动回测无正增益、极端天气退化、延迟/完整率不达标、实际价值低于运维成本时停止或回滚</td></tr><tr><td>治理与退出</td><td>模型版本、数据归属、审计日志、漂移报警、旧接口保留、回滚与数据导出</td></tr></tbody></table></div>
 <p>立项时把“精度目标”和“价值目标”分开：例如“RMSE 降 1 个百分点”只是技术里程碑，“经同一结算器回放的年化净收益增量覆盖年化投入”才是投资决策依据。</p>
 <hr>
-<h2 id="s19">8. 十个常见坑</h2>
+<h2 id="s20">8. 十个常见坑</h2>
 <ol><li>用测试集价格或修订后的实测天气回测，造成前视偏差，上线后价值消失。</li><li>把偏差考核罚款当作全部价值，漏掉实时价差、 surplus 折价、交易费、退化和机会成本。</li><li>忽略免考 band 与现有储能，理论偏差电量很大，实际可节约金额很小。</li><li>基线策略本身已接近最优，或交易员会人工纠偏，新预测没有额外决策空间。</li><li>用年均 RMSE 乘单一罚款单价，忽略峰谷价格、厚尾误差和非线性考核。</li><li>只看平均提升，掩盖少数极端日的巨大正/负贡献，也不报告剔除极端日后的稳健性。</li><li>把“决策改变次数”当收益，未区分有利翻转与有害翻转。</li><li>同时更换预测、报价策略和交易员，盈利后无法归因，亏损后也无法定位。</li><li>把完美预测上限当作可实现收益，并据此承诺 ROI 或供应商分成。</li><li>只算首年软件费，不计数据治理、接口改造、漂移监控、运维和退出成本。</li></ol>
 <hr>
-<h2 id="s20">9. 待核与来源</h2>
+<h2 id="s21">9. 待核与来源</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>事项</th><th>本页处理</th><th>下一步查证</th></tr></thead><tbody><tr><td>各省免考 band、偏差公式、考核单价与返还</td><td>不写具体数值；算例统一标 D 级</td><td>项目所在省现行现货结算细则、并网考核规则与真实结算单</td></tr><tr><td><code>k</code>、有效 <code>λ</code>、零售自担比例</td><td>明确列为合成/经验参数</td><td>用本站预测、申报、计量和结算数据配对回算</td></tr><tr><td>储能退化、RTE、交易费与机会成本</td><td>仅作演示假设</td><td>按合同、电池数据和实际市场席位替换</td></tr><tr><td>价值归因显著性</td><td>给出配对/分层方法，未声称统计显著</td><td>足够长的影子窗口、极端日样本与分块 bootstrap</td></tr></tbody></table></div>
 <p>本页未引入新的外部市场价格或省级政策数字；方法口径来自库内 <a href="预测误差申报与EMS闭环-2026-11.html">预测误差申报与EMS闭环</a> §3–§7、<a href="电价预测方法-2026-11.html">电价预测方法</a> §7.3 与 §8、<a href="AI与概率预测实务-2026-12.html">AI与概率预测实务</a> §4–§6、<a href="储能收益建模与数据源-2026-11.html">储能收益建模与数据源</a> §3–§6。所有金额、斜率、比例、价格与天数均为合成假设，不构成投资或报价建议。</p>
+<hr>
+<h2 id="s22">10. 版本与维护</h2>
+<ul><li><strong>2026-12-05</strong>：初版（价值传导链、回放框架、分主体算例、非线性、优先级矩阵、影子运行、立项书模板）。</li><li><strong>2026-12-24</strong>：增补 §6.3 影子运行配对日度算例（均值/标准差/t/95% CI/年化）；数据截止仍为 2026-12-05，新增数字为 D 级合成。</li><li><strong>下次复核触发</strong>：省级免考 band/考核单价变化、影子运行样本积累、价值归因方法调整。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -275,17 +283,19 @@
             <li class="lv2"><a href="#s15">6. 影子运行与归因：证明“是预测带来的钱”</a></li>
             <li class="lv3"><a href="#s16">6.1 双轨原则</a></li>
             <li class="lv3"><a href="#s17">6.2 统计与敏感性</a></li>
-            <li class="lv2"><a href="#s18">7. 预测改进立项书模板</a></li>
-            <li class="lv2"><a href="#s19">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s20">9. 待核与来源</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
+            <li class="lv3"><a href="#s18">6.3 影子运行配对日度算例（D 级）</a></li>
+            <li class="lv2"><a href="#s19">7. 预测改进立项书模板</a></li>
+            <li class="lv2"><a href="#s20">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s21">9. 待核与来源</a></li>
+            <li class="lv2"><a href="#s22">10. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="11" data-more-label="展开 11 个小节" data-less-label="收起小节">展开 11 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -298,7 +308,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -321,7 +331,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

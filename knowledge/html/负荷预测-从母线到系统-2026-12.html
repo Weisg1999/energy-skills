@@ -88,11 +88,11 @@
       <p class="lede">负荷预测的三层结构（母线/供电区/系统）、驱动分解（基数+气象敏感+日历+结构性增量）、方法谱系（相似日/回归/机器学习/分层汇总）、基数负荷与 CBL 基线、误差考核与申报应用；与母线负荷（D-1 96 点）及供需平衡的接口。方法稳定，算例 D 级。</p>
       <p class="hook">预测与气象（P2）</p>
       <div class="tags"><span class="tag">负荷预测</span><span class="tag">母线负荷</span><span class="tag">CBL 基线</span><span class="tag">相似日</span><span class="tag">分层汇总</span><span class="tag">结构性负荷</span><span class="tag">误差考核</span></div>
-      <div class="doc-meta"><span>约 6.8k 字</span><span>阅读约 13 分钟</span><span>9 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 7.6k 字</span><span>阅读约 14 分钟</span><span>10 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（9）</summary>
+      <summary>本页目录（10）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 驱动分解：把负荷拆成可建模的四块</a></li>
@@ -100,9 +100,10 @@
             <li class="lv2"><a href="#s9">3. CBL 基线：反事实负荷的估计</a></li>
             <li class="lv2"><a href="#s12">4. 考核与申报应用</a></li>
             <li class="lv2"><a href="#s17">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s18">6. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s19">7. 观察点</a></li>
-            <li class="lv2"><a href="#s20">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s19">6. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s20">7. 观察点</a></li>
+            <li class="lv2"><a href="#s21">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s22">9. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -165,15 +166,21 @@
 <aside class="note"><p>系统级日负荷预测：基数 3,000 万 kW；预报最高温 36℃（CDD 基准 18℃ → CDD=18）；β = 120 万 kW/CDD；工作日系数 +2%；结构性增量项 +250 万 kW（算力+充电，单独趋势项）；湿度修正 +80 万 kW（高温高湿日）。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>计算</th><th>结果</th></tr></thead><tbody><tr><td>气象项</td><td>120 × 18</td><td>2,160 万 kW</td></tr><tr><td>基数+结构+湿度</td><td>3,000 + 250 + 80</td><td>3,330 万 kW</td></tr><tr><td>日历修正</td><td>× 1.02</td><td>3,396.6 万 kW</td></tr><tr><td>合计</td><td>3,330 + 2,160 = 5,490 → ×1.02</td><td><strong>约 5,600 万 kW</strong></td></tr><tr><td>误差情景</td><td>若 β 低估 20%（累计效应未入模）</td><td>尖峰低估约 430 万 kW</td></tr></tbody></table></div>
 <ul><li><strong>读法</strong>：尖峰预测的主要风险不在方法而在<strong>驱动拆分</strong>——β 漂移与结构性增量混估时，误差被系统性低估。把四项分开建模并逐项回测，是负荷预测纪律的核心。</li></ul>
+<h3 id="s18">5.1 8 时段预测误差表（D 级）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">实际（MW）</th><th style="text-align:right">预测（MW）</th><th style="text-align:right">误差（预测−实际）</th><th style="text-align:right">绝对百分比误差</th></tr></thead><tbody><tr><td>0–3</td><td style="text-align:right">100</td><td style="text-align:right">102</td><td style="text-align:right">+2</td><td style="text-align:right">2.00%</td></tr><tr><td>3–6</td><td style="text-align:right">95</td><td style="text-align:right">96</td><td style="text-align:right">+1</td><td style="text-align:right">1.05%</td></tr><tr><td>6–9</td><td style="text-align:right">90</td><td style="text-align:right">88</td><td style="text-align:right">−2</td><td style="text-align:right">2.22%</td></tr><tr><td>9–12</td><td style="text-align:right">110</td><td style="text-align:right">108</td><td style="text-align:right">−2</td><td style="text-align:right">1.82%</td></tr><tr><td>12–15</td><td style="text-align:right">120</td><td style="text-align:right">122</td><td style="text-align:right">+2</td><td style="text-align:right">1.67%</td></tr><tr><td>15–18</td><td style="text-align:right">130</td><td style="text-align:right">128</td><td style="text-align:right">−2</td><td style="text-align:right">1.54%</td></tr><tr><td>18–21</td><td style="text-align:right">125</td><td style="text-align:right">127</td><td style="text-align:right">+2</td><td style="text-align:right">1.60%</td></tr><tr><td>21–24</td><td style="text-align:right">115</td><td style="text-align:right">112</td><td style="text-align:right">−3</td><td style="text-align:right">2.61%</td></tr><tr><td><strong>合计/均值</strong></td><td style="text-align:right"><strong>885</strong></td><td style="text-align:right"><strong>883</strong></td><td style="text-align:right"><strong>−2</strong></td><td style="text-align:right"><strong>MAPE 1.81%</strong></td></tr></tbody></table></div>
+<ul><li>RMSE = √(34/8) = <strong>2.06 MW</strong>；平均偏差 = −2/8 = <strong>−0.25 MW</strong>；MAPE = 1.81%。</li><li><strong>分层看</strong>：晚峰（18–21）误差 +2 MW（1.60%），但若只看晚峰与 9–12 的尖峰段，误差会随负荷基数放大；报告必须同时给平均与尖峰分层指标。</li><li><strong>母线冷启动六步</strong>：系统预测 → 按近 4 周形状占比分摊到母线 → 各母线最新残差修正 → 协调（比例/最优）→ 96 点上报 → 次日误差回填。</li><li>本表为 D 级合成，用于演示误差指标算法，不代表任何实际母线。</li></ul>
 <hr>
-<h2 id="s18">6. 十个常见坑</h2>
+<h2 id="s19">6. 十个常见坑</h2>
 <ol><li>基数与气象敏感项混估，β 漂移被藏进基数；</li><li>只用干球温度，漏湿度与累积效应，尖峰系统性低估；</li><li>结构性增量（算力/充电）混进回归残差；</li><li>分布式光伏净负荷当表观负荷预测；</li><li>母线预测直接相加当地市/系统预测，不做协调；</li><li>相似日法不含最新趋势，高温年连续低估；</li><li>CBL 基线剔除规则不留痕，收益认定起争议；</li><li>节假日/调休日沿用工作日模型；</li><li>负荷预测误差与功率预测考核混为一谈（口径不同）；</li><li>用全年平均精度评价，忽略尖峰时段的加权误差。</li></ol>
 <hr>
-<h2 id="s19">7. 观察点</h2>
+<h2 id="s20">7. 观察点</h2>
 <ol><li>结构性增量的官方口径收敛（中电联/能源局/信通院三套算力口径）；</li><li>各省负荷侧考核细则（售电偏差、母线负荷准确率）的修订；</li><li>分布式光伏净负荷的可观测性（台区透明化进度）；</li><li>CBL 基线算法是否在全国范围标准化（814 号后的认定口径）。</li></ol>
 <hr>
-<h2 id="s20">8. 来源与口径</h2>
+<h2 id="s21">8. 来源与口径</h2>
 <ul><li><strong>方法框架</strong>：负荷预测教材通用内容（B 级）；算力与充换电数据：中电联/国家能源局口径（B，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §2.1.1）；</li><li><strong>考核阈值</strong>：湖南/四川/东北/西北监管办细则（A，见 <a href="气象与电力交易-2026-11.html">气象模块</a> §8.1 来源台账）；</li><li>本页算例为 D 级合成，只演示驱动分解方法。</li></ul>
+<hr>
+<h2 id="s22">9. 版本与维护</h2>
+<ul><li><strong>2026-12-02</strong>：初版（三层结构、驱动分解、方法谱系、CBL、考核应用、算例）。</li><li><strong>2026-12-24</strong>：增补 §5.1 8 时段预测误差表（MAPE/RMSE/偏差）与母线冷启动六步；数据截止仍为 2026-12-02，新增算例为 D 级合成。</li><li><strong>下次复核触发</strong>：省级负荷侧考核细则、结构性增量口径（算力/充电）、分布式光伏净负荷可观测性。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -239,17 +246,19 @@
             <li class="lv3"><a href="#s15">4.3 储能与调度侧</a></li>
             <li class="lv3"><a href="#s16">4.4 考核联动算例（D 级，口径对齐 预测误差申报与EMS闭环）</a></li>
             <li class="lv2"><a href="#s17">5. 算例（D 级：方法演示）</a></li>
-            <li class="lv2"><a href="#s18">6. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s19">7. 观察点</a></li>
-            <li class="lv2"><a href="#s20">8. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="11" data-more-label="展开 11 个小节" data-less-label="收起小节">展开 11 个小节</button>
+            <li class="lv3"><a href="#s18">5.1 8 时段预测误差表（D 级）</a></li>
+            <li class="lv2"><a href="#s19">6. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s20">7. 观察点</a></li>
+            <li class="lv2"><a href="#s21">8. 来源与口径</a></li>
+            <li class="lv2"><a href="#s22">9. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -262,7 +271,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -285,7 +294,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -91,11 +91,11 @@
       <p class="lede">负价日、限价日、节假日、极端天气四类情景的 playbook：前一日识别信号、当日执行纪律、次日复盘清单；省级负价/限价参数速查与海外锚点（德国、澳洲）；极端日是风险管理不是收益来源，所有算例 D 级合成。</p>
       <p class="hook">储能电力交易（P1）</p>
       <div class="tags"><span class="tag">负价</span><span class="tag">限价</span><span class="tag">节假日</span><span class="tag">极端天气</span><span class="tag">情景预案</span><span class="tag">储能交易</span></div>
-      <div class="doc-meta"><span>约 8.2k 字</span><span>阅读约 16 分钟</span><span>12 节</span><span>数据截止 2026-12-02</span></div>
+      <div class="doc-meta"><span>约 8.7k 字</span><span>阅读约 17 分钟</span><span>13 节</span><span>数据截止 2026-12-02</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（12）</summary>
+      <summary>本页目录（13）</summary>
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s4">1. 负价与限价：机制与分布</a></li>
@@ -105,10 +105,11 @@
             <li class="lv2"><a href="#s20">5. 极端天气 playbook</a></li>
             <li class="lv2"><a href="#s22">6. 通用纪律与复盘</a></li>
             <li class="lv2"><a href="#s23">7. 算例（D 级：方法演示，不是收益预测）</a></li>
-            <li class="lv2"><a href="#s28">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s29">9. 中外对照</a></li>
-            <li class="lv2"><a href="#s30">10. 观察点</a></li>
-            <li class="lv2"><a href="#s31">11. 来源与口径</a></li>
+            <li class="lv2"><a href="#s29">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s30">9. 中外对照</a></li>
+            <li class="lv2"><a href="#s31">10. 观察点</a></li>
+            <li class="lv2"><a href="#s32">11. 来源与口径</a></li>
+            <li class="lv2"><a href="#s33">12. 版本与维护</a></li>
       </ol>
     </details>
 
@@ -183,18 +184,24 @@
 <aside class="note"><p>假设触顶价 1,500 元/MWh 持续 4 h、充电价 200 元/MWh、RTE 88%、退化 30 元/MWh、可用窗口 90%（全部合成演示）。短时 = 100 MW/200 MWh，长时 = 100 MW/400 MWh。</p></aside>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>短时 2 h（200 MWh）</th><th>长时 4 h（400 MWh）</th></tr></thead><tbody><tr><td>可覆盖触顶时长</td><td>2 h（放完即止）</td><td>4 h</td></tr><tr><td>极端日净额（演示）</td><td>140.8×1,500 − 160×200 − 退化 ≈ 17.5 万元</td><td>281.6×1,500 − 320×200 − 退化 ≈ 35.0 万元</td></tr><tr><td>负价持续日</td><td>满充一次后窗口用尽，后续负价无法再吃</td><td>窗口更长，可捕捉更多负价小时（仍受两充两放可行性约束）</td></tr><tr><td>常态日代价</td><td>固定成本低、利用率高</td><td>固定成本高、常态价差吃不满，收益更碎</td></tr></tbody></table></div>
 <ul><li><strong>结论</strong>：极端日的<strong>频率 × 持续时长</strong>决定时长选型的边际价值——上例每多 2 h 触顶覆盖约值 17.5 万元/极端日，但若全年只有两三个这样的极端日，长时的常态日劣势可能吞掉全部极端日优势；回测必须把&quot;极端日子样本&quot;与&quot;常态日子样本&quot;分开跑，再按极端日频率做期望加权。</li></ul>
+<h3 id="s28">7.5 极端日风险预算表（D 级）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>最大亏损/机会损失路径</th><th style="text-align:right">金额（示例）</th><th style="text-align:right">预算上限</th><th>处置</th></tr></thead><tbody><tr><td>负价日申报失败</td><td>被迫以 450 元/MWh 充 160 MWh</td><td style="text-align:right">7.2 万元</td><td style="text-align:right">10 万元/日</td><td>启用人工申报预案，暂停追充</td></tr><tr><td>限价日全部流拍</td><td>错过 4 h × 100 MW × 1,500 元/MWh 的机会</td><td style="text-align:right">约 17.5 万元（机会损失）</td><td style="text-align:right">20 万元/日</td><td>保留 1–2 段防流拍，实时小单纠偏</td></tr><tr><td>寒潮降额未申报</td><td>偏差考核 + 少放电收入</td><td style="text-align:right">5–8 万元</td><td style="text-align:right">10 万元/日</td><td>降额即改申报，启动免考举证</td></tr><tr><td>长假 SOC 错配</td><td>开年低价被迫放电</td><td style="text-align:right">3–5 万元</td><td style="text-align:right">5 万元/日</td><td>节前重排 SOC 与检修，值班授权</td></tr></tbody></table></div>
+<ul><li>风险预算进日课 B1（§2.3 的日课清单）：单日最大可接受损失按上表设定，超限触发主管审批。</li><li>金额为 D 级合成示例；实际按本省限价、考核单价与场站容量重算。</li></ul>
 <hr>
-<h2 id="s28">8. 十个常见坑</h2>
+<h2 id="s29">8. 十个常见坑</h2>
 <ol><li>把 PD/预出清负价当结算价，提前锁定不存在的收益。</li><li>负价时段申报留空段，被按不利于己的规则处理。</li><li>低温天抢负价充电，触发 BMS 降额又没改申报。</li><li>为抢负价做深循环，退化把增益吃光。</li><li>限价日用触顶价反推年度收益模型。</li><li>长假前不做情景推演，开年 SOC 与市场形态错配。</li><li>极端天气日沿用常态报价，预测误差直接变成偏差考核。</li><li>把&quot;限价上限&quot;当&quot;必得价格&quot;。</li><li>极端日收益写进基准预算，次年被当作常态考核自己。</li><li>复盘只记损益不归因，同类错误重复犯。</li></ol>
 <hr>
-<h2 id="s29">9. 中外对照</h2>
+<h2 id="s30">9. 中外对照</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>中国省级</th><th>德国/欧洲</th><th>澳大利亚 NEM</th></tr></thead><tbody><tr><td>负价频率</td><td>山东等省常态化，逐省下限不同</td><td>2024 年 457 小时且逐国上升</td><td>季度千级负价段（30 分钟口径）</td></tr><tr><td>补贴/结算联动</td><td>机制电价电量在负价时段的结算细则逐省待明确</td><td>EEG 负价时段停付补贴</td><td>无补贴联动，纯价格信号</td></tr><tr><td>稀缺定价</td><td>省级上限（1,200–1,800 常见）</td><td>欧盟耦合价格边界</td><td>MPC/APC 价格带与行政上限</td></tr></tbody></table></div>
 <hr>
-<h2 id="s30">10. 观察点</h2>
+<h2 id="s31">10. 观察点</h2>
 <ol><li><strong>山东下限草案转正式</strong>：−0.12/−0.14 元/kWh 落地后负价日策略空间。</li><li><strong>浙江 −200 下限与蒙西修订版</strong>：正式文本确认。</li><li><strong>现货基本规则</strong>：全国层对负价时段申报与结算的统一条款（仍为征求意见稿）。</li><li><strong>136 机制电量在负价日的结算口径</strong>：机制电量差价与负价时段的交互逐省明确。</li><li><strong>负价小时长期趋势</strong>：光伏渗透率抬升下各省负价小时统计（季度/年度口径，见 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历</a> 的海外对照）。</li></ol>
 <hr>
-<h2 id="s31">11. 来源与口径</h2>
+<h2 id="s32">11. 来源与口径</h2>
 <ul><li><strong>省级限价与负价规则</strong>：<a href="各省独立储能参与现货规则对照-2026-12.html">各省独立储能参与现货规则对照</a> 与本省档案（A/B，随省文件更新）。</li><li><strong>海外锚点</strong>：<a href="德国电力市场-2026-11.html">德国电力市场</a>、<a href="澳大利亚NEM电力市场-2026-11.html">澳大利亚NEM电力市场</a> 与 <a href="海外市场同口径快照与投决日历-2026-11.html">海外市场同口径快照与投决日历</a>（含级别标注）。</li><li>本页全部算例为 D 级合成，只演示方法；负价幅度、价差与增益不得直接引用为预期收益。</li></ul>
+<hr>
+<h2 id="s33">12. 版本与维护</h2>
+<ul><li><strong>2026-12-02</strong>：初版（四类情景、省级分布、海外锚点、标准卡、算例、回测方法）。</li><li><strong>2026-12-24</strong>：增补 §7.5 极端日风险预算表；数据截止仍为 2026-12-02，新增数字为 D 级合成。</li><li><strong>下次复核触发</strong>：山东/浙江/蒙西限价正式文本、现货基本规则、136 机制电量负价结算口径。</li></ul>
     </article>
 
     <section class="related" aria-labelledby="related-title">
@@ -203,17 +210,17 @@
         <a class="related-card" href="储能现货报价与SOC策略-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>储能现货报价与 SOC 策略：从能量圆柱到申报曲线</b>
-          <span>把独立储能参与现货的申报身份、SOC 约束下的全天优化、报价曲线构建、滚动修正与偏差风险拆开；与 EMS 调度模块的分工是：那边讲执行，这边讲报价。</span>
+          <span>把独立储能参与现货的申报身份、SOC 约束下的全天优化、报价曲线构建、滚动修正与偏差风险拆开；附两充两放 8 时段（96 点思路）D 级算例与三段阶梯报价曲线示例；与 EMS 调度模块的分工是：那边讲执行，这边讲报价。</span>
         </a>
         <a class="related-card" href="储能运营日课与复盘SOP-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>储能运营日课与复盘 SOP：从盘前计划到参数迭代</b>
-          <span>加深版：储能现货与辅助服务的完整作业手册——盘前五步展开为 22 项检查表、盘中六类触发器各配决策树与动作清单、T+1 七科目差异桥与三问归因、周/月/季参数迭代模板、角色分工与留痕规范、极端日预案与降额联动；阈值全部为 D 级示例口径，团队按本省规则校准。</span>
+          <span>加深版：储能现货与辅助服务的完整作业手册——盘前五步展开为 22 项检查表、盘中六类触发器各配决策树与动作清单、四类异常处置剧本、T+1 七科目差异桥与三问归因、一个完整交易日 D 级走查算例、周/月/季参数迭代模板与前后对比、角色分工与留痕规范、极端日预案与降额联动；阈值全部为 D 级示例口径，团队按本省规则校准。</span>
         </a>
         <a class="related-card" href="各省独立储能参与现货规则对照-2026-12.html">
           <span class="related-type">同区延伸</span>
           <b>各省独立储能参与现货规则对照</b>
-          <span>33 省全量对照：现货状态与申报/出清限价（元/MWh 全表）、容量电价与补偿、辅助服务与调频准入、身份与转独立框架，按「负价组/宽幅组/地板组/未运行组」四组解读对储能策略的含义；全国政策层（114/526/814 与现货基本规则草案）单列；省级参数以本省档案为准。</span>
+          <span>33 省全量对照：现货状态与申报/出清限价（元/MWh 全表）、容量电价与补偿（含 6 h 分母折算算例）、辅助服务与调频准入、身份与转独立框架，按「负价组/宽幅组/地板组/未运行组」四组解读并各配一个 D 级策略算例；全国政策层（114/526/814 与现货基本规则草案）单列；附每省摘要模板与更新时间列建议；省级参数以本省档案为准。</span>
         </a>
         <a class="related-card" href="现货出清与价格形成-2026-11.html">
           <span class="related-type">跨区对照</span>
@@ -270,18 +277,20 @@
             <li class="lv3"><a href="#s25">7.2 长假月度影响（演示口径）</a></li>
             <li class="lv3"><a href="#s26">7.3 极端日策略的回测方法</a></li>
             <li class="lv3"><a href="#s27">7.4 极端日与策略容量边界：长时 vs 短时（D 级演示）</a></li>
-            <li class="lv2"><a href="#s28">8. 十个常见坑</a></li>
-            <li class="lv2"><a href="#s29">9. 中外对照</a></li>
-            <li class="lv2"><a href="#s30">10. 观察点</a></li>
-            <li class="lv2"><a href="#s31">11. 来源与口径</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="19" data-more-label="展开 19 个小节" data-less-label="收起小节">展开 19 个小节</button>
+            <li class="lv3"><a href="#s28">7.5 极端日风险预算表（D 级）</a></li>
+            <li class="lv2"><a href="#s29">8. 十个常见坑</a></li>
+            <li class="lv2"><a href="#s30">9. 中外对照</a></li>
+            <li class="lv2"><a href="#s31">10. 观察点</a></li>
+            <li class="lv2"><a href="#s32">11. 来源与口径</a></li>
+            <li class="lv2"><a href="#s33">12. 版本与维护</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="20" data-more-label="展开 20 个小节" data-less-label="收起小节">展开 20 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-23" data-count="154">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
   <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
     <span class="cl-badge-ver">v2.21</span>
@@ -294,7 +303,7 @@
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
           <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 154 条记录</p>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -317,7 +326,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 154 条记录</span>
+        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
