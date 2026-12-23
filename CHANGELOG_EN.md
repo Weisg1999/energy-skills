@@ -1,6 +1,13 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.21**, data cutoff **2026-12-22**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.22**, data cutoff **2026-12-22**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-24 (v2.22 release: correctness review and wrap-up, v2.21 → v2.22)
+
+- **Review fixes (5)**: (1) Integrated Energy and Multi-energy Complementarity — restored the missing §1 and removed the duplicate §7 by shifting §2–§6 to §1–§5 and §5.1–§5.4 to §4.1–§4.4, keeping the business-model section as §7 and updating internal references; (2) Carbon Asset Project Development §6.1 — annual revenue at 72,000 t corrected from 5,760.0 to **576.0 万元** (NPV 4,120.5 万元 unchanged); (3) Middle East §2.3/§2.4 aligned — at 1.32 cents the 20-year static net is −$102 million, no longer described as "barely closing"; (4) Negative-price Playbook §7.5 — the limit-day opportunity-loss row now uses 140.8 MWh net opportunity loss (≈17.5 万元) instead of the wrong 4 h × 100 MW × 1,500 basis; (5) Glossary — two references corrected from §8 to §7 (the controlled abbreviation list is §7).
+- **Review passed**: all new grade-D examples were recomputed and are self-consistent (storage daily 27,136/24,422.4/23,135.2 CNY; spot 72,512; lease 570–870 万元/yr; ancillary 9,120 CNY/day; 6 h denominator 550/1,650 万元; four rule groups 60,096/76,416/53,376; carbon platform 1,011.9/1,020.9 t; precursor 3.36 tCO₂/t; allocation 6,923/3,077; carbon project 175.5/4,120.5 万元; park 4,244.8/13,035.2 t; load MAPE 1.81%/RMSE 2.06 MW; PICP/PINAW 80%/35.7%; shadow run 0.72 万元/day, 95% CI [0.28,1.16]; degradation 870.4/825.2 万元; demand-charge linkage −32.3 万元/yr).
+- **Release**: v2.21 → **v2.22**; README versions/badges/what's-new, 24 SKILL headers, `badge-version.svg` and the `check-consistency.mjs` version assertion updated; data cutoff stays 2026-12-22.
+- **Counts**: body 92,262 → **92,263 lines** (+1); sections 8,034; tables 2,724; code/diagram blocks 904; chunks 8,214; 186 modules, 33 instance packs; changelog records 155 → **156**.
 
 ### 2026-12-24 (24 modules deepened across storage, carbon, forecasting and overseas markets, plus glossary and 2026-12-24 review; version stays v2.21)
 

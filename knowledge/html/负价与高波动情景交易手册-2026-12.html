@@ -185,7 +185,7 @@
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>维度</th><th>短时 2 h（200 MWh）</th><th>长时 4 h（400 MWh）</th></tr></thead><tbody><tr><td>可覆盖触顶时长</td><td>2 h（放完即止）</td><td>4 h</td></tr><tr><td>极端日净额（演示）</td><td>140.8×1,500 − 160×200 − 退化 ≈ 17.5 万元</td><td>281.6×1,500 − 320×200 − 退化 ≈ 35.0 万元</td></tr><tr><td>负价持续日</td><td>满充一次后窗口用尽，后续负价无法再吃</td><td>窗口更长，可捕捉更多负价小时（仍受两充两放可行性约束）</td></tr><tr><td>常态日代价</td><td>固定成本低、利用率高</td><td>固定成本高、常态价差吃不满，收益更碎</td></tr></tbody></table></div>
 <ul><li><strong>结论</strong>：极端日的<strong>频率 × 持续时长</strong>决定时长选型的边际价值——上例每多 2 h 触顶覆盖约值 17.5 万元/极端日，但若全年只有两三个这样的极端日，长时的常态日劣势可能吞掉全部极端日优势；回测必须把&quot;极端日子样本&quot;与&quot;常态日子样本&quot;分开跑，再按极端日频率做期望加权。</li></ul>
 <h3 id="s28">7.5 极端日风险预算表（D 级）</h3>
-<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>最大亏损/机会损失路径</th><th style="text-align:right">金额（示例）</th><th style="text-align:right">预算上限</th><th>处置</th></tr></thead><tbody><tr><td>负价日申报失败</td><td>被迫以 450 元/MWh 充 160 MWh</td><td style="text-align:right">7.2 万元</td><td style="text-align:right">10 万元/日</td><td>启用人工申报预案，暂停追充</td></tr><tr><td>限价日全部流拍</td><td>错过 4 h × 100 MW × 1,500 元/MWh 的机会</td><td style="text-align:right">约 17.5 万元（机会损失）</td><td style="text-align:right">20 万元/日</td><td>保留 1–2 段防流拍，实时小单纠偏</td></tr><tr><td>寒潮降额未申报</td><td>偏差考核 + 少放电收入</td><td style="text-align:right">5–8 万元</td><td style="text-align:right">10 万元/日</td><td>降额即改申报，启动免考举证</td></tr><tr><td>长假 SOC 错配</td><td>开年低价被迫放电</td><td style="text-align:right">3–5 万元</td><td style="text-align:right">5 万元/日</td><td>节前重排 SOC 与检修，值班授权</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th>最大亏损/机会损失路径</th><th style="text-align:right">金额（示例）</th><th style="text-align:right">预算上限</th><th>处置</th></tr></thead><tbody><tr><td>负价日申报失败</td><td>被迫以 450 元/MWh 充 160 MWh</td><td style="text-align:right">7.2 万元</td><td style="text-align:right">10 万元/日</td><td>启用人工申报预案，暂停追充</td></tr><tr><td>限价日全部流拍</td><td>错过 140.8 MWh 放电窗口（净机会损失）</td><td style="text-align:right">约 17.5 万元（净机会损失）</td><td style="text-align:right">20 万元/日</td><td>保留 1–2 段防流拍，实时小单纠偏</td></tr><tr><td>寒潮降额未申报</td><td>偏差考核 + 少放电收入</td><td style="text-align:right">5–8 万元</td><td style="text-align:right">10 万元/日</td><td>降额即改申报，启动免考举证</td></tr><tr><td>长假 SOC 错配</td><td>开年低价被迫放电</td><td style="text-align:right">3–5 万元</td><td style="text-align:right">5 万元/日</td><td>节前重排 SOC 与检修，值班授权</td></tr></tbody></table></div>
 <ul><li>风险预算进日课 B1（§2.3 的日课清单）：单日最大可接受损失按上表设定，超限触发主管审批。</li><li>金额为 D 级合成示例；实际按本省限价、考核单价与场站容量重算。</li></ul>
 <hr>
 <h2 id="s29">8. 十个常见坑</h2>
@@ -290,10 +290,10 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.22" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="156">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.22）" title="查看更新记录（当前 v2.22）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.21</span>
+    <span class="cl-badge-ver">v2.22</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -302,8 +302,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.22</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.22 · 数据截止 2026-12-22 · 156 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -326,7 +326,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
+        <span data-changelog-meta>v2.22 · 2026-12-22 · 156 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

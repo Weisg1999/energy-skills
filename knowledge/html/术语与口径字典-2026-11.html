@@ -107,10 +107,10 @@
     </details>
 
     <article class="prose">
-<aside class="note note-head"><p>定位：十一市场模块、八篇横向专题与碳市场笔记里出现的高频缩写，同名异义风险集中在「容量」「均价」「储能存量」「证书」四类。本字典只给<strong>定义、口径边界、易混项与归属模块</strong>；具体规则、价格与日期一律回原模块查，不在本表复述。</p><p>用法：引用一个数字前，先在这里确认它的口径；横向比较前，先确认两侧是不是同一个口径。§8 的受控缩写清单由 <code>scripts/credibility.mjs</code> 校验，新增易混缩写时同步本表。</p></aside>
+<aside class="note note-head"><p>定位：十一市场模块、八篇横向专题与碳市场笔记里出现的高频缩写，同名异义风险集中在「容量」「均价」「储能存量」「证书」四类。本字典只给<strong>定义、口径边界、易混项与归属模块</strong>；具体规则、价格与日期一律回原模块查，不在本表复述。</p><p>用法：引用一个数字前，先在这里确认它的口径；横向比较前，先确认两侧是不是同一个口径。§7 的受控缩写清单由 <code>scripts/credibility.mjs</code> 校验，新增易混缩写时同步本表。</p></aside>
 <hr>
 <h2 id="s1">0. 三条读法</h2>
-<ol><li><strong>缩写不是术语</strong>：同一个缩写在不同市场可能指不同东西（<code>RTE</code> 在法国是输电网运营商，在储能建模里是 round-trip efficiency；<code>CRM</code> 在比利时是容量机制，在电力零售里是客户关系管理）。本表按「市场 + 上下文」给定义。</li><li><strong>口径优先于数值</strong>：<code>容量</code> 至少有铭牌、并网、de-rated、ELCC、NQC 五种；<code>均价</code> 至少有日前、实时、系统价、PUN、负荷加权 LMP 五种。不加口径的数字不能横比。</li><li><strong>不做全站缩写强校验</strong>：全站大写串里包含 MW/MWh/GW 等通用单位、<code>GB/T</code> 标准号、<code>A/B/C/D</code> 来源分级与大量机构简称变体，若要求「任意缩写必须可查」会产生大量误报。校验只覆盖 §8 的受控清单（高频且易混者），并反向要求清单里的每条都在别的模块里真的出现过。</li></ol>
+<ol><li><strong>缩写不是术语</strong>：同一个缩写在不同市场可能指不同东西（<code>RTE</code> 在法国是输电网运营商，在储能建模里是 round-trip efficiency；<code>CRM</code> 在比利时是容量机制，在电力零售里是客户关系管理）。本表按「市场 + 上下文」给定义。</li><li><strong>口径优先于数值</strong>：<code>容量</code> 至少有铭牌、并网、de-rated、ELCC、NQC 五种；<code>均价</code> 至少有日前、实时、系统价、PUN、负荷加权 LMP 五种。不加口径的数字不能横比。</li><li><strong>不做全站缩写强校验</strong>：全站大写串里包含 MW/MWh/GW 等通用单位、<code>GB/T</code> 标准号、<code>A/B/C/D</code> 来源分级与大量机构简称变体，若要求「任意缩写必须可查」会产生大量误报。校验只覆盖 §7 的受控清单（高频且易混者），并反向要求清单里的每条都在别的模块里真的出现过。</li></ol>
 <hr>
 <h2 id="s2">1. 容量与降额口径族</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>缩写</th><th>英文全称</th><th>中文</th><th>定义与口径边界</th><th>易混项</th><th>主要模块</th></tr></thead><tbody><tr><td>—</td><td>nameplate capacity</td><td>铭牌容量</td><td>设备标称额定功率，<strong>不等于</strong>可获容量收入的容量</td><td>并网容量、de-rated</td><td>容量机制横向对照、海外储能业务</td></tr><tr><td>—</td><td>connection / grid capacity</td><td>并网容量</td><td>接入许可允许的功率，可能大于或小于铭牌</td><td>铭牌、已授接入权</td><td>海外并网与合规、同口径快照</td></tr><tr><td>de-rated</td><td>de-rated capacity</td><td>降额容量</td><td>按可靠性贡献折算后的容量，容量市场按此付费</td><td>ELCC、NQC、铭牌</td><td>容量机制横向对照、英国/波兰/法国模块</td></tr><tr><td>ELCC</td><td>Effective Load Carrying Capability</td><td>有效载荷能力</td><td>概率化可靠性贡献，随时长与系统充裕度变化；<strong>不是固定系数</strong></td><td>de-rated、降额系数</td><td>容量机制横向对照、美国 PJM 段</td></tr><tr><td>NQC</td><td>Net Qualifying Capacity</td><td>净合格容量</td><td>CAISO RA 小时切片下的合格容量</td><td>ELCC、QC</td><td>美国电力市场、容量机制横向对照</td></tr><tr><td>rMW</td><td>reduced MW</td><td>降额兆瓦</td><td>德国 StromVKG 长时招标的计量单位（4,500 rMW 是降额后容量）</td><td>MW、铭牌 GW</td><td>德国电力市场、容量机制横向对照</td></tr><tr><td>firm power</td><td>firm power</td><td>可靠容量</td><td>西班牙 TED/966/2026 拍卖标的（MW），按 firmness coefficient 折算</td><td>de-rated、装机</td><td>西班牙电力市场、跨国 PPA 与绿证</td></tr><tr><td>KWD</td><td>współczynnik korekcyjny</td><td>降额系数（波兰）</td><td>按拍卖场次分别设定；2025-12 主拍卖 / 2030 交付年 13.39%（C），2027 T-1 沿用 95%，2029 主拍卖 61.3%</td><td>跨场次混用</td><td>波兰电力市场、容量机制横向对照</td></tr><tr><td>IPC</td><td>Intermediate Price Cap</td><td>中间价格上限</td><td>比利时 CRM 中一年期/存量机组适用的较低报价上限</td><td>GAPC、全局上限</td><td>比利时与北欧电力市场</td></tr><tr><td>GAPC</td><td>Global Auction Price Cap</td><td>全局拍卖价格上限</td><td>比利时 CRM 对所有报价适用的上限</td><td>IPC</td><td>比利时与北欧电力市场</td></tr></tbody></table></div>
@@ -206,10 +206,10 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.21" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="155">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.21）" title="查看更新记录（当前 v2.21）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.22" data-cutoff="2026-12-22" data-latest="2026-12-24" data-count="156">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.22）" title="查看更新记录（当前 v2.22）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.21</span>
+    <span class="cl-badge-ver">v2.22</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -218,8 +218,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.21</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.21 · 数据截止 2026-12-22 · 155 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.22</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.22 · 数据截止 2026-12-22 · 156 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -242,7 +242,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.21 · 2026-12-22 · 155 条记录</span>
+        <span data-changelog-meta>v2.22 · 2026-12-22 · 156 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
