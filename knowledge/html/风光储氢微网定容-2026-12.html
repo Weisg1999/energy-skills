@@ -91,7 +91,7 @@
       <p class="lede">风光储氢微网的定容方法：并网按经济性、离网按可靠性，先定负荷与 LPSP/自给率/弃电率目标，再依次定风光、电池、电解槽、储氢与燃料电池；给 LCOH/LCOE 公式、季节平衡与机会成本处理、敏感性框架，以及 60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢的 D 级定容算例。</p>
       <p class="hook">氢能与微电网（P1）</p>
       <div class="tags"><span class="tag">定容</span><span class="tag">风光储氢</span><span class="tag">微网</span><span class="tag">LPSP</span><span class="tag">自给率</span><span class="tag">弃电率</span><span class="tag">LCOH</span><span class="tag">LCOE</span><span class="tag">季节平衡</span><span class="tag">机会成本</span><span class="tag">敏感性</span></div>
-      <div class="doc-meta"><span>约 5.6k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+      <div class="doc-meta"><span>约 9.3k 字</span><span>阅读约 17 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -100,13 +100,13 @@
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s5">1. 并网 vs 离网：两套定容逻辑</a></li>
             <li class="lv2"><a href="#s6">2. 目标函数与约束</a></li>
-            <li class="lv2"><a href="#s10">3. 定容步骤</a></li>
-            <li class="lv2"><a href="#s13">4. 季节平衡与机会成本</a></li>
-            <li class="lv2"><a href="#s16">5. 经济性：LCOH 与 LCOE</a></li>
-            <li class="lv2"><a href="#s17">6. 敏感性框架</a></li>
-            <li class="lv2"><a href="#s18">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</a></li>
-            <li class="lv2"><a href="#s22">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s23">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv2"><a href="#s11">3. 定容步骤</a></li>
+            <li class="lv2"><a href="#s15">4. 季节平衡与机会成本</a></li>
+            <li class="lv2"><a href="#s19">5. 经济性：LCOH 与 LCOE</a></li>
+            <li class="lv2"><a href="#s21">6. 敏感性框架</a></li>
+            <li class="lv2"><a href="#s23">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</a></li>
+            <li class="lv2"><a href="#s29">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s30">9. 待核实 / 来源与版本维护</a></li>
       </ol>
     </details>
 
@@ -145,48 +145,99 @@
 <p>其中 r 为折现率（常用 6–8%，C），n 为寿命期（光伏 25 年、风电 20–25 年、电解槽 15–20 年、电池 10–15 年、储氢 20–25 年，B/C）。不同设备寿命不同时，应分别年化，不要用一个 n 打包。</p>
 <h3 id="s9">2.3 约束清单</h3>
 <ul><li>功率平衡：每个时段 供电 + 放电 + 燃料电池 = 负荷 + 充电 + 电解槽 + 弃电。</li><li>电解槽：P_min ≤ P_el(t) ≤ P_max；爬坡约束；启停次数约束；最小运行/停机时间。</li><li>储氢：0 ≤ S_H2(t) ≤ S_max；日/周/季末库存约束；自放率；最低压力死体积。</li><li>电池：SOC 上下限、充放电功率、循环寿命与退化。</li><li>燃料电池：最小/最大出力、爬坡、启停、寿命。</li><li>可靠性：离网 LPSP ≤ 目标；备用容量 ≥ 最大单机故障或最大负荷波动。</li><li>并网：变压器容量、馈线容量、功率因数、谐波与电压偏差（见并网测试篇）。</li></ul>
+<h3 id="s10">2.4 全年 8,760 h 时序仿真伪代码</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>输入：8760×Δt 风光出力、负荷、电价、设备参数、初始 SOC
+for t in 1..T:
+    净负荷 = 负荷(t) − 风光(t)
+    若 净负荷 &gt; 0:
+        优先电池放电 <span class="d-arrow">→</span> 燃料电池 <span class="d-arrow">→</span> 电网购电/切负荷
+    否则:
+        优先电池充电 <span class="d-arrow">→</span> 电解槽（受最低负荷/爬坡/储氢上限）<span class="d-arrow">→</span> 弃电
+    更新 SOC_bat(t)、S_H2(t)、设备启停状态、寿命计数
+    统计：购电量、弃电量、失负荷电量、产氢量
+LPSP = Σ失负荷电量 / Σ负荷电量
+自给率 = (1 − 购电量 / 负荷电量) × 100%
+弃电率 = 弃电量 / 可发新能源电量 × 100%</pre>
+    </div>
+  </figure>
+<aside class="note"><p>仿真步长建议 15 min；至少做 8,760 h 全年与&quot;连续 3–7 天无风/阴雨&quot;极端场景，且<strong>年末库存约束</strong>要显式设置。</p></aside>
 <hr>
-<h2 id="s10">3. 定容步骤</h2>
-<h3 id="s11">3.1 七步法</h3>
+<h2 id="s11">3. 定容步骤</h2>
+<h3 id="s12">3.1 七步法</h3>
 <ol><li><strong>定负荷</strong>：全年 8,760 h 负荷曲线 + 最大负荷 + 增长裕度；离网另加海水淡化/热负荷。</li><li><strong>定可靠性目标</strong>：离网定 LPSP（如 0.5%）与最长无风/阴雨天数（如 3–7 天，C）；并网定自给率与弃电率目标。</li><li><strong>定风光</strong>：按资源与可用土地/海域定容量，先做全年出力曲线。</li><li><strong>定电池</strong>：按日内波动、峰谷差与调频需求定功率与时长（常用 2–4 h）。</li><li><strong>定电解槽</strong>：取弃电功率 P50–P80 分位作为起点；再按氢需求与利用小时修正；混合 ALK+PEM 时按波动段分给 PEM。</li><li><strong>定储氢</strong>：按最长能量缺口与产销平衡定；离网按连续无风/阴雨场景校核。</li><li><strong>定燃料电池/备用</strong>：离网按最大缺口与 N-1 定；并网按调峰/热电/备用定；最后做全年时序仿真与敏感性。</li></ol>
-<h3 id="s12">3.2 快速估算公式</h3>
+<h3 id="s13">3.2 快速估算公式</h3>
 <pre tabindex="0"><code>电解槽容量 ≈ min(弃电功率 P80 分位, 年弃电量 ÷ 目标利用小时)
 储氢量 ≈ 最长缺口电量 ÷ (33.3 kWh/kg × 燃料电池效率 × 可用系数)
 燃料电池容量 ≈ max(最大缺口功率, 负荷 × 备用系数 − 电池放电功率)</code></pre>
 <aside class="note"><p>快速估算只用于初选；最终容量必须用全年时序仿真（15 min 或小时级）与极端场景校核。</p></aside>
+<h3 id="s14">3.3 电解槽容量分位法与混合比例（D 级合成）</h3>
+<p><strong>假设</strong>：某微网年可消纳弃电总量 40 GWh，弃电功率分位 P50=6 MW、P80=3 MW、P90=1.5 MW；分别按分位值配电解槽，利用小时按&quot;弃电越少、利用越高&quot;取 4,200 / 5,400 / 6,300 h。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>分位</th><th style="text-align:right">弃电功率 MW</th><th style="text-align:right">年利用小时</th><th style="text-align:right">年吸电 GWh</th><th style="text-align:right">年制氢 t</th><th style="text-align:right">相对弃电 40 GWh 的消纳</th></tr></thead><tbody><tr><td>P50</td><td style="text-align:right">6.0</td><td style="text-align:right">4,200</td><td style="text-align:right">25.2</td><td style="text-align:right">458.2</td><td style="text-align:right">63.0%</td></tr><tr><td>P80</td><td style="text-align:right">3.0</td><td style="text-align:right">5,400</td><td style="text-align:right">16.2</td><td style="text-align:right">294.5</td><td style="text-align:right">40.5%</td></tr><tr><td>P90</td><td style="text-align:right">1.5</td><td style="text-align:right">6,300</td><td style="text-align:right">9.45</td><td style="text-align:right">171.8</td><td style="text-align:right">23.6%</td></tr></tbody></table></div>
+<ul><li><strong>容量分位不是越大越好</strong>：P50 容量大但利用率低，CAPEX 摊薄差；P90 利用率高但吃得少，弃电仍多。工程上常用 P80 作起点，再用边际收益/边际成本（多 1 MW 电解槽的增量氢收入 vs 增量 CAPEX）迭代。</li><li><strong>混合比例</strong>：P80 容量中，ALK 占 70%、PEM 占 30%（4.5:1.5 到 7:3）较常见；PEM 负责低功率段与爬坡，ALK 负责基荷。比例必须用 15 min 弃电分布仿真，不可按经验拍板。</li></ul>
 <hr>
-<h2 id="s13">4. 季节平衡与机会成本</h2>
-<h3 id="s14">4.1 季节平衡</h3>
+<h2 id="s15">4. 季节平衡与机会成本</h2>
+<h3 id="s16">4.1 季节平衡</h3>
 <ul><li><strong>跨日</strong>：夜间/阴天缺口用储氢 + 电池；储氢按 1–3 天缺口。</li><li><strong>跨周</strong>：连续无风/阴雨 3–7 天，储氢按 50–150 h 放电时长校核。</li><li><strong>跨季</strong>：风光小发季（如冬季/梅雨）缺口用夏季富余氢补充；需要大容量储氢（盐穴/液态/氨）才经济。</li></ul>
-<h3 id="s15">4.2 机会成本</h3>
+<h3 id="s17">4.2 机会成本</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>电源来源</th><th>制氢用电的机会成本</th></tr></thead><tbody><tr><td>弃电</td><td>近似为 0 或少量弃电管理成本；但要注意&quot;配氢后弃电减少&quot;的边际</td></tr><tr><td>电网低谷电</td><td>低谷电价 + 输配电价 + 基金附加（按当地目录/市场规则）</td></tr><tr><td>市场化购电</td><td>现货/中长期电价 + 偏差考核风险</td></tr><tr><td>本可上网的新能源</td><td>上网电价/机制电价或现货价格 − 偏差成本</td></tr></tbody></table></div>
 <aside class="note"><p>常见错误：把&quot;本可上网的电&quot;按弃电零成本算，导致 LCOH 低估 30–50%；正确做法是按<strong>同一电价口径</strong>做基准与增量对比。</p></aside>
+<h3 id="s18">4.3 跨季平衡算例：夏季缺口靠冬季氢（D 级合成）</h3>
+<p><strong>假设</strong>：风电 80 MW、光伏 100 MW、负荷 45 MW；分季 CF：Q1 风 0.55/光 0.08，Q2 0.35/0.18，Q3 0.20/0.24，Q4 0.45/0.13；电耗 55 kWh/kg，FC 效率 50% LHV。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>季度</th><th style="text-align:right">天数</th><th style="text-align:right">风电 MWh</th><th style="text-align:right">光伏 MWh</th><th style="text-align:right">发电 MWh</th><th style="text-align:right">负荷 MWh</th><th style="text-align:right">盈亏 MWh</th></tr></thead><tbody><tr><td>Q1</td><td style="text-align:right">90</td><td style="text-align:right">95,040</td><td style="text-align:right">17,280</td><td style="text-align:right">112,320</td><td style="text-align:right">97,200</td><td style="text-align:right">+15,120</td></tr><tr><td>Q2</td><td style="text-align:right">91</td><td style="text-align:right">61,152</td><td style="text-align:right">39,312</td><td style="text-align:right">100,464</td><td style="text-align:right">98,280</td><td style="text-align:right">+2,184</td></tr><tr><td>Q3</td><td style="text-align:right">92</td><td style="text-align:right">35,328</td><td style="text-align:right">52,992</td><td style="text-align:right">88,320</td><td style="text-align:right">99,360</td><td style="text-align:right">−11,040</td></tr><tr><td>Q4</td><td style="text-align:right">92</td><td style="text-align:right">79,488</td><td style="text-align:right">28,704</td><td style="text-align:right">108,192</td><td style="text-align:right">99,360</td><td style="text-align:right">+8,832</td></tr><tr><td><strong>全年</strong></td><td style="text-align:right"><strong>365</strong></td><td style="text-align:right"><strong>271,008</strong></td><td style="text-align:right"><strong>138,288</strong></td><td style="text-align:right"><strong>409,296</strong></td><td style="text-align:right"><strong>394,200</strong></td><td style="text-align:right"><strong>+15,096</strong></td></tr></tbody></table></div>
+<p><strong>跨季储能校核</strong>：</p>
+<ul><li>Q3 缺口 11,040 MWh；按 FC 效率 50%、16.65 kWh/kg 计，需氢 11,040,000 ÷ 16.65 = 663.1 t。</li><li>制取 663.1 t 氢需电 663,100 × 55 = 36,468 MWh；非 Q3 富余只有 15,120 + 2,184 + 8,832 = 26,136 MWh，<strong>差 10,332 MWh</strong>。</li><li>用满 26,136 MWh 富余只能制氢 475.2 t，可发电 7,912 MWh，Q3 仍缺 3,128 MWh；需要扩容风光、电网补充或切负荷。</li><li>663 t 氢按 300 元/kg 的高压气态储氢投资约 19,893 万元，说明跨季场景必须优先考虑盐穴/液氢/氨等低成本路线（第 4 篇）。</li></ul>
 <hr>
-<h2 id="s16">5. 经济性：LCOH 与 LCOE</h2>
+<h2 id="s19">5. 经济性：LCOH 与 LCOE</h2>
 <pre tabindex="0"><code>LCOH = (CAPEX_elz × CRF + O&amp;M_elz + 电费 + 水费 + 压缩/储运) ÷ 年产氢量
 LCOE = (CAPEX_系统 × CRF + O&amp;M_系统 + 购电/燃料) ÷ 年供电量</code></pre>
 <ul><li><strong>LCOH 分母</strong>：写清&quot;产出氢&quot;还是&quot;外售氢&quot;；含不含压缩、储运、加注。</li><li><strong>LCOE 边界</strong>：如果系统同时供电与制氢，要按电量/成本分摊或做&quot;系统总成本 − 氢收入&quot;的净供电成本。</li><li><strong>氢收入</strong>：外售氢、合成氨/甲醇、热电联供、容量/辅助服务、绿证/碳收益都要单列并做排他。</li></ul>
+<h3 id="s20">5.1 供电 LCOE 与制氢 LCOH 分开算（D 级合成）</h3>
+<p>以第 7 节系统为例（60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢 + 5 MW FC + 20 MW/40 MWh 电池）：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>分系统</th><th style="text-align:right">CAPEX 万元</th><th style="text-align:right">年化 CAPEX+O&amp;M 万元</th><th>年产出</th><th style="text-align:right">单位成本</th></tr></thead><tbody><tr><td>风光储供电部分</td><td style="text-align:right">48,000</td><td style="text-align:right">5,848.8</td><td>87.6 GWh</td><td style="text-align:right"><strong>LCOE 0.67 元/kWh</strong></td></tr><tr><td>制氢/储氢/FC 部分</td><td style="text-align:right">12,600</td><td style="text-align:right">1,535.3</td><td>2,763.6 t H₂</td><td style="text-align:right">不含电 LCOH 0.56 万元/t</td></tr><tr><td>制氢部分 + 机会成本电费</td><td style="text-align:right">12,600</td><td style="text-align:right">1,535.3 + 4,560.0</td><td>2,763.6 t H₂</td><td style="text-align:right"><strong>LCOH 22.1 元/kg</strong></td></tr></tbody></table></div>
+<ul><li><strong>风光储 CAPEX 假设</strong>：风电 5,000 元/kW、光伏 3,500 元/kW、电池 1,000 元/kWh；制氢系统 CAPEX：电解槽 8,000 + 储氢 600 + FC 4,000 万元；年化统一按 20 年、8% 简化（实际应按设备寿命分别年化）。</li><li><strong>读法</strong>：0.67 元/kWh 的供电 LCOE 高于多数地区电网电价，说明并网型项目不应按离网思路把风光储配到 100% 自给；并网时应缩小风光容量、提高自用比例，离网时才承担高 LCOE。</li><li>22.1 元/kg 比第 7.3 节的 20.5 元/kg 高，是因为把储氢与 FC 的 CAPEX 也算进制氢系统；<strong>LCOH 边界不同，数字不可直接比较</strong>。</li></ul>
 <hr>
-<h2 id="s17">6. 敏感性框架</h2>
+<h2 id="s21">6. 敏感性框架</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>变量</th><th>变化</th><th>对 LCOH 的影响</th><th>对定容的影响</th></tr></thead><tbody><tr><td>电价/机会成本</td><td>±0.10 元/kWh</td><td>高（线性）</td><td>决定电解槽是否开得起</td></tr><tr><td>电解槽利用小时</td><td>6,000 → 8,000 h</td><td>中</td><td>决定电解槽容量与储氢</td></tr><tr><td>电解槽 CAPEX</td><td>±30%</td><td>中</td><td>影响 ALK/PEM 选择</td></tr><tr><td>储氢 CAPEX</td><td>±50%</td><td>低—中（长时场景高）</td><td>决定储氢时长上限</td></tr><tr><td>燃料电池效率</td><td>45% → 60%</td><td>中</td><td>影响储氢量与备用量</td></tr><tr><td>折现率</td><td>6% → 8%</td><td>中</td><td>影响 CAPEX 重/轻方案排序</td></tr><tr><td>氢价</td><td>20 → 30 元/kg</td><td>不改变 LCOH，改变 IRR</td><td>决定项目是否可投</td></tr></tbody></table></div>
 <aside class="note"><p>敏感性分析要<strong>同时看 LCOH 与 IRR</strong>：LCOH 低不代表项目可投（还要看氢价、消纳与合同）；IRR 高也可能来自补贴假设。</p></aside>
+<h3 id="s22">6.1 多因素敏感性矩阵（LCOH，元/kg）</h3>
+<p>以 7.3 节 20 MW 电解槽、CAPEX 8,000 万元、O&amp;M 160 万元/年为基础，按电价与利用小时组合：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>电价 \ 利用小时</th><th style="text-align:right">6,000 h</th><th style="text-align:right">7,000 h</th><th style="text-align:right">8,000 h</th></tr></thead><tbody><tr><td>0.20 元/kWh</td><td style="text-align:right">16.0</td><td style="text-align:right">15.3</td><td style="text-align:right">14.8</td></tr><tr><td>0.30 元/kWh</td><td style="text-align:right">21.5</td><td style="text-align:right">20.8</td><td style="text-align:right">20.3</td></tr><tr><td>0.40 元/kWh</td><td style="text-align:right">27.0</td><td style="text-align:right">26.3</td><td style="text-align:right">25.8</td></tr></tbody></table></div>
+<ul><li>电价从 0.20 升到 0.40，LCOH 上升约 11 元/kg；利用小时从 6,000 升到 8,000，LCOH 仅降约 1.2 元/kg。<strong>电价是第一敏感变量，利用率是第二，CAPEX 是第三</strong>。</li><li>若氢价 25 元/kg，只有电价 ≤0.30–0.35 元/kWh 的组合能覆盖 LCOH；电价 0.40 时全部亏损。</li></ul>
 <hr>
-<h2 id="s18">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</h2>
+<h2 id="s23">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</h2>
 <p><strong>假设（D 级合成，仅演示口径）</strong>：风电 60 MW、CF 0.35；光伏 40 MW、CF 0.16；负荷 10 MW 恒定（年 87.6 GWh）；电解槽 20 MW，年利用 7,600 h；系统电耗 55 kWh/kg；电解槽 CAPEX 4,000 元/kW（合计 8,000 万元），O&amp;M 2%/年，折现率 8%，寿命 15 年；制氢用电机会成本 0.30 元/kWh；储氢 20 t（可用），燃料电池 5 MW；电池 20 MW/40 MWh。</p>
-<h3 id="s19">7.1 电量平衡</h3>
+<h3 id="s24">7.1 电量平衡</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">数值</th><th>计算</th></tr></thead><tbody><tr><td>风电年发电</td><td style="text-align:right">184.0 GWh</td><td>60 × 8,760 × 0.35</td></tr><tr><td>光伏年发电</td><td style="text-align:right">56.1 GWh</td><td>40 × 8,760 × 0.16</td></tr><tr><td>风光合计</td><td style="text-align:right">240.0 GWh</td><td>184.0 + 56.1</td></tr><tr><td>年负荷</td><td style="text-align:right">87.6 GWh</td><td>10 × 8,760</td></tr><tr><td>富余电量</td><td style="text-align:right">152.4 GWh</td><td>240.0 − 87.6</td></tr><tr><td>电解槽用电</td><td style="text-align:right">152.0 GWh</td><td>20 × 7,600</td></tr><tr><td>年制氢量</td><td style="text-align:right">2,763.6 t</td><td>152,000,000 ÷ 55 ÷ 1,000</td></tr><tr><td>弃电</td><td style="text-align:right">0.4 GWh</td><td>152.4 − 152.0</td></tr><tr><td>弃电率</td><td style="text-align:right">0.2%</td><td>0.4 ÷ 240.0</td></tr></tbody></table></div>
-<h3 id="s20">7.2 储氢与备用</h3>
+<h3 id="s25">7.2 储氢与备用</h3>
 <ul><li>20 t 氢按 33.3 kWh/kg LHV 约 666 MWh 化学能；燃料电池 5 MW、效率 50%，可发电约 333 MWh，持续 66.6 h（5 MW 满载）。</li><li>若负荷 10 MW、风光全停，5 MW 燃料电池可保 50% 负荷约 66.6 h；剩余缺口由电池（40 MWh，满功率 2 h）与负荷分级保障。</li><li>离网版本需按 LPSP ≤ 0.5% 做 8,760 h 仿真；本算例为并网型，储氢 20 t 只作为示范规模，不作为可靠性结论。</li></ul>
-<h3 id="s21">7.3 LCOH 与敏感性</h3>
+<h3 id="s26">7.3 LCOH 与敏感性</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">数值</th></tr></thead><tbody><tr><td>电解槽 CAPEX</td><td style="text-align:right">8,000 万元</td></tr><tr><td>CRF（8%，15 年）</td><td style="text-align:right">0.1168</td></tr><tr><td>年化 CAPEX</td><td style="text-align:right">934.6 万元</td></tr><tr><td>O&amp;M（2%）</td><td style="text-align:right">160.0 万元</td></tr><tr><td>电费（152 GWh × 0.30 元/kWh）</td><td style="text-align:right">4,560.0 万元</td></tr><tr><td>年总成本</td><td style="text-align:right">5,654.6 万元</td></tr><tr><td>年制氢量</td><td style="text-align:right">2,763.6 t</td></tr><tr><td><strong>LCOH</strong></td><td style="text-align:right"><strong>2.05 万元/t ≈ 20.5 元/kg</strong></td></tr></tbody></table></div>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th style="text-align:right">电价 0.20</th><th style="text-align:right">电价 0.30</th><th style="text-align:right">电价 0.40</th><th style="text-align:right">6,000 h</th><th style="text-align:right">8,000 h</th></tr></thead><tbody><tr><td>年产氢量（t）</td><td style="text-align:right">2,763.6</td><td style="text-align:right">2,763.6</td><td style="text-align:right">2,763.6</td><td style="text-align:right">2,181.8</td><td style="text-align:right">2,909.1</td></tr><tr><td>LCOH（元/kg）</td><td style="text-align:right">15.0</td><td style="text-align:right">20.5</td><td style="text-align:right">26.0</td><td style="text-align:right">21.5</td><td style="text-align:right">20.3</td></tr></tbody></table></div>
 <p><strong>读法</strong>：电价每上涨 0.10 元/kWh，LCOH 上升约 5.5 元/kg；利用小时从 7,600 降到 6,000 只让 LCOH 上升约 1.0 元/kg（因为电费随产量下降），说明<strong>电价才是第一敏感变量</strong>，CAPEX 与利用率是第二梯队。</p>
+<h3 id="s27">7.4 离网 LPSP 校核：72 h 无风无光（D 级合成）</h3>
+<p><strong>假设</strong>：负荷 10 MW 恒定（年 87.6 GWh）；电池 20 MW/40 MWh；5 MW 燃料电池 + 20 t 可用氢；事件为连续 72 h 无风无光。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th>计算</th><th style="text-align:right">结果</th></tr></thead><tbody><tr><td>72 h 负荷电量</td><td>10 × 72</td><td style="text-align:right">720 MWh</td></tr><tr><td>电池可放电量</td><td>40 MWh × 可用系数 1.0</td><td style="text-align:right">40 MWh</td></tr><tr><td>20 t 氢可发电量</td><td>20,000 × 16.65 ÷ 1,000</td><td style="text-align:right">333 MWh</td></tr><tr><td>可保供电量</td><td>40 + 333</td><td style="text-align:right">373 MWh</td></tr><tr><td>事件内缺口</td><td>720 − 373</td><td style="text-align:right">347 MWh</td></tr><tr><td>事件内失负荷比例</td><td>347 ÷ 720</td><td style="text-align:right">48.2%</td></tr><tr><td>按 1 次/年折算的年 LPSP</td><td>347 ÷ 87,600</td><td style="text-align:right">0.40%</td></tr><tr><td>按 2 次/年折算的年 LPSP</td><td>694 ÷ 87,600</td><td style="text-align:right">0.79%</td></tr></tbody></table></div>
+<p><strong>读法</strong>：20 t 储氢 + 40 MWh 电池只能把&quot;一年一次 72 h 事件&quot;的年 LPSP 压到 0.40%，两次就超 0.5%；若要按 N-1 保供，需增储氢到 40 t 以上、或增 FC/可中断负荷。注意 LPSP 是电量口径，还要校核最大功率缺口与切负荷顺序。</p>
+<h3 id="s28">7.5 储氢时长与容量/投资（D 级合成）</h3>
+<p><strong>假设</strong>：燃料电池 5 MW 满载，耗氢 16.65 kWh/kg；高压气态储氢 300 元/kg（B/C 级假设）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>放电时长</th><th style="text-align:right">需氢 t</th><th style="text-align:right">储氢 CAPEX 万元</th><th>适用场景</th></tr></thead><tbody><tr><td>24 h</td><td style="text-align:right">7.2</td><td style="text-align:right">216</td><td>日内/跨日</td></tr><tr><td>72 h</td><td style="text-align:right">21.6</td><td style="text-align:right">649</td><td>连续无风/阴雨 3 天</td></tr><tr><td>168 h</td><td style="text-align:right">50.5</td><td style="text-align:right">1,514</td><td>跨周</td></tr><tr><td>720 h（30 天）</td><td style="text-align:right">216.2</td><td style="text-align:right">6,486</td><td>跨月/季节（高压气态不经济）</td></tr></tbody></table></div>
+<aside class="note"><p>20 t 储氢对应约 66.6 h 的 5 MW FC 放电，处于 72 h 附近；跨季需要 200 t 以上，必须换盐穴/液氢/氨（第 4 篇）。储氢成本是长时场景的主要变量，不能只看电解槽 CAPEX。</p></aside>
 <hr>
-<h2 id="s22">8. 常见坑（10 条）</h2>
-<ol><li><strong>用年均电量定电解槽</strong>：忽略弃电功率分布，导致电解槽长期低负荷或频繁启停。</li><li><strong>离网不校核连续无风/阴雨</strong>：只做日均平衡，遇到 3–5 天无风就失负荷。</li><li><strong>储氢不计可用系数与死体积</strong>：标称 20 t 实际可用可能只有 18 t 左右。</li><li><strong>LCOH 分母混用</strong>：产出氢与外售氢、含不含压缩储运不一致，结果无法比较。</li><li><strong>把可上网电量按弃电零成本算</strong>：LCOH 低估，项目投产后亏损。</li><li><strong>CAPEX 打包年化</strong>：不同设备寿命不同，用一个 n 会低估或高估年化成本。</li><li><strong>忽略电池与氢的重复配置</strong>：电池 4 h + 氢 100 h 有分工，但都按&quot;备用&quot;计收益会重复。</li><li><strong>并网按离网保供配氢</strong>：电网可兜底时，氢的容量价值被高估。</li><li><strong>敏感性只做单因素</strong>：电价与利用小时、CAPEX 与折现率往往联动，应做组合情景。</li><li><strong>定容完成不做全年校核</strong>：容量是&quot;算&quot;出来的，但必须用全年 8,760 h 时序与极端场景&quot;验&quot;一遍。</li></ol>
+<h2 id="s29">8. 常见坑（15 条）</h2>
+<ol><li><strong>用年均电量定电解槽</strong>：忽略弃电功率分布，导致电解槽长期低负荷或频繁启停。</li><li><strong>离网不校核连续无风/阴雨</strong>：只做日均平衡，遇到 3–5 天无风就失负荷。</li><li><strong>储氢不计可用系数与死体积</strong>：标称 20 t 实际可用可能只有 18 t 左右。</li><li><strong>LCOH 分母混用</strong>：产出氢与外售氢、含不含压缩储运不一致，结果无法比较。</li><li><strong>把可上网电量按弃电零成本算</strong>：LCOH 低估，项目投产后亏损。</li><li><strong>CAPEX 打包年化</strong>：不同设备寿命不同，用一个 n 会低估或高估年化成本。</li><li><strong>忽略电池与氢的重复配置</strong>：电池 4 h + 氢 100 h 有分工，但都按&quot;备用&quot;计收益会重复。</li><li><strong>并网按离网保供配氢</strong>：电网可兜底时，氢的容量价值被高估。</li><li><strong>敏感性只做单因素</strong>：电价与利用小时、CAPEX 与折现率往往联动，应做组合情景。</li><li><strong>定容完成不做全年校核</strong>：容量是&quot;算&quot;出来的，但必须用全年 8,760 h 时序与极端场景&quot;验&quot;一遍。</li><li><strong>把跨季缺口按年富余量除</strong>：年富余 15 GWh 不等于能补 11 GWh 缺口，效率只有 30% 左右（需 36 GWh 电）。</li><li><strong>储氢按标称吨数算可用</strong>：死体积、最低压力、自放与蒸发都会折减可用氢。</li><li><strong>LCOE 与 LCOH 不设分摊</strong>：一个系统两种产出，不说明成本分摊，数字没有可比性。</li><li><strong>忽略电网/备用成本</strong>：离网按 100% 自给配风光储，LCOE 可能远高于电网。</li><li><strong>储氢 CAPEX 用错路线</strong>：20 t 以内高压气态可以，200 t 以上仍按高压气态会严重高估投资。</li></ol>
 <hr>
-<h2 id="s23">9. 待核实 / 来源与版本维护</h2>
+<h2 id="s30">9. 待核实 / 来源与版本维护</h2>
 <ul><li>风光 CF、CAPEX、O&amp;M、折现率与寿命为公开资料常用区间（B/C 级），项目可研应以当地资源实测、厂商报价与融资条件替换。</li><li>离网 LPSP 目标与备用系数没有统一强制值，按负荷等级与业主可靠性要求确定（待核）。</li><li>储氢 CAPEX、自放率与可用系数随技术路线差异大（第 4 篇），本页未展开。</li><li>电价、输配电价、基金附加与绿电/绿证收益以项目所在地现行政策为准（待核）。</li></ul>
+<h3 id="s31">9.1 来源分级与引用纪律</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>本页内容</th><th>引用要求</th></tr></thead><tbody><tr><td>A</td><td>功率/电量公式、LPSP/LCOH/LCOE 定义、单位换算</td><td>可直接引用，注明边界</td></tr><tr><td>B/C</td><td>CF、CAPEX、寿命、折现率、储氢单价</td><td>标注区间、年份与假设；项目以可研/报价替换</td></tr><tr><td>D</td><td>7.1–7.5 节算例、6.1 敏感性矩阵</td><td>仅演示方法，不得作为项目基准</td></tr><tr><td>待核</td><td>当地电价、补贴、LPSP 目标、设备性能</td><td>以正式文件、厂商保证与业主可靠性要求为准</td></tr></tbody></table></div>
 <aside class="note"><p>维护：cutoff 2026-12-24；设备价格与效率建议每半年复核。关联篇目：<a href="电解槽与微网适配-2026-12.html">电解槽与微网适配</a>、<a href="储氢与氢电转换-2026-12.html">储氢与氢电转换</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a>。</p></aside>
     </article>
 
@@ -245,31 +296,39 @@ LCOE = (CAPEX_系统 × CRF + O&amp;M_系统 + 购电/燃料) ÷ 年供电量</c
             <li class="lv3"><a href="#s7">2.1 指标定义</a></li>
             <li class="lv3"><a href="#s8">2.2 年化成本</a></li>
             <li class="lv3"><a href="#s9">2.3 约束清单</a></li>
-            <li class="lv2"><a href="#s10">3. 定容步骤</a></li>
-            <li class="lv3"><a href="#s11">3.1 七步法</a></li>
-            <li class="lv3"><a href="#s12">3.2 快速估算公式</a></li>
-            <li class="lv2"><a href="#s13">4. 季节平衡与机会成本</a></li>
-            <li class="lv3"><a href="#s14">4.1 季节平衡</a></li>
-            <li class="lv3"><a href="#s15">4.2 机会成本</a></li>
-            <li class="lv2"><a href="#s16">5. 经济性：LCOH 与 LCOE</a></li>
-            <li class="lv2"><a href="#s17">6. 敏感性框架</a></li>
-            <li class="lv2"><a href="#s18">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</a></li>
-            <li class="lv3"><a href="#s19">7.1 电量平衡</a></li>
-            <li class="lv3"><a href="#s20">7.2 储氢与备用</a></li>
-            <li class="lv3"><a href="#s21">7.3 LCOH 与敏感性</a></li>
-            <li class="lv2"><a href="#s22">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s23">9. 待核实 / 来源与版本维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="13" data-more-label="展开 13 个小节" data-less-label="收起小节">展开 13 个小节</button>
+            <li class="lv3"><a href="#s10">2.4 全年 8,760 h 时序仿真伪代码</a></li>
+            <li class="lv2"><a href="#s11">3. 定容步骤</a></li>
+            <li class="lv3"><a href="#s12">3.1 七步法</a></li>
+            <li class="lv3"><a href="#s13">3.2 快速估算公式</a></li>
+            <li class="lv3"><a href="#s14">3.3 电解槽容量分位法与混合比例（D 级合成）</a></li>
+            <li class="lv2"><a href="#s15">4. 季节平衡与机会成本</a></li>
+            <li class="lv3"><a href="#s16">4.1 季节平衡</a></li>
+            <li class="lv3"><a href="#s17">4.2 机会成本</a></li>
+            <li class="lv3"><a href="#s18">4.3 跨季平衡算例：夏季缺口靠冬季氢（D 级合成）</a></li>
+            <li class="lv2"><a href="#s19">5. 经济性：LCOH 与 LCOE</a></li>
+            <li class="lv3"><a href="#s20">5.1 供电 LCOE 与制氢 LCOH 分开算（D 级合成）</a></li>
+            <li class="lv2"><a href="#s21">6. 敏感性框架</a></li>
+            <li class="lv3"><a href="#s22">6.1 多因素敏感性矩阵（LCOH，元/kg）</a></li>
+            <li class="lv2"><a href="#s23">7. D 级算例：60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢（合成）</a></li>
+            <li class="lv3"><a href="#s24">7.1 电量平衡</a></li>
+            <li class="lv3"><a href="#s25">7.2 储氢与备用</a></li>
+            <li class="lv3"><a href="#s26">7.3 LCOH 与敏感性</a></li>
+            <li class="lv3"><a href="#s27">7.4 离网 LPSP 校核：72 h 无风无光（D 级合成）</a></li>
+            <li class="lv3"><a href="#s28">7.5 储氢时长与容量/投资（D 级合成）</a></li>
+            <li class="lv2"><a href="#s29">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s30">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv3"><a href="#s31">9.1 来源分级与引用纪律</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="21" data-more-label="展开 21 个小节" data-less-label="收起小节">展开 21 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-ver">v2.24</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -278,8 +337,8 @@ LCOE = (CAPEX_系统 × CRF + O&amp;M_系统 + 购电/燃料) ÷ 年供电量</c
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -302,7 +361,7 @@ LCOE = (CAPEX_系统 × CRF + O&amp;M_系统 + 购电/燃料) ÷ 年供电量</c
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

@@ -91,7 +91,7 @@
       <p class="lede">氢微网 EMS 的分层调度：日前 MILP（含启停、爬坡、储氢库存、电池 SOC、热惯性与备用）、日内滚动 MPC 与实时规则兜底；讲清电解槽状态机、储氢压力边界、燃料电池寿命计数与不确定性处理，附 24 h 调度 D 级算例与氢机会成本判断。</p>
       <p class="hook">氢能与微电网（P1）</p>
       <div class="tags"><span class="tag">氢微网</span><span class="tag">EMS</span><span class="tag">能量管理</span><span class="tag">日前调度</span><span class="tag">日内滚动</span><span class="tag">MPC</span><span class="tag">MILP</span><span class="tag">电解槽启停</span><span class="tag">储氢库存</span><span class="tag">SOC</span><span class="tag">不确定性</span><span class="tag">弱电网</span><span class="tag">黑启动</span></div>
-      <div class="doc-meta"><span>约 5.5k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+      <div class="doc-meta"><span>约 10.1k 字</span><span>阅读约 18 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -100,13 +100,13 @@
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s5">1. 调度架构</a></li>
             <li class="lv2"><a href="#s6">2. 日前调度模型</a></li>
-            <li class="lv2"><a href="#s10">3. 日内 MPC 与实时控制</a></li>
-            <li class="lv2"><a href="#s13">4. 关键设备约束与状态机</a></li>
-            <li class="lv2"><a href="#s18">5. 不确定性处理</a></li>
-            <li class="lv2"><a href="#s19">6. 弱电网与黑启动</a></li>
-            <li class="lv2"><a href="#s20">7. D 级算例：24 h 氢微网调度（合成）</a></li>
-            <li class="lv2"><a href="#s21">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s22">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv2"><a href="#s11">3. 日内 MPC 与实时控制</a></li>
+            <li class="lv2"><a href="#s15">4. 关键设备约束与状态机</a></li>
+            <li class="lv2"><a href="#s21">5. 不确定性处理</a></li>
+            <li class="lv2"><a href="#s23">6. 弱电网与黑启动</a></li>
+            <li class="lv2"><a href="#s25">7. D 级算例：24 h 氢微网调度（合成）</a></li>
+            <li class="lv2"><a href="#s29">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s30">9. 待核实 / 来源与版本维护</a></li>
       </ol>
     </details>
 
@@ -193,15 +193,63 @@
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>对象</th><th>约束</th></tr></thead><tbody><tr><td>功率平衡</td><td>风光 + 电网 + 电池放电 + FC + 氢燃机 = 负荷 + 电池充电 + 电解槽 + 热泵 + 弃电</td></tr><tr><td>电解槽</td><td>P_min·u(t) ≤ P_el(t) ≤ P_max·u(t)；爬坡 −R_down ≤ ΔP ≤ R_up；最小运行/停机时间；启停次数上限</td></tr><tr><td>储氢</td><td>S(t+1) = S(t) + m_prod(t) − m_FC(t) − m_export(t) − 自放；S_min ≤ S(t) ≤ S_max；周期末库存约束</td></tr><tr><td>电池</td><td>SOC(t+1) = SOC(t) + η_c·P_c − P_d/η_d；SOC_min ≤ SOC ≤ SOC_max；充放电互斥；循环/退化</td></tr><tr><td>燃料电池</td><td>P_fc_min·v(t) ≤ P_fc(t) ≤ P_fc_max·v(t)；爬坡；启停；寿命/运行小时计数</td></tr><tr><td>热</td><td>热平衡；CHP 热电耦合；蓄热 SOC；热泵 COP(t)；热惯性（可选）</td></tr><tr><td>备用</td><td>上调/下调备用 ≥ 目标；离网按 N-1 与最大波动</td></tr><tr><td>并网</td><td>变压器/馈线容量；反送电限制；功率因数</td></tr></tbody></table></div>
 <h3 id="s9">2.3 求解与规模</h3>
 <ul><li>24 h × 4 点（15 min）+ 电解槽/FC 启停 0-1 变量：小规模 MILP 可秒—分钟级求解；96 点 × 多设备需注意规模与求解时间（B）。</li><li><strong>工程上常用&quot;分解/启发式 + 规则&quot;</strong>：先按电价/弃电规则生成初解，再用 MILP 优化，或把电解槽/FC 启停做外层枚举。</li><li>求解时间必须小于调度周期（如 15 min 内完成），否则用上一轮可行解兜底。</li></ul>
+<h3 id="s10">2.4 完整 MILP 数学形式</h3>
+<pre tabindex="0"><code>集合：t ∈ T（时段）；设备：电解槽 el、燃料电池 fc、电池 bat、储氢 h2、热泵 hp、CHP
+变量：
+  P_grid(t) ≥ 0, P_sell(t) ≥ 0, P_curt(t) ≥ 0
+  P_el(t) ≥ 0, u_el(t) ∈ {0,1}
+  P_fc(t) ≥ 0, v_fc(t) ∈ {0,1}
+  P_ch(t), P_dis(t) ≥ 0, SOC(t) ∈ [SOC_min, SOC_max]
+  S_H2(t) ∈ [S_min, S_max], m_prod(t), m_fc(t) ≥ 0
+  P_hp(t), Q_chp(t), SOC_th(t), P_flex_up/down(t)
+目标：
+  min Σ_t Δt·[ c_grid(t)P_grid(t) + c_start(u_el(t)−u_el(t−1))^+
+             + c_fc(v_fc(t)−v_fc(t−1))^+ + c_deg(P_ch+P_dis)
+             + c_curt P_curt(t) + c_h2 m_fc(t) − R_sell P_sell(t) ]
+约束：
+  (1) P_wind + P_pv + P_grid + P_dis + P_fc + P_chp = P_load + P_ch + P_el + P_hp + P_curt + P_sell
+  (2) P_el_min·u_el(t) ≤ P_el(t) ≤ P_el_max·u_el(t)
+      −R_down ≤ P_el(t) − P_el(t−1) ≤ R_up
+      u_el(t) − u_el(t−1) = u_start(t) − u_stop(t); 最小运行/停机时间
+  (3) S_H2(t+1) = (1−σ)S_H2(t) + η_el P_el(t) − (1/η_fc) P_fc(t) − m_export(t)
+      S_min ≤ S_H2(t) ≤ S_max; S_H2(T) ≥ S_H2_end
+  (4) SOC(t+1) = SOC(t) + η_c P_ch(t) − P_dis(t)/η_d
+      P_ch(t) ≤ P_ch_max(1−z(t)); P_dis(t) ≤ P_dis_max z(t)
+  (5) P_fc_min·v_fc(t) ≤ P_fc(t) ≤ P_fc_max·v_fc(t); 爬坡与启停次数
+  (6) 热平衡：Q_chp(t) + Q_hp(t) + Q_boiler(t) + Q_th_dis = Q_load(t) + Q_th_ch
+  (7) 备用：P_el_max − P_el(t) + P_fc_max v_fc(t) + P_dis_max − P_load_curt ≥ R_up(t)
+  (8) 边界：P_grid(t) ≤ P_tx; P_sell(t) ≤ P_export_limit; 离网时 P_grid = 0</code></pre>
+<aside class="note"><p>说明：<code>m_prod = η_el P_el</code>、<code>m_fc = P_fc / η_fc</code> 按质量/能量统一单位；若用 kg 与 MWh 混用，需显式换算系数。目标函数与约束的符号/系数必须在代码里单元测试，避免单位错误（B）。</p></aside>
 <hr>
-<h2 id="s10">3. 日内 MPC 与实时控制</h2>
-<h3 id="s11">3.1 日内滚动</h3>
+<h2 id="s11">3. 日内 MPC 与实时控制</h2>
+<h3 id="s12">3.1 日内滚动</h3>
 <ul><li>每 15 min–1 h 滚动一次，窗口 4–24 h；用最新预测替换旧预测，执行第一个时段，滚动修正。</li><li>目标函数与日前一致，但加入&quot;跟踪偏差惩罚&quot;与&quot;终端库存约束&quot;。</li><li>预测更新后，若偏差超过阈值（如风电 −20%），触发重调度。</li></ul>
-<h3 id="s12">3.2 实时规则兜底</h3>
+<h3 id="s13">3.2 实时规则兜底</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>规则动作</th></tr></thead><tbody><tr><td>频率/电压异常</td><td>储能/FC 一次调频/调压；电解槽限功率/降载</td></tr><tr><td>弃电功率上升</td><td>优先电池充电 → 电解槽升载（受爬坡/最低负荷）→ 降载/停机</td></tr><tr><td>电价尖峰</td><td>电池放电 → FC 放电（若氢机会成本低）→ 可中断负荷</td></tr><tr><td>储氢压力高</td><td>降电解槽功率/停机；增加 FC 发电或外售</td></tr><tr><td>储氢压力低</td><td>限制 FC 放电；电解槽优先制氢</td></tr><tr><td>燃料电池故障</td><td>启动备用（电池/电网/柴油）；热负荷切锅炉/蓄热</td></tr><tr><td>电网失电</td><td>离网切换；构网型储能/FC 建压；切非关键负荷（第 7 篇）</td></tr></tbody></table></div>
+<h3 id="s14">3.3 MPC 滚动调度伪代码</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>for k in 0, 1, 2, ...:                 # 每 15 min–1 h 触发
+    读取最新预测：wind/pv/load/price[t..t+H]
+    读取当前状态：SOC_bat, S_H2, u_el, v_fc, 热库存, 设备可用性
+    构造 MILP：窗口 H = 4–24 h，目标函数 = 运行成本 + 跟踪惩罚 + 终端库存价值
+    求解（限时 10–60 s）；若超时/不可行 <span class="d-arrow">→</span> 用上一轮可行解或规则兜底
+    只执行第一个时段（或前 15 min）的设定值
+    下发 P_el, P_fc, P_bat, P_hp；记录实际响应与偏差
+    若预测偏差 &gt; 阈值（风 −20% / 价 +50% / 储氢低）<span class="d-arrow">→</span> 立即重调度
+    滚动窗口前移 Δt</pre>
+    </div>
+  </figure>
+<aside class="note"><p>关键：MPC 不是&quot;每分钟重算日前计划&quot;，而是<strong>用反馈修正偏差</strong>；执行层必须有指令限幅、爬坡率与设备保护。</p></aside>
 <hr>
-<h2 id="s13">4. 关键设备约束与状态机</h2>
-<h3 id="s14">4.1 电解槽状态机</h3>
+<h2 id="s15">4. 关键设备约束与状态机</h2>
+<h3 id="s16">4.1 电解槽状态机</h3>
 <figure class="flow-diagram" aria-label="流程示意">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -242,31 +290,65 @@
 
   </figure>
 <ul><li>最低运行时间（如 1–2 h）与最小停机时间（如 15–30 min）避免频繁启停。</li><li>冷启动/热启动时间不同；热备用消耗少量电但缩短响应。</li><li>低负荷（&lt; P_min）不得运行；低于最小负荷时要么停机，要么从电网补电（需经济性判断）。</li></ul>
-<h3 id="s15">4.2 储氢与压力</h3>
+<h3 id="s17">4.2 储氢与压力</h3>
 <ul><li>库存 <code>S(t)</code> 与压力通过状态方程关联；压力过低无法供 FC，压力过高无法充氢。</li><li>日末/周末库存约束：避免&quot;周一没氢&quot;；跨周/季节场景要设最低库存（如 20–30%）。</li><li>自放/蒸发按日计；液氢/氨另计蒸发与合成损失。</li></ul>
-<h3 id="s16">4.3 燃料电池寿命计数</h3>
+<h3 id="s18">4.3 燃料电池寿命计数</h3>
 <ul><li>记录启停次数、运行小时、低负荷运行小时、变载次数；按厂商寿命模型折算成本。</li><li>低负荷（&lt; 20–30%）与频繁启停应避免，除非保供/黑启动需要。</li></ul>
-<h3 id="s17">4.4 电池与热惯性</h3>
+<h3 id="s19">4.4 电池与热惯性</h3>
 <ul><li>电池 SOC 10–90%，充放电互斥；循环退化成本计入目标函数。</li><li>热惯性可作 0.5–2 h 缓冲（C），但需要供热温度/室温约束，不能无限&quot;借用&quot;。</li></ul>
+<h3 id="s20">4.5 设备状态机与逻辑表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>状态</th><th>进入条件</th><th>退出条件</th><th>最小停留</th><th>允许功率/动作</th></tr></thead><tbody><tr><td>OFF</td><td>停机/故障复位</td><td>启机指令</td><td>15–30 min</td><td>0；可冷启动</td></tr><tr><td>STANDBY</td><td>热备/预热</td><td>运行或停机</td><td>5–15 min</td><td>维持温度/压力的小功率</td></tr><tr><td>RAMP</td><td>升载/降载</td><td>达到目标负荷</td><td>按爬坡</td><td>P_min→P_max 按速率</td></tr><tr><td>RUN</td><td>稳定运行</td><td>降载/停机/故障</td><td>1–2 h</td><td>P_min–P_max</td></tr><tr><td>FAULT</td><td>联锁/泄漏/超温/超压</td><td>人工复位</td><td>—</td><td>0，ESD 动作</td></tr></tbody></table></div>
 <hr>
-<h2 id="s18">5. 不确定性处理</h2>
+<h2 id="s21">5. 不确定性处理</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>做法</th><th>适用</th></tr></thead><tbody><tr><td>确定性滚动</td><td>用最新预测滚动修正</td><td>工程最常用</td></tr><tr><td>场景法</td><td>生成风光/负荷/电价场景，最小化期望成本</td><td>中长期计划</td></tr><tr><td>鲁棒/备用</td><td>按最坏场景留备用与库存</td><td>离网、保供</td></tr><tr><td>机会约束</td><td>以一定置信度满足功率平衡</td><td>有概率预测时</td></tr><tr><td>规则兜底</td><td>实时阈值触发</td><td>所有场景必备</td></tr></tbody></table></div>
 <aside class="note"><p>氢微网的不确定性来自三处：风光出力、负荷/热负荷、电价/需求响应调用；离网还要加设备故障（N-1）。</p></aside>
+<h3 id="s22">5.1 场景法与鲁棒备用（D 级合成）</h3>
+<p><strong>场景生成</strong>：以风电预测为基础，生成 −40%、−20%、0%、+20% 四个场景（概率 0.15/0.25/0.4/0.2，示例）；负荷 ±5%；电价 ±30%。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>备用/库存设置</th><th>72 h 风 −40% 情景结果（见 7.3）</th><th>代价</th></tr></thead><tbody><tr><td>确定性（0% 场景）</td><td>无额外备用</td><td>缺电 44.4 MWh，仅靠库存 696 kg 氢</td><td>低概率事件失负荷</td></tr><tr><td>鲁棒（最坏场景）</td><td>预留 20–30% 氢库存 + 上调备用</td><td>需购电 32.8 MWh 或切负荷</td><td>日常运行成本高</td></tr><tr><td>随机/场景</td><td>最小化期望成本 + CVaR 约束</td><td>折中</td><td>需要概率预测与求解时间</td></tr></tbody></table></div>
+<aside class="note"><p>工程建议：<strong>日前按确定性 + 最低库存约束，日内按场景滚动，实时按规则兜底</strong>；离网项目另设&quot;N-1 + 连续 3 天无风无光&quot;的硬约束。</p></aside>
 <hr>
-<h2 id="s19">6. 弱电网与黑启动</h2>
+<h2 id="s23">6. 弱电网与黑启动</h2>
 <ul><li><strong>并网弱电网</strong>：电解槽整流器软启动/限功率爬坡；储能/FC 提供电压频率支撑；避免大功率阶跃导致电压跌落。</li><li><strong>离网</strong>：构网型储能/FC/柴油机建立电压频率；电解槽作为可控负荷软启动；储氢与 FC 按 LPSP 保供。</li><li><strong>黑启动顺序</strong>：黑启动电源（FC/柴油/构网储能）→ 母线建压 → 关键负荷 → 电解槽/热泵 → 非关键负荷；每步校验电压/频率/谐波（第 7 篇）。</li><li><strong>并离网切换</strong>：计划孤岛/非计划孤岛检测、切换时间、重合闸与保护配合见 <a href="微网运行方式与并离网切换-2026-11.html">微网运行方式与并离网切换</a>。</li></ul>
+<h3 id="s24">6.1 黑启动时序（D 级合成）</h3>
+<p><strong>假设</strong>：离网微网，负荷 3 MW；构网型电池 2 MW/4 MWh + FC 1 MW；电解槽 2 MW；关键负荷 0.5 MW；非关键负荷 2.5 MW。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>阶段</th><th>时间</th><th>动作</th><th>功率/校验</th></tr></thead><tbody><tr><td>0</td><td>0–2 min</td><td>黑启动电源自检，FC/电池准备</td><td>母线无压；确认保护状态</td></tr><tr><td>1</td><td>2–5 min</td><td>构网型电池建压、FC 并网建频</td><td>电压 380 V ±5%、频率 50±0.2 Hz</td></tr><tr><td>2</td><td>5–10 min</td><td>投关键负荷（通信/供水/医疗）</td><td>0.5 MW；电池放电 ≤1 MW</td></tr><tr><td>3</td><td>10–20 min</td><td>投淡化/热泵等可调负荷</td><td>1.0 MW；总负荷 1.5 MW</td></tr><tr><td>4</td><td>20–40 min</td><td>电解槽软启动 0→2 MW（≤0.2 MW/min）</td><td>总负荷 3.5 MW，校核频率/电压</td></tr><tr><td>5</td><td>40–60 min</td><td>投非关键负荷、电池充电</td><td>总负荷 ≤3 MW；电池 SOC 回升</td></tr><tr><td>6</td><td>60 min+</td><td>转入正常运行/并网</td><td>校验谐波、保护与备自投</td></tr></tbody></table></div>
+<aside class="note"><p>电解槽不能作为黑启动电源；黑启动顺序必须&quot;先建压、再关键负荷、再可调负荷、最后电解槽&quot;。</p></aside>
 <hr>
-<h2 id="s20">7. D 级算例：24 h 氢微网调度（合成）</h2>
+<h2 id="s25">7. D 级算例：24 h 氢微网调度（合成）</h2>
 <p><strong>假设（D 级合成，仅演示口径）</strong>：风电 24 h 按 6 h 块出力 4、1.5、5、0.5 MW；负荷 2 MW 恒定（日 48 MWh）；电解槽 2 MW、电耗 55 kWh/kg；储氢 1,000 kg、初始 500 kg；燃料电池 0.5 MW、效率 50% (LHV)、耗氢 16.65 kWh/kg；电池 1 MW/2 MWh、初始 0、效率 90%；电价 0–6 h 为 300 元/MWh、6–18 h 为 450 元/MWh、18–24 h 为 700 元/MWh；氢外售机会成本 20 元/kg；弃电惩罚 0。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">风电 MW</th><th style="text-align:right">负荷 MW</th><th style="text-align:right">电解槽 MW</th><th style="text-align:right">电池 MWh</th><th style="text-align:right">燃料电池 MW</th><th style="text-align:right">购电 MWh</th><th style="text-align:right">弃电 MWh</th></tr></thead><tbody><tr><td>0–6</td><td style="text-align:right">4.0</td><td style="text-align:right">2.0</td><td style="text-align:right">2.0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>6–12</td><td style="text-align:right">1.5</td><td style="text-align:right">2.0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0.5</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>12–18</td><td style="text-align:right">5.0</td><td style="text-align:right">2.0</td><td style="text-align:right">2.0</td><td style="text-align:right">+2.0（充）</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">4.0</td></tr><tr><td>18–24</td><td style="text-align:right">0.5</td><td style="text-align:right">2.0</td><td style="text-align:right">0</td><td style="text-align:right">−2.0（放）</td><td style="text-align:right">0.5</td><td style="text-align:right">4.0</td><td style="text-align:right">0</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right"><strong>66.0</strong></td><td style="text-align:right"><strong>48.0</strong></td><td style="text-align:right"><strong>24.0</strong></td><td style="text-align:right"><strong>0（1 循环）</strong></td><td style="text-align:right"><strong>6.0</strong></td><td style="text-align:right"><strong>4.0</strong></td><td style="text-align:right"><strong>4.0</strong></td></tr></tbody></table></div>
 <p><strong>能量与氢平衡</strong>：</p>
 <ul><li>风电 66.0 MWh + 燃料电池 6.0 + 电池放电 2.0 + 购电 4.0 = 78.0 MWh；负荷 48.0 + 电解槽 24.0 + 电池充电 2.0 + 弃电 4.0 = 78.0 MWh，平衡。</li><li>制氢 24,000 ÷ 55 = 436.4 kg；FC 耗氢 6,000 ÷ 16.65 = 360.4 kg；净增 76.0 kg；日末库存 576.0 kg（低于 1,000 kg 上限）。</li><li>购电成本：4.0 MWh × 700 = 2,800 元。</li><li>对照&quot;无氢、仅有电池&quot;：缺电 3.0 MWh（6–12 h，450 元/MWh）+ 9.0 MWh（18–24 h，700 元/MWh），电池放 2.0 MWh，购电成本 = 3×450 + 7×700 = 6,250 元。</li><li><strong>日节省电费 3,450 元</strong>；但 FC 消耗 360.4 kg 氢，按外售 20 元/kg 的机会成本为 7,207 元，<strong>高于节省的 3,450 元</strong>。</li><li><strong>判断</strong>：若氢没有外售市场、只来自本来要弃掉的电量，则燃料电池放电划算（省 3,450 元）；若氢可以 20 元/kg 外售，则应少放氢、多卖氢。EMS 目标函数里必须显式设置氢的机会成本。</li></ul>
+<h3 id="s26">7.2 72 h 滚动调度（D 级合成）</h3>
+<p><strong>假设</strong>：负荷 48 MWh/日；风电日前预报 60 MWh/日，实际 D1 70、D2 52、D3 44 MWh；电解槽 2 MW、55 kWh/kg；FC 0.5 MW、16.65 kWh/kg；储氢 1,000 kg、初始 500 kg；D3 购电 700 元/MWh；弃电机会成本 0.15 元/kWh。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>日</th><th style="text-align:right">预报风 MWh</th><th style="text-align:right">实际风 MWh</th><th style="text-align:right">负荷 MWh</th><th style="text-align:right">电解槽 MWh</th><th style="text-align:right">FC MWh</th><th style="text-align:right">弃电 MWh</th><th style="text-align:right">购电 MWh</th><th style="text-align:right">日末氢 kg</th></tr></thead><tbody><tr><td>D1</td><td style="text-align:right">60</td><td style="text-align:right">70</td><td style="text-align:right">48</td><td style="text-align:right">20</td><td style="text-align:right">0</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">863.6</td></tr><tr><td>D2</td><td style="text-align:right">60</td><td style="text-align:right">52</td><td style="text-align:right">48</td><td style="text-align:right">4</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">936.3</td></tr><tr><td>D3</td><td style="text-align:right">60</td><td style="text-align:right">44</td><td style="text-align:right">48</td><td style="text-align:right">0</td><td style="text-align:right">4</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">696.1</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right"><strong>180</strong></td><td style="text-align:right"><strong>166</strong></td><td style="text-align:right"><strong>144</strong></td><td style="text-align:right"><strong>24</strong></td><td style="text-align:right"><strong>4</strong></td><td style="text-align:right"><strong>2</strong></td><td style="text-align:right"><strong>0</strong></td><td style="text-align:right"><strong>—</strong></td></tr></tbody></table></div>
+<p><strong>滚动修正读法</strong>：</p>
+<ul><li>D1 实际风比预报高 10 MWh，多制氢 363.6 kg；D2 实际低 8 MWh，电解槽只开 4 MWh；D3 实际低 16 MWh，缺口 4 MWh 由 FC 补。</li><li>3 日制氢 436.4 kg、FC 耗氢 240.2 kg、净增 196.1 kg，日末库存 696.1 kg。若按固定日前计划（每日 60 MWh）运行，D3 会多制氢、库存偏差约 100 kg 级。</li><li>经济性：FC 替代 D3 购电 4 MWh × 700 = 2,800 元；若氢按 20 元/kg 外售，240.2 kg 机会成本 4,804 元 &gt; 2,800 元，<strong>滚动调度应选择买电而不是放氢</strong>（若氢无外售市场则放氢）。</li><li>电解槽 24 MWh 的机会成本 3,600 元（0.15 元/kWh）；若弃电本来要弃掉，机会成本为 0，制氢更划算。</li></ul>
+<h3 id="s27">7.3 极端场景压力测试（D 级合成）</h3>
+<p>以 7.2 节 72 h 库存 696.1 kg（可发电 11.6 MWh）为基础：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情景</th><th style="text-align:right">72 h 风 MWh</th><th style="text-align:right">负荷 MWh</th><th style="text-align:right">净缺口 MWh</th><th style="text-align:right">可用氢 kg</th><th style="text-align:right">FC 可发 MWh</th><th style="text-align:right">需购电 MWh</th><th style="text-align:right">购电成本 万元</th><th style="text-align:right">无电网时失负荷率</th></tr></thead><tbody><tr><td>正常</td><td style="text-align:right">166.0</td><td style="text-align:right">144</td><td style="text-align:right">−22（盈余）</td><td style="text-align:right">696.1</td><td style="text-align:right">11.6</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>风 −40%</td><td style="text-align:right">99.6</td><td style="text-align:right">144</td><td style="text-align:right">44.4</td><td style="text-align:right">696.1</td><td style="text-align:right">11.6</td><td style="text-align:right">32.8</td><td style="text-align:right">3.28</td><td style="text-align:right">22.8%</td></tr><tr><td>风 −60%</td><td style="text-align:right">66.4</td><td style="text-align:right">144</td><td style="text-align:right">77.6</td><td style="text-align:right">696.1</td><td style="text-align:right">11.6</td><td style="text-align:right">66.0</td><td style="text-align:right">6.60</td><td style="text-align:right">45.8%</td></tr></tbody></table></div>
+<p><strong>读法</strong>：风 −40% 时，FC 受库存限制只能发 11.6 MWh（0.5 MW 满载约 23.2 h），剩余 32.8 MWh 需购电（1,000 元/MWh 时 3.28 万元）或切负荷；无电网时失负荷率 22.8%。<strong>储氢库存不足时，FC 的额定功率没有意义</strong>——要按 72 h 缺口配储氢（第 3 篇 7.5 节）。</p>
+<h3 id="s28">7.4 滚动调度伪代码示例</h3>
+<pre tabindex="0"><code>def rolling_dispatch(forecast, state, horizon=24, dt=0.25):
+    for k in range(0, len(forecast), int(1/dt)):
+        window = forecast[k:k+horizon]
+        plan = solve_milp(window, state)          # 返回 P_el, P_fc, P_bat, P_hp
+        if plan is None:
+            plan = rule_fallback(window, state)   # 规则兜底
+        apply_setpoints(plan[0], dt)              # 只执行第一个步长
+        state = update_state(plan[0], dt)         # 更新 SOC/H2/热状态
+        if deviation_exceeds(forecast, state):    # 偏差 &gt; 阈值
+            continue                              # 立即重算，不等待
+    return state</code></pre>
+<aside class="note"><p>生产实现还要加：求解时限、无功/电压约束、防孤岛、指令限幅、通信中断降级与日志留存；伪代码只表达&quot;滚动 + 只执行第一步 + 偏差重算&quot;三原则。</p></aside>
 <hr>
-<h2 id="s21">8. 常见坑（10 条）</h2>
-<ol><li><strong>优化模型不写启停/最小运行时间</strong>：电解槽在最低负荷附近反复跳变，寿命折减。</li><li><strong>储氢无日末库存约束</strong>：日前计划把库存用完，次日无氢可用。</li><li><strong>氢机会成本设 0</strong>：有外售市场时，FC 放电&quot;看起来赚钱&quot;实际亏钱。</li><li><strong>把保护/联锁交给优化器</strong>：优化模型不可靠时，设备保护必须独立。</li><li><strong>实时控制周期大于调度周期</strong>：设定值还没执行完就被下一轮覆盖。</li><li><strong>预测更新不触发重调度</strong>：偏差大时仍按旧计划执行。</li><li><strong>忽略热惯性与热平衡</strong>：只优化电，导致热负荷缺口或余热放空。</li><li><strong>电池与 FC 同时响应同一缺口</strong>：没有优先级与互斥，造成过调。</li><li><strong>离网按并网备用配置</strong>：无电网兜底时备用不足，故障即失负荷。</li><li><strong>求解时间不可控</strong>：MILP 规模过大，15 min 内算不完，现场只能人工干预。</li></ol>
+<h2 id="s29">8. 常见坑（15 条）</h2>
+<ol><li><strong>优化模型不写启停/最小运行时间</strong>：电解槽在最低负荷附近反复跳变，寿命折减。</li><li><strong>储氢无日末库存约束</strong>：日前计划把库存用完，次日无氢可用。</li><li><strong>氢机会成本设 0</strong>：有外售市场时，FC 放电&quot;看起来赚钱&quot;实际亏钱。</li><li><strong>把保护/联锁交给优化器</strong>：优化模型不可靠时，设备保护必须独立。</li><li><strong>实时控制周期大于调度周期</strong>：设定值还没执行完就被下一轮覆盖。</li><li><strong>预测更新不触发重调度</strong>：偏差大时仍按旧计划执行。</li><li><strong>忽略热惯性与热平衡</strong>：只优化电，导致热负荷缺口或余热放空。</li><li><strong>电池与 FC 同时响应同一缺口</strong>：没有优先级与互斥，造成过调。</li><li><strong>离网按并网备用配置</strong>：无电网兜底时备用不足，故障即失负荷。</li><li><strong>求解时间不可控</strong>：MILP 规模过大，15 min 内算不完，现场只能人工干预。</li><li><strong>模型漏写储氢压力约束</strong>：只写库存 S，不写压力/充放功率，优化结果现场不可执行。</li><li><strong>FC 额定功率当可用功率</strong>：库存不足或压力低时，FC 只能发一部分。</li><li><strong>场景概率拍脑袋</strong>：鲁棒/随机调度的场景与概率必须来自预测误差统计。</li><li><strong>终端库存约束设 0</strong>：日前计划把氢用光，第二天无氢可用。</li><li><strong>只做电量调度不做热/备用</strong>：离网或 CHP 场景会漏掉热平衡与备用约束。</li></ol>
 <hr>
-<h2 id="s22">9. 待核实 / 来源与版本维护</h2>
+<h2 id="s30">9. 待核实 / 来源与版本维护</h2>
 <ul><li>设备响应时间、启停时间、最低负荷、寿命与效率为公开资料区间（B/C 级）；调度模型参数应以厂商性能保证与现场实测为准（待核）。</li><li>预测误差、热惯性时间常数与备用系数随地区、季节与设备变化，需用本地数据标定（待核）。</li><li>电价、辅助服务、需求响应与氢外售价格以当地市场规则与合同为准（待核）。</li><li>离网 LPSP、N-1 与黑启动要求按业主可靠性与当地并网/微网标准确定（待核）。</li></ul>
+<h3 id="s31">9.1 来源分级与引用纪律</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>本页内容</th><th>引用要求</th></tr></thead><tbody><tr><td>A</td><td>功率平衡、SOC/储氢状态方程、单位换算</td><td>可直接引用，注明时间步长与边界</td></tr><tr><td>B/C</td><td>设备响应/启停/寿命、预测误差、备用系数</td><td>标注工况与来源，现场实测优先</td></tr><tr><td>D</td><td>第 7 节 24 h/72 h/极端场景算例</td><td>仅演示方法，不得作为调度保证</td></tr><tr><td>待核</td><td>电价、辅助服务、氢价、LPSP/N-1 要求</td><td>以市场规则、合同与业主可靠性要求为准</td></tr></tbody></table></div>
 <aside class="note"><p>维护：cutoff 2026-12-24；建议每半年复核设备参数与市场规则。关联篇目：<a href="电解槽与微网适配-2026-12.html">电解槽与微网适配</a>、<a href="氢热电联供与微网多能互补-2026-12.html">氢热电联供与微网多能互补</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="电解槽灵活负荷与市场参与-2026-12.html">电解槽灵活负荷与市场参与</a>。</p></aside>
     </article>
 
@@ -325,30 +407,39 @@
             <li class="lv3"><a href="#s7">2.1 目标函数（示例）</a></li>
             <li class="lv3"><a href="#s8">2.2 约束清单</a></li>
             <li class="lv3"><a href="#s9">2.3 求解与规模</a></li>
-            <li class="lv2"><a href="#s10">3. 日内 MPC 与实时控制</a></li>
-            <li class="lv3"><a href="#s11">3.1 日内滚动</a></li>
-            <li class="lv3"><a href="#s12">3.2 实时规则兜底</a></li>
-            <li class="lv2"><a href="#s13">4. 关键设备约束与状态机</a></li>
-            <li class="lv3"><a href="#s14">4.1 电解槽状态机</a></li>
-            <li class="lv3"><a href="#s15">4.2 储氢与压力</a></li>
-            <li class="lv3"><a href="#s16">4.3 燃料电池寿命计数</a></li>
-            <li class="lv3"><a href="#s17">4.4 电池与热惯性</a></li>
-            <li class="lv2"><a href="#s18">5. 不确定性处理</a></li>
-            <li class="lv2"><a href="#s19">6. 弱电网与黑启动</a></li>
-            <li class="lv2"><a href="#s20">7. D 级算例：24 h 氢微网调度（合成）</a></li>
-            <li class="lv2"><a href="#s21">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s22">9. 待核实 / 来源与版本维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="12" data-more-label="展开 12 个小节" data-less-label="收起小节">展开 12 个小节</button>
+            <li class="lv3"><a href="#s10">2.4 完整 MILP 数学形式</a></li>
+            <li class="lv2"><a href="#s11">3. 日内 MPC 与实时控制</a></li>
+            <li class="lv3"><a href="#s12">3.1 日内滚动</a></li>
+            <li class="lv3"><a href="#s13">3.2 实时规则兜底</a></li>
+            <li class="lv3"><a href="#s14">3.3 MPC 滚动调度伪代码</a></li>
+            <li class="lv2"><a href="#s15">4. 关键设备约束与状态机</a></li>
+            <li class="lv3"><a href="#s16">4.1 电解槽状态机</a></li>
+            <li class="lv3"><a href="#s17">4.2 储氢与压力</a></li>
+            <li class="lv3"><a href="#s18">4.3 燃料电池寿命计数</a></li>
+            <li class="lv3"><a href="#s19">4.4 电池与热惯性</a></li>
+            <li class="lv3"><a href="#s20">4.5 设备状态机与逻辑表</a></li>
+            <li class="lv2"><a href="#s21">5. 不确定性处理</a></li>
+            <li class="lv3"><a href="#s22">5.1 场景法与鲁棒备用（D 级合成）</a></li>
+            <li class="lv2"><a href="#s23">6. 弱电网与黑启动</a></li>
+            <li class="lv3"><a href="#s24">6.1 黑启动时序（D 级合成）</a></li>
+            <li class="lv2"><a href="#s25">7. D 级算例：24 h 氢微网调度（合成）</a></li>
+            <li class="lv3"><a href="#s26">7.2 72 h 滚动调度（D 级合成）</a></li>
+            <li class="lv3"><a href="#s27">7.3 极端场景压力测试（D 级合成）</a></li>
+            <li class="lv3"><a href="#s28">7.4 滚动调度伪代码示例</a></li>
+            <li class="lv2"><a href="#s29">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s30">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv3"><a href="#s31">9.1 来源分级与引用纪律</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="21" data-more-label="展开 21 个小节" data-less-label="收起小节">展开 21 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-ver">v2.24</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -357,8 +448,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -381,7 +472,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

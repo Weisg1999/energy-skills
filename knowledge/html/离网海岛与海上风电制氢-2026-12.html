@@ -91,7 +91,7 @@
       <p class="lede">离网氢微网与海上风电制氢的工程要点：海岛/矿区/边远园区的负荷与可靠性、海水淡化与制氢水平衡、储氢/液氨/甲醇储运、海上风电集中式与分布式制氢对比、台风腐蚀与运维可达性；附海岛 100% 新能源与 300 MW 海上风电制绿氨两个 D 级算例。</p>
       <p class="hook">氢能与微电网（P1）</p>
       <div class="tags"><span class="tag">离网</span><span class="tag">海岛</span><span class="tag">微电网</span><span class="tag">海水淡化</span><span class="tag">海上风电</span><span class="tag">制氢</span><span class="tag">绿氨</span><span class="tag">甲醇</span><span class="tag">储运</span><span class="tag">可靠性</span><span class="tag">LPSP</span><span class="tag">运维</span></div>
-      <div class="doc-meta"><span>约 5.1k 字</span><span>阅读约 9 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+      <div class="doc-meta"><span>约 8.4k 字</span><span>阅读约 15 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -99,14 +99,14 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s5">1. 离网场景与负荷</a></li>
-            <li class="lv2"><a href="#s6">2. 海岛 100% 新能源系统构成</a></li>
-            <li class="lv2"><a href="#s7">3. 水与海水淡化</a></li>
-            <li class="lv2"><a href="#s10">4. 储氢与运输</a></li>
-            <li class="lv2"><a href="#s11">5. 海上风电制氢：集中式 vs 分布式</a></li>
-            <li class="lv2"><a href="#s12">6. 可靠性与运维</a></li>
-            <li class="lv2"><a href="#s13">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</a></li>
-            <li class="lv2"><a href="#s16">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s17">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv2"><a href="#s7">2. 海岛 100% 新能源系统构成</a></li>
+            <li class="lv2"><a href="#s9">3. 水与海水淡化</a></li>
+            <li class="lv2"><a href="#s13">4. 储氢与运输</a></li>
+            <li class="lv2"><a href="#s15">5. 海上风电制氢：集中式 vs 分布式</a></li>
+            <li class="lv2"><a href="#s17">6. 可靠性与运维</a></li>
+            <li class="lv2"><a href="#s19">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</a></li>
+            <li class="lv2"><a href="#s23">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s24">9. 待核实 / 来源与版本维护</a></li>
       </ol>
     </details>
 
@@ -163,8 +163,11 @@
 <h2 id="s5">1. 离网场景与负荷</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>典型负荷</th><th>负荷特征</th><th>氢的角色</th></tr></thead><tbody><tr><td>海岛</td><td>居民、旅游、渔业、淡化</td><td>日/季波动大，台风期保供</td><td>跨日/周储能、备用、淡化耦合</td></tr><tr><td>边远矿区</td><td>采矿、选矿、通风、生活</td><td>负荷稳定、柴油运输贵</td><td>替代柴油、长时储能</td></tr><tr><td>边远园区/哨所</td><td>生活、通信、加工</td><td>小负荷、高可靠性</td><td>长时储能、备用</td></tr><tr><td>灾区/临时供电</td><td>应急、医疗、通信</td><td>突发、短时</td><td>快速部署的氢/FC 备电（待核）</td></tr><tr><td>海岛旅游</td><td>酒店、空调、淡水</td><td>强季节性与日峰谷</td><td>氢/电池混合、淡水资源</td></tr></tbody></table></div>
 <aside class="note"><p>离网负荷要区分<strong>关键负荷</strong>（医疗、通信、供水）与<strong>可中断负荷</strong>（空调、非关键加工），用于切负荷与备用电优先级。</p></aside>
+<h3 id="s6">1.1 负荷分级与切负荷策略</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>负荷</th><th>允许中断时间</th><th>供电优先级</th><th>离网控制动作</th></tr></thead><tbody><tr><td>一级</td><td>医疗、通信、应急照明、供水泵</td><td>秒级</td><td>最高</td><td>永远保留；由电池/FC 保障</td></tr><tr><td>二级</td><td>生活用电、海水淡化</td><td>分钟—小时</td><td>高</td><td>短时中断；恢复后补产</td></tr><tr><td>三级</td><td>空调、热水、旅游/商业负荷</td><td>小时</td><td>中</td><td>按频率/电价可中断</td></tr><tr><td>四级</td><td>电解槽、电动车充电、非关键加工</td><td>小时—日</td><td>低</td><td>最后投入、最先切除</td></tr></tbody></table></div>
+<aside class="note"><p>离网微网的设计必须与业主确认&quot;可中断负荷清单与补偿&quot;，否则 LPSP 目标无法落地。</p></aside>
 <hr>
-<h2 id="s6">2. 海岛 100% 新能源系统构成</h2>
+<h2 id="s7">2. 海岛 100% 新能源系统构成</h2>
 <figure class="diagram-blueprint">
     <figcaption class="diagram-head">
       <span class="diagram-head-row">
@@ -181,40 +184,62 @@
     </div>
   </figure>
 <ul><li><strong>电池</strong>：秒—分钟级波动、日内移峰、离网建压（构网型）。</li><li><strong>电解槽</strong>：吃富余电量，避免弃电；低负荷时停机或降载。</li><li><strong>储氢</strong>：跨日/跨周保供；按最长无风/阴雨天数与 LPSP 校核。</li><li><strong>燃料电池</strong>：保供主力、黑启动电源；余热可用于淡化预热/生活热水。</li><li><strong>海水淡化</strong>：可中断/可调节负荷（与蓄水联动），参与功率平衡。</li></ul>
+<h3 id="s8">2.1 分季平衡与 LPSP 口径（D 级合成）</h3>
+<p><strong>假设</strong>：风电 6 MW、光伏 8 MW、负荷 3 MW；分季 CF 见下表；电解槽 1 MW 全年 6,000 MWh，按富余电量比例分摊；电耗 55 kWh/kg。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>季度</th><th style="text-align:right">天数</th><th style="text-align:right">风电 CF</th><th style="text-align:right">光伏 CF</th><th style="text-align:right">风电 MWh</th><th style="text-align:right">光伏 MWh</th><th style="text-align:right">发电 MWh</th><th style="text-align:right">负荷 MWh</th><th style="text-align:right">富余 MWh</th><th style="text-align:right">电解槽 MWh</th><th style="text-align:right">弃电 MWh</th></tr></thead><tbody><tr><td>Q1</td><td style="text-align:right">90</td><td style="text-align:right">0.50</td><td style="text-align:right">0.12</td><td style="text-align:right">6,480.0</td><td style="text-align:right">2,073.6</td><td style="text-align:right">8,553.6</td><td style="text-align:right">6,480</td><td style="text-align:right">2,073.6</td><td style="text-align:right">1,615.4</td><td style="text-align:right">458.2</td></tr><tr><td>Q2</td><td style="text-align:right">91</td><td style="text-align:right">0.40</td><td style="text-align:right">0.20</td><td style="text-align:right">5,241.6</td><td style="text-align:right">3,494.4</td><td style="text-align:right">8,736.0</td><td style="text-align:right">6,552</td><td style="text-align:right">2,184.0</td><td style="text-align:right">1,701.4</td><td style="text-align:right">482.6</td></tr><tr><td>Q3</td><td style="text-align:right">92</td><td style="text-align:right">0.30</td><td style="text-align:right">0.24</td><td style="text-align:right">3,974.4</td><td style="text-align:right">4,239.4</td><td style="text-align:right">8,213.8</td><td style="text-align:right">6,624</td><td style="text-align:right">1,589.8</td><td style="text-align:right">1,238.4</td><td style="text-align:right">351.3</td></tr><tr><td>Q4</td><td style="text-align:right">92</td><td style="text-align:right">0.40</td><td style="text-align:right">0.18</td><td style="text-align:right">5,299.2</td><td style="text-align:right">3,179.5</td><td style="text-align:right">8,478.7</td><td style="text-align:right">6,624</td><td style="text-align:right">1,854.7</td><td style="text-align:right">1,444.8</td><td style="text-align:right">409.9</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right"><strong>365</strong></td><td style="text-align:right">—</td><td style="text-align:right">—</td><td style="text-align:right"><strong>20,995.2</strong></td><td style="text-align:right"><strong>12,986.9</strong></td><td style="text-align:right"><strong>33,982.1</strong></td><td style="text-align:right"><strong>26,280</strong></td><td style="text-align:right"><strong>7,702.1</strong></td><td style="text-align:right"><strong>6,000.0</strong></td><td style="text-align:right"><strong>1,702.1</strong></td></tr></tbody></table></div>
+<ul><li>本表为分季 CF 情景（D 级），年发电 34.0 GWh，略高于 7.1 年均 CF 情景的 33.6 GWh；用于看季节分布，年度基准仍以 7.1 为准。</li><li>全年弃电 1,702.1 MWh（弃电率 5.0%），制氢 109.1 t；Q3 富余最少（1,589.8 MWh），是最需要储氢/备用的季节。</li><li><strong>LPSP 校核</strong>：72 h 无风无光事件负荷 3 × 72 = 216 MWh；5 t 氢可发 83.3 MWh + 电池 4 MWh = 87.3 MWh；缺口 128.7 MWh，事件内失负荷比例 59.6%；按 1 次/年折算年 LPSP = 128.7 ÷ 26,280 = <strong>0.49%</strong>（刚好低于 0.5%）；2 次/年则 0.98%。需增储氢或切负荷才能覆盖两次事件。</li></ul>
 <hr>
-<h2 id="s7">3. 水与海水淡化</h2>
-<h3 id="s8">3.1 水平衡</h3>
+<h2 id="s9">3. 水与海水淡化</h2>
+<h3 id="s10">3.1 水平衡</h3>
 <pre tabindex="0"><code>制氢用水 (m³) = 产氢量 (kg) × 水耗 (L/kg) ÷ 1,000
 淡化电耗 (MWh) = 淡化水量 (m³) × 单耗 (kWh/m³) ÷ 1,000</code></pre>
-<h3 id="s9">3.2 关键点</h3>
+<h3 id="s11">3.2 关键点</h3>
 <ul><li>制氢需<strong>纯水</strong>，海水淡化后还需去离子/反渗透精处理；纯水系统投资与能耗要计入。</li><li>淡化浓水排放要符合海洋环境要求；取水口与排放口选址影响许可与生态评估（待核）。</li><li>淡化可作为可中断负荷：风光不足时降产/停机，优先保生活用水。</li><li>冷却水与电解槽余热回收可降低总能耗，但需防腐与换热设计。</li></ul>
+<h3 id="s12">3.3 淡化与储水定容（D 级合成）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">计算</th><th style="text-align:right">结果</th></tr></thead><tbody><tr><td>淡化规模</td><td style="text-align:right">300 m³/日 × 365</td><td style="text-align:right">109,500 m³/年</td></tr><tr><td>淡化电耗</td><td style="text-align:right">109,500 × 4 kWh/m³</td><td style="text-align:right">438 MWh/年（0.44 GWh）</td></tr><tr><td>制氢用水</td><td style="text-align:right">109,100 kg × 15 L/kg</td><td style="text-align:right">1,636 m³/年（约 1.5% 淡化量）</td></tr><tr><td>纯水/冷却用水</td><td style="text-align:right">另计（待核）</td><td style="text-align:right">约 10–30% 淡化量</td></tr><tr><td>储水容量（2 天）</td><td style="text-align:right">300 × 2</td><td style="text-align:right">600 m³</td></tr><tr><td>储水容量（7 天，台风）</td><td style="text-align:right">300 × 7</td><td style="text-align:right">2,100 m³</td></tr></tbody></table></div>
+<aside class="note"><p>制氢用水本身不大，但纯水制备、冷却与生活/旅游用水叠加后，淡化容量与储水才是海岛水安全的约束；台风期建议按 7 天储水校核。</p></aside>
 <hr>
-<h2 id="s10">4. 储氢与运输</h2>
+<h2 id="s13">4. 储氢与运输</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>场景</th><th>推荐储运</th><th>理由</th><th>约束</th></tr></thead><tbody><tr><td>海岛就地消纳</td><td>高压气态 20–35 MPa</td><td>技术成熟、规模适中</td><td>船运/占地/防台风</td></tr><tr><td>海岛跨周/季节</td><td>高压气态 + 液氢（待核）</td><td>长时储能</td><td>液化能耗、蒸发</td></tr><tr><td>海上风电近岸</td><td>海底管道/海缆送电后陆上制氢</td><td>规模经济、运维方便</td><td>管道/海缆投资</td></tr><tr><td>海上风电远岸</td><td>液氨/甲醇/液氢船运</td><td>能量密度高、可利用现有航运</td><td>合成/裂解能耗、认证</td></tr><tr><td>绿氨出口</td><td>液氨</td><td>基础设施成熟、贸易体系</td><td>安全、碳足迹与认证</td></tr></tbody></table></div>
 <aside class="note"><p>氨/甲醇路线要把<strong>合成、储运、裂解/重整</strong>全链能耗与碳排放算进去；绿氨认证与 CBAM 口径见第 8 篇。</p></aside>
+<h3 id="s14">4.1 储运成本对比（D 级合成，量级参考）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>路线</th><th>1,000 km 运输成本（元/kg H₂，C/待核）</th><th style="text-align:right">单线经济规模</th><th>附加能耗</th><th>适用</th></tr></thead><tbody><tr><td>高压气态管束</td><td>10–25</td><td style="text-align:right">&lt;1–5 t/日</td><td>压缩 2–4 kWh/kg</td><td>短距离、小规模、海岛</td></tr><tr><td>液氢</td><td>5–12</td><td style="text-align:right">5–50 t/日</td><td>液化 10–15 kWh/kg</td><td>中距离、大规模</td></tr><tr><td>液氨</td><td>2–6</td><td style="text-align:right">&gt;50 t/日</td><td>合成/裂解（见第 4 篇）</td><td>远距离、出口</td></tr><tr><td>甲醇</td><td>2–5</td><td style="text-align:right">&gt;50 t/日</td><td>合成/重整</td><td>远距离、化工/船燃</td></tr><tr><td>管道</td><td>1–3</td><td style="text-align:right">&gt;100 t/日</td><td>压缩</td><td>大型基地、长期</td></tr></tbody></table></div>
+<aside class="note"><p>表中为公开资料量级（C/待核），实际随距离、利用率、船价/管输费与码头条件变化；<strong>1,000 km 以上通常氨/甲醇/管道占优，短距离小规模高压气态更现实</strong>。</p></aside>
 <hr>
-<h2 id="s11">5. 海上风电制氢：集中式 vs 分布式</h2>
+<h2 id="s15">5. 海上风电制氢：集中式 vs 分布式</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>布置</th><th>优点</th><th>缺点</th><th>适用</th></tr></thead><tbody><tr><td>陆上集中制氢</td><td>海缆送电上岸，陆上电解槽</td><td>运维方便、规模经济、设备选型自由</td><td>海缆投资大、输电损耗</td><td>近岸、海缆条件好</td></tr><tr><td>海上平台分布式</td><td>风机/平台就地电解</td><td>省海缆、可利用弃风</td><td>平台空间/重量/防腐/运维难</td><td>远岸、示范/小规模</td></tr><tr><td>海上集中（升压站）</td><td>海上升压站集中电解</td><td>折中</td><td>平台投资大、检修窗口短</td><td>大型基地（待核）</td></tr><tr><td>直流送出 + 陆上制氢</td><td>柔性直流/交流送出</td><td>远岸输电可行</td><td>换流站成本高</td><td>远岸大型风场</td></tr></tbody></table></div>
 <p><strong>判断顺序</strong>：先看海缆/并网条件与电价 → 再看弃风与消纳 → 再比&quot;送电&quot;与&quot;送氢&quot;的全链成本（含海缆/管道/船运/合成/裂解）→ 最后看氢/氨市场与认证。</p>
+<h3 id="s16">5.1 送电 vs 送氢全链对比（D 级合成）</h3>
+<p>以 300 MW 海上风电（年 1,182.6 GWh）为例：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方案</th><th>规模/产出</th><th style="text-align:right">到岸有效能量</th><th style="text-align:right">全链效率</th><th>适用终端</th></tr></thead><tbody><tr><td>海缆送电</td><td>1,182.6 GWh × 97%</td><td style="text-align:right">1,147.1 GWh 电</td><td style="text-align:right">97%</td><td>终端用电</td></tr><tr><td>陆上制氢</td><td>电解 1,100 GWh → 20,000 t H₂</td><td style="text-align:right">20,000 t H₂</td><td style="text-align:right">93% 电量转氢</td><td>氢/化工/交通</td></tr><tr><td>制氢再发电</td><td>20,000 t H₂ × 16.65 kWh/kg</td><td style="text-align:right">333 GWh 电</td><td style="text-align:right">28.2%（相对风场）</td><td>长时储能/离网</td></tr><tr><td>制绿氨</td><td>20,000 t H₂ → 11.3 万 t NH₃</td><td style="text-align:right">11.3 万 t NH₃</td><td style="text-align:right">合成/裂解另耗 10–20%</td><td>出口/船燃</td></tr></tbody></table></div>
+<aside class="note"><p>若终端是电，海缆送电 97% vs 氢再发电 28%，差 3 倍以上；若终端是氢/氨，跳过再发电环节，制氢/氨路线才成立。<strong>海上风电制氢的前提是&quot;电送不出去/送电不经济 + 有氢氨市场&quot;，不是&quot;弃风多&quot;本身</strong>。</p></aside>
 <hr>
-<h2 id="s12">6. 可靠性与运维</h2>
+<h2 id="s17">6. 可靠性与运维</h2>
 <ul><li><strong>N-1 与 LPSP</strong>：离网按最大单机故障（风机、电解槽、FC、电池）校核；LPSP 目标与切负荷策略一起定。</li><li><strong>黑启动</strong>：FC/柴油/构网型电池作为黑启动电源；按&quot;建压 → 关键负荷 → 淡化 → 电解槽 → 非关键负荷&quot;顺序恢复。</li><li><strong>台风/极端天气</strong>：风机/光伏/储罐抗风、锚固与防腐；台风前降载/停机与储氢安全泄放。</li><li><strong>盐雾腐蚀</strong>：海上平台与海岛设备按 C5-M 或更高防腐等级设计（待核标准）。</li><li><strong>运维窗口</strong>：海上可达性受海况限制，备件、冗余与远程监控要按&quot;少人值守/无人值守&quot;设计。</li><li><strong>通信</strong>：海岛/海上通信受限，EMS 要支持断网自治与本地降级（参考储能 EMS 网络安全篇的方法论）。</li></ul>
+<h3 id="s18">6.1 台风、腐蚀与运维检查清单</h3>
+<ul><li>[ ] 台风/极端天气设计风速、锚固、基础与抗风等级。</li><li>[ ] 台风前降载/停机、储氢泄放/隔离、光伏/风机锁定。</li><li>[ ] 盐雾腐蚀等级（C5-M 或更高）与设备防护等级。</li><li>[ ] 防腐涂层/阴极保护/紧固件材质与定期检查。</li><li>[ ] 运维船舶/直升机窗口、海况限制与安全培训。</li><li>[ ] 备件清单（膜/电堆/压缩机/密封/传感器）与最长到货周期。</li><li>[ ] 远程监控、断网自治、本地 HMI 与手动操作。</li><li>[ ] 应急电源、消防、救生与撤离预案。</li><li>[ ] 储罐/管路定期检验与泄漏演练。</li><li>[ ] 海水淡化取水/排放许可与浓水监测。</li><li>[ ] 与主网的通信/调度协议与孤岛保护。</li><li>[ ] 保险（台风/腐蚀/营业中断）与索赔资料清单。</li></ul>
 <hr>
-<h2 id="s13">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</h2>
-<h3 id="s14">7.1 海岛 100% 新能源（D 级合成）</h3>
+<h2 id="s19">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</h2>
+<h3 id="s20">7.1 海岛 100% 新能源（D 级合成）</h3>
 <p><strong>假设</strong>：负荷 3 MW 恒定（年 26.3 GWh）；风电 6 MW、CF 0.40；光伏 8 MW、CF 0.18；电解槽 1 MW、年利用 6,000 h；储氢 5 t（可用）；燃料电池 1 MW；海水淡化 300 m³/日、单耗 4 kWh/m³；制氢水耗 15 L/kg；电池 2 MW/4 MWh。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">数值</th><th>计算</th></tr></thead><tbody><tr><td>风电年发电</td><td style="text-align:right">21.0 GWh</td><td>6 × 8,760 × 0.40</td></tr><tr><td>光伏年发电</td><td style="text-align:right">12.6 GWh</td><td>8 × 8,760 × 0.18</td></tr><tr><td>风光合计</td><td style="text-align:right">33.6 GWh</td><td>21.0 + 12.6</td></tr><tr><td>年负荷</td><td style="text-align:right">26.3 GWh</td><td>3 × 8,760</td></tr><tr><td>富余电量</td><td style="text-align:right">7.4 GWh</td><td>33.6 − 26.3</td></tr><tr><td>电解槽用电</td><td style="text-align:right">6.0 GWh</td><td>1 × 6,000</td></tr><tr><td>年制氢量</td><td style="text-align:right">109.1 t</td><td>6,000,000 ÷ 55 ÷ 1,000</td></tr><tr><td>弃电</td><td style="text-align:right">1.4 GWh</td><td>7.4 − 6.0</td></tr><tr><td>弃电率</td><td style="text-align:right">4.2%</td><td>1.4 ÷ 33.6</td></tr><tr><td>储氢 5 t 可发电</td><td style="text-align:right">83.3 MWh</td><td>5,000 × 16.65 ÷ 1,000</td></tr><tr><td>5 t 氢供 1 MW FC 时长</td><td style="text-align:right">83.3 h</td><td>83.3 ÷ 1</td></tr><tr><td>淡化年用电</td><td style="text-align:right">0.44 GWh</td><td>300 × 365 × 4 ÷ 1,000</td></tr><tr><td>制氢年用水</td><td style="text-align:right">1,636 m³</td><td>109,100 × 15 ÷ 1,000</td></tr></tbody></table></div>
 <p><strong>读法</strong>：5 t 储氢可支撑 1 MW 燃料电池 83 h，覆盖 3 天以上的无风/阴雨缺口；若 LPSP 目标 0.5%，仍需按时序仿真校核并保留柴油/备用。淡化年用电 0.44 GWh 已包含在 26.3 GWh 负荷内（本算例将淡化计入负荷），制氢用水仅占淡化水量约 1.5%，但纯水制备与浓水排放要单列。</p>
-<h3 id="s15">7.2 300 MW 海上风电制绿氨（D 级合成）</h3>
+<h3 id="s21">7.2 300 MW 海上风电制绿氨（D 级合成）</h3>
 <p><strong>假设</strong>：海上风电 300 MW、CF 0.45；陆上集中电解槽 200 MW、年利用 5,500 h；系统电耗 55 kWh/kg；H₂ → NH₃ 质量比 1 : 5.63；合成氨电耗另计（待核）。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">数值</th><th>计算</th></tr></thead><tbody><tr><td>海上风电年发电</td><td style="text-align:right">1,182.6 GWh</td><td>300 × 8,760 × 0.45</td></tr><tr><td>电解槽用电</td><td style="text-align:right">1,100.0 GWh</td><td>200 × 5,500</td></tr><tr><td>年制氢量</td><td style="text-align:right">20,000 t</td><td>1,100,000,000 ÷ 55 ÷ 1,000</td></tr><tr><td>可合成氨</td><td style="text-align:right">约 11.3 万 t</td><td>20,000 × 5.63</td></tr><tr><td>弃电</td><td style="text-align:right">82.6 GWh</td><td>1,182.6 − 1,100.0</td></tr><tr><td>弃电率</td><td style="text-align:right">7.0%</td><td>82.6 ÷ 1,182.6</td></tr></tbody></table></div>
 <p><strong>读法</strong>：电解槽 200 MW 吃掉了 93% 的海上风电，剩余 7% 弃电可通过加大电解槽（如 230 MW）或配电池/短时储氢回收；合成氨、空分与储运还要额外耗电，需在系统平衡中单列。项目是否成立，取决于海缆/并网条件、绿氨售价与认证溢价，而不是单看制氢 LCOH。</p>
+<h3 id="s22">7.3 海岛黑启动与故障恢复时序（D 级合成）</h3>
+<p><strong>假设</strong>：海岛微网负荷 3 MW；构网型电池 2 MW/4 MWh；FC 1 MW；储氢 5 t；电解槽 1 MW；风/光可用但出力波动。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>阶段</th><th>时间</th><th>动作</th><th>功率平衡/校验</th></tr></thead><tbody><tr><td>0</td><td>0–2 min</td><td>电池黑启动自检、保护复位</td><td>母线无压，确认无故障</td></tr><tr><td>1</td><td>2–5 min</td><td>构网型电池建压建频</td><td>380 V ±5%、50±0.2 Hz</td></tr><tr><td>2</td><td>5–10 min</td><td>投一级负荷（通信/供水/医疗）</td><td>0.5 MW，电池放电 0.5 MW</td></tr><tr><td>3</td><td>10–20 min</td><td>投海水淡化（二级）</td><td>总负荷 1.0 MW，电池放电 1.0 MW</td></tr><tr><td>4</td><td>20–40 min</td><td>FC 1 MW 启动并网，投部分商业负荷</td><td>总负荷 2.0 MW（FC 1 + 电池 1）</td></tr><tr><td>5</td><td>40–60 min</td><td>投非关键负荷至 3 MW</td><td>电池放电 2 MW，SOC 降至下限附近</td></tr><tr><td>6</td><td>60 min+</td><td>风光回升后先充电池，再软启动电解槽</td><td>电池 SOC 回升至 30% 以上再制氢</td></tr></tbody></table></div>
+<aside class="note"><p>电解槽放在最后：黑启动阶段只保关键负荷，电解槽不得与电池/FC 抢功率；若 60 min 内风光不足，应继续切三级/四级负荷。</p></aside>
 <hr>
-<h2 id="s16">8. 常见坑（10 条）</h2>
-<ol><li><strong>离网按并网经验配储氢</strong>：没有电网兜底，连续无风/阴雨 3–5 天就会失负荷。</li><li><strong>忽略海水淡化能耗与取水许可</strong>：制氢水耗小，但淡化、纯水与冷却一起算才完整。</li><li><strong>只算制氢 LCOH，不算储运/合成</strong>：液氢液化、合成氨、船运与裂解能耗常被漏掉。</li><li><strong>海上风电盲目制氢</strong>：海缆条件好、电价好时，直接送电更高效；制氢不是默认答案。</li><li><strong>平台布置忽略重量与空间</strong>：海上电解槽/储罐/压缩机重量大，平台投资与吊装受限制。</li><li><strong>防腐与台风等级不足</strong>：盐雾、台风导致设备可用率低、维修频繁。</li><li><strong>运维窗口不现实</strong>：按陆上响应速度设计海上运维，实际海况窗口只有一半（待核）。</li><li><strong>黑启动顺序错误</strong>：先投电解槽导致母线电压跌落；应按关键负荷逐级恢复。</li><li><strong>淡化与制氢抢水</strong>：生活/旅游用水与制氢用水未做优先级与储水。</li><li><strong>绿氨认证与碳足迹口径不清</strong>：出口欧盟的绿氨需满足 RFNBO/碳足迹与额外性要求（第 8 篇）。</li></ol>
+<h2 id="s23">8. 常见坑（15 条）</h2>
+<ol><li><strong>离网按并网经验配储氢</strong>：没有电网兜底，连续无风/阴雨 3–5 天就会失负荷。</li><li><strong>忽略海水淡化能耗与取水许可</strong>：制氢水耗小，但淡化、纯水与冷却一起算才完整。</li><li><strong>只算制氢 LCOH，不算储运/合成</strong>：液氢液化、合成氨、船运与裂解能耗常被漏掉。</li><li><strong>海上风电盲目制氢</strong>：海缆条件好、电价好时，直接送电更高效；制氢不是默认答案。</li><li><strong>平台布置忽略重量与空间</strong>：海上电解槽/储罐/压缩机重量大，平台投资与吊装受限制。</li><li><strong>防腐与台风等级不足</strong>：盐雾、台风导致设备可用率低、维修频繁。</li><li><strong>运维窗口不现实</strong>：按陆上响应速度设计海上运维，实际海况窗口只有一半（待核）。</li><li><strong>黑启动顺序错误</strong>：先投电解槽导致母线电压跌落；应按关键负荷逐级恢复。</li><li><strong>淡化与制氢抢水</strong>：生活/旅游用水与制氢用水未做优先级与储水。</li><li><strong>绿氨认证与碳足迹口径不清</strong>：出口欧盟的绿氨需满足 RFNBO/碳足迹与额外性要求（第 8 篇）。</li><li><strong>把 72 h 事件当&quot;全年一次&quot;</strong>：LPSP 按年电量折算，一年两次事件就翻倍。</li><li><strong>海水淡化容量只算制氢用水</strong>：生活/旅游/冷却水与 7 天储水未计入。</li><li><strong>储运成本按 0 或按气瓶价</strong>：1,000 km 以上氨/甲醇/管道与高压气态差数倍。</li><li><strong>海上平台按陆上 CAPEX 估</strong>：平台、吊装、防腐与运维窗口让成本大幅上升。</li><li><strong>黑启动先投电解槽</strong>：大功率负荷把母线拖垮；必须最后投入。</li></ol>
 <hr>
-<h2 id="s17">9. 待核实 / 来源与版本维护</h2>
+<h2 id="s24">9. 待核实 / 来源与版本维护</h2>
 <ul><li>海岛负荷、CF、海水淡化单耗、制氢水耗与储氢参数为公开资料区间（B/C 级）；项目可研应以实测资源、设备样本与当地水务/海洋部门要求为准（待核）。</li><li>海上风电制氢的平台布置、海缆/管道与船运成本随海域、距离与产业链变化大，需以工程方案与供应商报价为准（待核）。</li><li>合成氨/甲醇电耗、绿氨认证与碳足迹规则以最新标准与欧盟/进口国要求为准（待核）。</li><li>离网 LPSP、备用系数、黑启动与海岛环保要求按业主与当地主管部门规定确定（待核）。</li></ul>
+<h3 id="s25">9.1 来源分级与引用纪律</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>本页内容</th><th>引用要求</th></tr></thead><tbody><tr><td>A</td><td>质量/能量平衡、氢氨转换比、单位换算</td><td>可直接引用，注明基准</td></tr><tr><td>B/C</td><td>CF、淡化单耗、水耗、储运成本、CAPEX</td><td>标注区间与年份；海域/岛礁实测优先</td></tr><tr><td>D</td><td>第 7 节海岛/海上/黑启动算例</td><td>仅演示方法，不得作为项目基准</td></tr><tr><td>待核</td><td>海岛政策、环保许可、绿氨认证、项目数据</td><td>以主管部门、认证机构与业主公告为准</td></tr></tbody></table></div>
 <aside class="note"><p>维护：cutoff 2026-12-24；建议每半年复核设备价格、海上工程成本与认证规则。关联篇目：<a href="风光储氢微网定容-2026-12.html">风光储氢微网定容</a>、<a href="储氢与氢电转换-2026-12.html">储氢与氢电转换</a>、<a href="氢微网安全标准与验收-2026-12.html">氢微网安全标准与验收</a>、<a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a>。</p></aside>
     </article>
 
@@ -269,29 +294,37 @@
             <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
             <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
             <li class="lv2"><a href="#s5">1. 离网场景与负荷</a></li>
-            <li class="lv2"><a href="#s6">2. 海岛 100% 新能源系统构成</a></li>
-            <li class="lv2"><a href="#s7">3. 水与海水淡化</a></li>
-            <li class="lv3"><a href="#s8">3.1 水平衡</a></li>
-            <li class="lv3"><a href="#s9">3.2 关键点</a></li>
-            <li class="lv2"><a href="#s10">4. 储氢与运输</a></li>
-            <li class="lv2"><a href="#s11">5. 海上风电制氢：集中式 vs 分布式</a></li>
-            <li class="lv2"><a href="#s12">6. 可靠性与运维</a></li>
-            <li class="lv2"><a href="#s13">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</a></li>
-            <li class="lv3"><a href="#s14">7.1 海岛 100% 新能源（D 级合成）</a></li>
-            <li class="lv3"><a href="#s15">7.2 300 MW 海上风电制绿氨（D 级合成）</a></li>
-            <li class="lv2"><a href="#s16">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s17">9. 待核实 / 来源与版本维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="7" data-more-label="展开 7 个小节" data-less-label="收起小节">展开 7 个小节</button>
+            <li class="lv3"><a href="#s6">1.1 负荷分级与切负荷策略</a></li>
+            <li class="lv2"><a href="#s7">2. 海岛 100% 新能源系统构成</a></li>
+            <li class="lv3"><a href="#s8">2.1 分季平衡与 LPSP 口径（D 级合成）</a></li>
+            <li class="lv2"><a href="#s9">3. 水与海水淡化</a></li>
+            <li class="lv3"><a href="#s10">3.1 水平衡</a></li>
+            <li class="lv3"><a href="#s11">3.2 关键点</a></li>
+            <li class="lv3"><a href="#s12">3.3 淡化与储水定容（D 级合成）</a></li>
+            <li class="lv2"><a href="#s13">4. 储氢与运输</a></li>
+            <li class="lv3"><a href="#s14">4.1 储运成本对比（D 级合成，量级参考）</a></li>
+            <li class="lv2"><a href="#s15">5. 海上风电制氢：集中式 vs 分布式</a></li>
+            <li class="lv3"><a href="#s16">5.1 送电 vs 送氢全链对比（D 级合成）</a></li>
+            <li class="lv2"><a href="#s17">6. 可靠性与运维</a></li>
+            <li class="lv3"><a href="#s18">6.1 台风、腐蚀与运维检查清单</a></li>
+            <li class="lv2"><a href="#s19">7. D 级算例：海岛 100% 新能源与 300 MW 海上风电制绿氨（合成）</a></li>
+            <li class="lv3"><a href="#s20">7.1 海岛 100% 新能源（D 级合成）</a></li>
+            <li class="lv3"><a href="#s21">7.2 300 MW 海上风电制绿氨（D 级合成）</a></li>
+            <li class="lv3"><a href="#s22">7.3 海岛黑启动与故障恢复时序（D 级合成）</a></li>
+            <li class="lv2"><a href="#s23">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s24">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv3"><a href="#s25">9.1 来源分级与引用纪律</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="15" data-more-label="展开 15 个小节" data-less-label="收起小节">展开 15 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-ver">v2.24</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -300,8 +333,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -324,7 +357,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

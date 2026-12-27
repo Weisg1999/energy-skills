@@ -1,14 +1,25 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.23",
+  "version": "v2.24",
   "cutoff": "2026-12-24",
   "latest": "2026-12-24",
-  "count": 157,
+  "count": 158,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.24 发布：氢能与微电网 11 篇全面加厚，v2.23 → v2.24",
+          "items": [
+            "<strong>总体</strong>：11 篇全部加厚，正文 2,367 → <strong>3,634 行</strong>（篇均 215 → 330，+1,267 行 / +53.5%）；每篇补齐 1–3 个 D 级算例或敏感性表、检查清单/合同清单/标准要点，常见坑由 10 条扩为 15 条，并新增来源分级与引用纪律。",
+            "<strong>分篇新增</strong>：①总览：五类拓扑量化对照、指标核对、三场景选型、规模边界、全年分季平衡、四情景年度对比（无氢/电池/氢 2 MW/氢 4 MW）；②电解槽：动态响应与启停寿命、SCR/谐波校核、DC/AC 耦合效率、7+3 混合配置与 LCOH 对比；③定容：8,760 h 伪代码、弃电分位法、跨季平衡、LCOE/LCOH 分摊、3×3 敏感性矩阵、72 h LPSP 校核、储氢时长投资；④储氢与转换：储氢体积/成本拆解、压缩/液化/合成全链能耗、部分负荷效率、1 MW 日循环 LCOS、周/月/季循环 LCOS 转折、1,000 t 盐穴与氨/甲醇全链；⑤热电联供：热电比匹配、24 h 逐块调度、蓄热容积、供热成本与碳排对比、四季典型日（CHP vs 纯热泵）；⑥调度：完整 MILP 公式、MPC 伪代码、状态机、场景/鲁棒备用、黑启动时序、72 h 滚动与风 −40%/−60% 压力测试、滚动调度伪代码；⑦离网/海上：负荷分级、分季平衡与 LPSP、淡化/储水定容、储运成本、送电 vs 送氢全链、台风/腐蚀/运维清单、黑启动时序；⑧市场：省级政策方向、绿氢认证流程、RFNBO/CBAM 字段、到户电价构成、商业模式对比、20 年现金流与衰减/更换、合同 20 项与许可 12 项；⑨安全：后果类型、多泄漏场景通风/报警时间、防爆分区示意、安全检查表、标准要点、HAZOP 表、联动测试脚本；⑩灵活负荷：10 MW ALK/PEM 可调能力、基线差异、省级路径、VPP 4 h 聚合、响应率/基线偏差、12 项合同、24 h 现货价格响应、备用机会成本；⑪案例：数据卡模板、4 类项目补充、项目/资本金 IRR 与 DSCR、30 项复盘清单、失败阶段预警、100 分评分卡、偏差归因分解。",
+            "<strong>算例复核（新增/关键）</strong>：分季 48,384/21,900/26,484 MWh、氢气 265.5 t、弃电 11,884 MWh；四情景年净收益 0/−109.2/130.2/248.3 万元；混合 7+3 吸收 156.0/92.4 MWh、LCOH 16.9/22.1/17.8 元/kg；定容 3×3 敏感性 14.8–27.0 元/kg；LCOE 0.67 元/kWh、LCOH 22.1 元/kg；72 h LPSP 0.40%（1 次）、0.79%（2 次）；储氢 24/72/168/720 h 需 7.2/21.6/50.5/216.2 t；周/月/季循环 LCOS 2.56/8.25/89.6 vs 锂电 2.92/11.69/137.1 元/kWh；热电 24 h 电定热 32,475 元 vs 纯热泵 19,680 元；供热成本 CHP 0.14/1.00/1.86 vs 热泵 0.20 元/kWh_th；72 h 滚动库存 696.1 kg、风 −40% 缺电 44.4 MWh；海岛分季 33,982/26,280/7,702 MWh、LPSP 0.49%；到户电价 0.41 元/kWh 使 LCOH +8.8 元/kg；20 年 IRR 16.0%、NPV 4,760 万元；通风 100 Nm³/h 泄漏 6 ACH 下 3.33 vol%（83.3% LEL）；VPP 4 h 30 MWh/24,000 元；24 h 现货响应毛收益 1.36 vs −0.70 万元/日；资本金 IRR 35.5%（含衰减/更换 31.9%）、DSCR 2.19；偏差分解 −627.2/−545.5/−700.0 = −1,872.7 万元。",
+            "<strong>版本发布</strong>：v2.23 → <strong>v2.24</strong>；数据截止仍 2026-12-24；README/README_EN 版本行、徽章、更新摘要，24 个 SKILL 头部，<code>badge-version.svg</code>，<code>check-consistency.mjs</code> 版本断言同步；<code>更新清单.md</code> 正文基线 94,619 → 95,886。",
+            "<strong>计数</strong>：正文 94,619 → <strong>95,886 行</strong>（+1,267）；章节 8,247 → <strong>8,335</strong>；表格 2,808 → <strong>2,882</strong>；代码/图块 932 → <strong>937</strong>；chunks 8,438 → <strong>8,526</strong>；模块 197、分区 16、实例包 33；更新记录 157 → <strong>158</strong>。"
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.23 发布：新增「氢能与微电网」分区 11 篇，v2.22 → v2.23",
@@ -1897,6 +1908,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.24 release: all 11 Hydrogen & microgrid modules deepened, v2.23 → v2.24",
+          "items": [
+            "<strong>Overview</strong>: all 11 modules deepened, body 2,367 → <strong>3,634 lines</strong> (215 → 330 per module, +1,267 lines / +53.5%); each adds 1–3 grade-D examples or sensitivity tables, checklists/contract lists/standards highlights, pitfalls expanded from 10 to 15, plus a source-grade and citation-discipline table.",
+            "<strong>Per-module additions</strong>: (1) overview: five-topology quantitative comparison, metric check, three-scenario selection, scale boundary, seasonal balance, four-scenario annual comparison (no H₂/battery/2 MW H₂/4 MW H₂); (2) electrolyser: dynamic response and start-stop lifetime, SCR/harmonic check, DC/AC coupling efficiency, 7+3 hybrid and LCOH comparison; (3) sizing: 8,760 h pseudocode, curtailment quantile method, seasonal balance, LCOE/LCOH allocation, 3×3 sensitivity matrix, 72 h LPSP check, storage-duration investment; (4) storage &amp; conversion: volume/cost breakdown, compression/liquefaction/synthesis chain energy, part-load efficiency, 1 MW daily-cycle LCOS, weekly/monthly/seasonal LCOS turning point, 1,000 t salt cavern and ammonia/methanol chain; (5) CHP: heat-to-power matching, 24 h block dispatch, thermal storage sizing, heat cost and carbon comparison, four-season CHP vs pure heat pump; (6) dispatch: full MILP formulation, MPC pseudocode, state machine, scenario/robust reserve, black-start sequence, 72 h rolling and wind −40%/−60% stress tests, rolling-dispatch pseudocode; (7) off-grid/offshore: load tiers, seasonal balance and LPSP, desalination/water storage sizing, transport cost, power vs hydrogen delivery chain, typhoon/corrosion/O&amp;M checklist, black-start sequence; (8) market: provincial policy directions, green-H₂ certification process, RFNBO/CBAM fields, delivered-tariff build-up, business-model comparison, 20-year cash flow with degradation/replacement, 20 contract and 12 permit items; (9) safety: consequence types, multi-leak ventilation/alarm times, hazardous-area sketch, safety checklist, standards highlights, HAZOP table, interlock test script; (10) flexible load: 10 MW ALK/PEM capability, baseline differences, provincial paths, VPP 4 h aggregation, response rate/baseline bias, 12 contract items, 24 h spot response, reserve opportunity cost; (11) cases: data-card template, four added project types, project/equity IRR and DSCR, 30-item review checklist, failure-stage warning signals, 100-point scorecard, variance decomposition.",
+            "<strong>Example checks (new/key)</strong>: seasonal 48,384/21,900/26,484 MWh, 265.5 t H₂, 11,884 MWh curtailment; four-scenario annual net 0/−109.2/130.2/248.3 万元; hybrid 7+3 absorbs 156.0/92.4 MWh, LCOH 16.9/22.1/17.8 CNY/kg; sizing 3×3 sensitivity 14.8–27.0 CNY/kg; LCOE 0.67 CNY/kWh, LCOH 22.1 CNY/kg; 72 h LPSP 0.40% (one event), 0.79% (two); storage 24/72/168/720 h needs 7.2/21.6/50.5/216.2 t; weekly/monthly/seasonal LCOS 2.56/8.25/89.6 vs Li-ion 2.92/11.69/137.1 CNY/kWh; CHP 24 h power-led 32,475 CNY vs pure heat pump 19,680 CNY; heat cost CHP 0.14/1.00/1.86 vs heat pump 0.20 CNY/kWh_th; 72 h rolling inventory 696.1 kg, wind −40% deficit 44.4 MWh; island seasonal 33,982/26,280/7,702 MWh, LPSP 0.49%; delivered tariff 0.41 CNY/kWh raises LCOH by 8.8 CNY/kg; 20-year IRR 16.0%, NPV 4,760 万元; 100 Nm³/h leak at 6 ACH gives 3.33 vol% (83.3% LEL); VPP 4 h 30 MWh/24,000 CNY; 24 h spot response margin 1.36 vs −0.70 万元/day; equity IRR 35.5% (31.9% with degradation/replacement), DSCR 2.19; variance −627.2/−545.5/−700.0 = −1,872.7 万元.",
+            "<strong>Release</strong>: v2.23 → <strong>v2.24</strong>; data cutoff stays 2026-12-24; README/README_EN version lines, badges, what's-new, 24 SKILL headers, <code>badge-version.svg</code> and <code>check-consistency.mjs</code> version assertion updated; <code>更新清单.md</code> body baseline 94,619 → 95,886.",
+            "<strong>Counts</strong>: body 94,619 → <strong>95,886 lines</strong> (+1,267); sections 8,247 → <strong>8,335</strong>; tables 2,808 → <strong>2,882</strong>; code/diagram blocks 932 → <strong>937</strong>; chunks 8,438 → <strong>8,526</strong>; 197 modules, 16 sections, 33 instance packs; changelog records 157 → <strong>158</strong>."
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.23 release: new \"Hydrogen & microgrids\" section with 11 modules, v2.22 → v2.23",

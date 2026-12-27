@@ -91,7 +91,7 @@
       <p class="lede">把电解槽当可调节负荷参与市场：可上调/下调能力与响应时长边界，基线方法与计量认定，现货价格响应与负价用电，需求响应（削峰/填谷/可中断/可调节），辅助服务的适用性与排他，VPP 聚合门槛与责任，以及 10 MW 电解槽参与需求响应与负价用电的 D 级算例。</p>
       <p class="hook">氢能与微电网（P2）</p>
       <div class="tags"><span class="tag">电解槽</span><span class="tag">灵活负荷</span><span class="tag">需求响应</span><span class="tag">基线</span><span class="tag">现货</span><span class="tag">负价</span><span class="tag">辅助服务</span><span class="tag">VPP</span><span class="tag">聚合</span><span class="tag">市场参与</span><span class="tag">结算</span><span class="tag">考核</span></div>
-      <div class="doc-meta"><span>约 4.8k 字</span><span>阅读约 9 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+      <div class="doc-meta"><span>约 8.2k 字</span><span>阅读约 15 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -99,14 +99,14 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s5">1. 资源特性与可调能力</a></li>
-            <li class="lv2"><a href="#s6">2. 基线、计量与认定</a></li>
-            <li class="lv2"><a href="#s9">3. 市场参与路径</a></li>
-            <li class="lv2"><a href="#s13">4. VPP 聚合</a></li>
-            <li class="lv2"><a href="#s14">5. 评估指标与结算</a></li>
-            <li class="lv2"><a href="#s15">6. 合同与风险</a></li>
-            <li class="lv2"><a href="#s16">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</a></li>
-            <li class="lv2"><a href="#s19">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s20">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv2"><a href="#s7">2. 基线、计量与认定</a></li>
+            <li class="lv2"><a href="#s11">3. 市场参与路径</a></li>
+            <li class="lv2"><a href="#s16">4. VPP 聚合</a></li>
+            <li class="lv2"><a href="#s18">5. 评估指标与结算</a></li>
+            <li class="lv2"><a href="#s20">6. 合同与风险</a></li>
+            <li class="lv2"><a href="#s22">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</a></li>
+            <li class="lv2"><a href="#s27">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s28">9. 待核实 / 来源与版本维护</a></li>
       </ol>
     </details>
 
@@ -136,48 +136,76 @@
 <h2 id="s5">1. 资源特性与可调能力</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>能力</th><th>方向</th><th>范围</th><th>响应速度</th><th>持续时间</th><th>约束/成本</th></tr></thead><tbody><tr><td>下调（削峰）</td><td>少用电</td><td>额定 → 最低负荷</td><td>ALK 分钟级；PEM 秒—分钟</td><td>15 min–4 h</td><td>产氢下降、下游供氢</td></tr><tr><td>停机/可中断</td><td>少用电</td><td>额定 → 0</td><td>分钟级（ALK 需安全停机）</td><td>小时级</td><td>重启时间、热循环寿命</td></tr><tr><td>上调（填谷）</td><td>多用电</td><td>最低负荷/停机 → 额定</td><td>ALK 10–20%/min；PEM 快</td><td>小时级</td><td>氢下游消纳、储氢容量</td></tr><tr><td>负价用电</td><td>多用电</td><td>额定运行</td><td>按计划/实时</td><td>负价时段</td><td>储氢/外售能力</td></tr><tr><td>跟踪调节</td><td>双向</td><td>按指令</td><td>PEM 较适合</td><td>按市场</td><td>计量/通信/考核</td></tr><tr><td>备用</td><td>上调/下调</td><td>按预留</td><td>分钟级</td><td>按规则</td><td>预留容量、热备成本</td></tr></tbody></table></div>
 <aside class="note"><p>关键边界：<strong>下调能力 = 当前负荷 − 最低负荷</strong>；<strong>上调能力 = 额定 − 当前负荷</strong>（或停机启动到额定）。不能把额定功率直接当可调容量。</p></aside>
+<h3 id="s6">1.1 10 MW ALK/PEM 可调能力对比（D 级合成）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">10 MW ALK</th><th style="text-align:right">10 MW PEM</th><th>说明</th></tr></thead><tbody><tr><td>最低负荷</td><td style="text-align:right">4 MW（40%）</td><td style="text-align:right">1 MW（10%）</td><td>低于此值需停机</td></tr><tr><td>80% 负荷时下调能力</td><td style="text-align:right">4 MW</td><td style="text-align:right">7 MW</td><td>8 MW − 最低负荷</td></tr><tr><td>80% 负荷时上调能力</td><td style="text-align:right">2 MW</td><td style="text-align:right">2 MW</td><td>额定 10 MW − 8 MW</td></tr><tr><td>爬坡率</td><td style="text-align:right">1 MW/min</td><td style="text-align:right">5–10 MW/min</td><td>ALK 10–20%/min，PEM 50–100%/min</td></tr><tr><td>响应时间</td><td style="text-align:right">分钟级</td><td style="text-align:right">秒级</td><td>日前/日内/实时适用性不同</td></tr><tr><td>建议日启停次数</td><td style="text-align:right">≤2 次</td><td style="text-align:right">≤6 次</td><td>热循环寿命约束（C）</td></tr><tr><td>持续调节</td><td style="text-align:right">受热备/最小运行时间限制</td><td style="text-align:right">较长</td><td>蓄电池/热备状态决定</td></tr><tr><td>参考 CAPEX</td><td style="text-align:right">2,500 万元</td><td style="text-align:right">5,000 万元</td><td>2,500 / 5,000 元/kW</td></tr></tbody></table></div>
+<aside class="note"><p>读法：同样 10 MW，PEM 的可调深度是 ALK 的近 2 倍，但 CAPEX 也高 1 倍；ALK 更适合&quot;稳定基荷 + 有限削峰&quot;，PEM 适合&quot;深调 + 快速跟踪&quot;。</p></aside>
 <hr>
-<h2 id="s6">2. 基线、计量与认定</h2>
-<h3 id="s7">2.1 基线方法</h3>
+<h2 id="s7">2. 基线、计量与认定</h2>
+<h3 id="s8">2.1 基线方法</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>方法</th><th>做法</th><th>优点</th><th>风险</th></tr></thead><tbody><tr><td>历史平均</td><td>前 N 日同时段平均</td><td>简单</td><td>生产计划变化时偏差大</td></tr><tr><td>相似日</td><td>选相似生产日</td><td>适应计划</td><td>选日主观</td></tr><tr><td>回归基线</td><td>用产量/温度/电价等回归</td><td>更准确</td><td>数据与模型要求高</td></tr><tr><td>调度基线</td><td>按日前计划/调度指令</td><td>与生产计划一致</td><td>需计划可验证</td></tr><tr><td>表计基线</td><td>基线表/专用计量</td><td>争议少</td><td>成本高</td></tr></tbody></table></div>
-<h3 id="s8">2.2 计量与认定</h3>
+<h3 id="s9">2.2 计量与认定</h3>
 <ul><li>计量点：电解槽进线/整流器交流侧；15 min（或规则要求）电量；数据可追溯、不可篡改。</li><li>响应量 = 基线负荷 − 实际负荷（下调）或 实际负荷 − 基线负荷（上调）；按规则折算。</li><li>响应率 = 实际响应量 ÷ 应响应量；精度 = 实际响应曲线与指令曲线的偏差。</li><li>基线操纵风险：临时增产/停产抬高或压低基线，会被考核/处罚；生产计划与基线要留痕。</li></ul>
+<h3 id="s10">2.3 基线方法差异算例（D 级合成）</h3>
+<p><strong>假设</strong>：10 MW 电解槽，应响应时段 4 h，实际负荷 6 MW，补偿 800 元/MWh。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>基线方法</th><th style="text-align:right">基线 MW</th><th style="text-align:right">实际 MW</th><th style="text-align:right">响应功率 MW</th><th style="text-align:right">4 h 响应量 MWh</th><th style="text-align:right">补偿 元</th><th style="text-align:right">与历史平均差</th></tr></thead><tbody><tr><td>历史平均</td><td style="text-align:right">8.0</td><td style="text-align:right">6.0</td><td style="text-align:right">2.0</td><td style="text-align:right">8.0</td><td style="text-align:right">6,400</td><td style="text-align:right">—</td></tr><tr><td>回归基线</td><td style="text-align:right">7.5</td><td style="text-align:right">6.0</td><td style="text-align:right">1.5</td><td style="text-align:right">6.0</td><td style="text-align:right">4,800</td><td style="text-align:right">−1,600 元</td></tr><tr><td>基线偏高（操纵）</td><td style="text-align:right">8.5</td><td style="text-align:right">6.0</td><td style="text-align:right">2.5</td><td style="text-align:right">10.0</td><td style="text-align:right">8,000</td><td style="text-align:right">+1,600 元（考核风险）</td></tr></tbody></table></div>
+<aside class="note"><p>基线每偏高 0.5 MW，4 h 就多算 2 MWh、多结 1,600 元；一旦被认定操纵基线，处罚可能远超收益。基线方法必须在合同/注册时锁定，并与生产计划留痕对应。</p></aside>
 <hr>
-<h2 id="s9">3. 市场参与路径</h2>
-<h3 id="s10">3.1 现货价格响应</h3>
+<h2 id="s11">3. 市场参与路径</h2>
+<h3 id="s12">3.1 现货价格响应</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>价格信号</th><th>电解槽动作</th><th>收益/成本</th></tr></thead><tbody><tr><td>低电价/负价</td><td>满负荷或升载制氢</td><td>降低制氢电费/获得负价补偿</td></tr><tr><td>高电价</td><td>降载/停机（若氢库存足、下游可断）</td><td>减少电费/避免高价购电</td></tr><tr><td>电价波动</td><td>结合储氢与下游合同滚动优化</td><td>需预测与调度（第 6 篇）</td></tr></tbody></table></div>
-<h3 id="s11">3.2 需求响应</h3>
+<h3 id="s13">3.2 需求响应</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>品种</th><th>电解槽动作</th><th>适用性</th><th>注意</th></tr></thead><tbody><tr><td>削峰</td><td>降载/停机</td><td>中（牺牲产氢）</td><td>下游供氢连续性</td></tr><tr><td>填谷</td><td>升载/多制氢</td><td>高（与制氢一致）</td><td>储氢/外售容量</td></tr><tr><td>可中断</td><td>快速停机</td><td>中—高</td><td>重启时间、热循环</td></tr><tr><td>可调节</td><td>跟踪指令</td><td>PEM 较适合</td><td>计量/通信/考核</td></tr><tr><td>邀约响应</td><td>按通知</td><td>高</td><td>提前量与补偿</td></tr></tbody></table></div>
-<h3 id="s12">3.3 辅助服务</h3>
+<h3 id="s14">3.3 辅助服务</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>品种</th><th>电解槽适用性</th><th>原因</th></tr></thead><tbody><tr><td>调频（AGC/秒级）</td><td>低（除非 PEM + 快速控制且规则允许）</td><td>响应速度、寿命、计量</td></tr><tr><td>旋转备用/上调备用</td><td>中—高</td><td>可预留容量，分钟级响应</td></tr><tr><td>下调备用</td><td>中</td><td>受最低负荷限制</td></tr><tr><td>爬坡</td><td>中—高</td><td>按爬坡能力预留</td></tr><tr><td>黑启动</td><td>低（作为负荷不是电源）</td><td>需构网型电源</td></tr></tbody></table></div>
 <aside class="note"><p>辅助服务是否允许电解槽/可调负荷参与、品种与考核以各省规则为准（待核）；不要按&quot;电池能做的电解槽都能做&quot;来测算。</p></aside>
+<h3 id="s15">3.4 省级市场路径对照（待核）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>省份</th><th>可关注的参与路径</th><th>对电解槽的提示</th><th>待核</th></tr></thead><tbody><tr><td>山东</td><td>现货 + 需求响应</td><td>负价/低价时段多制氢，高价降载</td><td>需求响应品种/补偿</td></tr><tr><td>广东</td><td>现货 + 需求响应/辅助服务</td><td>可调负荷参与削峰</td><td>准入与考核</td></tr><tr><td>江苏</td><td>需求响应（错峰/避峰）+ 分布式聚合</td><td>与 VPP 聚合</td><td>聚合门槛与补偿</td></tr><tr><td>浙江</td><td>现货 + 需求响应</td><td>日内价格响应</td><td>规则版本</td></tr><tr><td>上海</td><td>需求响应/VPP</td><td>负荷聚合</td><td>补偿标准</td></tr><tr><td>山西</td><td>现货 + 辅助服务</td><td>备用/爬坡</td><td>品种与限价</td></tr><tr><td>蒙西</td><td>现货 + 调频/备用</td><td>备用预留（PEM）</td><td>规则变化</td></tr><tr><td>甘肃</td><td>现货 + 新能源消纳</td><td>弃电/低价制氢</td><td>需求响应品种</td></tr></tbody></table></div>
+<aside class="note"><p>说明：各省品种、准入、补偿与考核差异大且更新快；本表只作路径提示，具体以当地交易/主管部门最新规则为准（待核）。</p></aside>
 <hr>
-<h2 id="s13">4. VPP 聚合</h2>
+<h2 id="s16">4. VPP 聚合</h2>
 <ul><li><strong>聚合对象</strong>：电解槽 + 电池 + 热泵/蓄热 + 可中断负荷 + 分布式光伏（如允许）。</li><li><strong>聚合门槛</strong>：参考 814 号&quot;单体/聚合 ≥1 MW、≥1 h&quot;等口径（具体以原文与地方规则为准，待核）。</li><li><strong>聚合价值</strong>：达到门槛、平滑响应、分担考核、参与多品种市场。</li><li><strong>责任边界</strong>：聚合商对响应量/精度负责；电解槽业主对生产连续性、安全与设备寿命负责；合同要写清基线、调用优先级、考核分摊与设备保护。</li><li><strong>与制氢业务冲突</strong>：下游合同要求连续供氢时，电解槽可调能力受限；需在聚合合同中排除或设优先级。</li></ul>
+<h3 id="s17">4.1 VPP 聚合响应算例（D 级合成）</h3>
+<p><strong>假设</strong>：聚合 10 MW 电解槽（当前 8 MW，最低 4 MW）+ 5 MW/10 MWh 电池 + 3 MW 热泵（当前 2 MW，最低 1 MW）；响应 4 h，补偿 800 元/MWh。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>资源</th><th style="text-align:right">响应功率 MW</th><th>可持续</th><th style="text-align:right">4 h 响应量 MWh</th><th style="text-align:right">按响应量分成 元</th></tr></thead><tbody><tr><td>电解槽</td><td style="text-align:right">4.0（8→4）</td><td>4 h</td><td style="text-align:right">16.0</td><td style="text-align:right">12,800</td></tr><tr><td>电池</td><td style="text-align:right">5.0</td><td>2 h</td><td style="text-align:right">10.0</td><td style="text-align:right">8,000</td></tr><tr><td>热泵</td><td style="text-align:right">1.0（2→1）</td><td>4 h</td><td style="text-align:right">4.0</td><td style="text-align:right">3,200</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right">前 2 h 10 MW，后 2 h 5 MW</td><td>4 h</td><td style="text-align:right"><strong>30.0</strong></td><td style="text-align:right"><strong>24,000</strong></td></tr></tbody></table></div>
+<ul><li>4 h 响应量 = 2 h × 10 MW + 2 h × 5 MW = 30 MWh；补偿 = 30 × 800 = 24,000 元。</li><li>聚合规模 10 MW ≥ 1 MW、持续 4 h ≥ 1 h，满足 814 号门槛口径（具体以原文/地方细则为准，待核）。</li><li>电池 2 h 后能量耗尽，后 2 h 只能靠电解槽/热泵；若要求 4 h 全功率 10 MW，需增大电池或加入更多可调负荷。</li></ul>
 <hr>
-<h2 id="s14">5. 评估指标与结算</h2>
+<h2 id="s18">5. 评估指标与结算</h2>
 <pre tabindex="0"><code>响应量 (MWh) = Σ (基线功率 − 实际功率) × Δt
 响应率 = 实际响应量 ÷ 应响应量
 结算 = 响应量 × 补偿单价 × 考核系数（± 偏差考核）</code></pre>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>指标</th><th>含义</th><th>常见要求（示例）</th></tr></thead><tbody><tr><td>响应量</td><td>实际减少/增加的电量</td><td>达到约定量</td></tr><tr><td>响应率</td><td>实际 ÷ 应响应</td><td>≥80–90%（待核）</td></tr><tr><td>响应精度</td><td>与指令曲线偏差</td><td>按规则</td></tr><tr><td>持续时间</td><td>维持响应时长</td><td>15 min–4 h</td></tr><tr><td>可用率</td><td>可调用时段占比</td><td>按合同</td></tr><tr><td>基线偏差</td><td>基线与实际生产偏差</td><td>留痕、可解释</td></tr></tbody></table></div>
+<h3 id="s19">5.1 响应率与基线偏差算例（D 级合成）</h3>
+<p><strong>假设</strong>：应响应 2 MW × 4 h = 8 MWh，补偿 800 元/MWh，响应率门槛 80%。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>情形</th><th style="text-align:right">基线 MW</th><th style="text-align:right">实际 MW</th><th style="text-align:right">响应功率 MW</th><th style="text-align:right">4 h 响应量 MWh</th><th style="text-align:right">响应率</th><th style="text-align:right">补偿 元</th></tr></thead><tbody><tr><td>完美响应</td><td style="text-align:right">8.0</td><td style="text-align:right">6.0</td><td style="text-align:right">2.0</td><td style="text-align:right">8.0</td><td style="text-align:right">100%</td><td style="text-align:right">6,400</td></tr><tr><td>实际响应</td><td style="text-align:right">8.0</td><td style="text-align:right">7.2</td><td style="text-align:right">0.8</td><td style="text-align:right">3.2</td><td style="text-align:right">80%</td><td style="text-align:right">2,560</td></tr><tr><td>差异</td><td style="text-align:right">—</td><td style="text-align:right">—</td><td style="text-align:right">1.2</td><td style="text-align:right">4.8</td><td style="text-align:right">−20 个百分点</td><td style="text-align:right">−3,840</td></tr><tr><td>基线偏高 0.5 MW</td><td style="text-align:right">8.5</td><td style="text-align:right">7.2</td><td style="text-align:right">1.3</td><td style="text-align:right">5.2</td><td style="text-align:right">130%</td><td style="text-align:right">4,160（虚增）</td></tr></tbody></table></div>
+<aside class="note"><p>响应率 80% 只是门槛，不等于按 100% 结算；实际补偿 2,560 元，比完美响应少 3,840 元。基线偏高 0.5 MW 会虚增 1,600 元补偿，属于稽查重点。</p></aside>
 <hr>
-<h2 id="s15">6. 合同与风险</h2>
+<h2 id="s20">6. 合同与风险</h2>
 <ul><li><strong>需求响应合同</strong>：基线方法、响应量/率、补偿单价、考核、调用提前量、优先级、设备保护。</li><li><strong>VPP 聚合合同</strong>：聚合商与业主的收益分成、考核分摊、数据共享、安全责任。</li><li><strong>下游供氢合同</strong>：最低供氢量、中断条款、替代供应（储氢/外购氢）。</li><li><strong>设备风险</strong>：频繁启停/深调对寿命的影响，要在合同里约定调用上限与补偿。</li><li><strong>计量与数据</strong>：表计检定、数据存证、争议处理。</li></ul>
+<h3 id="s21">6.1 合同条款清单（12 项）</h3>
+<ul><li>[ ] 基线方法、计算周期与数据来源。</li><li>[ ] 响应量/响应率/精度/持续时间的定义与门槛。</li><li>[ ] 补偿单价、考核系数与结算周期。</li><li>[ ] 调用提前量、指令方式与确认时限。</li><li>[ ] 设备保护：最低负荷、爬坡、启停上限、热备要求。</li><li>[ ] 下游供氢优先权与断供赔偿。</li><li>[ ] 聚合商与业主的收益分成、考核分摊。</li><li>[ ] 基线操纵/数据造假的责任与处罚。</li><li>[ ] 计量表计检定、通信中断与数据缺失处理。</li><li>[ ] 政策/规则变化后的调价与退出。</li><li>[ ] 安全责任与保险。</li><li>[ ] 争议解决与管辖。</li></ul>
 <hr>
-<h2 id="s16">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</h2>
+<h2 id="s22">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</h2>
 <p><strong>假设（D 级合成，仅演示口径）</strong>：电解槽额定 10 MW，最低负荷 40%（4 MW）；某日需求响应调用 4 h，基线 8 MW，实际降至 6 MW；补偿 800 元/MWh；另一负价时段 4 h，现货价格 −100 元/MWh，电解槽满负荷 10 MW；系统电耗 55 kWh/kg；氢价 20 元/kg；正常电价 300 元/MWh。</p>
-<h3 id="s17">7.1 需求响应（削峰）</h3>
+<h3 id="s23">7.1 需求响应（削峰）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">计算</th><th style="text-align:right">结果</th></tr></thead><tbody><tr><td>响应功率</td><td style="text-align:right">8 − 6</td><td style="text-align:right">2 MW</td></tr><tr><td>响应电量</td><td style="text-align:right">2 × 4</td><td style="text-align:right">8 MWh</td></tr><tr><td>响应补偿</td><td style="text-align:right">8 × 800</td><td style="text-align:right">6,400 元</td></tr><tr><td>响应率（若应响应 2 MW）</td><td style="text-align:right">2 ÷ 2</td><td style="text-align:right">100%</td></tr><tr><td>少产氢</td><td style="text-align:right">8,000 ÷ 55</td><td style="text-align:right">145.5 kg</td></tr><tr><td>少产氢机会成本（按 20 元/kg）</td><td style="text-align:right">145.5 × 20</td><td style="text-align:right">2,909 元</td></tr><tr><td>净收益（补偿 − 机会成本）</td><td style="text-align:right">6,400 − 2,909</td><td style="text-align:right">3,491 元</td></tr></tbody></table></div>
 <p><strong>读法</strong>：若响应补偿 800 元/MWh、氢价 20 元/kg，削峰响应的净收益为正（3,491 元）；若补偿降到 300 元/MWh，补偿仅 2,400 元，低于机会成本 2,909 元，<strong>不该响应</strong>（除非有保供/合同义务）。</p>
-<h3 id="s18">7.2 负价用电（填谷）</h3>
+<h3 id="s24">7.2 负价用电（填谷）</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">计算</th><th style="text-align:right">结果</th></tr></thead><tbody><tr><td>用电量</td><td style="text-align:right">10 × 4</td><td style="text-align:right">40 MWh</td></tr><tr><td>负价电费收益</td><td style="text-align:right">40 × 100</td><td style="text-align:right">4,000 元（少付/获得补偿）</td></tr><tr><td>产氢量</td><td style="text-align:right">40,000 ÷ 55</td><td style="text-align:right">727.3 kg</td></tr><tr><td>氢价值（20 元/kg）</td><td style="text-align:right">727.3 × 20</td><td style="text-align:right">14,545 元</td></tr><tr><td>正常电价下电费</td><td style="text-align:right">40 × 300</td><td style="text-align:right">12,000 元</td></tr><tr><td>负价相对正常电价多获收益</td><td style="text-align:right">4,000 + 12,000</td><td style="text-align:right">16,000 元</td></tr></tbody></table></div>
 <p><strong>读法</strong>：负价时段满负荷制氢，相当于电费从 +12,000 元变成 −4,000 元，叠加氢价值 14,545 元，总收益 18,545 元；<strong>前提是储氢/下游能接住 727 kg 氢</strong>，否则产出的氢无处可去。</p>
+<h3 id="s25">7.3 24 h 现货价格响应调度（D 级合成）</h3>
+<p><strong>假设</strong>：10 MW 电解槽，最低 4 MW（可停机）；分时电价 0–6 h 200、6–12 h 400、12–18 h 300、18–24 h 700 元/MWh；电耗 55 kWh/kg；氢价 20 元/kg（折 1,100 元/t；1 MWh 电产氢 18.18 kg，价值 363.6 元）。电价高于 363.6 元/MWh 时制氢电费超过氢值，应降载/停机（未计副产收益）。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>时段</th><th style="text-align:right">电价 元/MWh</th><th>策略</th><th style="text-align:right">负荷 MW</th><th style="text-align:right">电量 MWh</th><th style="text-align:right">电费 万元</th><th style="text-align:right">产氢 kg</th></tr></thead><tbody><tr><td>0–6</td><td style="text-align:right">200</td><td>满负荷</td><td style="text-align:right">10</td><td style="text-align:right">60</td><td style="text-align:right">1.20</td><td style="text-align:right">1,090.9</td></tr><tr><td>6–12</td><td style="text-align:right">400</td><td>停机</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td>12–18</td><td style="text-align:right">300</td><td>满负荷</td><td style="text-align:right">10</td><td style="text-align:right">60</td><td style="text-align:right">1.80</td><td style="text-align:right">1,090.9</td></tr><tr><td>18–24</td><td style="text-align:right">700</td><td>停机</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td><strong>合计</strong></td><td style="text-align:right">—</td><td>—</td><td style="text-align:right">—</td><td style="text-align:right"><strong>120</strong></td><td style="text-align:right"><strong>3.00</strong></td><td style="text-align:right"><strong>2,181.8</strong></td></tr></tbody></table></div>
+<ul><li>24 h 氢值 = 2,181.8 × 20 = 4.36 万元；电费 3.00 万元；<strong>毛收益 1.36 万元/日</strong>。</li><li>对照&quot;恒定 8 MW&quot;：192 MWh、电费 7.68 万元、产氢 3,490.9 kg（价值 6.98 万元），<strong>毛收益 −0.70 万元/日</strong>；价格响应后每日改善约 <strong>2.06 万元</strong>。</li><li>若下游要求连续供氢、不能停机，6–12 h 与 18–24 h 只能降到 4 MW：增加 48 MWh 电费 2.64 万元、多产氢 872.7 kg（价值 1.75 万元），毛收益降至约 <strong>0.47 万元/日</strong>。</li></ul>
+<h3 id="s26">7.4 备用预留的机会成本（D 级合成）</h3>
+<ul><li>10 MW 电解槽按 8 MW 运行，可提供 2 MW 上调备用（8→10 MW），全天可调；备用补偿 20 元/MW·h（示例）。</li><li>日补偿 = 2 MW × 24 h × 20 = <strong>960 元/日</strong>，年约 <strong>35.0 万元</strong>。</li><li>若一年被调用 10 日（每日 2 MW × 4 h = 8 MWh，电价 700 元/MWh）：增量电费 5,600 元/日，产氢 145.5 kg（价值 2,909 元），净成本 2,691 元/日 × 10 = 2.69 万元/年；仍低于备用补偿 35 万元（未计基线负荷与效率变化）。</li><li>若备用补偿低于 2,691/365 = 7.4 元/MW·h 且调用频繁，则备用不划算；实际按当地规则与调用频率测算。</li></ul>
 <hr>
-<h2 id="s19">8. 常见坑（10 条）</h2>
-<ol><li><strong>把额定功率当可调容量</strong>：下调能力要扣除最低负荷（ALK 30–40%）。</li><li><strong>忽略下游连续供氢</strong>：削峰/中断导致下游断供，赔偿可能高于补偿。</li><li><strong>基线按最高产量定</strong>：响应量虚高，考核与处罚风险大。</li><li><strong>把电解槽当秒级调频资源</strong>：响应速度与寿命不匹配，且规则未必允许。</li><li><strong>需求响应补偿按顶格算</strong>：补偿单价与考核系数随地区/年份变化。</li><li><strong>负价时段没算储氢/外售能力</strong>：产氢无处去，反而降载/停机。</li><li><strong>重复计算收益</strong>：同一调节量既算需求响应又算辅助服务/现货套利。</li><li><strong>计量点/周期不符规则</strong>：结算时不被认可。</li><li><strong>聚合合同没写考核分摊</strong>：响应不达标时聚合商与业主互相扯皮。</li><li><strong>忽略频繁深调对寿命的影响</strong>：启停/变载折减没有进经济性测算。</li></ol>
+<h2 id="s27">8. 常见坑（15 条）</h2>
+<ol><li><strong>把额定功率当可调容量</strong>：下调能力要扣除最低负荷（ALK 30–40%）。</li><li><strong>忽略下游连续供氢</strong>：削峰/中断导致下游断供，赔偿可能高于补偿。</li><li><strong>基线按最高产量定</strong>：响应量虚高，考核与处罚风险大。</li><li><strong>把电解槽当秒级调频资源</strong>：响应速度与寿命不匹配，且规则未必允许。</li><li><strong>需求响应补偿按顶格算</strong>：补偿单价与考核系数随地区/年份变化。</li><li><strong>负价时段没算储氢/外售能力</strong>：产氢无处去，反而降载/停机。</li><li><strong>重复计算收益</strong>：同一调节量既算需求响应又算辅助服务/现货套利。</li><li><strong>计量点/周期不符规则</strong>：结算时不被认可。</li><li><strong>聚合合同没写考核分摊</strong>：响应不达标时聚合商与业主互相扯皮。</li><li><strong>忽略频繁深调对寿命的影响</strong>：启停/变载折减没有进经济性测算。</li><li><strong>把基线偏高当&quot;多赚&quot;</strong>：基线操纵稽查处罚远高于多结补偿。</li><li><strong>4 h 响应按 4 h 满功率承诺</strong>：电池 2 h 就耗尽，后 2 h 响应量打折。</li><li><strong>未计下游连续供氢约束</strong>：停机响应导致断供，赔偿可能高于补偿。</li><li><strong>备用预留重复卖</strong>：同一 2 MW 容量既卖备用又卖需求响应/现货，未做排他。</li><li><strong>负价时段不设储氢上限</strong>：产氢无处去，只能降载/停机，负价收益拿不到。</li></ol>
 <hr>
-<h2 id="s20">9. 待核实 / 来源与版本维护</h2>
+<h2 id="s28">9. 待核实 / 来源与版本维护</h2>
 <ul><li>需求响应、辅助服务与 VPP 的准入、品种、补偿标准、考核系数与计量要求以各省/各交易机构现行规则为准（待核）；本页区间为公开资料归纳（C 级）。</li><li>814 号文的具体门槛、注册与结算口径以原文与地方实施细则为准（待核）。</li><li>电解槽参与辅助服务的技术可行性（响应时间、寿命、计量）需厂商与调度机构确认（待核）。</li><li>算例中的补偿单价、电价、氢价与响应率为 D 级假设，不构成收益承诺。</li></ul>
+<h3 id="s29">9.1 来源分级与引用纪律</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>本页内容</th><th>引用要求</th></tr></thead><tbody><tr><td>A</td><td>响应量/响应率/基线公式、单位换算</td><td>可直接引用，注明计量周期与基线方法</td></tr><tr><td>B/C</td><td>可调能力、爬坡、补偿区间、响应率门槛</td><td>标注地区/年份；以当地规则与合同为准</td></tr><tr><td>D</td><td>第 7 节与 4.1/5.1 算例</td><td>仅演示方法，不得作为收益承诺</td></tr><tr><td>待核</td><td>各省需求响应/辅助服务/VPP 规则、814 号门槛</td><td>以交易机构/主管部门原文为准</td></tr></tbody></table></div>
 <aside class="note"><p>维护：cutoff 2026-12-24；市场规则变化快，建议每季度复核。关联篇目：<a href="电解槽与微网适配-2026-12.html">电解槽与微网适配</a>、<a href="氢微网运行调度与能量管理-2026-12.html">氢微网运行调度与能量管理</a>、<a href="氢微网市场政策与商业模式-2026-12.html">氢微网市场政策与商业模式</a>、<a href="需求响应、车网互动与灵活性资源-2026-11.html">需求响应、车网互动与灵活性资源</a>。</p></aside>
     </article>
 
@@ -232,32 +260,41 @@
             <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
             <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
             <li class="lv2"><a href="#s5">1. 资源特性与可调能力</a></li>
-            <li class="lv2"><a href="#s6">2. 基线、计量与认定</a></li>
-            <li class="lv3"><a href="#s7">2.1 基线方法</a></li>
-            <li class="lv3"><a href="#s8">2.2 计量与认定</a></li>
-            <li class="lv2"><a href="#s9">3. 市场参与路径</a></li>
-            <li class="lv3"><a href="#s10">3.1 现货价格响应</a></li>
-            <li class="lv3"><a href="#s11">3.2 需求响应</a></li>
-            <li class="lv3"><a href="#s12">3.3 辅助服务</a></li>
-            <li class="lv2"><a href="#s13">4. VPP 聚合</a></li>
-            <li class="lv2"><a href="#s14">5. 评估指标与结算</a></li>
-            <li class="lv2"><a href="#s15">6. 合同与风险</a></li>
-            <li class="lv2"><a href="#s16">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</a></li>
-            <li class="lv3"><a href="#s17">7.1 需求响应（削峰）</a></li>
-            <li class="lv3"><a href="#s18">7.2 负价用电（填谷）</a></li>
-            <li class="lv2"><a href="#s19">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s20">9. 待核实 / 来源与版本维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="10" data-more-label="展开 10 个小节" data-less-label="收起小节">展开 10 个小节</button>
+            <li class="lv3"><a href="#s6">1.1 10 MW ALK/PEM 可调能力对比（D 级合成）</a></li>
+            <li class="lv2"><a href="#s7">2. 基线、计量与认定</a></li>
+            <li class="lv3"><a href="#s8">2.1 基线方法</a></li>
+            <li class="lv3"><a href="#s9">2.2 计量与认定</a></li>
+            <li class="lv3"><a href="#s10">2.3 基线方法差异算例（D 级合成）</a></li>
+            <li class="lv2"><a href="#s11">3. 市场参与路径</a></li>
+            <li class="lv3"><a href="#s12">3.1 现货价格响应</a></li>
+            <li class="lv3"><a href="#s13">3.2 需求响应</a></li>
+            <li class="lv3"><a href="#s14">3.3 辅助服务</a></li>
+            <li class="lv3"><a href="#s15">3.4 省级市场路径对照（待核）</a></li>
+            <li class="lv2"><a href="#s16">4. VPP 聚合</a></li>
+            <li class="lv3"><a href="#s17">4.1 VPP 聚合响应算例（D 级合成）</a></li>
+            <li class="lv2"><a href="#s18">5. 评估指标与结算</a></li>
+            <li class="lv3"><a href="#s19">5.1 响应率与基线偏差算例（D 级合成）</a></li>
+            <li class="lv2"><a href="#s20">6. 合同与风险</a></li>
+            <li class="lv3"><a href="#s21">6.1 合同条款清单（12 项）</a></li>
+            <li class="lv2"><a href="#s22">7. D 级算例：10 MW 电解槽参与需求响应与负价用电（合成）</a></li>
+            <li class="lv3"><a href="#s23">7.1 需求响应（削峰）</a></li>
+            <li class="lv3"><a href="#s24">7.2 负价用电（填谷）</a></li>
+            <li class="lv3"><a href="#s25">7.3 24 h 现货价格响应调度（D 级合成）</a></li>
+            <li class="lv3"><a href="#s26">7.4 备用预留的机会成本（D 级合成）</a></li>
+            <li class="lv2"><a href="#s27">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s28">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv3"><a href="#s29">9.1 来源分级与引用纪律</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="19" data-more-label="展开 19 个小节" data-less-label="收起小节">展开 19 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-ver">v2.24</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -266,8 +303,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -290,7 +327,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

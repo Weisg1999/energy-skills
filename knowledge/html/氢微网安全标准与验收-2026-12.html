@@ -91,7 +91,7 @@
       <p class="lede">氢微网安全从物性到验收：LEL/UEL、最小点火能、扩散与氢脆，通风与探测器布置、防爆分区与设备选型、储氢/压缩机/管路联锁与 ESD，常用标准清单（版本待核），以及泄漏/纯度/联锁/黑启动等验收测试与 D 级通风稀释算例。</p>
       <p class="hook">氢能与微电网（P1）</p>
       <div class="tags"><span class="tag">氢安全</span><span class="tag">LEL</span><span class="tag">UEL</span><span class="tag">泄漏</span><span class="tag">扩散</span><span class="tag">通风</span><span class="tag">防爆分区</span><span class="tag">探测器</span><span class="tag">ESD</span><span class="tag">氢脆</span><span class="tag">储氢</span><span class="tag">压缩机</span><span class="tag">标准</span><span class="tag">验收</span></div>
-      <div class="doc-meta"><span>约 5.6k 字</span><span>阅读约 10 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
+      <div class="doc-meta"><span>约 8.8k 字</span><span>阅读约 16 分钟</span><span>10 节</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
@@ -99,14 +99,14 @@
       <ol>
             <li class="lv2"><a href="#s1">0. 一页看懂</a></li>
             <li class="lv2"><a href="#s5">1. 氢特性与危害</a></li>
-            <li class="lv2"><a href="#s6">2. 泄漏、通风与探测</a></li>
-            <li class="lv2"><a href="#s10">3. 防爆分区与设备选型</a></li>
-            <li class="lv2"><a href="#s11">4. 储氢、压缩机与管路</a></li>
-            <li class="lv2"><a href="#s12">5. 标准清单（版本与现行状态待核）</a></li>
-            <li class="lv2"><a href="#s13">6. 验收测试与检查清单</a></li>
-            <li class="lv2"><a href="#s15">7. D 级算例：通风稀释与验收清单（合成）</a></li>
-            <li class="lv2"><a href="#s18">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s19">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv2"><a href="#s7">2. 泄漏、通风与探测</a></li>
+            <li class="lv2"><a href="#s12">3. 防爆分区与设备选型</a></li>
+            <li class="lv2"><a href="#s14">4. 储氢、压缩机与管路</a></li>
+            <li class="lv2"><a href="#s16">5. 标准清单（版本与现行状态待核）</a></li>
+            <li class="lv2"><a href="#s18">6. 验收测试与检查清单</a></li>
+            <li class="lv2"><a href="#s21">7. D 级算例：通风稀释与验收清单（合成）</a></li>
+            <li class="lv2"><a href="#s25">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s26">9. 待核实 / 来源与版本维护</a></li>
       </ol>
     </details>
 
@@ -158,44 +158,80 @@
 <hr>
 <h2 id="s5">1. 氢特性与危害</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>特性</th><th>数值/表现</th><th>安全含义</th></tr></thead><tbody><tr><td>密度低</td><td>0.0899 kg/Nm³，约为空气 1/14.4</td><td>易向上扩散，室内顶部易积聚；泄漏量大时扩散快</td></tr><tr><td>燃爆范围宽</td><td>4–75 vol%</td><td>泄漏后很容易进入可燃区间</td></tr><tr><td>最小点火能低</td><td>约 0.017 mJ</td><td>静电、摩擦火花、电气火花均可点燃</td></tr><tr><td>自燃温度</td><td>约 500–585 ℃</td><td>明火、高温表面可点燃</td></tr><tr><td>火焰速度快</td><td>层流火焰速度约 2–3 m/s</td><td>燃爆传播快，泄压与隔爆设计要快</td></tr><tr><td>火焰不可见</td><td>淡蓝色，日光下难辨认</td><td>需火焰探测/热成像/红外</td></tr><tr><td>扩散快</td><td>扩散系数约为甲烷 3 倍</td><td>通风良好时稀释快，但也易在死角积聚</td></tr><tr><td>氢脆</td><td>高压氢环境使部分金属韧性下降</td><td>选材、焊缝、硬度与检验按氢相容性标准</td></tr><tr><td>低温（液氢）</td><td>−253 ℃</td><td>冻伤、材料冷脆、蒸发与放空</td></tr><tr><td>窒息性</td><td>高浓度置换氧气</td><td>密闭空间缺氧风险</td></tr></tbody></table></div>
+<h3 id="s6">1.1 泄漏后果类型与防护目标</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>后果</th><th>触发条件</th><th>主要危害</th><th>设计对策</th></tr></thead><tbody><tr><td>喷射火</td><td>高压泄漏被点燃</td><td>热辐射、火焰不可见</td><td>切断阀、泄放、安全距离、热辐射评估</td></tr><tr><td>闪火</td><td>泄漏云团遇点火源</td><td>瞬时燃烧、人员烧伤</td><td>通风稀释、探测、点火源管理</td></tr><tr><td>蒸气云爆炸</td><td>密闭/半密闭空间积聚</td><td>超压、碎片、冲击波</td><td>防爆分区、泄爆/通风、避免密闭</td></tr><tr><td>爆燃/爆轰</td><td>管道/密闭空间内可燃混合气</td><td>压力波、管道破裂</td><td>泄压、阻火、惰化、避免死段</td></tr><tr><td>氢脆开裂</td><td>高压氢 + 应力/材料缺陷</td><td>隐蔽泄漏、突发断裂</td><td>氢相容材料、焊缝检测、定期检验</td></tr><tr><td>低温伤害</td><td>液氢泄漏/低温表面</td><td>冻伤、材料冷脆</td><td>防护、材质选择、放空</td></tr><tr><td>缺氧窒息</td><td>密闭空间氢置换空气</td><td>缺氧、昏迷</td><td>氧含量监测、通风、受限空间作业许可</td></tr></tbody></table></div>
 <hr>
-<h2 id="s6">2. 泄漏、通风与探测</h2>
-<h3 id="s7">2.1 泄漏场景</h3>
+<h2 id="s7">2. 泄漏、通风与探测</h2>
+<h3 id="s8">2.1 泄漏场景</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>设备</th><th>典型泄漏点</th><th>处理</th></tr></thead><tbody><tr><td>电解槽</td><td>密封、法兰、阀门、氢气/氧气侧</td><td>氢中氧/氧中氢监测、通风、联锁停机</td></tr><tr><td>储氢罐/管束</td><td>瓶阀、接头、安全阀</td><td>定期检漏、防撞、防晒、通风</td></tr><tr><td>压缩机</td><td>密封、填料、冷却器</td><td>泄漏探测、通风、自动停机</td></tr><tr><td>管路/阀门</td><td>焊缝、法兰、螺纹连接</td><td>氢相容材料、焊接工艺评定、检漏</td></tr><tr><td>燃料电池</td><td>氢气侧接头、排气</td><td>通风、探测、排气远离火源</td></tr><tr><td>合成氨/甲醇</td><td>氨/甲醇有毒、易燃</td><td>单独的有毒气体探测与防护</td></tr></tbody></table></div>
-<h3 id="s8">2.2 通风设计要点</h3>
+<h3 id="s9">2.2 通风设计要点</h3>
 <ul><li><strong>自然通风优先</strong>：开敞布置、屋顶/侧墙通风口、避免死角；室外设备保持安全距离。</li><li><strong>机械通风</strong>：密闭/半密闭空间设防爆风机，按换气次数（常用 6–12 ACH，待核）与泄漏量校核；风机故障报警。</li><li><strong>气流组织</strong>：进风口低、排风口高（氢轻）；避免短路；探测器与排风口位置协调。</li><li><strong>与探测联锁</strong>：高浓度报警自动启动事故通风（如平时通风不足），低浓度预警。</li><li><strong>放空/泄压</strong>：安全阀/放空管引至安全处，避免朝向人员/火源/进风口；液氢放空考虑低温与积聚。</li></ul>
-<h3 id="s9">2.3 探测器布置</h3>
+<h3 id="s10">2.3 探测器布置</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>位置</th><th>布置原则</th></tr></thead><tbody><tr><td>室内顶部</td><td>距顶 0.3–0.6 m 或按规范；靠近潜在泄漏点</td></tr><tr><td>死角/梁下/吊顶内</td><td>易积聚处重点布置</td></tr><tr><td>泄漏源附近</td><td>储罐阀组、压缩机、电解槽、FC 接口</td></tr><tr><td>地沟/低洼</td><td>通风不良时也可能积聚，按评估布置</td></tr><tr><td>室外</td><td>泄漏源下风向/围堰内，按风险布置</td></tr><tr><td>液氢/低温</td><td>结合低温探测与氧浓度监测</td></tr></tbody></table></div>
 <ul><li>探测器类型：催化燃烧、电化学、热导、半导体等；按量程、响应时间、交叉敏感与维护周期选型（B/C）。</li><li>校准与检定：按厂家与规范周期校准；验收时做标准气体标定与响应时间测试。</li></ul>
+<h3 id="s11">2.4 多泄漏场景通风稀释与报警时间（D 级合成）</h3>
+<p><strong>假设</strong>：密闭电解槽间 500 m³、6 ACH（3,000 m³/h）、均匀混合、LEL 4 vol%；无通风时按 500 m³ 自由体积计算浓度上升。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th style="text-align:right">泄漏 Nm³/h</th><th style="text-align:right">6 ACH 稳态 vol%</th><th style="text-align:right">占 LEL</th><th style="text-align:right">无通风到 25% LEL（1 vol%）</th><th style="text-align:right">无通风到 50% LEL（2 vol%）</th></tr></thead><tbody><tr><td style="text-align:right">0.1</td><td style="text-align:right">0.0033</td><td style="text-align:right">0.08%</td><td style="text-align:right">50 h</td><td style="text-align:right">100 h</td></tr><tr><td style="text-align:right">1</td><td style="text-align:right">0.0333</td><td style="text-align:right">0.83%</td><td style="text-align:right">5 h</td><td style="text-align:right">10 h</td></tr><tr><td style="text-align:right">10</td><td style="text-align:right">0.333</td><td style="text-align:right">8.3%</td><td style="text-align:right">30 min</td><td style="text-align:right">60 min</td></tr><tr><td style="text-align:right">100</td><td style="text-align:right">3.33</td><td style="text-align:right">83.3%</td><td style="text-align:right">3 min</td><td style="text-align:right">6 min</td></tr></tbody></table></div>
+<ul><li>100 Nm³/h 泄漏在 12 ACH（6,000 m³/h）下稳态 1.67 vol%（41.7% LEL），仍高于联锁定值；必须依靠快速切断，而不是靠加大通风硬扛。</li><li><strong>10 Nm³/h 泄漏 + 通风失效</strong>：30 min 到 25% LEL、60 min 到 50% LEL；若报警/联锁在 25% LEL 动作，仍有约 30 min 处置窗口（需演练验证）。</li><li>0.1 Nm³/h 微漏在 6 ACH 下仅 0.08% LEL，但长期积累/通风死角仍可能超限，探测器不能只按&quot;大漏&quot;布置。</li></ul>
 <hr>
-<h2 id="s10">3. 防爆分区与设备选型</h2>
+<h2 id="s12">3. 防爆分区与设备选型</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>区域</th><th>定义</th><th>氢微网典型位置</th><th>设备要求</th></tr></thead><tbody><tr><td>0 区</td><td>正常运行时持续/长期存在爆炸性气体</td><td>储罐/管路内部（通常不划为电气区域）</td><td>极高防爆等级/本质安全</td></tr><tr><td>1 区</td><td>正常运行时可能偶尔存在</td><td>压缩机房、阀组间、封闭电解槽间</td><td>防爆电气，IIC T1</td></tr><tr><td>2 区</td><td>正常运行时不太可能出现，出现时间短</td><td>开敞布置周边、通风良好区域</td><td>防爆电气/适当防护</td></tr></tbody></table></div>
 <ul><li>防爆等级：氢气属 IIC、温度组别 T1；设备选型按 GB 3836 系列（待核版本）。</li><li>接地与跨接：设备、管道、储罐、压缩机、装卸口等电位连接；防静电接地电阻按规范（待核）。</li><li>防雷：按 GB 50057 等防雷规范（待核）。</li><li>电气与仪表：本安/隔爆型；电缆阻燃；接线盒密封。</li><li>工具与作业：防爆工具、动火作业许可、惰性置换（氮气）与吹扫。</li></ul>
+<h3 id="s13">3.1 防爆分区布置示意（非设计图）</h3>
+<figure class="diagram-blueprint">
+    <figcaption class="diagram-head">
+      <span class="diagram-head-row">
+        <span class="diagram-kicker">结构示意 · DIAGRAM</span>
+        <span class="diagram-meta">可横向滚动</span>
+      </span>
+    </figcaption>
+    <div class="diagram-canvas" tabindex="0" role="group" aria-label="结构示意图">
+      <pre>[储罐区/管束]<span class="d-line">─</span><span class="d-line">─</span>2区<span class="d-line">─</span><span class="d-line">─</span>[压缩机房]<span class="d-line">─</span><span class="d-line">─</span>1区<span class="d-line">─</span><span class="d-line">─</span>[电解槽间]<span class="d-line">─</span><span class="d-line">─</span>1区<span class="d-line">─</span><span class="d-line">─</span>[FC 间]<span class="d-line">─</span><span class="d-line">─</span>1区
+   <span class="d-line">│</span> 通风/探测        <span class="d-line">│</span> 通风/探测        <span class="d-line">│</span> 通风/探测/氢中氧     <span class="d-line">│</span> 通风/探测
+   <span class="d-line">└</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span> 放空管高出屋面、远离进风口/火源 <span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">─</span><span class="d-line">┘</span></pre>
+    </div>
+  </figure>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>区域/房间</th><th>分区</th><th>关键措施</th></tr></thead><tbody><tr><td>储罐区/管束</td><td>2 区（室外）</td><td>防撞/防晒/防雷、泄漏探测、围堰/安全距离</td></tr><tr><td>压缩机房</td><td>1 区</td><td>防爆风机、可燃气体探测、超压/超温停机</td></tr><tr><td>电解槽间</td><td>1 区</td><td>氢中氧/氧中氢、通风联锁、ESD</td></tr><tr><td>FC 间</td><td>1 区</td><td>氢气探测、排气引至安全处、通风</td></tr><tr><td>阀组/管路</td><td>1–2 区</td><td>氢相容材质、焊缝检测、跨接接地</td></tr></tbody></table></div>
+<aside class="note"><p>分区范围与间距必须按现行规范与安评结论确定（待核）；上图只表达&quot;泄漏源—通风—探测—切断&quot;的关系。</p></aside>
 <hr>
-<h2 id="s11">4. 储氢、压缩机与管路</h2>
+<h2 id="s14">4. 储氢、压缩机与管路</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>对象</th><th>安全要点</th></tr></thead><tbody><tr><td>高压储罐/管束</td><td>压力等级、安全阀、爆破片、定期检验、防撞/防晒/防雷、泄漏探测</td></tr><tr><td>液氢储罐</td><td>低温材料、蒸发率、放空、防止超压、冷能/冻伤防护</td></tr><tr><td>压缩机</td><td>入口低压保护、出口超压保护、排气温度、密封泄漏、自动停机</td></tr><tr><td>管路</td><td>氢相容材料、焊接工艺评定、阀门/法兰等级、流向/切断、吹扫与置换</td></tr><tr><td>安全阀/放空</td><td>排放能力、排放口位置、防雨/防堵塞、低温放空</td></tr><tr><td>切断与 ESD</td><td>紧急切断阀、远程/现场 ESD 按钮、断电/断气顺序</td></tr><tr><td>惰性置换</td><td>氮气吹扫、氧含量合格方可通氢；检修前置换合格方可动火</td></tr></tbody></table></div>
 <aside class="note"><p>管路材料与焊缝是氢微网最容易被忽视的风险点：高压氢环境下的氢脆、疲劳与泄漏需要按氢用管道标准设计、施工与检验（见第 5 节）。</p></aside>
+<h3 id="s15">4.1 储罐/压缩机/管路安全检查表</h3>
+<ul><li>[ ] 储罐/管束设计压力、试验压力、安全阀/爆破片定值与排放能力。</li><li>[ ] 储罐材质证、焊缝无损检测、定期检验报告。</li><li>[ ] 储罐防撞/防晒/防雷/防静电接地与跨接。</li><li>[ ] 压缩机入口低压、出口超压、排气温度、振动与密封泄漏保护。</li><li>[ ] 压缩机备用/联锁停机与放空路径。</li><li>[ ] 管路材质（氢相容）、壁厚、阀门/法兰等级、支吊架与热膨胀。</li><li>[ ] 管路流向、切断阀、止回阀、放空/吹扫接口。</li><li>[ ] 氮气置换/吹扫方案与氧含量检测。</li><li>[ ] 安全阀/放空管朝向、防雨/防堵塞、低温放空。</li><li>[ ] ESD 按钮、切断阀、断电/断气顺序与复位逻辑。</li><li>[ ] 液氢/液氨/甲醇的低温、毒性、腐蚀与消防专项。</li><li>[ ] 受限空间作业许可与氧含量监测。</li></ul>
 <hr>
-<h2 id="s12">5. 标准清单（版本与现行状态待核）</h2>
+<h2 id="s16">5. 标准清单（版本与现行状态待核）</h2>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>标准/规范</th><th>适用范围</th><th>备注</th></tr></thead><tbody><tr><td>GB 4962《氢气使用安全技术规程》</td><td>氢气使用、储存、管道与安全操作</td><td>版本待核</td></tr><tr><td>GB/T 29729《氢系统安全的基本要求》</td><td>氢系统全生命周期安全要求</td><td>版本待核</td></tr><tr><td>GB 50177《氢气站设计规范》</td><td>氢气站总图、工艺、建筑与安全</td><td>版本待核</td></tr><tr><td>GB 50516《加氢站技术规范》</td><td>加氢站（如涉及）</td><td>版本待核</td></tr><tr><td>GB 3836 系列（爆炸性环境）</td><td>防爆电气选型与安装</td><td>版本待核</td></tr><tr><td>GB 50016《建筑设计防火规范》</td><td>防火间距、建筑耐火</td><td>版本待核</td></tr><tr><td>GB 50057《建筑物防雷设计规范》</td><td>防雷接地</td><td>版本待核</td></tr><tr><td>ISO 22734</td><td>水电解制氢设备</td><td>国际标准，版本待核</td></tr><tr><td>IEC 62282 系列</td><td>燃料电池技术</td><td>国际标准，版本待核</td></tr><tr><td>ISO 19880 系列</td><td>加氢站</td><td>如涉及，版本待核</td></tr><tr><td>NFPA 2</td><td>氢技术规范（美标）</td><td>出口/海外项目参考，版本待核</td></tr><tr><td>ASME B31.12</td><td>氢管道与管线</td><td>高压氢管道参考，版本待核</td></tr></tbody></table></div>
 <aside class="note"><p>说明：标准版本、替代关系与适用性必须以全国标准信息公共服务平台、住建部/应急管理部/市场监管总局与项目所在地主管部门最新发布为准；本表只作索引，不作为合规依据。</p></aside>
+<h3 id="s17">5.1 标准条文要点（摘要，引用以原文为准）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>标准/方向</th><th>常见关注点（摘要）</th><th>设计/验收落点</th></tr></thead><tbody><tr><td>GB 4962</td><td>氢气使用/储存/管道的通风、检漏、动火与安全操作</td><td>操作规程、动火许可、检漏周期</td></tr><tr><td>GB/T 29729</td><td>氢系统全生命周期安全、风险分析与防护</td><td>风险登记、HAZOP、变更管理</td></tr><tr><td>GB 50177</td><td>氢气站总图、工艺、建筑、通风与防火间距</td><td>总图、间距、通风与防爆分区</td></tr><tr><td>GB 50516</td><td>加氢站（如涉及）工艺、安全与消防</td><td>加氢/储氢单元</td></tr><tr><td>GB 3836 系列</td><td>爆炸性环境电气设备选型与安装</td><td>防爆等级 IIC T1、接线与接地</td></tr><tr><td>GB 50016/50057</td><td>建筑防火、防雷接地</td><td>防火间距、防雷接地</td></tr><tr><td>ISO 22734</td><td>水电解制氢设备安全与性能</td><td>电解槽/系统安全与试验</td></tr><tr><td>IEC 62282</td><td>燃料电池技术安全与性能</td><td>FC 系统、联锁与试验</td></tr><tr><td>ISO 19880</td><td>加氢站（如涉及）</td><td>加氢接口与安全</td></tr><tr><td>NFPA 2 / ASME B31.12</td><td>美标氢技术/氢管道</td><td>出口/海外项目参考</td></tr></tbody></table></div>
+<aside class="note"><p>上表为&quot;常见关注点摘要&quot;，不是条文原文；具体条款号、限值与版本以现行标准原文为准（待核）。</p></aside>
 <hr>
-<h2 id="s13">6. 验收测试与检查清单</h2>
-<h3 id="s14">6.1 验收测试项目</h3>
+<h2 id="s18">6. 验收测试与检查清单</h2>
+<h3 id="s19">6.1 验收测试项目</h3>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>类别</th><th>测试/检查</th><th>合格判据（示例）</th></tr></thead><tbody><tr><td>强度/严密性</td><td>水压/气压试验、泄漏率</td><td>按设计与规范；无泄漏/压降合格</td></tr><tr><td>泄漏探测</td><td>氦质谱/氮气+检漏液/便携仪</td><td>无超标泄漏；探测器响应正常</td></tr><tr><td>纯度</td><td>氢中氧、氧中氢、露点、纯度</td><td>满足电解槽/FC/下游要求</td></tr><tr><td>通风</td><td>风量/换气次数、风机联锁</td><td>达到设计 ACH；故障报警</td></tr><tr><td>探测与联锁</td><td>标准气体标定、报警/联锁逻辑</td><td>报警→通风→切断→停机链路正确</td></tr><tr><td>ESD</td><td>紧急切断/断电/放空</td><td>动作时间与顺序符合设计</td></tr><tr><td>接地/防静电</td><td>接地电阻、跨接</td><td>符合规范（待核）</td></tr><tr><td>防爆</td><td>设备铭牌/证书/安装</td><td>IIC T1 等与分区一致</td></tr><tr><td>消防</td><td>灭火器/消防水/防火间距</td><td>符合消防设计</td></tr><tr><td>运行</td><td>电解槽/FC/储氢启停、黑启动</td><td>按规程完成，无泄漏/超压/超温</td></tr><tr><td>文档</td><td>竣工图、材质证、焊缝检测、操作手册、培训记录</td><td>齐全可追溯</td></tr></tbody></table></div>
-<h2 id="s15">7. D 级算例：通风稀释与验收清单（合成）</h2>
-<h3 id="s16">7.1 通风稀释算例（仅演示口径）</h3>
+<h3 id="s20">6.2 HAZOP/LOPA 检查表</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>节点</th><th>偏差</th><th>可能原因</th><th>后果</th><th>现有保护</th><th>建议</th></tr></thead><tbody><tr><td>电解槽</td><td>超压/超温</td><td>压力控制失效、冷却中断</td><td>设备损坏/泄漏</td><td>压力/温度联锁、泄压</td><td>独立高高联锁</td></tr><tr><td>电解槽</td><td>氢中氧高</td><td>膜/密封损坏、压差异常</td><td>燃爆</td><td>在线分析、停机</td><td>冗余分析仪</td></tr><tr><td>储氢罐</td><td>超压</td><td>充装过量、温度升高、安全阀堵塞</td><td>破裂/喷射火</td><td>安全阀、爆破片、压力联锁</td><td>定期校验</td></tr><tr><td>储氢罐</td><td>泄漏</td><td>阀门/接头/焊缝缺陷</td><td>积聚/闪火</td><td>探测、通风</td><td>检漏周期</td></tr><tr><td>压缩机</td><td>出口超压</td><td>下游堵塞、控制失效</td><td>爆管/泄漏</td><td>安全阀、超压停机</td><td>联锁测试</td></tr><tr><td>压缩机</td><td>密封泄漏</td><td>磨损、安装偏差</td><td>泄漏/着火</td><td>探测、通风</td><td>在线监测</td></tr><tr><td>管路</td><td>回流/超压</td><td>止回阀失效、误操作</td><td>设备损坏/泄漏</td><td>止回阀、联锁</td><td>操作许可</td></tr><tr><td>FC</td><td>氢气泄漏/排气积聚</td><td>接头泄漏、排风不足</td><td>闪火</td><td>探测、通风、排气引高</td><td>排气监测</td></tr><tr><td>放空</td><td>堵塞/朝向错误</td><td>杂物、设计不当</td><td>超压/人员伤害</td><td>放空设计、检查</td><td>定期检查</td></tr></tbody></table></div>
+<aside class="note"><p>LOPA 需在 HAZOP 后对高风险场景确定独立保护层（IPL）数量与 SIL 等级；本表只列节点与常见场景（待核）。</p></aside>
+<hr>
+<h2 id="s21">7. D 级算例：通风稀释与验收清单（合成）</h2>
+<h3 id="s22">7.1 通风稀释算例（仅演示口径）</h3>
 <p><strong>假设</strong>：密闭电解槽间体积 500 m³；氢气泄漏量 1 Nm³/h；机械通风 6 ACH（3,000 m³/h）；室内均匀混合；LEL 取 4 vol%。</p>
 <div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>项目</th><th style="text-align:right">计算</th><th style="text-align:right">结果</th></tr></thead><tbody><tr><td>通风量</td><td style="text-align:right">500 × 6</td><td style="text-align:right">3,000 m³/h</td></tr><tr><td>稳态氢浓度</td><td style="text-align:right">1 ÷ 3,000</td><td style="text-align:right">0.0333 vol%</td></tr><tr><td>占 LEL 比例</td><td style="text-align:right">0.0333 ÷ 4</td><td style="text-align:right">0.83% LEL</td></tr><tr><td>无通风时浓度上升速率</td><td style="text-align:right">1 ÷ 500</td><td style="text-align:right">0.20 vol%/h</td></tr><tr><td>达到 25% LEL（1 vol%）时间</td><td style="text-align:right">1 ÷ 0.20</td><td style="text-align:right">5 h</td></tr><tr><td>达到 50% LEL（2 vol%）时间</td><td style="text-align:right">2 ÷ 0.20</td><td style="text-align:right">10 h</td></tr><tr><td>若泄漏增至 10 Nm³/h（通风正常）</td><td style="text-align:right">10 ÷ 3,000</td><td style="text-align:right">0.333 vol%（8.3% LEL）</td></tr><tr><td>若泄漏 10 Nm³/h 且通风减半</td><td style="text-align:right">10 ÷ 1,500</td><td style="text-align:right">0.667 vol%（16.7% LEL）</td></tr></tbody></table></div>
 <p><strong>读法</strong>：正常通风下 1 Nm³/h 泄漏仅 0.83% LEL，远低于报警值；但通风失效时 5 h 即达 25% LEL，因此<strong>通风故障报警与探测器联锁</strong>必须可靠。若泄漏 10 Nm³/h 且通风减半，浓度接近 17% LEL，已接近报警区间，说明高泄漏场景需要更大的通风裕度与快速切断。</p>
-<h3 id="s17">7.2 验收检查清单（示例）</h3>
+<h3 id="s23">7.2 验收检查清单（示例）</h3>
 <ul><li>[ ] 设计文件、HAZOP/安评报告、防爆分区图齐全。</li><li>[ ] 储罐/管束/压缩机/管路材质证与焊缝检测报告齐全。</li><li>[ ] 强度试验、严密性试验、泄漏检测记录齐全。</li><li>[ ] 探测器标定、报警/联锁定值、通风联锁实测通过。</li><li>[ ] ESD 按钮、切断阀、放空与断电顺序实测通过。</li><li>[ ] 氢中氧/氧中氢/露点/纯度在线分析仪校准。</li><li>[ ] 接地/跨接/防雷/防静电测试合格。</li><li>[ ] 防爆电气证书与安装检查合格。</li><li>[ ] 消防设施、灭火器、防火间距与疏散通道检查合格。</li><li>[ ] 操作规程、应急预案、培训与演练记录齐全。</li><li>[ ] 并网/离网切换、黑启动与故障停机测试完成。</li><li>[ ] 竣工图与运维手册移交。</li></ul>
+<h3 id="s24">7.3 联动测试脚本（示例）</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>步骤</th><th>操作</th><th>预期动作</th><th>记录</th></tr></thead><tbody><tr><td>1</td><td>探测器通 25% LEL 标准气</td><td>报警、事故通风启动（如设置）</td><td>响应时间、报警值</td></tr><tr><td>2</td><td>探测器通 50% LEL 标准气</td><td>联锁切断、电解槽/FC 停机、声光报警</td><td>切断阀关闭时间</td></tr><tr><td>3</td><td>手动停通风机</td><td>风机故障报警、备用风机启动/联锁</td><td>风量、压差</td></tr><tr><td>4</td><td>按现场/远程 ESD</td><td>切断阀关闭、断电/断气、系统安全停机</td><td>动作顺序与时间</td></tr><tr><td>5</td><td>泄漏报警后复位</td><td>需人工确认/复位，不能自动重启</td><td>复位权限</td></tr><tr><td>6</td><td>模拟超压/超温</td><td>安全阀/联锁动作、放空</td><td>压力曲线</td></tr><tr><td>7</td><td>消防联动</td><td>报警、切断、疏散/消防启动</td><td>联动逻辑</td></tr><tr><td>8</td><td>断电后应急电源</td><td>关键仪表/探测器/应急照明持续供电</td><td>续航时间</td></tr></tbody></table></div>
+<aside class="note"><p>联锁测试必须逐条记录&quot;触发值—动作—复位—恢复&quot;；测试后确认所有联锁回到正常状态，并留存签字记录。</p></aside>
 <hr>
-<h2 id="s18">8. 常见坑（10 条）</h2>
-<ol><li><strong>只装探测器不做通风</strong>：探测器是第二道防线，通风才是第一道。</li><li><strong>探测器装在天花板正中</strong>：忽略气流与泄漏源位置，应靠近泄漏点与死角。</li><li><strong>忽略通风机故障</strong>：风机停转没有报警，泄漏时浓度快速上升。</li><li><strong>防爆等级选错</strong>：按天然气 IIA 选型，氢气应为 IIC T1。</li><li><strong>材料照搬天然气</strong>：高压氢环境氢脆，钢材/焊缝/阀门需氢相容性评估。</li><li><strong>放空管朝向错误</strong>：朝向人员通道、进风口或火源。</li><li><strong>联锁只做单机</strong>：探测器→通风→切断→停机没有整链联动测试。</li><li><strong>检修不置换/不吹扫</strong>：动火或检修前未用氮气置换合格。</li><li><strong>液氢低温防护缺失</strong>：冻伤、材料冷脆、放空堵塞与蒸发超压。</li><li><strong>验收文档不全</strong>：材质证、焊缝检测、标定记录缺失，后期无法追溯。</li></ol>
+<h2 id="s25">8. 常见坑（15 条）</h2>
+<ol><li><strong>只装探测器不做通风</strong>：探测器是第二道防线，通风才是第一道。</li><li><strong>探测器装在天花板正中</strong>：忽略气流与泄漏源位置，应靠近泄漏点与死角。</li><li><strong>忽略通风机故障</strong>：风机停转没有报警，泄漏时浓度快速上升。</li><li><strong>防爆等级选错</strong>：按天然气 IIA 选型，氢气应为 IIC T1。</li><li><strong>材料照搬天然气</strong>：高压氢环境氢脆，钢材/焊缝/阀门需氢相容性评估。</li><li><strong>放空管朝向错误</strong>：朝向人员通道、进风口或火源。</li><li><strong>联锁只做单机</strong>：探测器→通风→切断→停机没有整链联动测试。</li><li><strong>检修不置换/不吹扫</strong>：动火或检修前未用氮气置换合格。</li><li><strong>液氢低温防护缺失</strong>：冻伤、材料冷脆、放空堵塞与蒸发超压。</li><li><strong>验收文档不全</strong>：材质证、焊缝检测、标定记录缺失，后期无法追溯。</li><li><strong>通风故障不报警</strong>：风机停转无报警，泄漏时浓度快速上升。</li><li><strong>探测器不定标</strong>：长期漂移导致不报警或误报。</li><li><strong>防爆分区只画在图上</strong>：现场接线盒、临时用电、手机/工具等未管理。</li><li><strong>安全阀/爆破片不校验</strong>：超压时不能动作，储罐破裂。</li><li><strong>只做单机测试不做联动</strong>：探测器报警但不切断，或切断顺序错误。</li></ol>
 <hr>
-<h2 id="s19">9. 待核实 / 来源与版本维护</h2>
+<h2 id="s26">9. 待核实 / 来源与版本维护</h2>
 <ul><li>本页标准清单的版本号、替代关系与适用范围<strong>均需以官方最新发布为准（待核）</strong>；项目设计、安评与验收必须由有资质的机构按现行标准执行。</li><li>探测器报警/联锁定值、通风换气次数、防爆分区范围、防火间距与接地电阻等为常用工程区间（B/C 级），具体数值以设计规范与安评结论为准（待核）。</li><li>液氢、液氨、甲醇相关安全要求与许可按对应标准与当地主管部门规定执行（待核）。</li><li>本页算例为 D 级合成，仅用于说明通风稀释与探测联锁逻辑，不作为设计依据。</li></ul>
+<h3 id="s27">9.1 来源分级与引用纪律</h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="可横向滚动的表格"><table><thead><tr><th>等级</th><th>本页内容</th><th>引用要求</th></tr></thead><tbody><tr><td>A</td><td>LEL/UEL、最小点火能、密度、自燃温度</td><td>可直接引用，注明条件与来源</td></tr><tr><td>B/C</td><td>通风次数、探测阈值、防爆温度组别、后果类型</td><td>标注区间；以规范与安评结论为准</td></tr><tr><td>D</td><td>第 2.4、7 节通风/泄漏/联锁算例</td><td>仅演示方法，不得作为设计依据</td></tr><tr><td>待核</td><td>标准版本、条文限值、防火间距、许可要求</td><td>以现行标准原文、安评与主管部门要求为准</td></tr></tbody></table></div>
 <aside class="note"><p>维护：cutoff 2026-12-24；标准与规范更新时优先复核。关联篇目：<a href="储氢与氢电转换-2026-12.html">储氢与氢电转换</a>、<a href="电解槽与微网适配-2026-12.html">电解槽与微网适配</a>、<a href="离网海岛与海上风电制氢-2026-12.html">离网海岛与海上风电制氢</a>、<a href="并网测试与涉网验收实务清单-2026-11.html">并网测试与涉网验收实务清单</a>。</p></aside>
     </article>
 
@@ -250,31 +286,39 @@
             <li class="lv3"><a href="#s3">0.2 关键数字</a></li>
             <li class="lv3"><a href="#s4">0.3 五个判断</a></li>
             <li class="lv2"><a href="#s5">1. 氢特性与危害</a></li>
-            <li class="lv2"><a href="#s6">2. 泄漏、通风与探测</a></li>
-            <li class="lv3"><a href="#s7">2.1 泄漏场景</a></li>
-            <li class="lv3"><a href="#s8">2.2 通风设计要点</a></li>
-            <li class="lv3"><a href="#s9">2.3 探测器布置</a></li>
-            <li class="lv2"><a href="#s10">3. 防爆分区与设备选型</a></li>
-            <li class="lv2"><a href="#s11">4. 储氢、压缩机与管路</a></li>
-            <li class="lv2"><a href="#s12">5. 标准清单（版本与现行状态待核）</a></li>
-            <li class="lv2"><a href="#s13">6. 验收测试与检查清单</a></li>
-            <li class="lv3"><a href="#s14">6.1 验收测试项目</a></li>
-            <li class="lv2"><a href="#s15">7. D 级算例：通风稀释与验收清单（合成）</a></li>
-            <li class="lv3"><a href="#s16">7.1 通风稀释算例（仅演示口径）</a></li>
-            <li class="lv3"><a href="#s17">7.2 验收检查清单（示例）</a></li>
-            <li class="lv2"><a href="#s18">8. 常见坑（10 条）</a></li>
-            <li class="lv2"><a href="#s19">9. 待核实 / 来源与版本维护</a></li>
-    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="9" data-more-label="展开 9 个小节" data-less-label="收起小节">展开 9 个小节</button>
+            <li class="lv3"><a href="#s6">1.1 泄漏后果类型与防护目标</a></li>
+            <li class="lv2"><a href="#s7">2. 泄漏、通风与探测</a></li>
+            <li class="lv3"><a href="#s8">2.1 泄漏场景</a></li>
+            <li class="lv3"><a href="#s9">2.2 通风设计要点</a></li>
+            <li class="lv3"><a href="#s10">2.3 探测器布置</a></li>
+            <li class="lv3"><a href="#s11">2.4 多泄漏场景通风稀释与报警时间（D 级合成）</a></li>
+            <li class="lv2"><a href="#s12">3. 防爆分区与设备选型</a></li>
+            <li class="lv3"><a href="#s13">3.1 防爆分区布置示意（非设计图）</a></li>
+            <li class="lv2"><a href="#s14">4. 储氢、压缩机与管路</a></li>
+            <li class="lv3"><a href="#s15">4.1 储罐/压缩机/管路安全检查表</a></li>
+            <li class="lv2"><a href="#s16">5. 标准清单（版本与现行状态待核）</a></li>
+            <li class="lv3"><a href="#s17">5.1 标准条文要点（摘要，引用以原文为准）</a></li>
+            <li class="lv2"><a href="#s18">6. 验收测试与检查清单</a></li>
+            <li class="lv3"><a href="#s19">6.1 验收测试项目</a></li>
+            <li class="lv3"><a href="#s20">6.2 HAZOP/LOPA 检查表</a></li>
+            <li class="lv2"><a href="#s21">7. D 级算例：通风稀释与验收清单（合成）</a></li>
+            <li class="lv3"><a href="#s22">7.1 通风稀释算例（仅演示口径）</a></li>
+            <li class="lv3"><a href="#s23">7.2 验收检查清单（示例）</a></li>
+            <li class="lv3"><a href="#s24">7.3 联动测试脚本（示例）</a></li>
+            <li class="lv2"><a href="#s25">8. 常见坑（15 条）</a></li>
+            <li class="lv2"><a href="#s26">9. 待核实 / 来源与版本维护</a></li>
+            <li class="lv3"><a href="#s27">9.1 来源分级与引用纪律</a></li>
+    </ol><button class="toc-more" type="button" aria-expanded="false" data-count="17" data-more-label="展开 17 个小节" data-less-label="收起小节">展开 17 个小节</button>
   </aside>
 </div>
 
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.23" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="157">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.23）" title="查看更新记录（当前 v2.23）">
+<div class="cl-root" data-changelog data-src="../assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.23</span>
+    <span class="cl-badge-ver">v2.24</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -283,8 +327,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.23</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.23 · 数据截止 2026-12-24 · 157 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -307,7 +351,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.23 · 2026-12-24 · 157 条记录</span>
+        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>
