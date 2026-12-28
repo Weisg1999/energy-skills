@@ -36,7 +36,7 @@ Current version **v2.25**, data cutoff **2026-12-24**, 95,994 body lines. The kn
 
 ## Why use it
 
-- **Injectable**: nine complete Markdown manuals work directly as system prompts or context; no application setup is required.
+- **Injectable**: thirteen complete Markdown manuals work directly as system prompts or context; no application setup is required.
 - **Runnable**: 34 instance packs cover configuration checks, bids, clearing, settlement, dispatch and variance bridges; all demo data is labelled synthetic grade D.
 - **Verifiable**: key figures carry source grades and dates; drafts, public notices, final results and unverified items are kept distinct.
 - **Maintainable**: frontmatter, a maintenance ledger, build checks and Python self-tests keep content synchronized.
@@ -63,9 +63,11 @@ cd energy-skills
 
 python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --check-config
 python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
+
+python skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/run.py --demo
 ```
 
-The Shanghai VPP instance produces a baseline, aggregated bid, scenario settlement, T+1 response assessment, variance bridge and review sheet under `out/demo/`. All demo data is synthetic; real data is supplied from outside the repository through command-line arguments.
+The Shanghai VPP instance produces a baseline, aggregated bid, scenario settlement, T+1 response assessment, variance bridge and review sheet under `out/demo/`. The hydrogen microgrid instance produces 24 h dispatch, two LCOH boundaries, IRR/NPV and an electricity-price × hydrogen-price sensitivity grid. All demo data is synthetic; real data is supplied from outside the repository through command-line arguments.
 
 ### 4. Read by persona
 

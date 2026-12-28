@@ -63,9 +63,11 @@ cd energy-skills
 
 python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --check-config
 python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
+
+python skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/run.py --demo
 ```
 
-这个上海 VPP 实例会依次生成基线、组合申报、情景结算、T+1 响应认定、差异桥与复核表，输出到实例目录的 `out/demo/`。全部演示数据为合成数据；真实数据通过命令行参数从仓库外传入。
+这个上海 VPP 实例会依次生成基线、组合申报、情景结算、T+1 响应认定、差异桥与复核表；氢能微网实例会生成 24 h 调度、两种 LCOH 边界、IRR/NPV 与电价×氢价敏感性网格，均输出到实例目录的 `out/demo/`。全部演示数据为合成数据；真实数据通过命令行参数从仓库外传入。
 
 ### 4. 按你的角色读
 
