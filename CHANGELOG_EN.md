@@ -1,6 +1,15 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.24**, data cutoff **2026-12-24**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.25**, data cutoff **2026-12-24**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-24 (v2.25 release: hydrogen SKILL, instance pack, glossary terms and golden Q&A added, v2.24 → v2.25)
+
+- **New hydrogen SKILL**: `skills/hydrogen-microgrid-expert/` (`SKILL.md` + `SKILL_EN.md`, v2.25) covering the four roles, electrolyser adaptation, sizing, storage and conversion, CHP, dispatch, off-grid/offshore, market and certification, safety and acceptance, flexible loads, investment review and answer templates; skills 12 → **13**, linked to all 11 hydrogen modules and 3 cross-cutting modules.
+- **New instance pack**: `skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/` (Mengxi 20 MW wind-PV-hydrogen microgrid, grade-D synthetic): `instance.json` + `data/profile_demo.csv` (24 h representative day) + `run.py` + `make_demo.py` + `README.md` + `pitfalls.md` + `out/demo/` (dispatch/lcoh/sensitivity/summary/review). Base results: annual wind 184.0 GWh, PV 56.1 GWh, load 87.6 GWh, electrolyser 134.3 GWh, H₂ 2,441.9 t, curtailment 6.25%, self-sufficiency 99.3%, LCOH 21.0 (electrolyser only)/23.6 (with storage+FC) CNY/kg, net cash 1,823.6 万元, IRR 11.7%, NPV 3,009 万元; 3×3 electricity × H₂ price sensitivity grid exported. Instance packs 33 → **34**.
+- **Glossary**: new §6B "Hydrogen & microgrids" with 36 terms (green H₂, grey/blue H₂, ALK/PEM/SOEC/AEM, system power use, minimum load, cold/hot start, H₂-in-O₂/O₂-in-H₂, RTE, LCOH/LCOE/LCOS, high-pressure gas/liquid H₂/ammonia/methanol/salt cavern/metal hydride, embrittlement, PEMFC/SOFC, heat-to-power ratio, heat-led/power-led, combined efficiency, self-discharge/boil-off, hydrogen opportunity cost, baseline, response rate, LPSP, self-sufficiency/curtailment, capacity factor, RFNBO, GEC, CBAM, green-H₂ certification); cutoff stays 2026-11-11.
+- **Golden Q&A**: new section S "Hydrogen & microgrids" with 10 questions (Q107–Q116) covering whether to adopt hydrogen, electrolyser selection, sizing, LCOH, weekly storage LCOS, CHP, off-grid/offshore, certification/double counting, safety acceptance, demand response/VPP; total 106 → **116**.
+- **Structure sync**: `knowledge.config.mjs` adds `hydrogen-microgrid-expert` and `site.skills` 12 → 13; homepage template 13 skills/34 instance packs; README/README_EN skill counts, new task row, instance/Q&A counts; guides/README, update ledger and instance-page description synced; all SKILL headers to v2.25; `badge-version.svg` and `check-consistency.mjs` version assertion updated.
+- **Release**: v2.24 → **v2.25**; data cutoff stays 2026-12-24; body 95,886 → **95,994 lines** (+108); sections 8,335 → **8,347** (+12); tables 2,882 → **2,883**; code/diagram blocks 937; chunks 8,526 → **8,539** (+13); 197 modules, 13 skills, 34 instance packs; changelog records 158 → **159**.
 
 ### 2026-12-24 (v2.24 release: all 11 Hydrogen & microgrid modules deepened, v2.23 → v2.24)
 

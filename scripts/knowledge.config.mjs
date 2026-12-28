@@ -4,7 +4,7 @@
  */
 
 export const site = {
-  skills: 12,
+  skills: 13,
   repository: 'https://github.com/Weisg1999/energy-skills',
   coverage: '电力系统通识、世界电力系统速览（同步电网版图与电源结构对照）、电力现货与省间交易、预测与气象（负荷/光伏功率/电价预测、预测算法手册、AI 与概率预测、天气风险）、中国 33 个省级市场档案、海外市场（澳/德/英/意/西/法/荷/波/比·北欧/美/日/韩/东南亚·越菲/中东·沙阿）、横向专题（并网合规、容量机制、辅助服务、储能收益与数据源、PPA/绿证、电力衍生品与对冲、同口径快照与投决日历、数据中心与算力负荷、燃料与电力交易、配电网灵活性与 DSO-TSO 协同、直流与柔性直流、欧盟电池法规与储能碳足迹）、输电权与阻塞对冲、电价机制与管制、预测与气象、常规电源资产经济学、新能源与并网（含水与抽蓄）、储能、储能电力交易（现货报价、各省规则对照、收益堆叠、配储与 136、负价与极端情景、考核风控）、EMS 与 SCADA 数据链路、储能 EMS 网络安全、零碳园区、碳市场与绿证/CCER/CBAM 衔接、虚拟电厂、需求响应、负荷预测与用户基线、市场风险信用结算、场站交易托管代理与市场力监测合规、5 节点 SCED/SCUC 仿真实验室、术语与口径字典、2026 年度复盘与 2027 观察、规则条款库、VPP 聚合商运营、绿电直连、核电参与市场、南方区域市场、氢能与微电网（电解槽适配、风光储氢定容、储氢与转换、热电联供、调度、离网/海上制氢、市场与安全、灵活负荷、案例）、海上风电与韩国市场',
 };
@@ -280,6 +280,16 @@ export const skillDocs = [
     tags: ['技能', '零碳园区', '绿电直连', '开发算账'],
     tagsEn: ['skill', 'zero-carbon parks', 'green direct connection', 'development economics'],
     modules: ['m-park', 'm-green-direct', 'm-datacenter', 'm-distribution', 'm-cross-ppa', 'm-carbon-link', 'm-price-policy', 'm-rule-clauses', 'm-ts-d'],
+  },
+  {
+    slug: 'hydrogen-microgrid-expert',
+    title: '氢能与微电网专家',
+    titleEn: 'Hydrogen & Microgrid Expert',
+    summary: '氢在微网中的四个角色、ALK/PEM/SOEC/AEM 电解槽适配、风光储氢定容、储氢与氢电转换、热电联供、日前/日内调度、离岛与海上制氢、绿氢认证与商业模式、安全验收、灵活负荷与投决复盘（含蒙西 20 MW 风光储氢微网实例包）',
+    summaryEn: 'Four roles of hydrogen in microgrids, ALK/PEM/SOEC/AEM electrolyser adaptation, wind-PV-hydrogen sizing, storage and power conversion, CHP, day-ahead/intraday dispatch, island and offshore hydrogen, green-hydrogen certification and business models, safety and acceptance, flexible loads and investment review (incl. the Mengxi 20 MW wind-PV-hydrogen microgrid instance pack)',
+    tags: ['技能', '氢能', '微电网', '电解槽', '储氢', 'LCOH', '离网'],
+    tagsEn: ['skill', 'hydrogen', 'microgrid', 'electrolyser', 'storage', 'LCOH', 'off-grid'],
+    modules: ['m-h2-overview', 'm-h2-electrolyzer', 'm-h2-sizing', 'm-h2-storage', 'm-h2-chp', 'm-h2-ems', 'm-h2-offgrid', 'm-h2-market', 'm-h2-safety', 'm-h2-flex', 'm-h2-cases', 'm-hydrogen', 'm-microgrid-ops', 'm-green-direct'],
   },
 ].map((item, i) => ({ ...item, order: i + 1 }));
 

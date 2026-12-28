@@ -1,14 +1,26 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.24",
+  "version": "v2.25",
   "cutoff": "2026-12-24",
   "latest": "2026-12-24",
-  "count": 158,
+  "count": 159,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.25 发布：补齐氢能 SKILL、实例包、术语字典与黄金问答，v2.24 → v2.25",
+          "items": [
+            "<strong>新增氢能 SKILL</strong>：<code>skills/hydrogen-microgrid-expert/</code>（<code>SKILL.md</code> + <code>SKILL_EN.md</code>，v2.25），覆盖四角色、电解槽适配、定容、储氢与转换、热电联供、调度、离网/海上、市场与认证、安全验收、灵活负荷、投决复盘与回答模板；技能总数 12 → <strong>13</strong>，关联全部 11 篇氢能模块与 3 篇横向模块。",
+            "<strong>新增实例包</strong>：<code>skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/</code>（蒙西 20 MW 风光储氢微网，D 级合成）：<code>instance.json</code> + <code>data/profile_demo.csv</code>（24 h 代表日）+ <code>run.py</code> + <code>make_demo.py</code> + <code>README.md</code> + <code>pitfalls.md</code> + <code>out/demo/</code>（dispatch/lcoh/sensitivity/summary/review）。基准结果：年风电 184.0 GWh、光伏 56.1 GWh、负荷 87.6 GWh、电解槽 134.3 GWh、产氢 2,441.9 t、弃电率 6.25%、自给率 99.3%、LCOH 21.0（仅电解槽）/23.6（含储氢+FC）元/kg、年净现金流 1,823.6 万元、IRR 11.7%、NPV 3,009 万元；电价 0.20–0.40 × 氢价 20–30 元/kg 敏感性网格已输出。实例包总数 33 → <strong>34</strong>。",
+            "<strong>术语字典</strong>：新增 §6B「氢能与微电网口径族」36 条（绿氢、灰氢/蓝氢、ALK/PEM/SOEC/AEM、系统电耗、最低负荷、冷/热启动、氢中氧/氧中氢、RTE、LCOH/LCOE/LCOS、高压气态/液氢/液氨/甲醇/盐穴/金属氢化物、氢脆、PEMFC/SOFC、热电比、热定电/电定热、综合效率、自放/蒸发、氢机会成本、基线、响应率、LPSP、自给率/弃电率、容量因子、RFNBO、绿证、CBAM、绿氢认证）；数据截止仍为 2026-11-11。",
+            "<strong>黄金问答</strong>：新增 S 段「氢能与微电网」10 问（Q107–Q116），覆盖是否上氢/电解槽选型/定容/LCOH/周储能 LCOS/热电联供/离网海上/认证与重复计算/安全验收/需求响应与 VPP；总题数 106 → <strong>116</strong>。",
+            "<strong>结构同步</strong>：<code>knowledge.config.mjs</code> 新增 <code>hydrogen-microgrid-expert</code> 并 <code>site.skills</code> 12 → 13；首页模板 13 份技能/34 个实例包；README/README_EN 技能计数、任务表新增氢能行、实例与问答计数；guides/README、更新清单、实例页描述同步；所有 SKILL 头部版本 v2.25；<code>badge-version.svg</code>、<code>check-consistency.mjs</code> 版本断言更新。",
+            "<strong>版本发布</strong>：v2.24 → <strong>v2.25</strong>；数据截止仍 2026-12-24；正文 95,886 → <strong>95,994 行</strong>（+108）；章节 8,335 → <strong>8,347</strong>（+12）；表格 2,882 → <strong>2,883</strong>；代码/图块 937；chunks 8,526 → <strong>8,539</strong>（+13）；模块 197、技能 13、实例包 34、更新记录 158 → <strong>159</strong>。"
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.24 发布：氢能与微电网 11 篇全面加厚，v2.23 → v2.24",
@@ -1908,6 +1920,18 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-24",
+          "label": "v2.25 release: hydrogen SKILL, instance pack, glossary terms and golden Q&A added, v2.24 → v2.25",
+          "items": [
+            "<strong>New hydrogen SKILL</strong>: <code>skills/hydrogen-microgrid-expert/</code> (<code>SKILL.md</code> + <code>SKILL_EN.md</code>, v2.25) covering the four roles, electrolyser adaptation, sizing, storage and conversion, CHP, dispatch, off-grid/offshore, market and certification, safety and acceptance, flexible loads, investment review and answer templates; skills 12 → <strong>13</strong>, linked to all 11 hydrogen modules and 3 cross-cutting modules.",
+            "<strong>New instance pack</strong>: <code>skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/</code> (Mengxi 20 MW wind-PV-hydrogen microgrid, grade-D synthetic): <code>instance.json</code> + <code>data/profile_demo.csv</code> (24 h representative day) + <code>run.py</code> + <code>make_demo.py</code> + <code>README.md</code> + <code>pitfalls.md</code> + <code>out/demo/</code> (dispatch/lcoh/sensitivity/summary/review). Base results: annual wind 184.0 GWh, PV 56.1 GWh, load 87.6 GWh, electrolyser 134.3 GWh, H₂ 2,441.9 t, curtailment 6.25%, self-sufficiency 99.3%, LCOH 21.0 (electrolyser only)/23.6 (with storage+FC) CNY/kg, net cash 1,823.6 万元, IRR 11.7%, NPV 3,009 万元; 3×3 electricity × H₂ price sensitivity grid exported. Instance packs 33 → <strong>34</strong>.",
+            "<strong>Glossary</strong>: new §6B &quot;Hydrogen &amp; microgrids&quot; with 36 terms (green H₂, grey/blue H₂, ALK/PEM/SOEC/AEM, system power use, minimum load, cold/hot start, H₂-in-O₂/O₂-in-H₂, RTE, LCOH/LCOE/LCOS, high-pressure gas/liquid H₂/ammonia/methanol/salt cavern/metal hydride, embrittlement, PEMFC/SOFC, heat-to-power ratio, heat-led/power-led, combined efficiency, self-discharge/boil-off, hydrogen opportunity cost, baseline, response rate, LPSP, self-sufficiency/curtailment, capacity factor, RFNBO, GEC, CBAM, green-H₂ certification); cutoff stays 2026-11-11.",
+            "<strong>Golden Q&amp;A</strong>: new section S &quot;Hydrogen &amp; microgrids&quot; with 10 questions (Q107–Q116) covering whether to adopt hydrogen, electrolyser selection, sizing, LCOH, weekly storage LCOS, CHP, off-grid/offshore, certification/double counting, safety acceptance, demand response/VPP; total 106 → <strong>116</strong>.",
+            "<strong>Structure sync</strong>: <code>knowledge.config.mjs</code> adds <code>hydrogen-microgrid-expert</code> and <code>site.skills</code> 12 → 13; homepage template 13 skills/34 instance packs; README/README_EN skill counts, new task row, instance/Q&amp;A counts; guides/README, update ledger and instance-page description synced; all SKILL headers to v2.25; <code>badge-version.svg</code> and <code>check-consistency.mjs</code> version assertion updated.",
+            "<strong>Release</strong>: v2.24 → <strong>v2.25</strong>; data cutoff stays 2026-12-24; body 95,886 → <strong>95,994 lines</strong> (+108); sections 8,335 → <strong>8,347</strong> (+12); tables 2,882 → <strong>2,883</strong>; code/diagram blocks 937; chunks 8,526 → <strong>8,539</strong> (+13); 197 modules, 13 skills, 34 instance packs; changelog records 158 → <strong>159</strong>."
+          ]
+        },
         {
           "date": "2026-12-24",
           "label": "v2.24 release: all 11 Hydrogen & microgrid modules deepened, v2.23 → v2.24",

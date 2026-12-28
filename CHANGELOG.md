@@ -1,6 +1,15 @@
 # 更新记录
 
-本文件记录 energy-skills 的版本变更，按时间倒序。当前版本 **v2.24**，数据截止 **2026-12-24**。仓库入口见 [README.md](README.md)，英文版见 [CHANGELOG_EN.md](CHANGELOG_EN.md)。
+本文件记录 energy-skills 的版本变更，按时间倒序。当前版本 **v2.25**，数据截止 **2026-12-24**。仓库入口见 [README.md](README.md)，英文版见 [CHANGELOG_EN.md](CHANGELOG_EN.md)。
+
+### 2026-12-24（v2.25 发布：补齐氢能 SKILL、实例包、术语字典与黄金问答，v2.24 → v2.25）
+
+- **新增氢能 SKILL**：`skills/hydrogen-microgrid-expert/`（`SKILL.md` + `SKILL_EN.md`，v2.25），覆盖四角色、电解槽适配、定容、储氢与转换、热电联供、调度、离网/海上、市场与认证、安全验收、灵活负荷、投决复盘与回答模板；技能总数 12 → **13**，关联全部 11 篇氢能模块与 3 篇横向模块。
+- **新增实例包**：`skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/`（蒙西 20 MW 风光储氢微网，D 级合成）：`instance.json` + `data/profile_demo.csv`（24 h 代表日）+ `run.py` + `make_demo.py` + `README.md` + `pitfalls.md` + `out/demo/`（dispatch/lcoh/sensitivity/summary/review）。基准结果：年风电 184.0 GWh、光伏 56.1 GWh、负荷 87.6 GWh、电解槽 134.3 GWh、产氢 2,441.9 t、弃电率 6.25%、自给率 99.3%、LCOH 21.0（仅电解槽）/23.6（含储氢+FC）元/kg、年净现金流 1,823.6 万元、IRR 11.7%、NPV 3,009 万元；电价 0.20–0.40 × 氢价 20–30 元/kg 敏感性网格已输出。实例包总数 33 → **34**。
+- **术语字典**：新增 §6B「氢能与微电网口径族」36 条（绿氢、灰氢/蓝氢、ALK/PEM/SOEC/AEM、系统电耗、最低负荷、冷/热启动、氢中氧/氧中氢、RTE、LCOH/LCOE/LCOS、高压气态/液氢/液氨/甲醇/盐穴/金属氢化物、氢脆、PEMFC/SOFC、热电比、热定电/电定热、综合效率、自放/蒸发、氢机会成本、基线、响应率、LPSP、自给率/弃电率、容量因子、RFNBO、绿证、CBAM、绿氢认证）；数据截止仍为 2026-11-11。
+- **黄金问答**：新增 S 段「氢能与微电网」10 问（Q107–Q116），覆盖是否上氢/电解槽选型/定容/LCOH/周储能 LCOS/热电联供/离网海上/认证与重复计算/安全验收/需求响应与 VPP；总题数 106 → **116**。
+- **结构同步**：`knowledge.config.mjs` 新增 `hydrogen-microgrid-expert` 并 `site.skills` 12 → 13；首页模板 13 份技能/34 个实例包；README/README_EN 技能计数、任务表新增氢能行、实例与问答计数；guides/README、更新清单、实例页描述同步；所有 SKILL 头部版本 v2.25；`badge-version.svg`、`check-consistency.mjs` 版本断言更新。
+- **版本发布**：v2.24 → **v2.25**；数据截止仍 2026-12-24；正文 95,886 → **95,994 行**（+108）；章节 8,335 → **8,347**（+12）；表格 2,882 → **2,883**；代码/图块 937；chunks 8,526 → **8,539**（+13）；模块 197、技能 13、实例包 34、更新记录 158 → **159**。
 
 ### 2026-12-24（v2.24 发布：氢能与微电网 11 篇全面加厚，v2.23 → v2.24）
 

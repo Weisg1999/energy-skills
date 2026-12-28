@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "instance_id": "mengxi-20mw-hydrogen-microgrid-2026-12",
+    "province": "蒙西",
+    "market": "蒙西电力市场（中长期 + 现货）+ 源网荷储/绿电交易政策方向（待核）",
+    "entity_type": "20 MW 风光储氢微网（60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢 + 5 MW 燃料电池 + 20 MW/40 MWh 电池，D 级合成）",
+    "rule_version": "公开政策方向（待核）+ D 级建模假设；LCOH/IRR 口径见《氢微网市场政策与商业模式-2026-12》与《风光储氢微网定容-2026-12》",
+    "data_cutoff": "2026-12-24",
+    "grade": "D",
+    "scope": "v1 覆盖代表日 24 h 调度（电解槽→电池→弃电；缺电时电池→燃料电池→电网）→ 年化电量平衡、LCOH（仅电解槽 / 含储氢+FC 两种边界）、项目 IRR/NPV、电价×氢价敏感性；不含季节/检修/衰减、储运、合成氨、认证、绿证/碳、辅助服务/需求响应与融资结构",
+    "currency": "CNY",
+    "units": {
+      "power": "MW",
+      "energy": "MWh",
+      "price": "CNY/MWh",
+      "h2_price": "CNY/kg",
+      "capex": "CNY/kW or CNY/kg",
+      "time": "hour"
+    },
+    "disclaimer": "本实例包是 D 级合成样板，不代表任何真实项目，不构成投资、采购、安全、并网或合规建议；电价、氢价、设备 CAPEX、效率与敏感性均为建模假设，实际以正式文件、厂商数据表、可研与合同为准。"
+  },
+  "rules": {
+    "electrolyzer": {
+      "system_kwh_per_kg": 55,
+      "min_load_ratio": 0.4,
+      "capex_cny_per_kw": 4000,
+      "opex_ratio": 0.02,
+      "life_years": 15,
+      "grade": "D",
+      "source": "系统电耗 55 kWh/kg、最低负荷 40%、CAPEX 4,000 元/kW、O&M 2%/年均为 D 级建模假设，区间见《电解槽与微网适配-2026-12》"
+    },
+    "storage": {
+      "h2_storage_capex_cny_per_kg": 300,
+      "fc_capex_cny_per_kw": 8000,
+      "fc_efficiency_lhv": 0.5,
+      "grade": "D",
+      "source": "高压气态储氢 300 元/kg、燃料电池 8,000 元/kW、发电效率 50% LHV 均为 D 级建模假设，区间见《储氢与氢电转换-2026-12》"
+    },
+    "finance": {
+      "discount_rate": 0.08,
+      "life_years": 15,
+      "h2_price_cny_per_kg": 25,
+      "electricity_opportunity_cny_per_kwh": 0.3,
+      "sell_price_cny_per_mwh": 400,
+      "grade": "D",
+      "source": "折现率 8%、15 年、氢价 25 元/kg、弃电机会成本 0.30 元/kWh 为 D 级建模假设；实际以融资条件、合同与当地电价为准（待核）"
+    },
+    "grid": {
+      "price_source": "data/profile_demo.csv",
+      "reverse_flow_allowed": true,
+      "grade": "D",
+      "source": "分时价格 220/350/600 元/MWh 为 D 级演示价格，不对应蒙西现行分时电价（待核）"
+    }
+  },
+  "asset": {
+    "name": "蒙西 20 MW 风光储氢微网（D 级合成）",
+    "wind_mw": 60,
+    "pv_mw": 40,
+    "load_mw": 10,
+    "electrolyzer_mw": 20,
+    "h2_storage_t": 20,
+    "fc_mw": 5,
+    "battery_mw": 20,
+    "battery_mwh": 40,
+    "grade": "D",
+    "source": "配置与规模为 D 级合成，对应《风光储氢微网定容-2026-12》7.1 节算例；实际以资源实测、设备选型与并网批复为准"
+  },
+  "policy": {
+    "profile_id": "mengxi-20mw-h2-v1",
+    "sensitivity": {
+      "electricity_prices": [0.2, 0.3, 0.4],
+      "h2_prices": [20, 25, 30],
+      "capex_multipliers": [0.8, 1.0, 1.2]
+    },
+    "grade": "D",
+    "note": "敏感性网格为演示口径；结果只用于比较方向，不作为报价或投决依据。"
+  },
+  "data_contract": {
+    "profile": {
+      "file": "data/profile_demo.csv",
+      "required_fields": ["hour", "wind_mw", "pv_mw", "load_mw", "price_cny_per_mwh"],
+      "note": "24 h 代表日；年化按 365 日；小时 0–23 连续。"
+    }
+  }
+}

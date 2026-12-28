@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>实例包总览 | energy-skills 知识库</title>
-<meta name="description" content="33 个一省一主体实例包：煤电、光储、独立储能、VPP、V2G、售电、绿电直连、碳履约、园区 EMS、新能源投决与省间组合；配置改 JSON，数据换 CSV，运行 run.py。">
+<meta name="description" content="34 个一省一主体实例包：煤电、光储、独立储能、VPP、V2G、售电、绿电直连、碳履约、园区 EMS、新能源投决、省间组合与风光制氢；配置改 JSON，数据换 CSV，运行 run.py。">
 <link rel="icon" type="image/svg+xml" href="assets/logo-book-favicon.svg">
 <script>
 (function(){try{var t=localStorage.getItem('es-theme');if(!/^(light|cream|green|dark)$/.test(t||'')){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -107,6 +107,7 @@
               <li><a href="#skill-ems-dispatch">EMS 优化调度<span class="nav-count">2</span></a></li>
               <li><a href="#skill-tariff-bill-optimization">电价与电费优化<span class="nav-count">1</span></a></li>
               <li><a href="#skill-retail-electricity-risk">售电零售与风险<span class="nav-count">4</span></a></li>
+              <li><a href="#skill-hydrogen-microgrid-expert">氢能与微电网专家<span class="nav-count">1</span></a></li>
     </ul>
     <div class="nav-others">
       <div class="nav-kicker">回到</div>
@@ -122,14 +123,14 @@
     <header class="doc-head">
       <div class="kicker">INSTANCE LAYER<i>配置层</i></div>
       <h1 class="doc-title">实例包总览</h1>
-      <p class="lede">把“一省 + 一主体 + 一套合约/账单 + 一个规则版本”做成可运行切片：选包 → 改 JSON → 换 CSV → 运行 run.py。这里汇总 33 个包，覆盖 甘肃、辽宁、山东、四川、云南、江苏、上海、广东、浙江、安徽、蒙西、山西。</p>
+      <p class="lede">把“一省 + 一主体 + 一套合约/账单 + 一个规则版本”做成可运行切片：选包 → 改 JSON → 换 CSV → 运行 run.py。这里汇总 34 个包，覆盖 甘肃、辽宁、山东、四川、云南、江苏、上海、广东、浙江、安徽、蒙西、山西。</p>
       <p class="hook">配置层不是知识模块；所有演示数据均为 D 级合成样板，不对应任何真实主体，也不构成报价、投资或法律建议。</p>
       <div class="tags"><span class="tag">实例包</span><span class="tag">配置层</span><span class="tag">可运行</span><span class="tag">D 级合成</span></div>
-      <div class="doc-meta"><span>33 个包</span><span>9 项技能</span><span>12 个省份</span><span>数据截止 2026-12-09</span></div>
+      <div class="doc-meta"><span>34 个包</span><span>10 项技能</span><span>12 个省份</span><span>数据截止 2026-12-24</span></div>
     </header>
 
     <details class="toc-mobile">
-      <summary>本页目录（9）</summary>
+      <summary>本页目录（10）</summary>
       <ol>
             <li class="lv2"><a href="#skill-electricity-trading-expert">电力交易专家（7）</a></li>
             <li class="lv2"><a href="#skill-virtual-power-plant">虚拟电厂专家（6）</a></li>
@@ -140,6 +141,7 @@
             <li class="lv2"><a href="#skill-ems-dispatch">EMS 优化调度（2）</a></li>
             <li class="lv2"><a href="#skill-tariff-bill-optimization">电价与电费优化（1）</a></li>
             <li class="lv2"><a href="#skill-retail-electricity-risk">售电零售与风险（4）</a></li>
+            <li class="lv2"><a href="#skill-hydrogen-microgrid-expert">氢能与微电网专家（1）</a></li>
       </ol>
     </details>
 
@@ -1010,6 +1012,41 @@
         </article>
         </div>
       </section>
+
+      <section class="pack-group" id="skill-hydrogen-microgrid-expert" aria-labelledby="group-hydrogen-microgrid-expert">
+        <div class="pack-group-head">
+          <div>
+            <h2 id="group-hydrogen-microgrid-expert">氢能与微电网专家</h2>
+            <p>氢在微网中的四个角色、ALK/PEM/SOEC/AEM 电解槽适配、风光储氢定容、储氢与氢电转换、热电联供、日前/日内调度、离岛与海上制氢、绿氢认证与商业模式、安全验收、灵活负荷与投决复盘（含蒙西 20 MW 风光储氢微网实例包）</p>
+          </div>
+          <a class="pack-group-link" href="html/skill-hydrogen-microgrid-expert.html">技能页 →</a>
+        </div>
+        <div class="pack-grid">
+          <article class="pack-card" id="pack-mengxi-20mw-hydrogen-microgrid-2026-12">
+          <div class="pack-top">
+            <h3 class="pack-title">蒙西 20 MW 风光储氢微网 · 代表日调度与 LCOH/IRR 样板实例</h3>
+            <div class="pack-badges">
+              <span class="pack-badge">蒙西</span>
+              <span class="pack-badge pack-badge-grade">D</span>
+            </div>
+          </div>
+          <p class="pack-lead">v1 覆盖代表日 24 h 调度（电解槽→电池→弃电；缺电时电池→燃料电池→电网）→ 年化电量平衡、LCOH（仅电解槽 / 含储氢+FC 两种边界）、项目 IRR/NPV、电价×氢价敏感性；不含季节/检修/衰减、储运、合成氨、认证、绿证/碳、辅助服务/需求响应与融资结构</p>
+          <dl class="pack-meta">
+            <div><dt>主体</dt><dd title="20 MW 风光储氢微网（60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢 + 5 MW 燃料电池 + 20 MW/40 MWh 电池，D 级合成）">20 MW 风光储氢微网（60 MW 风电 + 40 MW 光伏 + 20 MW 电解槽 + 20 t 储氢 + 5 MW 燃料电池 + 20 MW/40 M…</dd></div>
+            <div><dt>市场</dt><dd title="蒙西电力市场（中长期 + 现货）+ 源网荷储/绿电交易政策方向（待核）">蒙西电力市场（中长期 + 现货）+ 源网荷储/绿电交易政策方向（待核）</dd></div>
+            <div class="pack-meta-wide"><dt>规则版本</dt><dd title="公开政策方向（待核）+ D 级建模假设；LCOH/IRR 口径见《氢微网市场政策与商业模式-2026-12》与《风光储氢微网定容-2026-12》">公开政策方向（待核）+ D 级建模假设；LCOH/IRR 口径见《氢微网市场政策与商业模式-2026-12》与《风光储氢微网定容-2026-12》</dd></div>
+            <div><dt>数据截止</dt><dd>2026-12-24</dd></div>
+            <div><dt>目录</dt><dd><code>instances/mengxi-20mw-hydrogen-microgrid-2026-12/</code></dd></div>
+          </dl>
+          <div class="pack-links">
+            <a class="pack-link pack-link-primary" href="../skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/README.md" target="_blank" rel="noopener">说明 README ↗</a>
+            <a class="pack-link" href="../skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/instance.json" target="_blank" rel="noopener">instance.json ↗</a>
+            <a class="pack-link" href="../skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/run.py" target="_blank" rel="noopener">run.py ↗</a>
+            <a class="pack-link" href="html/skill-hydrogen-microgrid-expert.html">技能页 →</a>
+          </div>
+        </article>
+        </div>
+      </section>
     </div>
 
     <footer class="doc-foot">
@@ -1041,6 +1078,7 @@
         <li><a href="../skills/ems-dispatch/instances/README.md" target="_blank" rel="noopener">EMS 优化调度实例层 ↗</a></li>
         <li><a href="../skills/tariff-bill-optimization/instances/README.md" target="_blank" rel="noopener">电价与电费优化实例层 ↗</a></li>
         <li><a href="../skills/retail-electricity-risk/instances/README.md" target="_blank" rel="noopener">售电零售与风险实例层 ↗</a></li>
+        <li><a href="../skills/hydrogen-microgrid-expert/instances/README.md" target="_blank" rel="noopener">氢能与微电网专家实例层 ↗</a></li>
     </ul>
     <p class="instance-boundary">实例包是配置层：不下单、不替代交易中心结算与调度认定；真实台账、合同与计量数据只放本地。</p>
   </aside>
@@ -1049,10 +1087,10 @@
 <nav class="page-aux" aria-label="页面辅助">
   <a class="to-top" href="#top" aria-label="回到顶部">↑</a>
 </nav>
-<div class="cl-root" data-changelog data-src="assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.24" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="158">
-  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.24）" title="查看更新记录（当前 v2.24）">
+<div class="cl-root" data-changelog data-src="assets/changelog-data.json" data-repo="https://github.com/Weisg1999/energy-skills" data-page-lang="zh" data-version="v2.25" data-cutoff="2026-12-24" data-latest="2026-12-24" data-count="159">
+  <button class="cl-badge" type="button" data-changelog-open aria-haspopup="dialog" aria-controls="cl-dialog" aria-expanded="false" aria-label="查看更新记录（当前 v2.25）" title="查看更新记录（当前 v2.25）">
     <span class="cl-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-    <span class="cl-badge-ver">v2.24</span>
+    <span class="cl-badge-ver">v2.25</span>
     <span class="cl-badge-label">更新记录</span>
   </button>
   <div class="cl-dialog" id="cl-dialog" data-changelog-dialog hidden>
@@ -1061,8 +1099,8 @@
       <header class="cl-head">
         <div class="cl-head-main">
           <span class="cl-kicker">RELEASE NOTES</span>
-          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.24</span></h2>
-          <p class="cl-sub" id="cl-subtitle">当前版本 v2.24 · 数据截止 2026-12-24 · 158 条记录</p>
+          <h2 class="cl-title" id="cl-title"><span class="cl-title-text">更新记录</span> <span class="cl-pill">v2.25</span></h2>
+          <p class="cl-sub" id="cl-subtitle">当前版本 v2.25 · 数据截止 2026-12-24 · 159 条记录</p>
         </div>
         <div class="cl-actions">
           <div class="cl-lang" role="group" aria-label="切换语言">
@@ -1085,7 +1123,7 @@
         <button class="cl-page-btn cl-page-next" type="button" data-cl-next aria-label="下一页">下一页 ›</button>
       </nav>
       <footer class="cl-foot">
-        <span data-changelog-meta>v2.24 · 2026-12-24 · 158 条记录</span>
+        <span data-changelog-meta>v2.25 · 2026-12-24 · 159 条记录</span>
         <a data-changelog-full href="https://github.com/Weisg1999/energy-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener">在 GitHub 查看完整更新记录 ↗</a>
       </footer>
     </div>

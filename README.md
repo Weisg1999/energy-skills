@@ -6,11 +6,11 @@
 
 <p align="center">
   <strong>电力领域知识库 · AI 技能 · 可运行实例</strong><br>
-  197 个知识模块 · 12 份领域技能 · 33 个可运行实例包 · 16 个内容分区
+  197 个知识模块 · 13 份领域技能 · 34 个可运行实例包 · 16 个内容分区
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version v2.24" src="knowledge/assets/badge-version.svg"></a>&nbsp;
+  <a href="CHANGELOG.md"><img alt="version v2.25" src="knowledge/assets/badge-version.svg"></a>&nbsp;
   <a href="knowledge/index.html"><img alt="197 knowledge modules" src="knowledge/assets/badge-modules.svg"></a>&nbsp;
   <a href="更新清单.md"><img alt="data cutoff 2026-12-24" src="knowledge/assets/badge-cutoff.svg"></a>&nbsp;
   <a href="LICENSE"><img alt="license CC BY-NC 4.0" src="knowledge/assets/badge-license.svg"></a>
@@ -26,9 +26,9 @@
 
 Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提供事实、规则与口径，`SKILL.md` 约束模型的角色与推理路径，实例包把“规则”跑成可复核的“结果”。
 
-当前版本 **v2.24**，数据截止 **2026-12-24**，正文 95,886 行。知识中心、197 个阅读页、技能页、检索索引与可信度文件均由脚本生成。
+当前版本 **v2.25**，数据截止 **2026-12-24**，正文 95,994 行。知识中心、197 个阅读页、13 份技能页、34 个实例包、检索索引与可信度文件均由脚本生成。
 
-> **v2.24 更新**：氢能与微电网 11 篇全面加厚——正文 2,367 → 3,634 行（篇均 215 → 330，+1,267 行），补齐 33 个 D 级算例/敏感性表（全年分季平衡、四情景年度对比、混合电解槽、跨季平衡、周/月/季 LCOS、四季热电联供、完整 MILP/MPC、72 h 滚动与极端场景、海岛黑启动、到户电价构成、20 年现金流、多泄漏场景与 HAZOP、VPP 聚合、24 h 现货响应、资本金 IRR 与偏差归因），常见坑扩为 15 条，新增合同/许可/检查清单与来源分级。版本 v2.23 → v2.24，正文 94,619 → 95,886 行、更新记录 157 → 158 条。详见 [CHANGELOG](CHANGELOG.md)。
+> **v2.25 更新**：补齐氢能配套——新增 [氢能与微电网专家 SKILL](skills/hydrogen-microgrid-expert/SKILL.md)（中英双语，覆盖 11 篇氢能模块）、[蒙西 20 MW 风光储氢微网实例包](skills/hydrogen-microgrid-expert/instances/mengxi-20mw-hydrogen-microgrid-2026-12/README.md)（24 h 调度 → 年化、LCOH 21.0/23.6 元/kg、IRR 11.7%、敏感性网格）、术语字典 §6B 氢能 36 条、黄金问答 S 段 10 问（Q107–Q116，总 116 问）；技能 12 → 13、实例包 33 → 34。版本 v2.24 → v2.25，正文 95,886 → 95,994 行、更新记录 158 → 159 条。详见 [CHANGELOG](CHANGELOG.md)。
 
 > **12 月复核更新**：12-14 批次回填 9 省 2027 年度方案与 12 月新规（山东 868 号、山西 174/243 号、浙江 243 号与细则 4.0、甘肃 2027 年度交易、蒙西 305 号、福建 2027 方案、陕西 1621/1554 号、湖北 277 号、上海迎峰度冬），并改用国家能源局 10 月底装机（41.6 亿 kW）；12-22 批次回填 7 省 136 结果（河北南网、冀北、重庆已正式公布；上海、湖北、四川、山西公示）、安徽 2027 年中长期指南、江苏分布式聚合新规与国家能源局 11 月用电量（1—11 月 98,162 亿 kWh、+3.7%）；12-23 批次加厚储能与 EMS 三篇（集控 EMS 架构、EMS 数据接口参考架构、储能 EMS 网络安全与云边协同），补控制权限矩阵、群级优化模型、量化时延预算、字段契约/报文示例/非功能契约、远程运维工单与审批矩阵、断云 30 分钟状态机、多租户越权审计清单及 3 个 D 级可复算算例；12-24 批次加厚储能交易、碳管理、预测与海外市场共 24 篇，补完整交易日/两充两放/固定租金/调频收益/保本电价/收入栈/分配三准则/漂绿自检/盈亏平衡减排量/电气化耦合/误差表/PICP-PINAW/影子运行等算例与模板，术语字典增 §6A 储能交易与 EMS 口径 17 条，并完成 7 项 P0 触发项复核（均未检得可销项正式结果，保持开放）。详见 [CHANGELOG](CHANGELOG.md)。
 
@@ -36,8 +36,8 @@ Energy Skills 是一套电力领域知识库与 AI 技能库：知识模块提�
 
 ## 为什么值得用
 
-- **可注入**：12 份技能都是完整 Markdown 手册，直接作为系统提示或上下文使用，不需要先搭应用。
-- **可运行**：33 个实例包覆盖配置校验、申报、出清、结算与差异桥，演示数据统一标为 D 级合成。
+- **可注入**：13 份技能都是完整 Markdown 手册，直接作为系统提示或上下文使用，不需要先搭应用。
+- **可运行**：34 个实例包覆盖配置校验、申报、出清、结算、调度与差异桥，演示数据统一标为 D 级合成。
 - **可核查**：关键数字标来源级别与数据时点；草案、公示值、正式结果和“待核实”严格分开。
 - **可维护**：frontmatter、更新台账、构建校验与 Python 自测共同约束内容，不靠人工记忆同步。
 
@@ -103,7 +103,7 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 | 索引与决策 | 9 | 政策、状态、术语、问答、年度复盘与规则条款：[年度复盘](knowledge/2026电力市场年度复盘与2027观察-2026-12.md) · [规则条款库](knowledge/电力市场规则条款库-2026-12.md) · [黄金问答](knowledge/黄金问答集-2026-11.md) · [索引与口径](knowledge/索引与口径-2026-11.md) |
 | 调研底稿 | 11 | 电力市场、VPP、碳市场、量化与碳管理厂商：[2026-12 增量](knowledge/调研-电力市场2026-12增量.md) · [量化厂商实践](knowledge/调研-量化报价与厂商实践-2026-11.md) |
 
-> 另有 33 个实例包覆盖 12 个省级地区，见[实例包矩阵](knowledge/instances.html)。每个知识模块都带来源、时点与关联模块，实例包则提供可运行的配置与差异桥。
+> 另有 34 个实例包覆盖 12 个省级地区，见[实例包矩阵](knowledge/instances.html)。每个知识模块都带来源、时点与关联模块，实例包则提供可运行的配置与差异桥。
 
 ## 按任务选技能
 
@@ -121,6 +121,7 @@ python skills/virtual-power-plant/instances/shanghai-vpp-2026-11/run.py --demo
 | 查文号、判政策状态、核对数字口径 | [政策研究与口径查证专家](skills/policy-research-compliance/SKILL.md) · [EN](skills/policy-research-compliance/SKILL_EN.md) | 0 |
 | 选海外市场、准备并网认证与出口合规 | [海外市场进入专家](skills/intl-market-entry/SKILL.md) · [EN](skills/intl-market-entry/SKILL_EN.md) | 0 |
 | 做零碳园区申报、绿电直连模式与算账 | [零碳园区与绿电直连专家](skills/park-green-direct-development/SKILL.md) · [EN](skills/park-green-direct-development/SKILL_EN.md) | 0 |
+| 做风光储氢微网选型、定容、LCOH/IRR 与离网保供 | [氢能与微电网专家](skills/hydrogen-microgrid-expert/SKILL.md) · [EN](skills/hydrogen-microgrid-expert/SKILL_EN.md) | 1 |
 
 > 简单选择：规则与结算看交易，报价与回测看现货，聚合与运营看 VPP，项目投决看储能/新能源，逐时段执行看 EMS，账单与套餐看电价/售电。
 
@@ -136,8 +137,8 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 | 某省现货状态与单省规则 | [省级市场状态表](knowledge/省级市场状态表-2026-11.md) |
 | 政策文号、条款位置与有效状态 | [规则条款库](knowledge/电力市场规则条款库-2026-12.md) · [政策列表](knowledge/政策列表-2026-11.md) |
 | 海外市场与英文摘要 | [INDEX_EN](knowledge/INDEX_EN-2026-11.md) |
-| 可运行案例 | [实例包矩阵](knowledge/instances.html)（33 包 / 12 个省级地区） |
-| 106 个高频问答与回归测试 | [黄金问答集](knowledge/黄金问答集-2026-11.md) |
+| 可运行案例 | [实例包矩阵](knowledge/instances.html)（34 包 / 12 个省级地区） |
+| 116 个高频问答与回归测试 | [黄金问答集](knowledge/黄金问答集-2026-11.md) |
 | 内容时效与复核节奏 | [更新清单](更新清单.md) · [CHANGELOG](CHANGELOG.md) |
 
 ## 质量与边界
@@ -146,7 +147,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 |---|---|
 | 来源分级 | A 官方原文/统计，B 交易中心/央企/协会，C 媒体/研究，D 本库测算；D 级示例明确标“合成” |
 | 状态管理 | 现行、即将施行、草案、征求意见稿、公示值与正式结果分别标注，不把草案写成现行 |
-| 回归验证 | 106 个黄金问答 + 9 个技能自测 + 仿真实验室 + 电价预测实验；CI 校验结构、链接、版本与数字 |
+| 回归验证 | 116 个黄金问答 + 9 个技能自测 + 仿真实验室 + 电价预测实验；CI 校验结构、链接、版本与数字 |
 | 可信度登记 | `credibility.json` 维护 22 项 C 级工单、57 项未定事项、32 条事件日历，可过滤不可引用数字 |
 | 生成物管理 | 首页、阅读页、检索索引与可信度文件全部由脚本生成，`--check` 比对，禁止手改 |
 
@@ -156,7 +157,7 @@ README 不再复制完整目录；最新、可检索的内容以知识中心为�
 
 | 目录 | 职责 |
 |---|---|
-| `skills/` | 12 份技能、Python 工具、自测与 33 个实例包 |
+| `skills/` | 13 份技能、Python 工具、自测与 34 个实例包 |
 | `knowledge/` | 197 个知识模块、数据源、模板与生成物 |
 | `scripts/` | 构建、可信度、链接、版本与维护校验 |
 | `.github/workflows/` | 一致性检查、Pages 发布与定期维护 |

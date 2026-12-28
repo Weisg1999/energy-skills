@@ -189,7 +189,7 @@ export function renderInstancesPage(data, changelogWidget = '') {
         </div>
       </section>`).join('\n\n      ');
   const layerLinks = data.groups.map((group) => `<li><a href="../skills/${esc(group.slug)}/instances/README.md" target="_blank" rel="noopener">${esc(group.title)}实例层 ↗</a></li>`).join('\n        ');
-  const description = `${data.count} 个一省一主体实例包：煤电、光储、独立储能、VPP、V2G、售电、绿电直连、碳履约、园区 EMS、新能源投决与省间组合；配置改 JSON，数据换 CSV，运行 run.py。`;
+  const description = `${data.count} 个一省一主体实例包：煤电、光储、独立储能、VPP、V2G、售电、绿电直连、碳履约、园区 EMS、新能源投决、省间组合与风光制氢；配置改 JSON，数据换 CSV，运行 run.py。`;
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
