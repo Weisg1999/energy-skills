@@ -15,7 +15,7 @@ JSON，供 `tools/rulecheck.py` 在申报前做只读校验。规则包不是新
 | 蒙西 | `mengxi.json` | active | 96×15min | −60 – 1,600（模型边界） | 待核 | model | 偏差、新能源机制、容量不适用 |
 | 山西 | `shanxi.json` | active | 288×5min | 0 – 1,500 | 0 – 1,500 | hard（分档 soft） | 储能、熔断、容量待核 |
 | 广东 | `guangdong.json` | active | 96×15min | −50 – 待核（软边界 1,800） | −50 – 1,800 | partial | 零售、绿电直连 |
-| 江苏 | `jiangsu.json` | active | 96×15min | 0 – 待核（软边界 1,500） | 0 – 1,500 | partial | 零售 2027 |
+| 江苏 | `jiangsu.json` | active（2026-12-24 正式运行） | 96×15min | 0 – 待核（软边界 1,500） | 0 – 1,500 | partial | 零售 2027 |
 
 “待核”不是 0，也不是可以自由申报的上限；`rulecheck.py` 只把它当软边界并
 提示人工确认。文件头部只有 `as_of` 与省份元数据；`grade` 和 `source` 按规则

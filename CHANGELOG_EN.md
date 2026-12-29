@@ -1,6 +1,15 @@
 # Changelog
 
-This file records energy-skills releases in reverse chronological order. Current version **v2.25**, data cutoff **2026-12-24**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+This file records energy-skills releases in reverse chronological order. Current version **v2.26**, data cutoff **2026-12-29**. Repository entry point: [README_EN.md](README_EN.md); Chinese version: [CHANGELOG.md](CHANGELOG.md).
+
+### 2026-12-29 (v2.26 release: P0 event backfill — Jiangsu formalisation, Guangdong Doc. 2304, Tibet 2027 plan, v2.25 → v2.26)
+
+- **Jiangsu (A)**: the provincial spot market moved to formal operation on **2026-12-24** (continuous settlement trial from 2025-09-01, 479 days, 15-minute prices; 192 thermal/gas/nuclear units, 333 renewable stations, 327 retailers, 24 first-class users, 1 VPP). The 2027 incremental auction was publicised on 12-28/29 at a unified **0.3588 CNY/kWh for PV and onshore wind, 13.114241707 TWh, 110,934 projects** (notice 12-28 to 12-30, formal result due early January 2027; auction caps offshore wind 0.3–0.391, other wind/PV 0.2–0.391 CNY/kWh).
+- **Guangdong (A)**: Yue Fa Gai Jia Ge Han [2026] No. 2304 (2026-12-24) formally published the 2026 mechanism price: distributed PV **7.935 TWh at 0.300 CNY/kWh**; projects with COD before 2026-10-31 take effect from 2026-11-01, others from declared COD.
+- **Tibet (A/B)**: new medium/long-term trading rules issued 2025-12-29 (effective 2026-01-01); market rules issued 2026-03-27 (Doc. 33, published 2026-04-14); the 2027 annual plan (2026-12-22) targets ~8 TWh direct trading and ~9.8 TWh grid-agent purchases, cancels commercial catalogue tariffs from 2027-01-01, applies transmission/distribution tariffs from 2027, with price bands 0.341–0.371 CNY/kWh (dry) and 0.311–0.341 CNY/kWh (wet).
+- **Open items rechecked**: #2 national spot rules (consultation 10-19 to 11-18, 162 comments, proposed 2027-01-01, not issued); #3 retail rules (consultation 11-25 to 12-24 closed, not issued); #38 France PL-4 PPI (CRE 2026-198 methodology, no outcome found); #33 Spain first capacity auction (P.O. 17 approved, convocatoria not published); #31 Japan LTDA (caps/guidelines out, bidding 2027-01-19 to 01-26, results pending); #33 Germany StromVKG second auction (deadline 12-29, result pending); #42 Tianjin (July plan target, no landing notice).
+- **Sync**: update-ledger P0 note and 11 module cutoffs; provincial status table formal markets 11→12 (adding Jiangsu) and Jiangsu/Guangdong/Tibet/Tianjin rows; policy list and index statuses; INDEX_EN 2026-12-29 review paragraph and three resolved triggers removed; golden Q8/Q92; policy-research, electricity-trading (incl. `rules/jiangsu.json`), renewable skills and Guangdong/Jiangsu instances; `knowledge.config.mjs` provincial description 12 formal/7 continuous/14 P2.
+- **Release**: v2.25 → **v2.26**; data cutoff 2026-12-24 → **2026-12-29**; README/README_EN version lines and badges, 26 SKILL headers, `badge-version.svg`/`badge-cutoff.svg`, `check-consistency.mjs`; body 95,994 → **96,044 lines** (+50); sections 8,347 → **8,353** (+6); tables 2,883; code/diagram blocks 937; chunks 8,539 → **8,545** (+6); changelog records 159 → **160**.
 
 ### 2026-12-24 (v2.25 release: hydrogen SKILL, instance pack, glossary terms and golden Q&A added, v2.24 → v2.25)
 

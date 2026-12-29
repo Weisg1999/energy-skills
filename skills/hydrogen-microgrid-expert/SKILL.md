@@ -7,7 +7,7 @@ description: 氢能与微电网专家——覆盖氢在微网中的四个角色�
 
 > 🌐 English version: [SKILL_EN.md](SKILL_EN.md) ｜ 姊妹技能：[电力交易专家](../electricity-trading-expert/SKILL.md)（电价/现货/结算）、[储能投资与运营](../storage-investment-operations/SKILL.md)（LCOS/投决）、[EMS 优化调度](../ems-dispatch/SKILL.md)（逐时段调度）、[新能源项目开发与并网](../renewable-project-development/SKILL.md)（LCOE/并网）、[零碳园区与绿电直连](../park-green-direct-development/SKILL.md)（园区算账）。
 
-> **版本**：v2.25（2026-12-24）｜**数据截止**：2026-12-24
+> **版本**：v2.26（2026-12-24）｜**数据截止**：2026-12-24
 > **知识来源**：本仓库「氢能与微电网」分区 11 篇（[总览](../../knowledge/氢能微电网总览-2026-12.md)、[电解槽适配](../../knowledge/电解槽与微网适配-2026-12.md)、[定容](../../knowledge/风光储氢微网定容-2026-12.md)、[储氢与转换](../../knowledge/储氢与氢电转换-2026-12.md)、[热电联供](../../knowledge/氢热电联供与微网多能互补-2026-12.md)、[调度](../../knowledge/氢微网运行调度与能量管理-2026-12.md)、[离网/海上](../../knowledge/离网海岛与海上风电制氢-2026-12.md)、[市场政策](../../knowledge/氢微网市场政策与商业模式-2026-12.md)、[安全验收](../../knowledge/氢微网安全标准与验收-2026-12.md)、[灵活负荷](../../knowledge/电解槽灵活负荷与市场参与-2026-12.md)、[案例复盘](../../knowledge/氢微网项目案例与投决复盘-2026-12.md)）及 [氢能与电力系统](../../knowledge/氢能与电力系统-2026-12.md)。
 > **配套实例**：[蒙西 20 MW 风光储氢微网实例包](instances/mengxi-20mw-hydrogen-microgrid-2026-12/README.md)（代表日调度 → 年化电量、LCOH/IRR、敏感性）。
 > **2026-2027 未定事项（回答时必须标注"待核/草案"）**：国内绿氢认证规则、CCER 氢相关方法学、省级氢能补贴与电价、欧盟 RFNBO/CBAM 实施细则、安全标准版本与限值、项目规模/投资/投产数据。

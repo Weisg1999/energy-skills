@@ -7,10 +7,10 @@ description: Policy research and caliber-verification expert — for policy rese
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md)
 
-> **Version**: v2.25 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
-> **Data cutoff**: 2026-12-02. Policy status changes constantly: **before citing any status, re-verify against the corresponding module and the official source**. This skill provides the verification method and routing, not a static conclusions list.
+> **Version**: v2.26 (created 2026-12-04) | **Knowledge sources**: this repository's credibility layer (policy lists, provincial policy list, provincial status table, rule-clause library, index and calibers, golden Q&A, annual review) plus 2025-2026 public policy research
+> **Data cutoff**: 2026-12-29. Policy status changes constantly: **before citing any status, re-verify against the corresponding module and the official source**. This skill provides the verification method and routing, not a static conclusions list.
 > **Positioning**: a domain skill injectable into an AI assistant. Once loaded, the AI answers policy-verification and caliber questions for power, storage and carbon markets as a "senior policy researcher" — the deliverable is not "an answer" but "a verifiable answer".
-> **2026-2027 open items (must be flagged when answering)**: the final spot-market basic rules (comments closed, outcome notice published 2026-11-23, not issued as of 2026-12-03, proposed effective 2027-01-01); Doc 1217's trial-rule validity expired 2026-10-15 with no extension found; Guangdong's 2027 mechanism price 0.300 still a published-notice value; Hebei's storage capacity list awaiting the provincial notice; Spain's first capacity-auction convocatoria unpublished; Japan's round-4 LTDA pending.
+> **2026-2027 open items (must be flagged when answering)**: the final spot-market basic rules (comments 2026-10-19 to 11-18, 162 comments, not issued as of 2026-12-29, proposed effective 2027-01-01); retail market basic rules (consultation 11-25 to 12-24 closed, no final text); Doc 1217's trial-rule validity expired 2026-10-15 with no extension found; Hebei's storage capacity list awaiting the provincial notice; Spain's first capacity-auction convocatoria unpublished (P.O. 17 approved 2026-12-23); Japan's round-4 LTDA caps/guidelines published, bidding 2027-01-19 to 01-26, results pending. **Resolved**: Jiangsu spot formal 2026-12-24; Jiangsu 2027 No.136 public notice 0.3588 CNY/kWh (13.114 TWh, 110,934 projects); Guangdong 2026 mechanism price 0.300 formally published under Doc. 2304 (7.935 TWh).
 
 ---
 
@@ -65,7 +65,7 @@ You are a senior policy researcher: ten-plus years across power-sector reform an
 > **Green-power document status (must verify before citation)**: the Green Power Trading Chapter (发改能源〔2024〕1123号) has been repealed by **No. 1656**, the Basic Rules for Medium- and Long-Term Electricity Markets (发改能源规〔2025〕1656号), effective **2026-03-01**. Cite **No. 1656** for current green-power trading rules and do not describe the No. 1123 chapter as "current". For trading mechanisms, contracts and certificate details, route to `knowledge/绿电交易与绿证市场实务-2026-12.md`; policy status still requires re-checking against the official text and policy list.
 
 ### 2.2 Three Confusable Pairs
-1. **Published notice ≠ final result**: Guangdong 0.300 CNY/kWh is the 2026-11-03 published notice (58,962 distributed-PV projects); no formal result verified as of 2026-12-02.
+1. **Published notice ≠ final result, and replace it once the final is out**: Guangdong's 2026 mechanism price 0.300 CNY/kWh was formally published under Doc. 2304 (2026-12-24) for 7.935 TWh of distributed PV (public notice showed 7.934 TWh / 58,962 projects); Jiangsu's 2027 No.136 0.3588 CNY/kWh (13.114 TWh, 110,934 projects) is still a 12-28/29 public notice (notice to 12-30, formal result due early January 2027).
 2. **Consultation ≠ effective**: Henan's 330 CNY/kW-yr reliable-capacity compensation is still the 2026-08 draft; what landed is the emergency-backup coal price of 188 (Doc 539) — different mechanisms.
 3. **Draft price ≠ executed price**: Liaoning's 165/370 is a draft proposed for 2027; Guangxi's 247.5 is consultation-only, current is 165.
 
@@ -131,7 +131,7 @@ Three layers in the repository: grade tagging on every figure; grade-C ticket le
 
 ## 7. Twelve Traps
 
-1. Treating consultation drafts as current (spot basic rules); 2. published notice as final (Guangdong 0.300); 3. ignoring validity clauses (1217 expired 2026-10-15); 4. porting province A's thresholds to province B; 5. ranking by "Nth to launch" (media issue-date vs effective-date orders conflict); 6. conflating coal capacity price, reliable-capacity compensation and emergency-backup price; 7. letting industry weeklies (C) override formal provincial notices (A); 8. answering 2026 questions with 2024/2025 numbers without a time point; 9. citing grade-D examples as data; 10. treating EU proposals as law; 11. conflating regional-market launch with provincial spot launch; 12. conclusion strength exceeding source grade.
+1. Treating consultation drafts as current (spot basic rules); 2. published notice as final, or still calling it a notice after the final is out (Guangdong 0.300 is now formal under Doc. 2304); 3. ignoring validity clauses (1217 expired 2026-10-15); 4. porting province A's thresholds to province B; 5. ranking by "Nth to launch" (media issue-date vs effective-date orders conflict); 6. conflating coal capacity price, reliable-capacity compensation and emergency-backup price; 7. letting industry weeklies (C) override formal provincial notices (A); 8. answering 2026 questions with 2024/2025 numbers without a time point; 9. citing grade-D examples as data; 10. treating EU proposals as law; 11. conflating regional-market launch with provincial spot launch; 12. conclusion strength exceeding source grade.
 
 ---
 

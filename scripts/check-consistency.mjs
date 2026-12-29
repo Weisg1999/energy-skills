@@ -86,7 +86,7 @@ const versioned = [
 ];
 for (const file of versioned) {
   const text = read(file);
-  if (!/v2\.25/.test(text)) fail(file, 1, 'missing current version marker v2.25');
+  if (!/v2\.26/.test(text)) fail(file, 1, 'missing current version marker v2.26');
   if (/v1\.1\s*[（(]\s*(updated|更新)/i.test(text)) {
     fail(file, 1, 'stale version header v1.1');
   }
@@ -220,7 +220,7 @@ const parity = [
   { name: 'Liaoning 2027 auction volume', cn: /53\.08 亿/, en: /5\.308 billion/ },
   { name: 'Jiangxi 2027 auction volume', cn: /40\.8 亿/, en: /4\.08 billion/ },
   { name: 'Fujian 2027 auction volume', cn: /83\.6 亿/, en: /8\.36 billion/ },
-  { name: 'Guangdong 2027 auction volume', cn: /79\.34 亿/, en: /7\.934 billion/ },
+  { name: 'Guangdong 2026 auction volume', cn: /79\.35 亿/, en: /7\.935 billion/ },
   { name: 'Shenzhen connected capacity', cn: /475 万 kW/, en: /4\.75 GW/ },
 ];
 

@@ -7,7 +7,7 @@ description: Hydrogen and microgrid expert — covers the four roles of hydrogen
 
 > 🌐 Chinese version: [SKILL.md](SKILL.md) ｜ Sister skills: [Electricity Trading Expert](../electricity-trading-expert/SKILL_EN.md), [Storage Investment & Operations](../storage-investment-operations/SKILL_EN.md), [EMS Dispatch](../ems-dispatch/SKILL_EN.md), [Renewable Project Development](../renewable-project-development/SKILL_EN.md), [Zero-Carbon Park & Green Direct Connection](../park-green-direct-development/SKILL_EN.md).
 
-> **Version**: v2.25 (2026-12-24) | **Data cutoff**: 2026-12-24
+> **Version**: v2.26 (2026-12-24) | **Data cutoff**: 2026-12-24
 > **Knowledge sources**: the 11 modules in the repository's "Hydrogen & microgrids" section (overview, electrolyser adaptation, sizing, storage and conversion, CHP, dispatch, off-grid/offshore, market and policy, safety and acceptance, flexible loads, cases and investment review) plus [Hydrogen and the Power System](../../knowledge/氢能与电力系统-2026-12.md).
 > **Instance pack**: [Mengxi 20 MW wind-PV-hydrogen microgrid](instances/mengxi-20mw-hydrogen-microgrid-2026-12/README.md) (representative-day dispatch → annual energy, LCOH/IRR and sensitivity).
 > **Open items (must be flagged as "to be verified / draft")**: China's green-hydrogen certification rules, CCER hydrogen methodologies, provincial hydrogen subsidies and tariffs, EU RFNBO/CBAM implementing rules, safety standard versions and limits, project sizes/costs/COD data.
