@@ -1,14 +1,25 @@
 {
   "schema": 1,
   "generatedFrom": "CHANGELOG.md + CHANGELOG_EN.md",
-  "version": "v2.26",
+  "version": "v2.27",
   "cutoff": "2026-12-29",
   "latest": "2026-12-29",
-  "count": 160,
+  "count": 161,
   "languages": {
     "zh": {
       "title": "更新记录",
       "entries": [
+        {
+          "date": "2026-12-29",
+          "label": "v2.27 发布：P0 负价小时回填 + 14 项 C 级工单销项，v2.26 → v2.27",
+          "items": [
+            "<strong>P0 负价小时回填</strong>：澳大利亚按 AEMO QED 2025 四季负价/零价占比加权约 19.7%（≈1,720 h 当量，B/自算；Q1 18.0%、Q2 10.6%、Q3 18.9%、Q4 31.0%）；比利时 520 h 升 A 级（CREG/NELECTRA Monitoring Report 2025，占 5.9%，同比 +27.5%）；CAISO 维持 DMM 占比（日前 7.1%≈622 h、5 分钟 8.4%≈736 h，自算）；ERCOT/PJM 官方未披露汇总小时，降为 P1（下次复核 2027-02-01）；北欧 12 区维持 B 级 Energy-Charts 口径、仍列 P2。§1.4 P0 空缺清零。",
+            "<strong>14 项 C 级工单全部销项</strong>：意大利 2028 交付年 4 h 电池 CDP 改分区 40%/51%/21%（A，部令 327/2026 + ARERA 370/2026/R/eel；旧约 54% 作废）；荷兰 &gt;1.5 万为截至 2025-12-31 区域 DSO 大负荷接入申请（A，Kamerstuk 29023 AP，非全部企业、非储能专用）；西班牙 24.3 GW 为 2026-01 末并网接入许可（C，非投运/建设许可）、15.1 GW 未核实不引用、37.37 GW 为 2025-12 单月新增申请（C，非累计队列）；英国 2025-02 持并网合同 765 GW（A，Ofgem TMO4+ 评估）与 2030 需求约 200–225 GW（B/待核），“200–250 GW”撤销；波兰 2030 交付年 685 MW 为降额容量义务（≈5.1 GW 物理，C/推算）、−791.32 PLN/MWh 为瞬时最低且当日约 10 h 负价；日本 FY2025 接续检讨合计 28,965 件、BESS 24,880 件（86%，A，OCCTO）；ERCOT 约 474 GW（B）与 Batch Zero 审计 344 负荷/180,072 MW 合格、18 项/11,237 MW 不合格（A，2026-12-10）；PJM 329.17 更正为 2026/27（A，IMM），2027/28 333.44、2028/29 325、2029/30 337.83；CAISO 2024 弃电 340 万 MWh、93% 光伏（A/B，EIA）；法国「à gabarit」入 RTE 程序（A，CRE 2026-32）、PL-1 2027-28「通常 7 月」禁止引用。",
+            "<strong>2027-01 事件核对</strong>：日本 LTDA 第 4 回投标 2027-01-19 至 01-26（结果待出，改定要纲 2027-01 中旬）；德国 AgNes 2027-01-01、荷兰净计量退出 2027-01-01、瑞典报价区报告 2027-01-29、德国 2027-05-18 约 2 GW 招标保持待触发；未把未来节点写成结果。",
+            "<strong>同步面</strong>：快照 §1.2/§1.3/§1.4/§2.1/§2.2/§3/§5（新增 §5.2.3）、8 个国别模块、海外储能/海外并网/容量机制/负价手册/术语字典/世界速览、黄金问答 Q24、索引与口径、INDEX_EN（含 §4/§4.1）、电力交易与储能投资技能中英；<code>check-consistency.mjs</code> 版本断言 v2.27、PJM 年份断言语义与 stale 正则更新；<code>credibility.json</code> 重新生成（待复核 0）。",
+            "<strong>版本发布</strong>：v2.26 → <strong>v2.27</strong>；数据截止仍 <strong>2026-12-29</strong>；README/README_EN 版本行与徽章、26 个 SKILL 头部、<code>badge-version.svg</code> 同步；正文 96,044 → <strong>96,073 行</strong>（+29）；章节 8,353 → <strong>8,354</strong>；表格 2,883 → <strong>2,884</strong>；代码/图块 937；chunks 8,545；更新记录 160 → <strong>161</strong>。"
+          ]
+        },
         {
           "date": "2026-12-29",
           "label": "v2.26 发布：P0 事件复核回填——江苏转正式、广东 2304 号、西藏 2027 方案，v2.25 → v2.26",
@@ -1430,7 +1441,7 @@
             "<strong>校验</strong>：重建 <strong>63 个知识页 + 18 个技能页 + 18 个 TXT</strong>（正文 27,818 行、2,381 章节、913 表格、267 代码图块），<code>--check</code> 与一致性检查通过，一致性检查读到 <strong>86 个 Markdown</strong>；版本仍为 <strong>v1.9</strong>，未提交、未推送。",
             "<strong>待核实项复核（2026-11-11）</strong>：北欧报价区审查落到瑞典政府 <strong>2026-05-29</strong> 新闻稿——扩大 Svenska kraftnät 分析授权、要求 <strong>2027-01-29</strong> 前提交结构性拥塞与最优分区报告，是否调整分区由政府决定（A 级：进程；结果待核实），同步进北欧模块 §3.1、快照 §3.2 与来源表；日本 LTDA 第 4 回落到 OCCTO <strong>2026-10-09</strong> 参加登记与应札日程公告（A 级），脱碳电源募集量约 <strong>6 GW</strong>（C 级，METI 2026-05-13 资料），上限价与结果待公告，同步进日本模块 §5.2、观察点与容量机制/储能日历；§5 的 <strong>20 项 C 级工单数量与优先级不变</strong>，未升级任何数字。",
             "<strong>落地完善</strong>：北欧模块 §3.1 增“报价区审查时间线与投决含义”（授权 2026-05-29、报告 2027-01-29、政府决定、实施四节点；报告≠决定；分区价差、EPAD 对冲、选址三种敏感性；结果公布前按现状 12 区建模）；日本模块 §5.2 增“第 4 回进度”表（日程 2026-10-09 已完成、报名/应札与上限价待核实、结果 2027 年预计），并把“落札率 36%”改为锂电口径（551/1,525 MW），补整体约 67%、全部电池约 46%、锂电 36% 三种落札率与“不要用第 3 回中标价外推”；快照 §3.2 增读法一条，明确两条进程不等于结果。",
-            "<strong>复核修正</strong>：与十篇源模块逐项对照后，西班牙捕获率列改为“仅有光伏捕获价约 €33.95/MWh、同比下降约 19.7%”（原写“较基荷”且当作比率），荷兰排队补“各类企业”，意大利管线改“高级许可阶段项目”，比利时/北欧负价改“同比”，日本需求补 FY2026，波兰 OZE 改“按日程举行”，意大利 FER X 改“总规模 37.15 GW、光伏配额 10 GW”；意大利 54% 与德国 4.5 GW 招标在快照表与复核页统一按 C 对待；英文索引 PJM 2028/29 $325、2027/28 $333.44、2026/27 $329.17 的年份改回与源模块一致。"
+            "<strong>复核修正</strong>：与十篇源模块逐项对照后，西班牙捕获率列改为“仅有光伏捕获价约 €33.95/MWh、同比下降约 19.7%”（原写“较基荷”且当作比率），荷兰排队补“各类企业”，意大利管线改“高级许可阶段项目”，比利时/北欧负价改“同比”，日本需求补 FY2026，波兰 OZE 改“按日程举行”，意大利 FER X 改“总规模 37.15 GW、光伏配额 10 GW”；意大利 54% 与德国 4.5 GW 招标在快照表与复核页统一按 C 对待；英文索引 PJM 2028/29 $325、2027/28 $333.44、2026/27 $329.17 的年份改回与源模块一致。（2026-12-29 更正：本条原把 329.17 记为 2027/28 有误，实际为 2026/27；2027/28 为 333.44；详见 v2.27 复核。）"
           ]
         },
         {
@@ -1924,7 +1935,7 @@
           "items": [
             "<strong>电力交易技能</strong>：现货转正名单由 7 个更新为至少 11 个省级市场 + 南方区域市场；新增全国统一市场（国办发〔2026〕4号）、2026 现货新规征求意见、容量电价 114 号文与独立储能容量电价、136 号文 2026-2027 竞价结果、2026 碳价/配额方案/条例修订、CBAM 证书购买时点纠错、绿证年份价差、零售退出与批零倒挂、核电入市、电力/碳期货中国进展。",
             "<strong>虚拟电厂技能</strong>：区分官方 470 项目/1685 万 kW 与 2026 媒体 1.2 亿 kW 接入口径；新增国家 VPP 管理办法&quot;尚未出台&quot;提示、GB/T 47241-2026 实施、2026 省级新规、绿电直连 100 项目/3410 万 kW、2026 现货新规对 VPP 的影响、零售侧传导约束、Order 2222 分 ISO 实施细节。",
-            "<strong>纠错</strong>：2025 年中长期 4.81 万亿 → 6.3522 万亿（并注明旧口径）、绿电 0.27 万亿 → 3285 亿、PJM 329.17 美元/MW·日年份（2027/28，非 2028/29）、CBAM &quot;2026 实施&quot;不等于&quot;2026 买证书&quot;。"
+            "<strong>纠错</strong>：2025 年中长期 4.81 万亿 → 6.3522 万亿（并注明旧口径）、绿电 0.27 万亿 → 3285 亿、PJM 329.17 美元/MW·日年份（当时记为 2027/28，2026-12-29 再更正为 2026/27，非 2028/29）、CBAM &quot;2026 实施&quot;不等于&quot;2026 买证书&quot;。"
           ]
         }
       ]
@@ -1932,6 +1943,17 @@
     "en": {
       "title": "Changelog",
       "entries": [
+        {
+          "date": "2026-12-29",
+          "label": "v2.27 release: P0 negative-price hours backfilled and 14 grade-C tickets closed, v2.26 → v2.27",
+          "items": [
+            "<strong>P0 negative-price hours</strong>: Australia ~19.7% weighted from AEMO QED 2025 quarterly negative/zero shares (≈1,720 h equivalent, B/own; Q1 18.0%, Q2 10.6%, Q3 18.9%, Q4 31.0%); Belgium 520 h upgraded to A (CREG/NELECTRA Monitoring Report 2025, 5.9%, +27.5% YoY); CAISO keeps DMM shares (DA 7.1% ≈622 h, 5-minute 8.4% ≈736 h, own calculation); ERCOT/PJM do not disclose aggregate annual hours and move to P1 (next review 2027-02-01); the Nordic 12-zone table stays grade B (Energy-Charts) and P2. The §1.4 P0 gap is cleared.",
+            "<strong>All 14 grade-C tickets closed</strong>: Italy 2028 4-hour battery CDP by zone 40%/51%/21% (A, Decree 327/2026 + ARERA 370/2026/R/eel; old ~54% withdrawn); Netherlands &gt;15,000 large-consumer connection requests at regional DSOs as of 2025-12-31 (A, Kamerstuk 29023 AP; not all businesses, not storage-only); Spain 24.3 GW grid-access permits at end-Jan 2026 (C, not operating/construction permits), 15.1 GW pending not verified and not citable, 37.37 GW December 2025 single-month applications (C, not cumulative); UK 765 GW holding connection contracts in Feb 2025 (A, Ofgem TMO4+ IA) and ~200–225 GW needed by 2030 (B/to verify), “200–250 GW” withdrawn; Poland 685 MW de-rated obligation ≈5.1 GW physical (C/estimate) and −791.32 PLN/MWh as an instantaneous minimum with ~10 negative hours that day; Japan FY2025 connection-study applications 28,965 total, BESS 24,880 (86%, A, OCCTO); ERCOT ~474 GW (B) and Batch Zero audit 344 loads/180,072 MW qualified, 18 projects/11,237 MW disqualified (A, 2026-12-10); PJM $329.17 corrected to 2026/27 (A, IMM), with 2027/28 $333.44, 2028/29 $325 and 2029/30 $337.83; CAISO 2024 curtailment 3.4 million MWh, 93% solar (A/B, EIA); France “à gabarit” in the RTE procedure (A, CRE 2026-32) and PL-1 2027-28 “usually July” banned.",
+            "<strong>January 2027 triggers</strong>: Japan LTDA round-4 bidding 2027-01-19 to 01-26 (results pending, revised guidelines mid-January 2027); Germany AgNes 2027-01-01, Netherlands net metering ends 2027-01-01, Sweden bidding-zone report 2027-01-29 and Germany's 2027-05-18 ~2 GW auction remain pending triggers; no future result was written as fact.",
+            "<strong>Sync</strong>: snapshot §1.2/§1.3/§1.4/§2.1/§2.2/§3/§5 (new §5.2.3), eight country modules, storage/grid/capacity/negative-price/glossary/world modules, golden Q24, index and caliber, INDEX_EN (§4/§4.1), electricity-trading and storage-investment skills in Chinese and English; <code>check-consistency.mjs</code> version assertion v2.27 and PJM year guard updated; <code>credibility.json</code> regenerated (0 pending tickets).",
+            "<strong>Release</strong>: v2.26 → <strong>v2.27</strong>; data cutoff stays <strong>2026-12-29</strong>; README/README_EN version lines and badges, 26 SKILL headers and <code>badge-version.svg</code>; body 96,044 → <strong>96,073 lines</strong> (+29); sections 8,353 → <strong>8,354</strong>; tables 2,883 → <strong>2,884</strong>; code/diagram blocks 937; chunks 8,545; changelog records 160 → <strong>161</strong>."
+          ]
+        },
         {
           "date": "2026-12-29",
           "label": "v2.26 release: P0 event backfill — Jiangsu formalisation, Guangdong Doc. 2304, Tibet 2027 plan, v2.25 → v2.26",
@@ -3352,7 +3374,7 @@
             "<strong>Checks</strong>: <strong>63 knowledge pages + 18 skill pages + 18 TXT files</strong> were rebuilt (27,818 body lines, 2,381 sections, 913 tables, 267 code/diagram blocks); <code>--check</code> and the consistency check pass, with the consistency check reading <strong>86 Markdown files</strong>. Version remains <strong>v1.9</strong>; nothing is committed or pushed.",
             "<strong>Pending-item verification (2026-11-11)</strong>: the Nordic bidding-zone review now resolves to the Swedish government press release of <strong>2026-05-29</strong> — Svenska kraftnät's mandate is extended, with a structural-congestion and optimal-zone report due <strong>2027-01-29</strong>; the Government decides on any change (grade A for the process, outcome pending), mirrored in the Nordics module §3.1, snapshot §3.2 and source table. Japan's LTDA round 4 now cites OCCTO's <strong>2026-10-09</strong> announcement of the registration and bidding schedule (grade A); the expected decarbonised-power volume is ~<strong>6 GW</strong> (grade C, METI 2026-05-13 material), while the price cap and results remain pending, mirrored in the Japan module §5.2, the observation list and the capacity/storage calendars. The <strong>20 grade-C work orders in §5 remain 20, with priorities unchanged</strong>; no figure was upgraded.",
             "<strong>Landing refinements</strong>: the Nordics module §3.1 gains a bidding-zone review timeline and investment implications (mandate 2026-05-29, report 2027-01-29, government decision, implementation; a report is not a decision; three sensitivities for zone spreads, EPAD hedging and siting; model the current 12 zones until the outcome is known). The Japan module §5.2 gains a round-4 progress table (schedule published 2026-10-09; registration/bidding and cap to be verified; results expected in 2027) and corrects the &quot;36% award rate&quot; to the lithium-ion caliber (551/1,525 MW), adding the overall ~67%, all-battery ~46% and lithium 36% rates plus a warning not to extrapolate round-3 clearing prices. The snapshot §3.2 gains a reading note that both process milestones are not outcomes.",
-            "<strong>Review fixes</strong>: cross-checked against the ten source modules; Spain now shows only a solar capture price of ~€33.95/MWh, down ~19.7% year on year (previously mislabelled as &quot;vs baseload&quot;); the Dutch queue is labelled all business types; Italy's pipeline is &quot;advanced-permit projects&quot;; Belgium/Nordics negative prices are year-on-year; Japan's demand figure is FY2026; Poland's OZE auction is &quot;scheduled&quot; rather than &quot;held&quot;; Italy's FER X is 37.15 GW total with a 10 GW solar quota; Italy's 54% and Germany's 4.5 GW auction are treated as grade C in both the table and the review page; PJM's 2028/29 $325, 2027/28 $333.44 and 2026/27 $329.17 are corrected in the English index."
+            "<strong>Review fixes</strong>: cross-checked against the ten source modules; Spain now shows only a solar capture price of ~€33.95/MWh, down ~19.7% year on year (previously mislabelled as &quot;vs baseload&quot;); the Dutch queue is labelled all business types; Italy's pipeline is &quot;advanced-permit projects&quot;; Belgium/Nordics negative prices are year-on-year; Japan's demand figure is FY2026; Poland's OZE auction is &quot;scheduled&quot; rather than &quot;held&quot;; Italy's FER X is 37.15 GW total with a 10 GW solar quota; Italy's 54% and Germany's 4.5 GW auction are treated as grade C in both the table and the review page; PJM's 2028/29 $325, 2027/28 $333.44 and 2026/27 $329.17 are corrected in the English index. (Correction 2026-12-29: that entry mislabelled 329.17 as 2027/28; it is the 2026/27 clearing price, while 2027/28 cleared at $333.44; see the v2.27 review.)"
           ]
         },
         {
@@ -3846,7 +3868,7 @@
           "items": [
             "<strong>Electricity Trading Expert</strong>: the list of formally running spot markets was updated from seven provinces to at least 11 provincial markets plus the southern regional market; added the national unified market (State Council Doc. 4 of 2026), the 2026 spot-market rules draft, Doc. 114 and the independent-storage capacity price, the 2026–2027 No. 136 auction results, 2026 carbon price / allowance plan / regulation revision, the CBAM certificate-timing correction, green-certificate vintage spreads, retailer exits and wholesale-retail inversion, nuclear power entering the market, and China's power and carbon futures progress.",
             "<strong>Virtual Power Plant Expert</strong>: separated the official tally (470 projects / 16.85 GW tested capability) from the 2026 media figure (120 GW of connected capacity); added the note that the national VPP management measure is <strong>not yet issued</strong>, GB/T 47241-2026 taking effect, 2026 provincial rules, green direct connection (100 projects / 34.10 GW), the impact of the 2026 spot rules on VPPs, the retail-side transmission constraint, and per-ISO Order 2222 compliance detail.",
-            "<strong>Corrections</strong>: 2025 medium/long-term turnover 4.81 → 6.3522 trillion kWh (old caliber noted), green power 0.27 → 0.3285 trillion kWh, PJM 329.17 USD/MW-day labeled as 2027/28 (not 2028/29), and CBAM &quot;in force in 2026&quot; is not the same as &quot;buying certificates in 2026&quot;."
+            "<strong>Corrections</strong>: 2025 medium/long-term turnover 4.81 → 6.3522 trillion kWh (old caliber noted), green power 0.27 → 0.3285 trillion kWh, PJM 329.17 USD/MW-day labeled as 2027/28 (not 2028/29; re-corrected on 2026-12-29 to 2026/27), and CBAM &quot;in force in 2026&quot; is not the same as &quot;buying certificates in 2026&quot;."
           ]
         }
       ]

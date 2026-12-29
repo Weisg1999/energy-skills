@@ -86,7 +86,7 @@ const versioned = [
 ];
 for (const file of versioned) {
   const text = read(file);
-  if (!/v2\.26/.test(text)) fail(file, 1, 'missing current version marker v2.26');
+  if (!/v2\.27/.test(text)) fail(file, 1, 'missing current version marker v2.27');
   if (/v1\.1\s*[（(]\s*(updated|更新)/i.test(text)) {
     fail(file, 1, 'stale version header v1.1');
   }
@@ -210,7 +210,7 @@ const parity = [
   { name: 'VPP projects', cn: /470 个/, en: /470 (VPP )?projects/ },
   { name: 'VPP measured capability', cn: /1685 万 kW/, en: /16\.85 (GW|million kW)/ },
   { name: 'medium/long-term turnover', cn: /6\.3522/, en: /6\.3522/ },
-  { name: 'PJM 2027/28', cn: /329\.17/, en: /329\.17/ },
+  { name: 'PJM 2026/27', cn: /329\.17/, en: /329\.17/ },
   { name: 'PJM 2028/29', cn: /325 美元\/MW·日/, en: /325 USD\/MW-day|USD 325\/MW-day|325\/MW-day/ },
   { name: 'Tianjin capacity price', cn: /231 元\/kW·年/, en: /231 CNY\/kW·yr|CNY 231\/kW·yr/ },
   { name: 'Guangxi capacity price', cn: /247\.5/, en: /247\.5/ },
@@ -474,7 +474,7 @@ for (const [cnRel, enRel] of skillPairs) {
 const stale = [
   { re: /4\.81\s*万亿/, allow: /口径|更正|不是|旧|→/, note: '4.81 trillion is a subset, not the national total' },
   { re: /0\.27\s*万亿/, allow: /口径|更正|不是|旧|→/, note: 'green power is 0.3285 trillion kWh' },
-  { re: /329\.17[^\n]{0,40}2028\/29|2028\/29[^\n]{0,40}329\.17/, allow: /不是|非|标成|更正|not|Labeling/i, note: '329.17 is 2027/28, not 2028/29' },
+  { re: /329\.17[^\n]{0,18}(?:2027\/28|2028\/29)|(?:2027\/28|2028\/29)[^\n]{0,18}329\.17/, allow: /不是|非|标成|更正|误标|原误|原把|撤回|作废|旧文|曾误|2026\/27|333\.44|not|Labeling|mislabel|mislabell|previously/i, note: '329.17 is the 2026/27 BRA price, not 2027/28 or 2028/29' },
   { re: /浙江[^\n]{0,20}（2025-04）/, allow: /1\.0|历史/, note: 'Zhejiang rules were revised on 2026-09-23' },
   { re: /云南[^\n]{0,20}2026 年新增/, allow: /更正|框架/, note: 'Yunnan framework dates from 2025-10-01' },
 ];
